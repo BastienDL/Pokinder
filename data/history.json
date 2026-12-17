@@ -1,5 +1,15 @@
 [
   {
+    "id": "dracanium-51194-65",
+    "name": "Dracanium",
+    "parents": [
+      "Méganium",
+      "Dracaufeu"
+    ],
+    "status": "approved",
+    "at": "2026-12-17T23:54:44Z"
+  },
+  {
     "id": "molosseque-51117-58",
     "name": "Molossèque",
     "parents": [
