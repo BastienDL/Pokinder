@@ -1,0 +1,55 @@
+name: Pokinder — Batch Quotidien (IA)
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # Tous les matins à 6h UTC (7h/8h heure de Paris)
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "Nombre de fusions à générer (mets 1 pour ton premier test !)"
+        required: false
+        default: "5"
+      append:
+        description: "Ajouter au batch existant (true) ou remplacer (false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  generate-daily:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Générer les fusions 3D (PNG transparent)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL }}
+          GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
+        run: |
+          COUNT="${{ github.event.inputs.count || '5' }}"
+          APPEND_FLAG=""
+          if [ "${{ github.event.inputs.append }}" = "true" ]; then
+            APPEND_FLAG="--append"
+          fi
+          python scripts/generate_daily.py --count "$COUNT" $APPEND_FLAG
+
+      - name: Publier le nouveau batch sur GitHub Pages
+        run: |
+          git config user.name "pokinder-bot"
+          git config user.email "pokinder-bot@users.noreply.github.com"
+          git add data/
+          git diff --staged --quiet || git commit -m "feat(batch): nouvelles fusions Pokinder"
+          git push
