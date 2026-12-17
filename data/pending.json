@@ -23,7 +23,7 @@
       "VIT": 82
     },
     "image_front": "./data/assets/braisegan-48793-52_front.png",
-    "image_back": null,
+    "image_back": "./data/assets/braisegan-48793-52_back.png",
     "animation_gif": null,
     "prompts": {
       "front": "A Super Smash Bros. Ultimate style 3D sculpted figurine render of an original quadrupedal botanical fire-hound creature in a confident three-quarter front battle stance, isolated on a completely transparent background. It has a sleek yet sturdy quadrupedal body with a gracefully arched medium-long neck, athletic chest, and strong paws with smooth ivory claws. Its coat is deep charcoal-moss green across the back and flanks, paired with a warm ember-orange muzzle and underbelly. Sweeping backward from its canine-reptilian brow are two long, curved dark-ivory ridged horns tipped with glowing golden floral stamen. Around the base of its neck blooms a striking collar of broad, velvety crimson-orange petals cradled underneath by smooth cream-colored thorn-like bone calyxes. Smooth ivory root-like rings encircle its ankles, and its tapering tail ends in a pointed, smoldering scarlet rosebud. Its glossy anime-inspired amber eyes convey fierce yet charming loyalty. Smooth matte-satin physical 3D shading, soft rim highlights, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
