@@ -1,1 +1,35 @@
-[]
+[
+  {
+    "id": "braisegan-48793-52",
+    "name": "Braiségan",
+    "parents": [
+      "Démolosse",
+      "Méganium"
+    ],
+    "types": [
+      "Plante",
+      "Feu"
+    ],
+    "category": "Pokémon Fleurbraise",
+    "signature_move": "Pétales de Braise",
+    "fx_color": "#FF5A1F",
+    "lore": "Sa collerette de pétales écarlates s'embrase sous les rayons du soleil pour diffuser une chaleur apaisante et redoutable. Les bourgeons au bout de ses cornes dégagent une odeur de cendre sucrée avant chaque assaut.",
+    "stats": {
+      "PV": 88,
+      "ATK": 85,
+      "DEF": 90,
+      "ATK S": 105,
+      "DEF S": 95,
+      "VIT": 82
+    },
+    "image_front": "./data/assets/braisegan-48793-52_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "A Super Smash Bros. Ultimate style 3D sculpted figurine render of an original quadrupedal botanical fire-hound creature in a confident three-quarter front battle stance, isolated on a completely transparent background. It has a sleek yet sturdy quadrupedal body with a gracefully arched medium-long neck, athletic chest, and strong paws with smooth ivory claws. Its coat is deep charcoal-moss green across the back and flanks, paired with a warm ember-orange muzzle and underbelly. Sweeping backward from its canine-reptilian brow are two long, curved dark-ivory ridged horns tipped with glowing golden floral stamen. Around the base of its neck blooms a striking collar of broad, velvety crimson-orange petals cradled underneath by smooth cream-colored thorn-like bone calyxes. Smooth ivory root-like rings encircle its ankles, and its tapering tail ends in a pointed, smoldering scarlet rosebud. Its glossy anime-inspired amber eyes convey fierce yet charming loyalty. Smooth matte-satin physical 3D shading, soft rim highlights, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the exact same quadrupedal botanical fire-hound creature from the reference image in a true three-quarter back battle view for the player side, isolated on a completely transparent background. The creature faces forward-right away from the camera, with its head shown in lost profile looking ahead and NOT looking back at the viewer. Show the back of its dark charcoal-moss body, the rear sweep of its curved dark-ivory stamen-tipped horns, the layered back of its crimson-orange petal neck collar with cream bone calyxes, its ankle rings, and its smoldering scarlet rosebud tail prominently in the foreground. Preserve identical proportions, smooth matte-satin 3D shading, lineless finish, zero 2D outlines, zero ground shadow, and zero outer glow.",
+      "gif": "Single unbroken continuous 3-second 3D battle animation on a solid pure pitch-black background (#000000) with a fixed camera. Animate the exact creature from the reference image executing its fiery floral attack: it lowers its stance, flares open its crimson-orange neck petals, and unleashes a swirling burst of glowing ember petals and warm orange sparks forward from its blooming collar with dynamic Nintendo-style squash-and-stretch motion and reactive warm lighting across its matte-satin body, then smoothly returns to its alert idle battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-17T23:06:49Z"
+  }
+]
