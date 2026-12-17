@@ -337,7 +337,6 @@ def generate_front_png(prompt: str, out_path: Path) -> Path:
             img_cfg = types.ImageConfig(
                 aspect_ratio="1:1",
                 image_size="1K",
-                background="TRANSPARENT",
             )
         except Exception:
             img_cfg = types.ImageConfig(
@@ -383,7 +382,6 @@ def generate_back_png(front_path: Path, back_prompt: str, out_path: Path) -> Pat
             img_cfg = types.ImageConfig(
                 aspect_ratio="1:1",
                 image_size="1K",
-                background="TRANSPARENT",
             )
         except Exception:
             img_cfg = types.ImageConfig(
