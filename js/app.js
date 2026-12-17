@@ -14,7 +14,7 @@
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2500);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2700);
   }
 
   function sumStats(stats) {
@@ -27,22 +27,59 @@
     return `radial-gradient(circle at 50% 35%, ${c1}cc 0%, ${c2}55 56%, #0b0e16 100%)`;
   }
 
+  function withCacheBust(url) {
+    if (!url || url.startsWith("data:") || url.startsWith("blob:")) return url;
+    const sep = url.includes("?") ? "&" : "?";
+    return `${url}${sep}v=${Date.now()}`;
+  }
+
   function updateCounters() {
     const total = deck.length + historyStack.length;
-    batchPill.textContent = `Batch du jour • ${deck.length}/${total}`;
+    batchPill.textContent = `Batch du jour • ${deck.length}/${total} ↻`;
+    batchPill.style.cursor = "pointer";
+    batchPill.title = "Cliquer pour synchroniser le dernier batch GitHub";
     dexCount.textContent = approved.length;
     ghStatusDot.classList.toggle("connected", window.GitHubBridge.isConfigured());
   }
 
-  async function loadDeck() {
+  async function loadDeck(notify = false) {
     try {
-      const res = await fetch("./data/pending.json", { cache: "no-store" });
+      const res = await fetch(`./data/pending.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error("No pending.json");
       const json = await res.json();
-      deck = Array.isArray(json) && json.length > 0 ? json : structuredClone(window.DEMO_DECK);
+      if (Array.isArray(json) && json.length > 0) {
+        deck = json.map(item => ({
+          ...item,
+          image_front: withCacheBust(item.image_front),
+          image_back: item.image_back ? withCacheBust(item.image_back) : null,
+          animation_gif: item.animation_gif ? withCacheBust(item.animation_gif) : null
+        }));
+        if (notify) showToast(`🔄 ${deck.length} fusion(s) synchronisée(s) depuis GitHub !`);
+      } else {
+        deck = structuredClone(window.DEMO_DECK);
+        if (notify) showToast("ℹ Aucun batch IA encore généré — deck démo affiché");
+      }
     } catch {
       deck = structuredClone(window.DEMO_DECK);
+      if (notify) showToast("ℹ Mode local — deck démo affiché");
     }
+
+    try {
+      const resApp = await fetch(`./data/approved.json?t=${Date.now()}`, { cache: "no-store" });
+      if (resApp.ok) {
+        const remoteApproved = await resApp.json();
+        if (Array.isArray(remoteApproved) && remoteApproved.length > 0) {
+          const map = new Map();
+          [...remoteApproved, ...approved].forEach(x => {
+            if (x && x.id && !map.has(x.id)) map.set(x.id, x);
+          });
+          approved = Array.from(map.values());
+          localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+        }
+      }
+    } catch { /* optionnel */ }
+
+    historyStack = [];
     renderDeck();
     updateCounters();
   }
@@ -78,7 +115,6 @@
 
       <div class="view-chip">${viewLabels[el.dataset.view]}</div>
 
-      <!-- BOUTON 1 : RETOURNER LE POKÉMON (ORANGE HAUT-DROITE) -->
       <button class="flip-btn" type="button" title="Retourner le Pokémon (Face / Dos)" aria-label="Retourner le Pokémon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
@@ -88,7 +124,6 @@
         <span class="flip-label">DOS</span>
       </button>
 
-      <!-- BOUTON 2 : GÉNÉRER / JOUER LE GIF (CYAN BAS-DROITE) -->
       <button class="gif-btn" type="button" title="Générer ou jouer l'animation GIF d'attaque" aria-label="Générer le GIF d'attaque">
         <span class="gif-dot"></span>
         <span class="gif-label">${hasRealGif ? "PLAY GIF" : "GIF"}</span>
@@ -176,7 +211,6 @@
   }
 
   async function toggleFlip(cardEl, item) {
-    // Si on est en mode GIF, on repasse en vue fixe pour montrer le dos proprement
     if (cardEl.dataset.gifMode === "on") {
       toggleGifMode(cardEl, item, true);
     }
@@ -187,17 +221,19 @@
     const flipLabel = cardEl.querySelector(".flip-label");
     flipLabel.textContent = nextSide === "back" ? "FACE" : "DOS";
 
-    // Si on passe sur le dos et qu'il n'y a pas encore de vraie vue de dos dédiée
     if (nextSide === "back" && !item.image_back) {
       if (window.GitHubBridge.isConfigured()) {
-        showToast(`↩ Demande de génération du dos pour ${item.name}...`);
+        showToast(`↩ Génération du DOS lancée pour ${item.name} (~45s)...`);
         const res = await window.GitHubBridge.dispatch("pokinder_generate_back", {
           id: item.id,
           name: item.name
         });
-        showToast(res.ok ? `🚀 Génération vue de dos lancée sur GitHub !` : `⚠ Erreur GitHub (${res.reason})`);
+        showToast(res.ok
+          ? `🚀 Workflow DOS lancé ! Clique "Batch ↻" dans ~45s`
+          : `⚠ Erreur GitHub (${res.reason})`
+        );
       } else {
-        showToast(`↩ Vue retournée (importe un PNG dos via (i) ou relie GitHub)`);
+        showToast(`↩ Vue retournée (branche GitHub ⚙ pour générer le vrai dos IA)`);
       }
     } else {
       showToast(nextSide === "back" ? `↩ Vue de dos : ${item.name}` : `↩ Vue de face : ${item.name}`);
@@ -218,13 +254,11 @@
       return;
     }
 
-    // Repasser côté face pour jouer l'animation d'attaque
     if (cardEl.dataset.side === "back") {
       cardEl.dataset.side = "front";
       cardEl.querySelector(".flip-label").textContent = "DOS";
     }
 
-    // Si on a un vrai GIF / WebP déjà chargé ou généré : on le lit directement !
     if (item.animation_gif) {
       frontImg.src = item.animation_gif;
       cardEl.dataset.gifMode = "on";
@@ -234,7 +268,6 @@
       return;
     }
 
-    // Sinon : on déclenche l'aperçu d'attaque immédiat + le workflow GitHub si configuré
     btn.classList.add("is-loading");
     label.textContent = "...";
 
@@ -245,11 +278,11 @@
         signature_move: item.signature_move
       });
       showToast(res.ok
-        ? `🚀 Génération GIF lancée sur GitHub + aperçu local !`
-        : `⚡ Aperçu attaque local (GitHub : ${res.reason})`
+        ? `🚀 Workflow GIF lancé ! Clique "Batch ↻" dans ~1 min`
+        : `⚡ Aperçu local (GitHub : ${res.reason})`
       );
     } else {
-      showToast(`⚡ Aperçu attaque "${item.signature_move}" (importe un vrai GIF via i ou connecte GitHub)`);
+      showToast(`⚡ Aperçu "${item.signature_move}" (branche GitHub ⚙ pour générer le vrai GIF IA)`);
     }
 
     btn.classList.remove("is-loading");
@@ -265,14 +298,14 @@
         <div class="empty-state">
           <div style="font-size:2.6rem">✨</div>
           <h2>Batch du jour terminé !</h2>
-          <p>Tu as trié toutes les fusions disponibles. Consulte tes élus pour Pokefight ou recharge le deck.</p>
+          <p>Tu as trié toutes les fusions disponibles. Consulte tes élus pour Pokefight ou synchronise le dernier batch GitHub.</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
             <button class="primary-btn" type="button" id="emptyOpenDex">Voir mes élus (${approved.length})</button>
-            <button class="ghost-btn" type="button" id="emptyReset">Recharger le batch</button>
+            <button class="ghost-btn" type="button" id="emptySync">Synchroniser GitHub ↻</button>
           </div>
         </div>`;
       document.getElementById("emptyOpenDex").onclick = openDex;
-      document.getElementById("emptyReset").onclick = resetDemo;
+      document.getElementById("emptySync").onclick = () => loadDeck(true);
       return;
     }
 
@@ -405,10 +438,13 @@
           name: entry.name,
           star: entry.star
         });
-        if (res.ok) showToast(`🚀 Pack Pokefight (dos + GIF) lancé pour ${entry.name}`);
+        if (res.ok) showToast(`🚀 Pack Pokefight (dos + animation) lancé pour ${entry.name}`);
       }
     } else {
       showToast(`✖ ${item.name} écarté`);
+      if (window.GitHubBridge.isConfigured()) {
+        window.GitHubBridge.dispatch("pokinder_reject", { id: item.id, name: item.name });
+      }
     }
 
     updateCounters();
@@ -520,15 +556,8 @@
     openModal("dexModal");
   }
 
-  function resetDemo() {
-    historyStack = [];
-    deck = structuredClone(window.DEMO_DECK);
-    updateCounters();
-    renderDeck();
-    showToast("🔄 Batch rechargé");
-  }
-
   // Controls
+  batchPill.onclick = () => loadDeck(true);
   document.getElementById("btnNope").onclick = () => commitSwipe("nope");
   document.getElementById("btnLike").onclick = () => commitSwipe("like");
   document.getElementById("btnSuper").onclick = () => commitSwipe("super");
@@ -565,7 +594,7 @@
     );
     updateCounters();
     closeModal("settingsModal");
-    showToast("⚙ Passerelle GitHub enregistrée");
+    showToast("⚙ Passerelle GitHub enregistrée (pastille verte)");
   };
 
   document.getElementById("clearGhBtn").onclick = () => {
@@ -580,9 +609,9 @@
     const clean = approved.map(({ image_front, image_back, animation_gif, ...rest }) => ({
       ...rest,
       assets: {
-        front: image_front?.startsWith("data:") || image_front?.startsWith("blob:") ? `data/assets/${rest.id}_front.png` : image_front,
-        back: image_back?.startsWith("data:") || image_back?.startsWith("blob:") ? `data/assets/${rest.id}_back.png` : image_back,
-        gif: animation_gif && !animation_gif.startsWith("blob:") ? animation_gif : `data/assets/${rest.id}_attack.webp`
+        front: image_front ? image_front.split("?")[0] : `data/assets/${rest.id}_front.png`,
+        back: image_back ? image_back.split("?")[0] : `data/assets/${rest.id}_back.png`,
+        gif: animation_gif ? animation_gif.split("?")[0] : `data/assets/${rest.id}_attack.webp`
       }
     }));
     const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
@@ -608,7 +637,6 @@
     m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
   });
 
-  // Raccourcis clavier utiles sur PC
   document.addEventListener("keydown", (e) => {
     if (document.querySelector(".modal-backdrop.open")) return;
     const topCard = deckStage.querySelector(".card:not(.is-next)");

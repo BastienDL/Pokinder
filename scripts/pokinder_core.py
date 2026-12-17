@@ -1,0 +1,497 @@
+"""
+Pokinder — Cœur IA & Pipeline Médias (Jalon 2)
+- Designer JSON (texte)  : gemini-4-hydrogen (surchageable via GEMINI_TEXT_MODEL)
+- Rendu 3D RGBA natif    : gemini-nano-banana-3 (surchageable via GEMINI_IMAGE_MODEL)
+- Animation d'attaque    : gemini-omni-1.2-flash (surchageable via GEMINI_VIDEO_MODEL)
+"""
+
+from __future__ import annotations
+
+import base64
+import io
+import json
+import os
+import re
+import subprocess
+import time
+from pathlib import Path
+from typing import Any
+
+import requests
+from PIL import Image
+from google import genai
+from google.genai import types
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+ASSETS_DIR = DATA_DIR / "assets"
+PENDING_PATH = DATA_DIR / "pending.json"
+APPROVED_PATH = DATA_DIR / "approved.json"
+HISTORY_PATH = DATA_DIR / "history.json"
+
+ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+
+# Modèles par défaut (Décembre 2026) — personnalisables dans GitHub Variables/Secrets
+TEXT_MODEL = os.getenv("GEMINI_TEXT_MODEL") or "gemini-4-hydrogen"
+IMAGE_MODEL = os.getenv("GEMINI_IMAGE_MODEL") or "gemini-nano-banana-3"
+VIDEO_MODEL = os.getenv("GEMINI_VIDEO_MODEL") or "gemini-omni-1.2-flash"
+VIDEO_DURATION = os.getenv("GEMINI_VIDEO_DURATION") or "3s"
+VIDEO_RESOLUTION = os.getenv("GEMINI_VIDEO_RESOLUTION") or "720p"
+
+# Pool de Pokémon populaires (Gen 1 à 3) : (Nom FR, slug PokéAPI, Gen)
+POPULAR_GEN1_3: list[tuple[str, str, int]] = [
+    ("Pikachu", "pikachu", 1),
+    ("Dracaufeu", "charizard", 1),
+    ("Tortank", "blastoise", 1),
+    ("Florizarre", "venusaur", 1),
+    ("Dracolosse", "dragonite", 1),
+    ("Ectoplasma", "gengar", 1),
+    ("Lokhlass", "lapras", 1),
+    ("Arcanin", "arcanine", 1),
+    ("Feunard", "ninetales", 1),
+    ("Alakazam", "alakazam", 1),
+    ("Léviator", "gyarados", 1),
+    ("Ronflex", "snorlax", 1),
+    ("Kangourex", "kangaskhan", 1),
+    ("Rafflesia", "vileplume", 1),
+    ("Nidoking", "nidoking", 1),
+    ("Insécateur", "scyther", 1),
+    ("Voltali", "jolteon", 1),
+    ("Aquali", "vaporeon", 1),
+    ("Pyroli", "flareon", 1),
+    ("Mewtwo", "mewtwo", 1),
+    ("Noctali", "umbreon", 2),
+    ("Mentali", "espeon", 2),
+    ("Pharamp", "ampharos", 2),
+    ("Cizayox", "scizor", 2),
+    ("Tyranocif", "tyranitar", 2),
+    ("Démolosse", "houndoom", 2),
+    ("Scarhino", "heracross", 2),
+    ("Aligatueur", "feraligatr", 2),
+    ("Typhlosion", "typhlosion", 2),
+    ("Méganium", "meganium", 2),
+    ("Lugia", "lugia", 2),
+    ("Libégon", "flygon", 3),
+    ("Gardevoir", "gardevoir", 3),
+    ("Milobellus", "milotic", 3),
+    ("Métalosse", "metagross", 3),
+    ("Braségali", "blaziken", 3),
+    ("Laggron", "swampert", 3),
+    ("Jungko", "sceptile", 3),
+    ("Absol", "absol", 3),
+    ("Altaria", "altaria", 3),
+    ("Galeking", "aggron", 3),
+    ("Drattak", "salamence", 3),
+    ("Ténéfix", "sableye", 3),
+    ("Rayquaza", "rayquaza", 3),
+]
+
+# =============================================================================
+# SYSTEM PROMPT MAÎTRE (calibré sur Noctégon, Pharalass & Ectoyox)
+# =============================================================================
+MASTER_SYSTEM_PROMPT = """You are the lead 3D creature designer for Pokefight, an indie monster-battler inspired by classic Nintendo RPGs.
+Given two inspiration monsters (with their visual traits and types), design ONE original, cohesive, biologically believable creature species.
+
+DESIGN RULES (STRICT):
+1. ORGANIC SUBSTITUTION, NOT MASHUP: Never stack duplicate anatomy from both parents (e.g. never put both rabbit ears AND dragon antennae on the same head). Substitute one parent's trait cleanly with the other's.
+2. RECOGNIZABLE YET ORIGINAL: Preserve clear color harmony and iconic silhouette cues from both inspirations, AND invent 1 or 2 subtle original signature biological traits (e.g. a crescent chest crest, a lighthouse shell dome, a floral bulb tail) so it feels like a genuine new species.
+3. NINTENDO / SUPER SMASH BROS. ULTIMATE 3D DNA:
+   - Clean, smooth, appealing stylized 3D volumes balancing cool presence with subtle Nintendo kawaii charm (expressive glossy anime-inspired eyes, readable compact proportions, 2 to 3 harmonious color zones).
+   - FORBIDDEN: gritty realism, realistic skin pores, veins, hyper-realistic bodybuilder muscles, 2D black ink outlines, cel-shading, cartoon stickers, glowing sci-fi neon armor seams, mechanical robot joints or superhero suits.
+4. COPYRIGHT-SAFE PROMPTS: NEVER write any official Pokémon names (in French, English, or Japanese) inside `prompts.front`, `prompts.back`, or `prompts.gif`. Describe purely physical, biological, and color details.
+5. BACK VIEW CALIBRATION (POKEFIGHT PLAYER SIDE): `prompts.back` MUST explicitly describe a true three-quarter BACK view designed for the player's side of a battle screen — back of head/crests, back/wings/shell/tail facing camera, head in lost profile facing forward-right (NOT looking back at the camera).
+6. ATTACK ANIMATION CALIBRATION: `prompts.gif` MUST describe a single continuous 3-second unbroken battle-attack animation on a solid pure black (#000000) background, fixed camera, no scene cuts, no text, no UI, no dialogue.
+
+OUTPUT FORMAT:
+Return ONLY valid JSON with these exact keys:
+{
+  "name": "Invented catchy French portmanteau name (e.g. Noctégon, Pharalass)",
+  "types": ["Type1 in French", "Type2 in French"],
+  "category": "Pokémon [2-word French category]",
+  "signature_move": "Catchy French attack name (2-3 words)",
+  "fx_color": "#HEX bright color matching signature move",
+  "lore": "Two short, evocative French Pokédex sentences.",
+  "stats": {
+    "PV": 85,
+    "ATK": 90,
+    "DEF": 85,
+    "ATK S": 95,
+    "DEF S": 90,
+    "VIT": 90
+  },
+  "prompts": {
+    "front": "Detailed English 3D CGI render prompt (130-200 words) specifying Super Smash Bros. Ultimate 3D sculpted figurine rendering, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body three-quarter front view on a transparent background.",
+    "back": "Detailed English 3D CGI edit prompt (80-120 words) instructing to render the EXACT same creature from the reference image in a true three-quarter back battle view (head in lost profile, NOT looking at the camera), preserving identical colors, materials, and proportions, zero ground shadow, isolated on a transparent background.",
+    "gif": "Detailed English 3-second animation prompt (60-90 words): single unbroken continuous shot, fixed camera, solid pure pitch-black background (#000000), animate the exact creature from the reference image executing its signature attack with dynamic 3D Nintendo game motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no dialogue, no text."
+  }
+}
+
+Allowed French types ONLY: Plante, Normal, Ténèbres, Dragon, Eau, Électrik, Spectre, Acier, Feu, Fée, Sol, Glace, Combat, Vol, Insecte, Roche, Poison, Psy.
+Keep Base Stat Total (sum of 6 stats) balanced between 500 and 580.
+"""
+
+
+def get_client(api_version: str | None = None) -> genai.Client:
+    api_key = os.getenv("GEMINI_API_KEY")
+    if not api_key:
+        raise RuntimeError(
+            "Variable GEMINI_API_KEY manquante. Ajoute-la dans GitHub > Settings > Secrets and variables > Actions."
+        )
+    if api_version:
+        return genai.Client(api_key=api_key, http_options={"api_version": api_version})
+    return genai.Client(api_key=api_key)
+
+
+def load_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def save_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def slugify(name: str) -> str:
+    clean = name.lower().strip()
+    replacements = {
+        "é": "e", "è": "e", "ê": "e", "ë": "e",
+        "à": "a", "â": "a", "ä": "a",
+        "î": "i", "ï": "i", "ô": "o", "ö": "o",
+        "ù": "u", "û": "u", "ü": "u", "ç": "c",
+    }
+    for k, v in replacements.items():
+        clean = clean.replace(k, v)
+    clean = re.sub(r"[^a-z0-9]+", "-", clean).strip("-")
+    return clean or "fusion"
+
+
+def fetch_pokeapi_context(slug: str) -> dict[str, Any]:
+    """Récupère les types et mensurations sur PokéAPI (fallback silencieux si indisponible)."""
+    try:
+        r = requests.get(f"https://pokeapi.co/api/v2/pokemon/{slug}", timeout=8)
+        if r.status_code != 200:
+            return {}
+        d = r.json()
+        return {
+            "types_en": [t["type"]["name"] for t in d.get("types", [])],
+            "height_m": round(d.get("height", 10) / 10.0, 1),
+            "weight_kg": round(d.get("weight", 100) / 10.0, 1),
+        }
+    except Exception:
+        return {}
+
+
+def with_retry(fn, retries: int = 3, base_delay: float = 4.0):
+    last_err = None
+    for attempt in range(retries):
+        try:
+            return fn()
+        except Exception as exc:
+            last_err = exc
+            if attempt == retries - 1:
+                raise
+            wait = base_delay * (2 ** attempt)
+            print(f"[Retry {attempt + 1}/{retries - 1}] Erreur: {exc} — nouvelle tentative dans {wait:.0f}s...")
+            time.sleep(wait)
+    raise last_err
+
+
+def design_fusion_spec(parent_a: tuple[str, str, int], parent_b: tuple[str, str, int]) -> dict[str, Any]:
+    """Appelle Gemini texte (Structured JSON) pour concevoir la créature et ses 3 prompts."""
+    client = get_client()
+    name_a, slug_a, gen_a = parent_a
+    name_b, slug_b, gen_b = parent_b
+    meta_a = fetch_pokeapi_context(slug_a)
+    meta_b = fetch_pokeapi_context(slug_b)
+
+    user_msg = (
+        f"Create a cohesive original creature fusion inspired by:\n"
+        f"- Parent 1: {name_a} (English/API name: {slug_a}, Gen {gen_a}, meta: {json.dumps(meta_a)})\n"
+        f"- Parent 2: {name_b} (English/API name: {slug_b}, Gen {gen_b}, meta: {json.dumps(meta_b)})\n\n"
+        f"Remember: NEVER mention '{name_a}', '{slug_a}', '{name_b}', '{slug_b}', or 'Pokemon' inside prompts.front, prompts.back, or prompts.gif."
+    )
+
+    def _call():
+        return client.models.generate_content(
+            model=TEXT_MODEL,
+            contents=user_msg,
+            config=types.GenerateContentConfig(
+                system_instruction=MASTER_SYSTEM_PROMPT,
+                response_mime_type="application/json",
+            ),
+        )
+
+    resp = with_retry(_call)
+    raw = (resp.text or "").strip()
+    if raw.startswith("```"):
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
+    spec = json.loads(raw)
+    spec["parents"] = [name_a, name_b]
+    return spec
+
+
+def _extract_image_from_response(response) -> Image.Image:
+    candidates = getattr(response, "candidates", None) or []
+    for cand in candidates:
+        content = getattr(cand, "content", None)
+        parts = getattr(content, "parts", None) or []
+        for part in parts:
+            if getattr(part, "thought", False):
+                continue
+            inline = getattr(part, "inline_data", None)
+            if inline and getattr(inline, "data", None):
+                data = inline.data
+                if isinstance(data, str):
+                    data = base64.b64decode(data)
+                return Image.open(io.BytesIO(data)).convert("RGBA")
+    raise ValueError("Aucune image retournée dans la réponse Gemini.")
+
+
+def _has_real_transparency(img: Image.Image) -> bool:
+    if img.mode != "RGBA":
+        return False
+    alpha = img.getchannel("A")
+    lo, hi = alpha.getextrema()
+    return lo < 20 and hi > 200
+
+
+def _fallback_remove_white_bg(img: Image.Image, threshold: int = 242) -> Image.Image:
+    """Fallback léger (flood-fill depuis les 4 coins) si un modèle retourne un fond blanc opaque."""
+    rgba = img.convert("RGBA")
+    w, h = rgba.size
+    px = rgba.load()
+    visited = bytearray(w * h)
+    stack = [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]
+
+    def is_bg(r, g, b, a):
+        return a == 0 or (r >= threshold and g >= threshold and b >= threshold)
+
+    while stack:
+        x, y = stack.pop()
+        if x < 0 or y < 0 or x >= w or y >= h:
+            continue
+        idx = y * w + x
+        if visited[idx]:
+            continue
+        r, g, b, a = px[x, y]
+        if not is_bg(r, g, b, a):
+            continue
+        visited[idx] = 1
+        px[x, y] = (r, g, b, 0)
+        stack.extend(((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)))
+    return rgba
+
+
+def _normalize_sprite_png(img: Image.Image, canvas_size: int = 1024, margin_ratio: float = 0.08) -> Image.Image:
+    """Garantit un PNG RGBA transparent, recadré proprement et centré pour Pokinder & Pokefight."""
+    rgba = img.convert("RGBA")
+    if not _has_real_transparency(rgba):
+        try:
+            from rembg import remove  # type: ignore
+            buf = io.BytesIO()
+            rgba.save(buf, format="PNG")
+            out = remove(buf.getvalue())
+            rgba = Image.open(io.BytesIO(out)).convert("RGBA")
+        except Exception:
+            rgba = _fallback_remove_white_bg(rgba)
+
+    bbox = rgba.getbbox()
+    if not bbox:
+        return rgba
+
+    cropped = rgba.crop(bbox)
+    cw, ch = cropped.size
+    max_side = int(canvas_size * (1.0 - 2.0 * margin_ratio))
+    scale = min(max_side / cw, max_side / ch)
+    new_w = max(1, int(round(cw * scale)))
+    new_h = max(1, int(round(ch * scale)))
+    resized = cropped.resize((new_w, new_h), Image.Resampling.LANCZOS)
+
+    canvas = Image.new("RGBA", (canvas_size, canvas_size), (0, 0, 0, 0))
+    offset_x = (canvas_size - new_w) // 2
+    offset_y = (canvas_size - new_h) // 2
+    canvas.paste(resized, (offset_x, offset_y), resized)
+    return canvas
+
+
+def generate_front_png(prompt: str, out_path: Path) -> Path:
+    """Génère la vue de FACE en PNG RGBA transparent natif (Nano Banana 3)."""
+    client = get_client()
+
+    full_prompt = (
+        f"{prompt}\n\n"
+        "CRITICAL RENDERING REQUIREMENTS: True lineless 3D sculpted CGI character render "
+        "(Super Smash Bros. Ultimate / Nintendo Switch hero model quality). "
+        "Zero 2D black outlines, zero cel-shading, zero ground shadow, zero drop shadow, zero outer glow. "
+        "Fully isolated single creature centered in frame with crisp clean edges on a transparent background."
+    )
+
+    # Note: ne jamais passer temperature/top_p/seed sur gemini-nano-banana-3
+    def _call():
+        try:
+            img_cfg = types.ImageConfig(
+                aspect_ratio="1:1",
+                image_size="1K",
+                output_mime_type="image/png",
+                background="TRANSPARENT",
+            )
+        except Exception:
+            img_cfg = types.ImageConfig(
+                aspect_ratio="1:1",
+                image_size="1K",
+                output_mime_type="image/png",
+            )
+        return client.models.generate_content(
+            model=IMAGE_MODEL,
+            contents=full_prompt,
+            config=types.GenerateContentConfig(
+                response_modalities=["IMAGE"],
+                image_config=img_cfg,
+            ),
+        )
+
+    resp = with_retry(_call)
+    raw_img = _extract_image_from_response(resp)
+    final_img = _normalize_sprite_png(raw_img)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    final_img.save(out_path, format="PNG", optimize=True)
+    return out_path
+
+
+def generate_back_png(front_path: Path, back_prompt: str, out_path: Path) -> Path:
+    """Génère la vue de DOS cohérente (profil perdu pour Pokefight) en PNG RGBA transparent."""
+    if not front_path.exists():
+        raise FileNotFoundError(f"Image de face introuvable : {front_path}")
+
+    client = get_client()
+    ref_img = Image.open(front_path).convert("RGBA")
+
+    full_prompt = (
+        "Using the attached image as the exact character reference, render the TRUE THREE-QUARTER BACK VIEW "
+        "of this EXACT same creature, framed for the player's side of a monster-battler arena. "
+        "The creature faces away toward the upper-right in lost profile (DO NOT turn the head to look at the camera). "
+        f"{back_prompt}\n\n"
+        "Keep 100% identical colors, proportions, markings, smooth lineless 3D CGI Nintendo Switch rendering, "
+        "zero 2D black outlines, zero ground shadow, zero outer glow, transparent background."
+    )
+
+    def _call():
+        try:
+            img_cfg = types.ImageConfig(
+                aspect_ratio="1:1",
+                image_size="1K",
+                output_mime_type="image/png",
+                background="TRANSPARENT",
+            )
+        except Exception:
+            img_cfg = types.ImageConfig(
+                aspect_ratio="1:1",
+                image_size="1K",
+                output_mime_type="image/png",
+            )
+        return client.models.generate_content(
+            model=IMAGE_MODEL,
+            contents=[ref_img, full_prompt],
+            config=types.GenerateContentConfig(
+                response_modalities=["IMAGE"],
+                image_config=img_cfg,
+            ),
+        )
+
+    resp = with_retry(_call)
+    raw_img = _extract_image_from_response(resp)
+    final_img = _normalize_sprite_png(raw_img)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    final_img.save(out_path, format="PNG", optimize=True)
+    return out_path
+
+
+def _compose_on_black_jpeg(rgba_path: Path) -> str:
+    """Place le PNG transparent sur un fond noir pur 9:16 pour guider Gemini Omni 1.2 Flash."""
+    sprite = Image.open(rgba_path).convert("RGBA")
+    canvas = Image.new("RGB", (720, 1280), (0, 0, 0))
+    target_w = 580
+    sprite_resized = sprite.resize((target_w, target_w), Image.Resampling.LANCZOS)
+    pos = ((720 - target_w) // 2, (1280 - target_w) // 2)
+    canvas.paste(sprite_resized, pos, sprite_resized)
+    buf = io.BytesIO()
+    canvas.save(buf, format="JPEG", quality=92)
+    return base64.b64encode(buf.getvalue()).decode("ascii")
+
+
+def generate_attack_webp(front_path: Path, gif_prompt: str, out_webp_path: Path) -> Path:
+    """Génère un clip d'attaque 3s via Gemini Omni 1.2 Flash puis le convertit en WebP animé léger."""
+    if not front_path.exists():
+        raise FileNotFoundError(f"Image de face introuvable : {front_path}")
+
+    client = get_client(api_version="v1beta")
+    ref_b64 = _compose_on_black_jpeg(front_path)
+
+    full_prompt = (
+        "Single continuous unbroken 3-second shot, fixed camera, 100% solid pure pitch-black background (#000000). "
+        "Use the attached image as the exact character appearance reference: keep its exact 3D sculpted Nintendo model, "
+        "proportions, colors, and smooth shading consistent throughout. "
+        f"{gif_prompt} "
+        "No scene cuts, no background scenery, no text, no UI, no dialogue."
+    )
+
+    def _call():
+        return client.interactions.create(
+            model=VIDEO_MODEL,
+            input=[
+                {"type": "image", "data": ref_b64, "mime_type": "image/jpeg"},
+                {"type": "text", "text": full_prompt},
+            ],
+            response_format={
+                "type": "video",
+                "duration": VIDEO_DURATION,
+                "resolution": VIDEO_RESOLUTION,
+                "aspect_ratio": "9:16",
+            },
+        )
+
+    interaction = with_retry(_call, retries=2, base_delay=8.0)
+
+    video_bytes: bytes | None = None
+    out_vid = getattr(interaction, "output_video", None)
+    if out_vid and getattr(out_vid, "data", None):
+        raw_data = out_vid.data
+        video_bytes = base64.b64decode(raw_data) if isinstance(raw_data, str) else raw_data
+    elif hasattr(interaction, "outputs"):
+        for item in interaction.outputs or []:
+            if getattr(item, "type", "") == "video" and getattr(item, "data", None):
+                raw_data = item.data
+                video_bytes = base64.b64decode(raw_data) if isinstance(raw_data, str) else raw_data
+                break
+
+    if not video_bytes:
+        raise RuntimeError("Gemini Omni n'a retourné aucune donnée vidéo (vérifie la facturation API payante).")
+
+    tmp_mp4 = out_webp_path.with_suffix(".tmp.mp4")
+    tmp_mp4.write_bytes(video_bytes)
+
+    try:
+        vf = "crop='min(iw,ih)':'min(iw,ih)',scale=512:512:flags=lanczos,fps=15"
+        cmd = [
+            "ffmpeg", "-y",
+            "-i", str(tmp_mp4),
+            "-vf", vf,
+            "-vcodec", "libwebp",
+            "-loop", "0",
+            "-lossless", "0",
+            "-q:v", "78",
+            "-preset", "picture",
+            "-an",
+            str(out_webp_path),
+        ]
+        subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    finally:
+        if tmp_mp4.exists():
+            tmp_mp4.unlink()
+
+    return out_webp_path
