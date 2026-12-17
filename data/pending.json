@@ -1,38 +1,5 @@
 [
   {
-    "id": "molosseque-51117-58",
-    "name": "Molossèque",
-    "parents": [
-      "Démolosse",
-      "Insécateur"
-    ],
-    "types": [
-      "Ténèbres",
-      "Insecte"
-    ],
-    "category": "Pokémon Faux Braise",
-    "signature_move": "Taillade Cendre",
-    "fx_color": "#FF5A1F",
-    "lore": "Il chasse dans les sous-bois calcinés en surchauffant ses faux d'ivoire par le frottement de ses ailes fumantes. Une seule entaille suffit à embraser l'air nocturne d'une traînée de braises tenaces.",
-    "stats": {
-      "PV": 75,
-      "ATK": 115,
-      "DEF": 75,
-      "ATK S": 95,
-      "DEF S": 80,
-      "VIT": 110
-    },
-    "image_front": "./data/assets/molosseque-51117-58_front.png",
-    "image_back": null,
-    "animation_gif": null,
-    "prompts": {
-      "front": "Super Smash Bros. Ultimate 3D sculpted figurine render of an original bipedal dark-ember mantis-hound creature in a dynamic three-quarter front battle stance, isolated full-body on a transparent background. The sleek, agile body features smooth matte-satin obsidian-black chitinous hide with warm ember-orange segmented belly plates and lower jaw. Its streamlined lupine-insectoid head has expressive glossy amber-red anime eyes, a pointed dark muzzle, and two sweeping curved bone-ivory horns angling backward without any antennae. Around its neck sits a sculpted bone-ivory rib-like collar crest with subtle warm orange inner vents. Its forearms taper cleanly into curved, serrated bone-ivory scythe blades edged with a fiery translucent orange heat blush. From its upper back extend two pairs of sleek, smoky-translucent amber-veined insect wings. Its powerful digitigrade legs have bone-ivory shin plates and two-toed clawed feet, balanced by a long segmented black tail ending in a triangular ember-orange stinger barb. Smooth physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
-      "back": "Edit the EXACT same creature from the reference image into a true three-quarter back battle view positioned for a player-side battle camera, isolated full-body on a transparent background. The creature faces forward-right in lost profile so the back of its obsidian head, sweeping bone-ivory horns, neck collar crest, smoky amber-veined wings, and long segmented tail with its triangular ember-orange barb are clearly facing the camera, NOT looking back at the viewer. Preserve identical matte-satin charcoal-black chitin, bone-ivory scythe blades with fiery orange edges, segmented belly, proportions, and smooth Nintendo 3D figurine shading, lineless, zero ground shadow, zero drop shadow, zero outer glow.",
-      "gif": "Single unbroken continuous 3-second shot, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image executing its fiery slashing signature attack: it crouches slightly while its translucent amber wings buzz rapidly, then lunges forward in a swift cross-slash with both glowing ember-edged bone scythes, releasing bright orange crescent flame arcs and flying sparks with dynamic 3D Nintendo game motion and reactive orange lighting, before snapping smoothly back into its idle battle stance. No scene cuts, no dialogue, no text."
-    },
-    "created_at": "2026-12-17T23:45:38Z"
-  },
-  {
     "id": "braisigatr-51149-29",
     "name": "Braisigatr",
     "parents": [
