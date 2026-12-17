@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0d14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.json" />
+  <title>Pokinder — Fusion &amp; Curation Pokefight</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
+            <path d="M12.5 2c2.5 3.1 5.5 6.1 5.5 10.6a6 6 0 1 1-12 0c0-2.3 1.1-4.3 2.5-6.1.5 1.8 1.5 2.7 2.5 2.7 1 0 1.8-1.9 1.5-7.2z"/>
+          </svg>
+        </div>
+        <span>Pokinder</span>
+      </div>
+
+      <div class="batch-pill" id="batchPill">Batch du jour • 5/5</div>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="openDexBtn" type="button" title="Validés pour Pokefight" aria-label="Voir les Pokémon validés">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <circle cx="12" cy="12" r="3" fill="#0d1018"/>
+          </svg>
+          <span class="badge-count" id="dexCount">0</span>
+        </button>
+
+        <button class="icon-btn" id="openSettingsBtn" type="button" title="Passerelle GitHub Actions" aria-label="Paramètres GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span class="status-dot" id="ghStatusDot"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CARD DECK STAGE -->
+    <main class="deck-stage" id="deckStage"></main>
+
+    <!-- BOTTOM 5 TINDER CONTROLS -->
+    <nav class="controls" aria-label="Actions de curation">
+      <button class="ctrl-btn sm rewind" id="btnRewind" type="button" title="Annuler le dernier swipe (R)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn lg nope" id="btnNope" type="button" title="Rejeter (←)">
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn sm super" id="btnSuper" type="button" title="Super-Like Star Pokefight (↑)">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn lg like" id="btnLike" type="button" title="Valider pour Pokefight (→)">
+        <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+      </button>
+      <button class="ctrl-btn sm arena" id="btnArena" type="button" title="Aperçu Arène Pokefight (A)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: DETAILS + IMPORTS LOCAUX (FACE / DOS / GIF) + PROMPTS -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="infoTitle">Fiche Créature</h3>
+        <button class="ghost-btn" type="button" data-close-modal="infoModal">Fermer</button>
+      </div>
+      <div id="infoBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: POKEDEX VALIDÉS POUR POKEFIGHT -->
+  <div class="modal-backdrop" id="dexModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Validés pour Pokefight</h3>
+        <button class="ghost-btn" type="button" data-close-modal="dexModal">Fermer</button>
+      </div>
+      <div id="dexList"></div>
+      <div class="sheet-footer-actions">
+        <button class="primary-btn" style="flex:1" id="exportJsonBtn" type="button">Exporter approved.json</button>
+        <button class="ghost-btn" id="clearDexBtn" type="button">Vider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PASSERELLE GITHUB ACTIONS -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Passerelle GitHub Actions</h3>
+        <button class="ghost-btn" type="button" data-close-modal="settingsModal">Fermer</button>
+      </div>
+      <p class="sheet-desc">
+        Renseigne ton dépôt GitHub et un <strong>Fine-grained Personal Access Token</strong> (stocké uniquement dans le <code>localStorage</code> de cet appareil). Il permet au bouton <strong>GIF</strong>, au bouton <strong>Retourner</strong> (si le dos n'existe pas encore) et au <strong>Swipe Droit</strong> de lancer automatiquement tes workflows Gemini.
+      </p>
+      <div class="field">
+        <label for="ghRepo">Dépôt GitHub (utilisateur/depot)</label>
+        <input id="ghRepo" type="text" placeholder="ex: tonpseudo/pokinder" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="ghToken">Token GitHub (permissions : Actions &amp; Contents R/W)</label>
+        <input id="ghToken" type="password" placeholder="github_pat_..." autocomplete="off" />
+      </div>
+      <div class="sheet-footer-actions">
+        <button class="primary-btn" style="flex:1" id="saveGhBtn" type="button">Enregistrer</button>
+        <button class="ghost-btn" id="clearGhBtn" type="button">Effacer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/data-demo.js"></script>
+  <script src="./js/github-bridge.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
