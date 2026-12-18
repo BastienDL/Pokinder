@@ -41,86 +41,212 @@ VIDEO_RESOLUTION = os.getenv("GEMINI_VIDEO_RESOLUTION") or "720p"
 # Pool de Pokémon populaires (Gen 1 à 3) : (Nom FR, slug PokéAPI, Gen)
 POPULAR_GEN1_3: list[tuple[str, str, int]] = [
     ("Bulbizarre", "bulbasaur", 1),
-    ("Salamèche", "charmander", 1),
-    ("Carapuce", "squirtle", 1),
-    ("Pikachu", "pikachu", 1),
-    ("Goupix", "vulpix", 1),
-    ("Rondoudou", "jigglypuff", 1),
-    ("Miaouss", "meowth", 1),
-    ("Psykokwak", "psyduck", 1),
-    ("Caninos", "growlithe", 1),
-    ("Abra", "abra", 1),
-    ("Fantominus", "gastly", 1),
-    ("Osselait", "cubone", 1),
-    ("Évoli", "eevee", 1),
-    ("Minidraco", "dratini", 1),
-    ("Germignon", "chikorita", 2),
-    ("Héricendre", "cyndaquil", 2),
-    ("Kaiminus", "totodile", 2),
-    ("Togepi", "togepi", 2),
-    ("Marill", "marill", 2),
-    ("Farfuret", "sneasel", 2),
-    ("Embrylex", "larvitar", 2),
-    ("Arcko", "treecko", 3),
-    ("Poussifeu", "torchic", 3),
-    ("Gobou", "mudkip", 3),
-    ("Tarsal", "ralts", 3),
-    ("Ténéfix", "sableye", 3),
-    ("Mysdibule", "mawile", 3),
-    ("Galekid", "aron", 3),
-    ("Kraknoix", "trapinch", 3),
-    ("Draby", "bagon", 3),
-    ("Terhal", "beldum", 3),
     ("Florizarre", "venusaur", 1),
+    ("Salamèche", "charmander", 1),
     ("Dracaufeu", "charizard", 1),
+    ("Carapuce", "squirtle", 1),
     ("Tortank", "blastoise", 1),
+    ("Papilusion", "butterfree", 1),
+    ("Dardargnan", "beedrill", 1),
+    ("Roucarnage", "pidgeot", 1),
+    ("Arbok", "arbok", 1),
+    ("Pikachu", "pikachu", 1),
+    ("Raichu", "raichu", 1),
+    ("Sablaireau", "sandslash", 1),
+    ("Nidoqueen", "nidoqueen", 1),
     ("Nidoking", "nidoking", 1),
+    ("Mélofée", "clefairy", 1),
+    ("Goupix", "vulpix", 1),
     ("Feunard", "ninetales", 1),
+    ("Rondoudou", "jigglypuff", 1),
+    ("Mystherbe", "oddish", 1),
     ("Rafflesia", "vileplume", 1),
+    ("Parasect", "parasect", 1),
+    ("Aéromite", "venomoth", 1),
+    ("Taupiqueur", "diglett", 1),
+    ("Miaouss", "meowth", 1),
+    ("Persian", "persian", 1),
+    ("Psykokwak", "psyduck", 1),
+    ("Akwakwak", "golduck", 1),
+    ("Colossinge", "primeape", 1),
+    ("Caninos", "growlithe", 1),
     ("Arcanin", "arcanine", 1),
+    ("Tartard", "poliwrath", 1),
+    ("Abra", "abra", 1),
     ("Alakazam", "alakazam", 1),
+    ("Mackogneur", "machamp", 1),
+    ("Empiflor", "victreebel", 1),
+    ("Tentacruel", "tentacruel", 1),
+    ("Grolem", "golem", 1),
+    ("Galopa", "rapidash", 1),
+    ("Ramoloss", "slowpoke", 1),
+    ("Flagadoss", "slowbro", 1),
+    ("Magnéton", "magneton", 1),
+    ("Canarticho", "farfetchd", 1),
+    ("Lamantine", "dewgong", 1),
+    ("Grotadmorv", "muk", 1),
+    ("Crustabri", "cloyster", 1),
+    ("Fantominus", "gastly", 1),
+    ("Spectrum", "haunter", 1),
     ("Ectoplasma", "gengar", 1),
+    ("Onix", "onix", 1),
+    ("Krabboss", "kingler", 1),
+    ("Noadkoko", "exeggutor", 1),
+    ("Osselait", "cubone", 1),
+    ("Ossatueur", "marowak", 1),
+    ("Kicklee", "hitmonlee", 1),
+    ("Tygnon", "hitmonchan", 1),
+    ("Smogogo", "weezing", 1),
+    ("Rhinoféros", "rhydon", 1),
+    ("Saquedeneu", "tangela", 1),
     ("Kangourex", "kangaskhan", 1),
+    ("Staross", "starmie", 1),
     ("Insécateur", "scyther", 1),
+    ("Élektek", "electabuzz", 1),
+    ("Magmar", "magmar", 1),
+    ("Scarabrute", "pinsir", 1),
+    ("Tauros", "tauros", 1),
+    ("Magicarpe", "magikarp", 1),
     ("Léviator", "gyarados", 1),
     ("Lokhlass", "lapras", 1),
+    ("Évoli", "eevee", 1),
     ("Aquali", "vaporeon", 1),
     ("Voltali", "jolteon", 1),
     ("Pyroli", "flareon", 1),
+    ("Porygon", "porygon", 1),
+    ("Amonistar", "omastar", 1),
+    ("Kabutops", "kabutops", 1),
+    ("Ptéra", "aerodactyl", 1),
     ("Ronflex", "snorlax", 1),
-    ("Méganium", "meganium", 2),
-    ("Typhlosion", "typhlosion", 2),
-    ("Aligatueur", "feraligatr", 2),
-    ("Pharamp", "ampharos", 2),
-    ("Mentali", "espeon", 2),
-    ("Noctali", "umbreon", 2),
-    ("Cizayox", "scizor", 2),
-    ("Scarhino", "heracross", 2),
-    ("Démolosse", "houndoom", 2),
-    ("Jungko", "sceptile", 3),
-    ("Braségali", "blaziken", 3),
-    ("Laggron", "swampert", 3),
-    ("Gardevoir", "gardevoir", 3),
-    ("Galeking", "aggron", 3),
-    ("Libégon", "flygon", 3),
-    ("Altaria", "altaria", 3),
-    ("Milobellus", "milotic", 3),
-    ("Absol", "absol", 3),
-    ("Dracolosse", "dragonite", 1),
-    ("Tyranocif", "tyranitar", 2),
-    ("Drattak", "salamence", 3),
-    ("Métalosse", "metagross", 3),
     ("Artikodin", "articuno", 1),
     ("Électhor", "zapdos", 1),
     ("Sulfura", "moltres", 1),
+    ("Minidraco", "dratini", 1),
+    ("Dracolosse", "dragonite", 1),
     ("Mewtwo", "mewtwo", 1),
     ("Mew", "mew", 1),
+    ("Germignon", "chikorita", 2),
+    ("Méganium", "meganium", 2),
+    ("Héricendre", "cyndaquil", 2),
+    ("Typhlosion", "typhlosion", 2),
+    ("Kaiminus", "totodile", 2),
+    ("Aligatueur", "feraligatr", 2),
+    ("Noarfang", "noctowl", 2),
+    ("Migalos", "ariados", 2),
+    ("Nostenfer", "crobat", 2),
+    ("Lanturn", "lanturn", 2),
+    ("Togepi", "togepi", 2),
+    ("Togetic", "togetic", 2),
+    ("Xatu", "xatu", 2),
+    ("Wattouat", "mareep", 2),
+    ("Pharamp", "ampharos", 2),
+    ("Joliflor", "bellossom", 2),
+    ("Marill", "marill", 2),
+    ("Azumarill", "azumarill", 2),
+    ("Simularbre", "sudowoodo", 2),
+    ("Tarpaud", "politoed", 2),
+    ("Cotovol", "jumpluff", 2),
+    ("Capumain", "aipom", 2),
+    ("Yanma", "yanma", 2),
+    ("Axoloto", "wooper", 2),
+    ("Maraiste", "quagsire", 2),
+    ("Mentali", "espeon", 2),
+    ("Noctali", "umbreon", 2),
+    ("Cornèbre", "murkrow", 2),
+    ("Roigada", "slowking", 2),
+    ("Feuforêve", "misdreavus", 2),
+    ("Qulbutoké", "wobbuffet", 2),
+    ("Girafarig", "girafarig", 2),
+    ("Foretress", "forretress", 2),
+    ("Scorplane", "gligar", 2),
+    ("Steelix", "steelix", 2),
+    ("Cizayox", "scizor", 2),
+    ("Caratroc", "shuckle", 2),
+    ("Scarhino", "heracross", 2),
+    ("Farfuret", "sneasel", 2),
+    ("Teddiursa", "teddiursa", 2),
+    ("Ursaring", "ursaring", 2),
+    ("Volcaropod", "magcargo", 2),
+    ("Cochignon", "piloswine", 2),
+    ("Corayon", "corsola", 2),
+    ("Octillery", "octillery", 2),
+    ("Démanta", "mantine", 2),
+    ("Airmure", "skarmory", 2),
+    ("Démolosse", "houndoom", 2),
+    ("Hyporoi", "kingdra", 2),
+    ("Donphan", "donphan", 2),
+    ("Porygon2", "porygon2", 2),
+    ("Écrémeuh", "miltank", 2),
+    ("Leuphorie", "blissey", 2),
     ("Raikou", "raikou", 2),
     ("Entei", "entei", 2),
     ("Suicune", "suicune", 2),
+    ("Embrylex", "larvitar", 2),
+    ("Tyranocif", "tyranitar", 2),
     ("Lugia", "lugia", 2),
     ("Ho-Oh", "ho-oh", 2),
     ("Celebi", "celebi", 2),
+    ("Arcko", "treecko", 3),
+    ("Jungko", "sceptile", 3),
+    ("Poussifeu", "torchic", 3),
+    ("Braségali", "blaziken", 3),
+    ("Gobou", "mudkip", 3),
+    ("Laggron", "swampert", 3),
+    ("Grahyèna", "mightyena", 3),
+    ("Linéon", "linoone", 3),
+    ("Charmillon", "beautifly", 3),
+    ("Ludicolo", "ludicolo", 3),
+    ("Tengalice", "shiftry", 3),
+    ("Hélédelle", "swellow", 3),
+    ("Tarsal", "ralts", 3),
+    ("Gardevoir", "gardevoir", 3),
+    ("Maskadra", "masquerain", 3),
+    ("Chapignon", "breloom", 3),
+    ("Monaflèmit", "slaking", 3),
+    ("Ninjask", "ninjask", 3),
+    ("Munja", "shedinja", 3),
+    ("Brouhabam", "exploud", 3),
+    ("Hariyama", "hariyama", 3),
+    ("Skitty", "skitty", 3),
+    ("Ténéfix", "sableye", 3),
+    ("Mysdibule", "mawile", 3),
+    ("Galekid", "aron", 3),
+    ("Galeking", "aggron", 3),
+    ("Charmina", "medicham", 3),
+    ("Élecsprint", "manectric", 3),
+    ("Rosélia", "roselia", 3),
+    ("Sharpedo", "sharpedo", 3),
+    ("Wailord", "wailord", 3),
+    ("Camérupt", "camerupt", 3),
+    ("Chartor", "torkoal", 3),
+    ("Kraknoix", "trapinch", 3),
+    ("Libégon", "flygon", 3),
+    ("Cacturne", "cacturne", 3),
+    ("Altaria", "altaria", 3),
+    ("Mangriff", "zangoose", 3),
+    ("Séviper", "seviper", 3),
+    ("Séléroc", "lunatone", 3),
+    ("Solaroc", "solrock", 3),
+    ("Colhomard", "crawdaunt", 3),
+    ("Kaorine", "claydol", 3),
+    ("Vacilys", "cradily", 3),
+    ("Armaldo", "armaldo", 3),
+    ("Milobellus", "milotic", 3),
+    ("Morphéo", "castform", 3),
+    ("Kecleon", "kecleon", 3),
+    ("Branette", "banette", 3),
+    ("Téraclope", "dusclops", 3),
+    ("Tropius", "tropius", 3),
+    ("Absol", "absol", 3),
+    ("Oniglali", "glalie", 3),
+    ("Kaimorse", "walrein", 3),
+    ("Draby", "bagon", 3),
+    ("Drattak", "salamence", 3),
+    ("Terhal", "beldum", 3),
+    ("Métalosse", "metagross", 3),
+    ("Regirock", "regirock", 3),
+    ("Regice", "regice", 3),
+    ("Registeel", "registeel", 3),
     ("Latias", "latias", 3),
     ("Latios", "latios", 3),
     ("Kyogre", "kyogre", 3),
@@ -139,9 +265,10 @@ Given two inspiration monsters (with their visual traits and types), design ONE 
 DESIGN RULES (STRICT):
 1. ORGANIC SUBSTITUTION, NOT MASHUP: Never stack duplicate anatomy from both parents (e.g. never put both rabbit ears AND dragon antennae on the same head). Substitute one parent's trait cleanly with the other's.
 2. RECOGNIZABLE YET ORIGINAL: Preserve clear color harmony and iconic silhouette cues from both inspirations, AND invent 1 or 2 subtle original signature biological traits (e.g. a crescent chest crest, a lighthouse shell dome, a floral bulb tail) so it feels like a genuine new species.
-3. NINTENDO / SUPER SMASH BROS. ULTIMATE 3D DNA:
-   - Clean, smooth, appealing stylized 3D volumes balancing cool presence with subtle Nintendo kawaii charm (expressive glossy anime-inspired eyes, readable compact proportions, 2 to 3 harmonious color zones).
-   - FORBIDDEN: gritty realism, realistic skin pores, veins, hyper-realistic bodybuilder muscles, 2D black ink outlines, cel-shading, cartoon stickers, glowing sci-fi neon armor seams, mechanical robot joints or superhero suits.
+3. TRUE 3D SCULPTED FIGURINE DNA (CHABRAL / MARIFLEX / AMIIBO / SUPER SMASH BROS. ULTIMATE):
+   - Must look like a tangible physical 3D sculpted vinyl/matte-satin collectible figurine rendered in Blender Cycles / Octane 3D with soft volumetric ambient occlusion, smooth rounded sculpted clay/PVC volumes, soft specular highlights on glossy 3D glass-sphere eyes, and subtle subsurface scattering (Nintendo Switch hero model / Pixar toy quality).
+   - Keep readable compact sculpted proportions, smooth clean surfaces (2 to 3 harmonious color zones), and rich 3D depth on every limb, ear, ruff, and tail.
+   - STRICTLY FORBIDDEN: flat 2D digital painting, 2D fantasy RPG concept art, painted brushstrokes, painterly fur lines, anime illustration, manga shading, 2D black ink outlines, cel-shading, cartoon stickers, gritty realism, skin pores, veins, or ground/cast shadows.
 4. COPYRIGHT-SAFE PROMPTS: NEVER write any official Pokémon names (in French, English, or Japanese) inside `prompts.front`, `prompts.back`, or `prompts.gif`. Describe purely physical, biological, and color details.
 5. BACK VIEW CALIBRATION (POKEFIGHT PLAYER SIDE): `prompts.back` MUST explicitly describe a true three-quarter BACK view designed for the player's side of a battle screen — back of head/crests, back/wings/shell/tail facing camera, head in lost profile facing forward-right (NOT looking back at the camera).
 6. ATTACK ANIMATION CALIBRATION: `prompts.gif` MUST describe a single continuous 3-second unbroken battle-attack animation on a solid pure black (#000000) background, fixed camera, no scene cuts, no text, no UI, no dialogue.
@@ -168,7 +295,7 @@ Return ONLY valid JSON with these exact keys:
     {"name": "11 autres attaques cohérentes en français inspirées des types et des sample_moves_en des deux parents (mélange Physique, Spécial et Statut)", "type": "Type2 in French", "category": "Physique", "power": 80, "accuracy": 100, "pp": 15}
   ],
   "prompts": {
-    "front": "Detailed English 3D CGI render prompt (130-200 words) specifying Super Smash Bros. Ultimate 3D sculpted figurine rendering, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body three-quarter front view on a transparent background.",
+    "front": "Detailed English 3D CGI studio render prompt (130-200 words) specifying a tangible 3D sculpted vinyl collectible figurine (Super Smash Bros. Ultimate / Nintendo Amiibo / Pixar 3D character render, Blender Cycles, smooth matte-satin PVC/clay surfaces, soft volumetric 3D shading, ambient occlusion, glossy 3D glass eyes — NEVER 2D illustration, NEVER digital painting, NEVER painterly brushstrokes, NEVER outlines), zero ground shadow, zero drop shadow, isolated full-body three-quarter front view on a pure flat white background.",
     "back": "Detailed English 3D CGI edit prompt (80-120 words) instructing to render the EXACT same creature from the reference image in a true three-quarter back battle view (head in lost profile, NOT looking at the camera), preserving identical colors, materials, and proportions, zero ground shadow, isolated on a transparent background.",
     "gif": "Detailed English 3-second animation prompt (60-90 words): single unbroken continuous shot, fixed camera, solid pure pitch-black background (#000000), animate the exact creature from the reference image executing its signature attack with dynamic 3D Nintendo game motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no dialogue, no text."
   }
@@ -706,37 +833,84 @@ def design_fusion_spec_fal(parent_a: tuple[str, str, int], parent_b: tuple[str, 
     return _parse_json_spec(raw_output, parent_a[0], parent_b[0])
 
 
+def _fal_remove_background(image_url: str) -> bytes | None:
+    """Détourage neuronal pro via fal-ai/birefnet/v2 (supprime fond blanc + ombres grises sous les pattes)."""
+    bg_model = (os.getenv("FAL_BG_REMOVE_MODEL") or "fal-ai/birefnet/v2").strip()
+    if bg_model.lower() in ("none", "off", "false", "local"):
+        return None
+    try:
+        print(f"[Pokinder/fal.ai] Détourage neuronal propre via {bg_model}...")
+        payload: dict[str, Any] = {
+            "image_url": image_url,
+            "output_format": "png",
+        }
+        if "birefnet" in bg_model.lower():
+            payload["model"] = "General Use (Heavy)"
+            payload["operating_resolution"] = "1024x1024"
+            payload["refine_foreground"] = True
+        res = with_retry(lambda: _fal_post(bg_model, payload, timeout=120), retries=2, base_delay=3.0)
+        out_url = (res.get("image") or {}).get("url") or ((res.get("images") or [{}])[0].get("url"))
+        if out_url:
+            return _download_bytes(out_url, timeout=120)
+    except Exception as exc:
+        print(f"[WARN] Détourage {bg_model} indisponible ({exc}) — fallback local.")
+    return None
+
+
+def _is_nano_banana_model(model: str) -> bool:
+    return "nano-banana" in model.lower()
+
+
+def _sanitize_prompt_for_3d(prompt: str) -> str:
+    """Élimine les mots qui poussent certains modèles (FLUX) vers l'illustration 2D plate."""
+    cleaned = re.sub(r"\banime[-\s]?inspired eyes\b", "glossy 3D glass sphere eyes", prompt, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\banime eyes\b", "glossy 3D glass sphere eyes", cleaned, flags=re.IGNORECASE)
+    return cleaned
+
+
 def generate_front_png_fal(prompt: str, out_path: Path) -> Path:
-    model = (os.getenv("FAL_IMAGE_MODEL") or "fal-ai/flux/dev").strip()
+    model = (os.getenv("FAL_IMAGE_MODEL") or "google/nano-banana-2.1").strip()
     print(f"[Pokinder/fal.ai] Génération FACE via {model}...")
 
+    clean_prompt = _sanitize_prompt_for_3d(prompt)
     full_prompt = (
-        f"{prompt}\n\n"
-        "Isolated full-body single 3D sculpted Nintendo Switch character figurine centered on a "
-        "100% solid pure flat white background (#FFFFFF). Zero 2D outlines, zero cel-shading, "
-        "zero ground shadow, zero drop shadow, zero outer glow, crisp silhouette edges."
+        "3D CGI studio product render of a physical sculpted matte-satin vinyl Nintendo collectible figurine "
+        "(Blender Cycles, Octane 3D render, Super Smash Bros. Ultimate / Pixar 3D character asset, "
+        "tactile rounded 3D volumes, smooth clay/PVC shading, soft ambient occlusion, soft studio rim light). "
+        f"{clean_prompt}\n\n"
+        "STRICT STYLE RULES: True 3D sculpted figurine look ONLY. NOT a 2D illustration, NOT digital painting, "
+        "NOT fantasy card concept art, NOT painterly brushstrokes, zero 2D outlines, zero cel-shading. "
+        "Isolated full-body single creature floating centered on a 100% flat pure white background (#FFFFFF), "
+        "zero floor, zero ground shadow, zero contact shadow under the feet."
     )
 
-    def _call():
-        return _fal_post(
-            model,
-            {
-                "prompt": full_prompt,
-                "image_size": "square_hd",
-                "num_inference_steps": 28,
-                "guidance_scale": 3.5,
-                "num_images": 1,
-                "output_format": "png",
-            },
-            timeout=180,
-        )
+    if _is_nano_banana_model(model):
+        payload: dict[str, Any] = {
+            "prompt": full_prompt,
+            "aspect_ratio": "1:1",
+            "num_images": 1,
+            "output_format": "png",
+        }
+        if "nano-banana-2" in model.lower() or "nano-banana-pro" in model.lower():
+            payload["resolution"] = "1K"
+    else:
+        payload = {
+            "prompt": full_prompt,
+            "image_size": "square_hd",
+            "num_inference_steps": 28,
+            "guidance_scale": 3.5,
+            "num_images": 1,
+            "output_format": "png",
+        }
 
-    data = with_retry(_call, retries=2, base_delay=5.0)
+    data = with_retry(lambda: _fal_post(model, payload, timeout=180), retries=2, base_delay=5.0)
     images = data.get("images") or []
     if not images or not images[0].get("url"):
         raise RuntimeError(f"fal.ai n'a retourné aucune image FACE pour {model}")
 
-    raw_bytes = _download_bytes(images[0]["url"])
+    gen_url = images[0]["url"]
+    cutout_bytes = _fal_remove_background(gen_url)
+    raw_bytes = cutout_bytes if cutout_bytes else _download_bytes(gen_url)
     raw_img = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
     final_img = _normalize_sprite_png(raw_img)
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -745,35 +919,46 @@ def generate_front_png_fal(prompt: str, out_path: Path) -> Path:
 
 
 def generate_back_png_fal(front_path: Path, back_prompt: str, out_path: Path) -> Path:
-    edit_model = (os.getenv("FAL_EDIT_MODEL") or "fal-ai/flux-pro/kontext").strip()
+    edit_model = (os.getenv("FAL_EDIT_MODEL") or "google/nano-banana-2.1/edit").strip()
     print(f"[Pokinder/fal.ai] Génération DOS via {edit_model} (référence base64)...")
     img_data_uri = _fal_image_to_data_uri(front_path, bg_rgb=(255, 255, 255), max_side=1024)
 
+    clean_back = _sanitize_prompt_for_3d(back_prompt)
     full_prompt = (
-        "Render the TRUE THREE-QUARTER BACK VIEW of this EXACT same 3D creature from the reference image, "
-        "facing away toward the upper-right in lost profile (DO NOT turn the head back toward the camera). "
-        f"{back_prompt} "
-        "Keep 100% identical colors, proportions, materials, smooth lineless 3D sculpted figurine style, "
-        "isolated on a 100% solid pure flat white background (#FFFFFF), zero ground shadow, zero drop shadow."
+        "Using the provided reference image of this exact 3D sculpted figurine, render its TRUE THREE-QUARTER BACK VIEW "
+        "for the player's side of a battle arena: the creature faces away toward the upper-right in lost profile "
+        "(DO NOT turn the head back to look at the camera). "
+        f"{clean_back} "
+        "Keep 100% identical sculpted 3D matte-satin vinyl figurine style, colors, proportions, and materials from the reference. "
+        "Floating isolated on a 100% flat pure white background (#FFFFFF), strictly NO floor, NO ground shadow, "
+        "NO contact shadow puddle under the feet, NO drop shadow, zero 2D outlines."
     )
 
-    def _call():
-        return _fal_post(
-            edit_model,
-            {
-                "prompt": full_prompt,
-                "image_url": img_data_uri,
-                "output_format": "png",
-            },
-            timeout=180,
-        )
+    if _is_nano_banana_model(edit_model):
+        payload: dict[str, Any] = {
+            "prompt": full_prompt,
+            "image_urls": [img_data_uri],
+            "aspect_ratio": "1:1",
+            "num_images": 1,
+            "output_format": "png",
+        }
+        if "nano-banana-2" in edit_model.lower() or "nano-banana-pro" in edit_model.lower():
+            payload["resolution"] = "1K"
+    else:
+        payload = {
+            "prompt": full_prompt,
+            "image_url": img_data_uri,
+            "output_format": "png",
+        }
 
-    data = with_retry(_call, retries=2, base_delay=5.0)
+    data = with_retry(lambda: _fal_post(edit_model, payload, timeout=180), retries=2, base_delay=5.0)
     images = data.get("images") or []
     if not images or not images[0].get("url"):
         raise RuntimeError(f"fal.ai n'a retourné aucune image DOS pour {edit_model}")
 
-    raw_bytes = _download_bytes(images[0]["url"])
+    gen_url = images[0]["url"]
+    cutout_bytes = _fal_remove_background(gen_url)
+    raw_bytes = cutout_bytes if cutout_bytes else _download_bytes(gen_url)
     raw_img = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
     final_img = _normalize_sprite_png(raw_img)
     out_path.parent.mkdir(parents=True, exist_ok=True)

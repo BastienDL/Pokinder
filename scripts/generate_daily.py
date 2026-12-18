@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import random
 import time
+from pathlib import Path
 
 from pokinder_core import (
     APPROVED_PATH,
@@ -72,11 +73,24 @@ def archive_previous_pending(old_pending: list[dict]) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Génère les fusions quotidiennes Pokinder.")
-    parser.add_argument("--count", type=int, default=5, help="Nombre de fusions à générer (défaut: 5)")
+    parser.add_argument("--count", type=int, default=3, help="Nombre de fusions à générer (défaut: 3, max: 3)")
     parser.add_argument("--append", action="store_true", help="Ajoute au batch existant au lieu de le remplacer")
     args = parser.parse_args()
 
-    count = max(1, min(args.count, 10))
+    daily_cache = Path("/tmp/pokinder_daily_generated.json")
+    existing_pending = load_json(PENDING_PATH, [])
+    if daily_cache.exists():
+        cached = load_json(daily_cache, [])
+        if isinstance(cached, list) and cached:
+            if not args.append:
+                archive_previous_pending(existing_pending)
+            known = {x.get("id") for x in existing_pending if isinstance(x, dict)}
+            final_pending = [c for c in cached if c.get("id") not in known] + existing_pending if args.append else cached
+            save_json(PENDING_PATH, final_pending)
+            print(f"[Pokinder] Ré-application propre de {len(cached)} créature(s) en cache sur {PENDING_PATH}.")
+            return
+
+    count = max(1, min(args.count, 3))
     used_pairs = collect_used_pairs()
     pairs = pick_unique_pairs(count, used_pairs)
 
@@ -127,6 +141,7 @@ def main() -> None:
     if not generated:
         raise SystemExit("Aucune créature n'a pu être générée — vérifie FAL_KEY / GEMINI_API_KEY, IMAGE_PROVIDER et les logs.")
 
+    save_json(daily_cache, generated)
     final_pending = generated + existing_pending if args.append else generated
     save_json(PENDING_PATH, final_pending)
     print(f"\nTerminé : {len(generated)} créature(s) enregistrée(s) dans {PENDING_PATH}.")

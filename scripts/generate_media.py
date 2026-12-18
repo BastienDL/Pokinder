@@ -60,12 +60,16 @@ def ensure_back_asset(card: dict) -> str:
     if existing:
         return card["image_back"].split("?")[0]
 
+    back_name = f"{card['id']}_back.png"
+    back_path = ASSETS_DIR / back_name
+    # Réutilisation directe en cas de retry git push (évite un double appel API)
+    if back_path.exists() and back_path.stat().st_size > 1000:
+        print(f"[Pokinder] Réutilisation de l'asset DOS déjà généré -> {back_name}")
+        return f"./data/assets/{back_name}"
+
     front_path = resolve_local_asset(card.get("image_front"))
     if not front_path:
         raise FileNotFoundError(f"Asset face introuvable pour {card['id']}")
-
-    back_name = f"{card['id']}_back.png"
-    back_path = ASSETS_DIR / back_name
     back_prompt = (card.get("prompts") or {}).get(
         "back",
         "True three-quarter back battle view in lost profile, preserving exact design and colors.",
@@ -80,12 +84,16 @@ def ensure_attack_asset(card: dict) -> str:
     if existing:
         return card["animation_gif"].split("?")[0]
 
+    webp_name = f"{card['id']}_attack.webp"
+    webp_path = ASSETS_DIR / webp_name
+    # Réutilisation directe en cas de retry git push (évite un double appel API)
+    if webp_path.exists() and webp_path.stat().st_size > 1000:
+        print(f"[Pokinder] Réutilisation de l'animation déjà générée -> {webp_name}")
+        return f"./data/assets/{webp_name}"
+
     front_path = resolve_local_asset(card.get("image_front"))
     if not front_path:
         raise FileNotFoundError(f"Asset face introuvable pour {card['id']}")
-
-    webp_name = f"{card['id']}_attack.webp"
-    webp_path = ASSETS_DIR / webp_name
     gif_prompt = (card.get("prompts") or {}).get(
         "gif",
         f"Creature performs its signature battle attack {card.get('signature_move', '')} with glowing energy.",
@@ -113,9 +121,23 @@ def lookup_parent(name: str) -> tuple[str, str, int]:
     return (name.strip(), slugify(name), 1)
 
 
+CUSTOM_CACHE_PATH = Path("/tmp/pokinder_custom_generated.json")
+
+
 def handle_custom_fusion(payload: dict, pending: list[dict], approved: list[dict], history: list[dict]) -> None:
+    # En cas de retry après conflit git push, réutiliser les créatures déjà générées sans rappeler l'IA
+    if CUSTOM_CACHE_PATH.exists():
+        cached = load_json(CUSTOM_CACHE_PATH, [])
+        if isinstance(cached, list) and cached:
+            known = {x.get("id") for x in pending if isinstance(x, dict)}
+            to_add = [c for c in cached if c.get("id") not in known]
+            if to_add:
+                save_json(PENDING_PATH, to_add + pending)
+                print(f"[Pokinder] Ré-application propre de {len(to_add)} fusion(s) en cache sur pending.json.")
+            return
+
     mode = payload.get("mode", "random")
-    count = max(1, min(int(payload.get("count") or 1), 5))
+    count = max(1, min(int(payload.get("count") or 3), 3))
 
     pairs: list[tuple[tuple[str, str, int], tuple[str, str, int]]] = []
     if mode == "manual" and payload.get("parent_a") and payload.get("parent_b"):
@@ -167,6 +189,7 @@ def handle_custom_fusion(payload: dict, pending: list[dict], approved: list[dict
         print(f"[OK] {card['name']} généré !")
 
     if generated:
+        save_json(CUSTOM_CACHE_PATH, generated)
         save_json(PENDING_PATH, generated + pending)
 
 

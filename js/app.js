@@ -1,20 +1,41 @@
 (() => {
   const POPULAR_PARENTS = [
-    "Abra", "Absol", "Alakazam", "Aligatueur", "Altaria", "Aquali",
-    "Arcanin", "Arcko", "Artikodin", "Braségali", "Bulbizarre", "Caninos",
-    "Carapuce", "Celebi", "Cizayox", "Démolosse", "Deoxys", "Draby",
-    "Dracaufeu", "Dracolosse", "Drattak", "Ectoplasma", "Électhor", "Embrylex",
-    "Entei", "Évoli", "Fantominus", "Farfuret", "Feunard", "Florizarre",
-    "Galekid", "Galeking", "Gardevoir", "Germignon", "Gobou", "Goupix",
-    "Groudon", "Héricendre", "Ho-Oh", "Insécateur", "Jirachi", "Jungko",
-    "Kaiminus", "Kangourex", "Kraknoix", "Kyogre", "Laggron", "Latias",
-    "Latios", "Léviator", "Libégon", "Lokhlass", "Lugia", "Marill",
-    "Méganium", "Mentali", "Métalosse", "Mew", "Mewtwo", "Miaouss",
-    "Milobellus", "Minidraco", "Mysdibule", "Nidoking", "Noctali", "Osselait",
-    "Pharamp", "Pikachu", "Poussifeu", "Psykokwak", "Pyroli", "Rafflesia",
-    "Raikou", "Rayquaza", "Rondoudou", "Ronflex", "Salamèche", "Scarhino",
-    "Suicune", "Sulfura", "Tarsal", "Ténéfix", "Terhal", "Togepi",
-    "Tortank", "Typhlosion", "Tyranocif", "Voltali",
+    "Abra", "Absol", "Aéromite", "Airmure", "Akwakwak", "Alakazam",
+    "Aligatueur", "Altaria", "Amonistar", "Aquali", "Arbok", "Arcanin",
+    "Arcko", "Armaldo", "Artikodin", "Axoloto", "Azumarill", "Branette",
+    "Braségali", "Brouhabam", "Bulbizarre", "Cacturne", "Camérupt", "Canarticho",
+    "Caninos", "Capumain", "Carapuce", "Caratroc", "Celebi", "Chapignon",
+    "Charmillon", "Charmina", "Chartor", "Cizayox", "Cochignon", "Colhomard",
+    "Colossinge", "Corayon", "Cornèbre", "Cotovol", "Crustabri", "Dardargnan",
+    "Démanta", "Démolosse", "Deoxys", "Donphan", "Draby", "Dracaufeu",
+    "Dracolosse", "Drattak", "Écrémeuh", "Ectoplasma", "Élecsprint", "Électhor",
+    "Élektek", "Embrylex", "Empiflor", "Entei", "Évoli", "Fantominus",
+    "Farfuret", "Feuforêve", "Feunard", "Flagadoss", "Florizarre", "Foretress",
+    "Galekid", "Galeking", "Galopa", "Gardevoir", "Germignon", "Girafarig",
+    "Gobou", "Goupix", "Grahyèna", "Grolem", "Grotadmorv", "Groudon",
+    "Hariyama", "Hélédelle", "Héricendre", "Ho-Oh", "Hyporoi", "Insécateur",
+    "Jirachi", "Joliflor", "Jungko", "Kabutops", "Kaiminus", "Kaimorse",
+    "Kangourex", "Kaorine", "Kecleon", "Kicklee", "Krabboss", "Kraknoix",
+    "Kyogre", "Laggron", "Lamantine", "Lanturn", "Latias", "Latios",
+    "Leuphorie", "Léviator", "Libégon", "Linéon", "Lokhlass", "Ludicolo",
+    "Lugia", "Mackogneur", "Magicarpe", "Magmar", "Magnéton", "Mangriff",
+    "Maraiste", "Marill", "Maskadra", "Méganium", "Mélofée", "Mentali",
+    "Métalosse", "Mew", "Mewtwo", "Miaouss", "Migalos", "Milobellus",
+    "Minidraco", "Monaflèmit", "Morphéo", "Munja", "Mysdibule", "Mystherbe",
+    "Nidoking", "Nidoqueen", "Ninjask", "Noadkoko", "Noarfang", "Noctali",
+    "Nostenfer", "Octillery", "Oniglali", "Onix", "Ossatueur", "Osselait",
+    "Papilusion", "Parasect", "Persian", "Pharamp", "Pikachu", "Porygon",
+    "Porygon2", "Poussifeu", "Psykokwak", "Ptéra", "Pyroli", "Qulbutoké",
+    "Rafflesia", "Raichu", "Raikou", "Ramoloss", "Rayquaza", "Regice",
+    "Regirock", "Registeel", "Rhinoféros", "Roigada", "Rondoudou", "Ronflex",
+    "Rosélia", "Roucarnage", "Sablaireau", "Salamèche", "Saquedeneu", "Scarabrute",
+    "Scarhino", "Scorplane", "Séléroc", "Séviper", "Sharpedo", "Simularbre",
+    "Skitty", "Smogogo", "Solaroc", "Spectrum", "Staross", "Steelix",
+    "Suicune", "Sulfura", "Tarpaud", "Tarsal", "Tartard", "Taupiqueur",
+    "Tauros", "Teddiursa", "Ténéfix", "Tengalice", "Tentacruel", "Téraclope",
+    "Terhal", "Togepi", "Togetic", "Tortank", "Tropius", "Tygnon",
+    "Typhlosion", "Tyranocif", "Ursaring", "Vacilys", "Volcaropod", "Voltali",
+    "Wailord", "Wattouat", "Xatu", "Yanma",
   ];
 
   // Table complète des 18 types Pokémon (défenseur -> multiplicateurs par attaquant)
@@ -62,7 +83,7 @@
   let modalEditMode = false;
 
   // Fusion modal mode
-  let fusionMode = "manual"; // manual | random
+  let fusionMode = "random"; // random | manual
 
   // PWA
   let deferredPwaPrompt = null;
@@ -224,10 +245,112 @@
     return `radial-gradient(circle at 50% 35%, ${c1}cc 0%, ${c2}55 56%, #0b0e16 100%)`;
   }
 
-  function withCacheBust(url) {
+  const rawAssetOverrides = new Map();
+
+  function withCacheBust(url, preferRaw = false) {
     if (!url || url.startsWith("data:") || url.startsWith("blob:")) return url;
     const clean = url.split("?")[0];
+    if (rawAssetOverrides.has(clean)) {
+      return rawAssetOverrides.get(clean);
+    }
+    if (preferRaw && window.GitHubBridge && window.GitHubBridge.isConfigured() && clean.startsWith("./")) {
+      const cfg = window.GitHubBridge.getConfig();
+      if (cfg && cfg.repo) {
+        const rawUrl = `https://raw.githubusercontent.com/${cfg.repo}/main/${clean.slice(2)}?v=${Date.now()}`;
+        rawAssetOverrides.set(clean, rawUrl);
+        return rawUrl;
+      }
+    }
     return `${clean}?v=${Date.now()}`;
+  }
+
+  async function ensureLiveAssetUrl(url) {
+    if (!url || url.startsWith("data:") || url.startsWith("blob:")) return url;
+    const clean = url.split("?")[0];
+    if (!clean.startsWith("./")) return withCacheBust(clean);
+    try {
+      const probe = await fetch(`${clean}?t=${Date.now()}`, { method: "HEAD", cache: "no-store" });
+      if (probe.ok) {
+        rawAssetOverrides.delete(clean);
+        return `${clean}?v=${Date.now()}`;
+      }
+    } catch { /* Pages pas encore déployé */ }
+    return withCacheBust(clean, true);
+  }
+
+  function decodeBase64Utf8(b64) {
+    const bin = atob((b64 || "").replace(/\s+/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder("utf-8").decode(bytes);
+  }
+
+  async function fetchJsonDirect(relPath) {
+    // 1) Si le token GitHub est configuré, lire directement sur l'API GitHub (0s de latence vs GitHub Pages !)
+    if (window.GitHubBridge && window.GitHubBridge.isConfigured()) {
+      const cfg = window.GitHubBridge.getConfig();
+      if (cfg && cfg.repo && cfg.token) {
+        try {
+          const cleanRel = relPath.replace(/^\.\//, "");
+          const apiRes = await fetch(`https://api.github.com/repos/${cfg.repo}/contents/${cleanRel}?ref=main`, {
+            headers: {
+              Authorization: `Bearer ${cfg.token}`,
+              Accept: "application/vnd.github+json"
+            },
+            cache: "no-store"
+          });
+          if (apiRes.ok) {
+            const meta = await apiRes.json();
+            if (meta && meta.content) {
+              return JSON.parse(decodeBase64Utf8(meta.content));
+            }
+          }
+        } catch { /* fallback GitHub Pages */ }
+      }
+    }
+    // 2) Fallback standard GitHub Pages
+    const res = await fetch(`${relPath}?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status} on ${relPath}`);
+    return await res.json();
+  }
+
+  async function checkLatestActionFailure(job) {
+    if (!window.GitHubBridge || !window.GitHubBridge.isConfigured()) return null;
+    const cfg = window.GitHubBridge.getConfig();
+    if (!cfg || !cfg.repo || !cfg.token) return null;
+    const eventByKind = {
+      back: "pokinder_generate_back",
+      gif: "pokinder_generate_gif",
+      fusion: "pokinder_generate_custom"
+    };
+    const expectedName = eventByKind[job.kind];
+    if (!expectedName) return null;
+    try {
+      const res = await fetch(
+        `https://api.github.com/repos/${cfg.repo}/actions/workflows/on-action.yml/runs?per_page=8`,
+        {
+          headers: {
+            Authorization: `Bearer ${cfg.token}`,
+            Accept: "application/vnd.github+json"
+          },
+          cache: "no-store"
+        }
+      );
+      if (!res.ok) return null;
+      const data = await res.json();
+      const runs = Array.isArray(data.workflow_runs) ? data.workflow_runs : [];
+      const matching = runs.find(r => {
+        const createdMs = Date.parse(r.created_at || "");
+        return r.display_title === expectedName && createdMs >= (job.startedAt - 15000);
+      });
+      if (!matching) return null;
+      if (matching.status === "completed" && matching.conclusion && matching.conclusion !== "success") {
+        return matching.conclusion;
+      }
+      return null;
+    } catch {
+      return null;
+    }
   }
 
   function statsRowsHTML(stats) {
@@ -286,7 +409,9 @@
 
     const firstJob = activeJobs.values().next().value;
     const elapsed = Math.floor((Date.now() - firstJob.startedAt) / 1000);
-    const estTotal = firstJob.kind === "gif" ? 75 : 55;
+    const fusionCnt = firstJob.kind === "fusion" ? (firstJob.count || 1) : 1;
+    const estTotal = firstJob.kind === "gif" ? 85 : (firstJob.kind === "fusion" ? 45 * fusionCnt : 55);
+    const maxWait = firstJob.kind === "fusion" && fusionCnt > 1 ? 300 : 210;
     const pct = Math.min(94, Math.max(10, Math.round((elapsed / estTotal) * 100)));
 
     genProgressBanner.hidden = false;
@@ -294,7 +419,7 @@
     genProgressTimer.textContent = `${elapsed}s`;
     genProgressFill.style.width = `${pct}%`;
 
-    if (elapsed > 210) {
+    if (elapsed > maxWait) {
       activeJobs.clear();
       updateProgressBanner();
       renderDeck();
@@ -310,44 +435,85 @@
     renderDeck();
     if (currentPage === "matches") renderMatches();
     if (!progressTick) progressTick = setInterval(updateProgressBanner, 1000);
-    if (!pollTimer) pollTimer = setInterval(() => checkJobsCompletion(), 10000);
+    if (!pollTimer) pollTimer = setInterval(() => checkJobsCompletion(), 6000);
   }
 
+  let isPollingJobs = false;
+
   async function checkJobsCompletion() {
-    if (activeJobs.size === 0) return;
-    const prevCount = getAllCreatures().length;
-    await fetchAllRemoteData(true);
+    if (activeJobs.size === 0 || isPollingJobs) return;
+    isPollingJobs = true;
+    try {
+      const prevCount = getAllCreatures().length;
+      await fetchAllRemoteData(true);
 
-    const all = getAllCreatures();
-    let completedAny = false;
+      const all = getAllCreatures();
+      let changedAny = false;
 
-    for (const [key, job] of Array.from(activeJobs.entries())) {
-      if (job.kind === "fusion") {
-        if (all.length > (job.initialCount || prevCount)) {
-          activeJobs.delete(key);
-          completedAny = true;
-          showToast("✨ Nouvelle(s) fusion(s) prête(s) dans le deck !");
+      for (const [key, job] of Array.from(activeJobs.entries())) {
+        if (job.kind === "fusion") {
+          if (all.length > (job.initialCount || prevCount)) {
+            // S'assurer que toutes les nouvelles images face de la série sont affichables immédiatement
+            const addedCount = Math.max(1, all.length - (job.initialCount || prevCount));
+            for (let i = 0; i < Math.min(deck.length, addedCount); i++) {
+              if (deck[i] && deck[i].image_front) {
+                deck[i].image_front = await ensureLiveAssetUrl(deck[i].image_front);
+              }
+            }
+            activeJobs.delete(key);
+            changedAny = true;
+            showToast(`✨ ${addedCount > 1 ? addedCount + " nouvelles fusions prêtes" : "Nouvelle fusion prête"} dans le deck !`);
+            continue;
+          }
+        } else {
+          const found = all.find(x => x.id === job.cardId);
+          const done = found && (job.kind === "back" ? Boolean(found.image_back) : Boolean(found.animation_gif));
+          if (done) {
+            // Vérifier si l'asset est déjà déployé sur Pages, sinon bascule instantanée sur raw.githubusercontent.com
+            const field = job.kind === "back" ? "image_back" : "animation_gif";
+            const liveUrl = await ensureLiveAssetUrl(found[field]);
+            [deck, approved, remoteHistory].forEach(col => {
+              col.forEach(x => { if (x && x.id === found.id) x[field] = liveUrl; });
+            });
+            activeJobs.delete(key);
+            changedAny = true;
+            showToast(job.kind === "back"
+              ? `✅ Vue de DOS prête pour ${found.name} !`
+              : `✅ GIF d'attaque prêt pour ${found.name} !`
+            );
+            continue;
+          }
         }
-        continue;
-      }
-      const found = all.find(x => x.id === job.cardId);
-      if (!found) continue;
-      const done = job.kind === "back" ? Boolean(found.image_back) : Boolean(found.animation_gif);
-      if (done) {
-        activeJobs.delete(key);
-        completedAny = true;
-        showToast(job.kind === "back"
-          ? `✅ Vue de DOS prête pour ${found.name} !`
-          : `✅ GIF d'attaque prêt pour ${found.name} !`
-        );
-      }
-    }
 
-    if (completedAny) {
-      updateProgressBanner();
-      updateCounters();
-      renderDeck();
-      if (currentPage === "matches") renderMatches();
+        // Après 12s, vérifier si le workflow GitHub Actions a échoué pour ne pas boucler à l'infini
+        if (Date.now() - job.startedAt > 12000) {
+          const failureReason = await checkLatestActionFailure(job);
+          if (failureReason) {
+            activeJobs.delete(key);
+            changedAny = true;
+            showToast(`❌ Échec GitHub Actions (${failureReason}) — vérifie l'onglet Actions`);
+          }
+        }
+      }
+
+      if (changedAny) {
+        updateProgressBanner();
+        updateCounters();
+        renderDeck();
+        if (currentPage === "matches") renderMatches();
+        // Si la fiche (i) est ouverte, la rafraîchir aussi en direct
+        const infoModalEl = document.getElementById("infoModal");
+        if (infoModalEl && infoModalEl.classList.contains("open") && modalList.length) {
+          const curId = modalList[modalIndex] && modalList[modalIndex].id;
+          const fresh = getAllCreatures().find(x => x.id === curId);
+          if (fresh) {
+            modalList[modalIndex] = fresh;
+            renderInfoModalContent();
+          }
+        }
+      }
+    } finally {
+      isPollingJobs = false;
     }
   }
 
@@ -359,58 +525,56 @@
   }
 
   async function fetchAllRemoteData(silent = false) {
+    const locallySwipedIds = silent
+      ? new Set(historyStack.map(h => h && h.item && h.item.id).filter(Boolean))
+      : new Set();
+
     try {
-      const res = await fetch(`./data/pending.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!res.ok) throw new Error("No pending.json");
-      const json = await res.json();
+      const json = await fetchJsonDirect("./data/pending.json");
       if (Array.isArray(json)) {
-        deck = json.map(item => ({
-          ...item,
-          status: "pending",
-          image_front: withCacheBust(item.image_front),
-          image_back: item.image_back ? withCacheBust(item.image_back) : null,
-          animation_gif: item.animation_gif ? withCacheBust(item.animation_gif) : null
-        }));
+        deck = json
+          .filter(item => item && item.id && !locallySwipedIds.has(item.id))
+          .map(item => ({
+            ...item,
+            status: "pending",
+            image_front: withCacheBust(item.image_front),
+            image_back: item.image_back ? withCacheBust(item.image_back) : null,
+            animation_gif: item.animation_gif ? withCacheBust(item.animation_gif) : null
+          }));
       }
     } catch {
       if (!silent) deck = structuredClone(window.DEMO_DECK).map(x => ({ ...x, status: "pending" }));
     }
 
     try {
-      const resApp = await fetch(`./data/approved.json?t=${Date.now()}`, { cache: "no-store" });
-      if (resApp.ok) {
-        const remoteApproved = await resApp.json();
-        if (Array.isArray(remoteApproved)) {
-          const map = new Map();
-          remoteApproved.forEach(x => {
-            if (x && x.id) {
-              map.set(x.id, {
-                ...x,
-                status: "approved",
-                image_front: withCacheBust(x.image_front),
-                image_back: x.image_back ? withCacheBust(x.image_back) : null,
-                animation_gif: x.animation_gif ? withCacheBust(x.animation_gif) : null
-              });
-            }
-          });
-          approved = Array.from(map.values());
-          localStorage.setItem("pokinder_approved", JSON.stringify(approved));
-        }
+      const remoteApproved = await fetchJsonDirect("./data/approved.json");
+      if (Array.isArray(remoteApproved)) {
+        const map = new Map();
+        remoteApproved.forEach(x => {
+          if (x && x.id) {
+            map.set(x.id, {
+              ...x,
+              status: "approved",
+              image_front: withCacheBust(x.image_front),
+              image_back: x.image_back ? withCacheBust(x.image_back) : null,
+              animation_gif: x.animation_gif ? withCacheBust(x.animation_gif) : null
+            });
+          }
+        });
+        approved = Array.from(map.values());
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
       }
     } catch { /* optionnel */ }
 
     try {
-      const resHist = await fetch(`./data/history.json?t=${Date.now()}`, { cache: "no-store" });
-      if (resHist.ok) {
-        const hist = await resHist.json();
-        if (Array.isArray(hist)) {
-          remoteHistory = hist.map(x => ({
-            ...x,
-            image_front: x.image_front ? withCacheBust(x.image_front) : `./data/assets/${x.id}_front.png`,
-            image_back: x.image_back ? withCacheBust(x.image_back) : null,
-            animation_gif: x.animation_gif ? withCacheBust(x.animation_gif) : null
-          }));
-        }
+      const hist = await fetchJsonDirect("./data/history.json");
+      if (Array.isArray(hist)) {
+        remoteHistory = hist.map(x => ({
+          ...x,
+          image_front: x.image_front ? withCacheBust(x.image_front) : `./data/assets/${x.id}_front.png`,
+          image_back: x.image_back ? withCacheBust(x.image_back) : null,
+          animation_gif: x.animation_gif ? withCacheBust(x.animation_gif) : null
+        }));
       }
     } catch { /* optionnel */ }
   }
@@ -738,10 +902,10 @@
       deckStage.innerHTML = `
         <div class="empty-state">
           <div style="font-size:2.6rem">✨</div>
-          <h2>Batch du jour terminé !</h2>
-          <p>Lance une nouvelle fusion IA ou explore tes créatures dans l'onglet Matchs.</p>
+          <h2>Deck terminé !</h2>
+          <p>Lance une nouvelle série de 3 fusions IA ou explore tes créatures dans Matchs.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <button class="primary-btn" type="button" id="emptyNewFusion">+ Nouvelle fusion</button>
+            <button class="primary-btn" type="button" id="emptyNewFusion">+ Nouvelle série (×3)</button>
             <button class="ghost-btn" type="button" id="emptyOpenMatches">Matchs (${approved.length})</button>
             <button class="ghost-btn" type="button" id="emptySync">↻</button>
           </div>
@@ -1289,9 +1453,9 @@
       msg = `Générer la fusion ${pa} × ${pb} (PNG 3D transparent + stats + 12 attaques PokéAPI) ?`;
       cost = "💰 Coût API estimé : ~0,04 € (1 image 3D 1K + texte JSON)";
     } else {
-      const cnt = Number(document.getElementById("fusionCount").value) || 1;
+      const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
       payload = { mode: "random", count: cnt };
-      msg = `Générer ${cnt} nouvelle(s) fusion(s) aléatoire(s) (PNG 3D + stats + 12 attaques) ?`;
+      msg = `Générer une série de ${cnt} fusion(s) aléatoire(s) (PNG 3D + stats + 12 attaques) ?`;
       cost = `💰 Coût API estimé : ~${(cnt * 0.04).toFixed(2).replace(".", ",")} €`;
     }
 
@@ -1299,7 +1463,7 @@
     openConfirm("Lancer la fusion IA ?", msg, cost, async () => {
       const initialCount = getAllCreatures().length;
       const jobId = `fusion-${Date.now()}`;
-      startTrackedJob(jobId, fusionMode === "manual" ? `Fusion ${payload.parent_a} × ${payload.parent_b}...` : `Génération de ${payload.count} fusion(s)...`, "fusion", { initialCount });
+      startTrackedJob(jobId, fusionMode === "manual" ? `Fusion ${payload.parent_a} × ${payload.parent_b}...` : `Génération de la série (${payload.count} fusions)...`, "fusion", { initialCount, count: payload.count || 1 });
       const res = await window.GitHubBridge.dispatch("pokinder_generate_custom", payload);
       if (!res.ok) {
         activeJobs.delete(`${jobId}:fusion`);
@@ -1312,6 +1476,12 @@
   };
 
   // Navigation & Controls
+  genProgressBanner.style.cursor = "pointer";
+  genProgressBanner.title = "Cliquer pour vérifier immédiatement l'avancement";
+  genProgressBanner.onclick = () => {
+    showToast("🔄 Vérification en cours sur GitHub...");
+    checkJobsCompletion();
+  };
   document.getElementById("openFusionBtn").onclick = () => openModal("fusionModal");
   installPwaBtn.onclick = triggerPwaInstall;
   settingsInstallPwaBtn.onclick = triggerPwaInstall;

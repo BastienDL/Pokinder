@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=5.4" />
+  <link rel="stylesheet" href="./css/style.css?v=5.8" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -188,11 +188,22 @@
       </p>
 
       <div class="fusion-mode-tabs">
-        <button class="asset-tab-btn active" id="fusionTabManual" type="button">Choix des 2 parents</button>
-        <button class="asset-tab-btn" id="fusionTabRandom" type="button">Tirage aléatoire</button>
+        <button class="asset-tab-btn active" id="fusionTabRandom" type="button">Série aléatoire (×3)</button>
+        <button class="asset-tab-btn" id="fusionTabManual" type="button">Choix des 2 parents</button>
       </div>
 
-      <div id="fusionManualBox">
+      <div id="fusionRandomBox">
+        <div class="field">
+          <label for="fusionCount">Nombre de fusions aléatoires (1 à 3)</label>
+          <select id="fusionCount" class="full-select">
+            <option value="3" selected>3 fusions — Série de 3 (~0,12 €)</option>
+            <option value="2">2 fusions (~0,08 €)</option>
+            <option value="1">1 fusion (~0,04 €)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="fusionManualBox" hidden>
         <div class="field">
           <label for="fusionParentA">Parent 1</label>
           <select id="fusionParentA" class="full-select"></select>
@@ -200,18 +211,6 @@
         <div class="field">
           <label for="fusionParentB">Parent 2</label>
           <select id="fusionParentB" class="full-select"></select>
-        </div>
-      </div>
-
-      <div id="fusionRandomBox" hidden>
-        <div class="field">
-          <label for="fusionCount">Nombre de fusions aléatoires (1 à 5)</label>
-          <select id="fusionCount" class="full-select">
-            <option value="1" selected>1 fusion (~0,04 €)</option>
-            <option value="2">2 fusions (~0,08 €)</option>
-            <option value="3">3 fusions (~0,12 €)</option>
-            <option value="5">5 fusions (~0,20 €)</option>
-          </select>
         </div>
       </div>
 
@@ -272,11 +271,11 @@
     </div>
   </div>
 
-  <script src="./js/data-demo.js?v=5.4"></script>
-  <script src="./js/github-bridge.js?v=5.4"></script>
-  <script src="./js/app.js?v=5.4"></script>
+  <script src="./js/data-demo.js?v=5.8"></script>
+  <script src="./js/github-bridge.js?v=5.8"></script>
+  <script src="./js/app.js?v=5.8"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v5.4</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v5.8</div>
 </body>
 </html>
