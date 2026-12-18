@@ -587,3 +587,139 @@ def generate_attack_webp(front_path: Path, gif_prompt: str, out_webp_path: Path)
             tmp_mp4.unlink()
 
     return out_webp_path
+
+
+# =========================================================
+# ADAPTEUR FAL.AI (API à l'usage : FLUX + Edit + Video)
+# =========================================================
+
+def _fal_headers() -> dict[str, str]:
+    key = (os.getenv("FAL_KEY") or os.getenv("FAL_API_KEY") or "").strip()
+    if not key:
+        raise RuntimeError("FAL_KEY manquant dans l'environnement GitHub Actions.")
+    return {
+        "Authorization": f"Key {key}",
+        "Content-Type": "application/json",
+    }
+
+
+def _fal_post(endpoint: str, payload: dict, timeout: int = 180) -> dict:
+    url = f"https://fal.run/{endpoint.lstrip('/')}"
+    r = requests.post(url, headers=_fal_headers(), json=payload, timeout=timeout)
+    r.raise_for_status()
+    return r.json()
+
+
+def _fal_upload_file(path: Path) -> str:
+    key = (os.getenv("FAL_KEY") or os.getenv("FAL_API_KEY") or "").strip()
+    if not key:
+        raise RuntimeError("FAL_KEY manquant.")
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/webp"
+    init_r = requests.post(
+        "https://rest.alpha.fal.ai/storage/upload/initiate",
+        headers={"Authorization": f"Key {key}", "Content-Type": "application/json"},
+        json={"file_name": path.name, "content_type": mime},
+        timeout=30,
+    )
+    init_r.raise_for_status()
+    info = init_r.json()
+    put_r = requests.put(
+        info["upload_url"],
+        data=path.read_bytes(),
+        headers={"Content-Type": mime},
+        timeout=60,
+    )
+    put_r.raise_for_status()
+    return info["file_url"]
+
+
+def _download_url(url: str, out_path: Path) -> None:
+    r = requests.get(url, timeout=120)
+    r.raise_for_status()
+    out_path.write_bytes(r.content)
+
+
+def generate_front_png_fal(prompt: str, out_path: Path) -> None:
+    model = (os.getenv("FAL_IMAGE_MODEL") or "fal-ai/flux/dev").strip()
+    data = _fal_post(
+        model,
+        {
+            "prompt": prompt,
+            "image_size": "square_hd",
+            "num_inference_steps": 28,
+            "guidance_scale": 3.5,
+            "num_images": 1,
+            "output_format": "png",
+        },
+    )
+    images = data.get("images") or []
+    if not images or not images[0].get("url"):
+        raise RuntimeError(f"fal.ai n'a retourné aucune image pour {model}")
+    tmp_path = out_path.with_suffix(".raw.png")
+    _download_url(images[0]["url"], tmp_path)
+    remove_white_background_rgba(tmp_path, out_path)
+    tmp_path.unlink(missing_ok=True)
+
+
+def generate_back_png_fal(front_path: Path, prompt: str, out_path: Path) -> None:
+    edit_model = (os.getenv("FAL_EDIT_MODEL") or "fal-ai/flux-pro/kontext").strip()
+    img_url = _fal_upload_file(front_path)
+    data = _fal_post(
+        edit_model,
+        {
+            "prompt": prompt,
+            "image_url": img_url,
+            "output_format": "png",
+        },
+    )
+    images = data.get("images") or []
+    if not images or not images[0].get("url"):
+        raise RuntimeError(f"fal.ai n'a retourné aucune image DOS pour {edit_model}")
+    tmp_path = out_path.with_suffix(".raw.png")
+    _download_url(images[0]["url"], tmp_path)
+    remove_white_background_rgba(tmp_path, out_path)
+    tmp_path.unlink(missing_ok=True)
+
+
+def generate_attack_webp_fal(front_path: Path, prompt: str, out_path: Path) -> None:
+    video_model = (os.getenv("FAL_VIDEO_MODEL") or "fal-ai/kling-video/v1.6/pro/image-to-video").strip()
+    img_url = _fal_upload_file(front_path)
+    data = _fal_post(
+        video_model,
+        {
+            "prompt": prompt,
+            "image_url": img_url,
+            "duration": "5",
+            "aspect_ratio": "1:1",
+        },
+        timeout=300,
+    )
+    video_url = (data.get("video") or {}).get("url") or data.get("url")
+    if not video_url:
+        raise RuntimeError(f"fal.ai n'a retourné aucune vidéo pour {video_model}")
+    mp4_path = out_path.with_suffix(".mp4")
+    _download_url(video_url, mp4_path)
+    convert_mp4_to_webp(mp4_path, out_path)
+    mp4_path.unlink(missing_ok=True)
+
+
+def _image_provider() -> str:
+    return (os.getenv("IMAGE_PROVIDER") or "gemini").strip().lower()
+
+
+def generate_front_png(prompt: str, out_path: Path) -> None:
+    if _image_provider() == "fal":
+        return generate_front_png_fal(prompt, out_path)
+    return generate_front_png_gemini(prompt, out_path)
+
+
+def generate_back_png(front_path: Path, prompt: str, out_path: Path) -> None:
+    if _image_provider() == "fal":
+        return generate_back_png_fal(front_path, prompt, out_path)
+    return generate_back_png_gemini(front_path, prompt, out_path)
+
+
+def generate_attack_webp(front_path: Path, prompt: str, out_path: Path) -> None:
+    if _image_provider() == "fal":
+        return generate_attack_webp_fal(front_path, prompt, out_path)
+    return generate_attack_webp_gemini(front_path, prompt, out_path)
