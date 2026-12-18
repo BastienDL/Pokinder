@@ -1577,3 +1577,43 @@ html, body {
   gap: 8px;
   margin-bottom: 14px;
 }
+
+
+/* =========================================================
+   AJOUTS V5.2 : BADGES DE PALIER / RARETÉ BST
+   ========================================================= */
+.tier-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.tier-base {
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.tier-mid {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+.tier-elite {
+  background: rgba(34, 229, 139, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(34, 229, 139, 0.32);
+}
+.tier-pseudo {
+  background: rgba(168, 85, 247, 0.22);
+  color: #d8b4fe;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+}
+.tier-legendary {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(244, 63, 94, 0.28));
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.22);
+}
