@@ -125,7 +125,7 @@ def main() -> None:
             print(f"  [ERREUR] Échec pour {p1[0]} x {p2[0]} : {exc}")
 
     if not generated:
-        raise SystemExit("Aucune créature n'a pu être générée — vérifie GEMINI_API_KEY et les logs.")
+        raise SystemExit("Aucune créature n'a pu être générée — vérifie FAL_KEY / GEMINI_API_KEY, IMAGE_PROVIDER et les logs.")
 
     final_pending = generated + existing_pending if args.append else generated
     save_json(PENDING_PATH, final_pending)

@@ -271,9 +271,8 @@ def with_retry(fn, retries: int = 3, base_delay: float = 4.0):
     raise last_err
 
 
-def design_fusion_spec(parent_a: tuple[str, str, int], parent_b: tuple[str, str, int]) -> dict[str, Any]:
-    """Appelle Gemini texte (Structured JSON) pour concevoir la créature et ses 3 prompts."""
-    client = get_client()
+def _build_fusion_user_msg(parent_a: tuple[str, str, int], parent_b: tuple[str, str, int]) -> str:
+    """Prépare le brief PokéAPI + calibration dynamique du BST pour le modèle texte (Gemini ou fal.ai)."""
     name_a, slug_a, gen_a = parent_a
     name_b, slug_b, gen_b = parent_b
     meta_a = fetch_pokeapi_context(slug_a)
@@ -314,6 +313,29 @@ def design_fusion_spec(parent_a: tuple[str, str, int], parent_b: tuple[str, str,
         f"Remember: NEVER mention '{name_a}', '{slug_a}', '{name_b}', '{slug_b}', or 'Pokemon' inside prompts.front, prompts.back, or prompts.gif."
     )
 
+    return user_msg
+
+
+def _parse_json_spec(raw_text: str, name_a: str, name_b: str) -> dict[str, Any]:
+    raw = (raw_text or "").strip()
+    if raw.startswith("```"):
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
+    # Si le LLM ajoute du texte autour du bloc JSON, extraire le premier objet {...}
+    if not raw.startswith("{"):
+        start = raw.find("{")
+        end = raw.rfind("}")
+        if start != -1 and end > start:
+            raw = raw[start : end + 1]
+    spec = json.loads(raw)
+    spec["parents"] = [name_a, name_b]
+    return spec
+
+
+def design_fusion_spec_gemini(parent_a: tuple[str, str, int], parent_b: tuple[str, str, int]) -> dict[str, Any]:
+    """Appelle Gemini texte (Structured JSON) pour concevoir la créature et ses 3 prompts."""
+    client = get_client()
+    user_msg = _build_fusion_user_msg(parent_a, parent_b)
+
     def _call():
         return client.models.generate_content(
             model=TEXT_MODEL,
@@ -325,12 +347,7 @@ def design_fusion_spec(parent_a: tuple[str, str, int], parent_b: tuple[str, str,
         )
 
     resp = with_retry(_call)
-    raw = (resp.text or "").strip()
-    if raw.startswith("```"):
-        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
-    spec = json.loads(raw)
-    spec["parents"] = [name_a, name_b]
-    return spec
+    return _parse_json_spec(resp.text or "", parent_a[0], parent_b[0])
 
 
 def _extract_image_from_response(response) -> Image.Image:
@@ -417,7 +434,7 @@ def _normalize_sprite_png(img: Image.Image, canvas_size: int = 1024, margin_rati
     return canvas
 
 
-def generate_front_png(prompt: str, out_path: Path) -> Path:
+def generate_front_png_gemini(prompt: str, out_path: Path) -> Path:
     """Génère la vue de FACE en PNG RGBA transparent natif (Nano Banana 3)."""
     client = get_client()
 
@@ -458,7 +475,7 @@ def generate_front_png(prompt: str, out_path: Path) -> Path:
     return out_path
 
 
-def generate_back_png(front_path: Path, back_prompt: str, out_path: Path) -> Path:
+def generate_back_png_gemini(front_path: Path, back_prompt: str, out_path: Path) -> Path:
     """Génère la vue de DOS cohérente (profil perdu pour Pokefight) en PNG RGBA transparent."""
     if not front_path.exists():
         raise FileNotFoundError(f"Image de face introuvable : {front_path}")
@@ -516,7 +533,7 @@ def _compose_on_black_jpeg(rgba_path: Path) -> str:
     return base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def generate_attack_webp(front_path: Path, gif_prompt: str, out_webp_path: Path) -> Path:
+def generate_attack_webp_gemini(front_path: Path, gif_prompt: str, out_webp_path: Path) -> Path:
     """Génère un clip d'attaque 3s via Gemini Omni 1.2 Flash puis le convertit en WebP animé léger."""
     if not front_path.exists():
         raise FileNotFoundError(f"Image de face introuvable : {front_path}")
@@ -590,136 +607,251 @@ def generate_attack_webp(front_path: Path, gif_prompt: str, out_webp_path: Path)
 
 
 # =========================================================
-# ADAPTEUR FAL.AI (API à l'usage : FLUX + Edit + Video)
+# OUTIL COMMUN : CONVERSION MP4 -> WEBP ANIMÉ
+# =========================================================
+
+def _convert_mp4_to_webp(mp4_path: Path, out_webp_path: Path) -> Path:
+    """Convertit un clip MP4 en WebP animé 512x512 en boucle via ffmpeg."""
+    out_webp_path.parent.mkdir(parents=True, exist_ok=True)
+    vf = "crop='min(iw,ih)':'min(iw,ih)',scale=512:512:flags=lanczos,fps=15"
+    cmd = [
+        "ffmpeg", "-y",
+        "-i", str(mp4_path),
+        "-vf", vf,
+        "-vcodec", "libwebp",
+        "-loop", "0",
+        "-lossless", "0",
+        "-q:v", "78",
+        "-preset", "picture",
+        "-an",
+        str(out_webp_path),
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return out_webp_path
+
+
+# =========================================================
+# ADAPTEUR 100% FAL.AI (Texte OpenRouter + FLUX + Kontext + Kling)
+# Utilise des Data URI base64 (zéro appel l'ancien endpoint storage -> plus d'erreur 403)
 # =========================================================
 
 def _fal_headers() -> dict[str, str]:
     key = (os.getenv("FAL_KEY") or os.getenv("FAL_API_KEY") or "").strip()
     if not key:
-        raise RuntimeError("FAL_KEY manquant dans l'environnement GitHub Actions.")
+        raise RuntimeError("FAL_KEY manquant dans les Secrets GitHub Actions.")
     return {
         "Authorization": f"Key {key}",
         "Content-Type": "application/json",
     }
 
 
-def _fal_post(endpoint: str, payload: dict, timeout: int = 180) -> dict:
+def _fal_post(endpoint: str, payload: dict[str, Any], timeout: int = 180) -> dict[str, Any]:
     url = f"https://fal.run/{endpoint.lstrip('/')}"
     r = requests.post(url, headers=_fal_headers(), json=payload, timeout=timeout)
-    r.raise_for_status()
+    if not r.ok:
+        detail = (r.text or "").strip()[:600]
+        raise RuntimeError(f"Erreur fal.ai HTTP {r.status_code} sur {endpoint} : {detail}")
     return r.json()
 
 
-def _fal_upload_file(path: Path) -> str:
-    key = (os.getenv("FAL_KEY") or os.getenv("FAL_API_KEY") or "").strip()
-    if not key:
-        raise RuntimeError("FAL_KEY manquant.")
-    mime = "image/png" if path.suffix.lower() == ".png" else "image/webp"
-    init_r = requests.post(
-        "https://rest.alpha.fal.ai/storage/upload/initiate",
-        headers={"Authorization": f"Key {key}", "Content-Type": "application/json"},
-        json={"file_name": path.name, "content_type": mime},
-        timeout=30,
-    )
-    init_r.raise_for_status()
-    info = init_r.json()
-    put_r = requests.put(
-        info["upload_url"],
-        data=path.read_bytes(),
-        headers={"Content-Type": mime},
-        timeout=60,
-    )
-    put_r.raise_for_status()
-    return info["file_url"]
+def _fal_image_to_data_uri(path: Path, bg_rgb: tuple[int, int, int] = (255, 255, 255), max_side: int = 1024) -> str:
+    """Encode une image locale en Data URI base64 (officiellement acceptée par image_url sur fal.ai)."""
+    if not path.exists():
+        raise FileNotFoundError(f"Image introuvable : {path}")
+    src = Image.open(path).convert("RGBA")
+    w, h = src.size
+    if max(w, h) > max_side:
+        scale = max_side / max(w, h)
+        src = src.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGB", src.size, bg_rgb)
+    canvas.paste(src, (0, 0), src)
+    buf = io.BytesIO()
+    canvas.save(buf, format="JPEG", quality=92, optimize=True)
+    b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+    return f"data:image/jpeg;base64,{b64}"
 
 
-def _download_url(url: str, out_path: Path) -> None:
-    r = requests.get(url, timeout=120)
+def _download_bytes(url: str, timeout: int = 120) -> bytes:
+    r = requests.get(url, timeout=timeout)
     r.raise_for_status()
-    out_path.write_bytes(r.content)
+    return r.content
 
 
-def generate_front_png_fal(prompt: str, out_path: Path) -> None:
+def design_fusion_spec_fal(parent_a: tuple[str, str, int], parent_b: tuple[str, str, int]) -> dict[str, Any]:
+    """Génère la fiche JSON complète (nom, lore, stats, 12 attaques, prompts) via fal.ai openrouter/router."""
+    text_model = (os.getenv("FAL_TEXT_MODEL") or "google/gemini-2.5-flash").strip()
+    user_msg = _build_fusion_user_msg(parent_a, parent_b)
+    print(f"[Pokinder/fal.ai] Conception JSON via openrouter/router ({text_model})...")
+
+    def _call():
+        return _fal_post(
+            "openrouter/router",
+            {
+                "model": text_model,
+                "system_prompt": (
+                    MASTER_SYSTEM_PROMPT
+                    + "\n\nCRITICAL: Return ONLY a single valid raw JSON object matching the schema. "
+                    "Do NOT include markdown fences, comments, or any explanatory text."
+                ),
+                "prompt": user_msg,
+                "temperature": 0.7,
+            },
+            timeout=120,
+        )
+
+    data = with_retry(_call, retries=2, base_delay=4.0)
+    raw_output = data.get("output") or ""
+    if not raw_output:
+        raise RuntimeError(f"fal.ai openrouter/router n'a retourné aucun texte : {data}")
+    return _parse_json_spec(raw_output, parent_a[0], parent_b[0])
+
+
+def generate_front_png_fal(prompt: str, out_path: Path) -> Path:
     model = (os.getenv("FAL_IMAGE_MODEL") or "fal-ai/flux/dev").strip()
-    data = _fal_post(
-        model,
-        {
-            "prompt": prompt,
-            "image_size": "square_hd",
-            "num_inference_steps": 28,
-            "guidance_scale": 3.5,
-            "num_images": 1,
-            "output_format": "png",
-        },
+    print(f"[Pokinder/fal.ai] Génération FACE via {model}...")
+
+    full_prompt = (
+        f"{prompt}\n\n"
+        "Isolated full-body single 3D sculpted Nintendo Switch character figurine centered on a "
+        "100% solid pure flat white background (#FFFFFF). Zero 2D outlines, zero cel-shading, "
+        "zero ground shadow, zero drop shadow, zero outer glow, crisp silhouette edges."
     )
+
+    def _call():
+        return _fal_post(
+            model,
+            {
+                "prompt": full_prompt,
+                "image_size": "square_hd",
+                "num_inference_steps": 28,
+                "guidance_scale": 3.5,
+                "num_images": 1,
+                "output_format": "png",
+            },
+            timeout=180,
+        )
+
+    data = with_retry(_call, retries=2, base_delay=5.0)
     images = data.get("images") or []
     if not images or not images[0].get("url"):
-        raise RuntimeError(f"fal.ai n'a retourné aucune image pour {model}")
-    tmp_path = out_path.with_suffix(".raw.png")
-    _download_url(images[0]["url"], tmp_path)
-    remove_white_background_rgba(tmp_path, out_path)
-    tmp_path.unlink(missing_ok=True)
+        raise RuntimeError(f"fal.ai n'a retourné aucune image FACE pour {model}")
+
+    raw_bytes = _download_bytes(images[0]["url"])
+    raw_img = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
+    final_img = _normalize_sprite_png(raw_img)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    final_img.save(out_path, format="PNG", optimize=True)
+    return out_path
 
 
-def generate_back_png_fal(front_path: Path, prompt: str, out_path: Path) -> None:
+def generate_back_png_fal(front_path: Path, back_prompt: str, out_path: Path) -> Path:
     edit_model = (os.getenv("FAL_EDIT_MODEL") or "fal-ai/flux-pro/kontext").strip()
-    img_url = _fal_upload_file(front_path)
-    data = _fal_post(
-        edit_model,
-        {
-            "prompt": prompt,
-            "image_url": img_url,
-            "output_format": "png",
-        },
+    print(f"[Pokinder/fal.ai] Génération DOS via {edit_model} (référence base64)...")
+    img_data_uri = _fal_image_to_data_uri(front_path, bg_rgb=(255, 255, 255), max_side=1024)
+
+    full_prompt = (
+        "Render the TRUE THREE-QUARTER BACK VIEW of this EXACT same 3D creature from the reference image, "
+        "facing away toward the upper-right in lost profile (DO NOT turn the head back toward the camera). "
+        f"{back_prompt} "
+        "Keep 100% identical colors, proportions, materials, smooth lineless 3D sculpted figurine style, "
+        "isolated on a 100% solid pure flat white background (#FFFFFF), zero ground shadow, zero drop shadow."
     )
+
+    def _call():
+        return _fal_post(
+            edit_model,
+            {
+                "prompt": full_prompt,
+                "image_url": img_data_uri,
+                "output_format": "png",
+            },
+            timeout=180,
+        )
+
+    data = with_retry(_call, retries=2, base_delay=5.0)
     images = data.get("images") or []
     if not images or not images[0].get("url"):
         raise RuntimeError(f"fal.ai n'a retourné aucune image DOS pour {edit_model}")
-    tmp_path = out_path.with_suffix(".raw.png")
-    _download_url(images[0]["url"], tmp_path)
-    remove_white_background_rgba(tmp_path, out_path)
-    tmp_path.unlink(missing_ok=True)
+
+    raw_bytes = _download_bytes(images[0]["url"])
+    raw_img = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
+    final_img = _normalize_sprite_png(raw_img)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    final_img.save(out_path, format="PNG", optimize=True)
+    return out_path
 
 
-def generate_attack_webp_fal(front_path: Path, prompt: str, out_path: Path) -> None:
+def generate_attack_webp_fal(front_path: Path, gif_prompt: str, out_webp_path: Path) -> Path:
     video_model = (os.getenv("FAL_VIDEO_MODEL") or "fal-ai/kling-video/v1.6/pro/image-to-video").strip()
-    img_url = _fal_upload_file(front_path)
-    data = _fal_post(
-        video_model,
-        {
-            "prompt": prompt,
-            "image_url": img_url,
-            "duration": "5",
-            "aspect_ratio": "1:1",
-        },
-        timeout=300,
+    print(f"[Pokinder/fal.ai] Génération GIF/WebP via {video_model} (référence base64)...")
+    img_data_uri = _fal_image_to_data_uri(front_path, bg_rgb=(0, 0, 0), max_side=720)
+
+    full_prompt = (
+        "Single continuous unbroken battle animation, fixed camera, 100% solid pure pitch-black background (#000000). "
+        "Keep the exact 3D creature design, proportions, and colors from the reference image. "
+        f"{gif_prompt} No scene cuts, no text, no UI."
     )
+
+    def _call():
+        return _fal_post(
+            video_model,
+            {
+                "prompt": full_prompt,
+                "image_url": img_data_uri,
+                "duration": "5",
+                "aspect_ratio": "1:1",
+            },
+            timeout=300,
+        )
+
+    data = with_retry(_call, retries=2, base_delay=8.0)
     video_url = (data.get("video") or {}).get("url") or data.get("url")
     if not video_url:
         raise RuntimeError(f"fal.ai n'a retourné aucune vidéo pour {video_model}")
-    mp4_path = out_path.with_suffix(".mp4")
-    _download_url(video_url, mp4_path)
-    convert_mp4_to_webp(mp4_path, out_path)
-    mp4_path.unlink(missing_ok=True)
 
+    tmp_mp4 = out_webp_path.with_suffix(".tmp.mp4")
+    try:
+        tmp_mp4.write_bytes(_download_bytes(video_url, timeout=180))
+        _convert_mp4_to_webp(tmp_mp4, out_webp_path)
+    finally:
+        if tmp_mp4.exists():
+            tmp_mp4.unlink()
+    return out_webp_path
+
+
+# =========================================================
+# ROUTAGE AUTOMATIQUE GEMINI <-> FAL.AI
+# =========================================================
 
 def _image_provider() -> str:
     return (os.getenv("IMAGE_PROVIDER") or "gemini").strip().lower()
 
 
-def generate_front_png(prompt: str, out_path: Path) -> None:
+def _text_provider() -> str:
+    # Si TEXT_PROVIDER n'est pas défini, suit automatiquement IMAGE_PROVIDER (ex: IMAGE_PROVIDER=fal => 100% fal.ai)
+    explicit = (os.getenv("TEXT_PROVIDER") or "").strip().lower()
+    return explicit or _image_provider()
+
+
+def design_fusion_spec(parent_a: tuple[str, str, int], parent_b: tuple[str, str, int]) -> dict[str, Any]:
+    if _text_provider() == "fal":
+        return design_fusion_spec_fal(parent_a, parent_b)
+    return design_fusion_spec_gemini(parent_a, parent_b)
+
+
+def generate_front_png(prompt: str, out_path: Path) -> Path:
     if _image_provider() == "fal":
         return generate_front_png_fal(prompt, out_path)
     return generate_front_png_gemini(prompt, out_path)
 
 
-def generate_back_png(front_path: Path, prompt: str, out_path: Path) -> None:
+def generate_back_png(front_path: Path, back_prompt: str, out_path: Path) -> Path:
     if _image_provider() == "fal":
-        return generate_back_png_fal(front_path, prompt, out_path)
-    return generate_back_png_gemini(front_path, prompt, out_path)
+        return generate_back_png_fal(front_path, back_prompt, out_path)
+    return generate_back_png_gemini(front_path, back_prompt, out_path)
 
 
-def generate_attack_webp(front_path: Path, prompt: str, out_path: Path) -> None:
+def generate_attack_webp(front_path: Path, gif_prompt: str, out_webp_path: Path) -> Path:
     if _image_provider() == "fal":
-        return generate_attack_webp_fal(front_path, prompt, out_path)
-    return generate_attack_webp_gemini(front_path, prompt, out_path)
+        return generate_attack_webp_fal(front_path, gif_prompt, out_webp_path)
+    return generate_attack_webp_gemini(front_path, gif_prompt, out_webp_path)
