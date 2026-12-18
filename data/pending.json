@@ -1,1 +1,1312 @@
-[]
+[
+  {
+    "id": "kaimigou-82422-16",
+    "name": "Kaimigou",
+    "parents": [
+      "Kangourex",
+      "Kaiminus"
+    ],
+    "types": [
+      "Eau",
+      "Normal"
+    ],
+    "category": "Pokémon Crocodile-Poche",
+    "signature_move": "Croque-Ressac",
+    "fx_color": "#1FD4FF",
+    "lore": "Ce jeune amphibien stocke l'eau de rivière et des galets lisses dans sa poche ventrale élastique. Lorsqu'il charge un adversaire, il libère un jet sous pression tout en refermant ses mâchoires avec fougue.",
+    "stats": {
+      "PV": 78,
+      "ATK": 80,
+      "DEF": 72,
+      "ATK S": 42,
+      "DEF S": 64,
+      "VIT": 66
+    },
+    "moves": [
+      {
+        "name": "Croque-Ressac",
+        "type": "Eau",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Poing-Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Morsure",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Pistolet à O",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ultimapoing",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 85,
+        "pp": 20
+      },
+      {
+        "name": "Damoclès",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Coup d'Boule",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Danse-Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Groz'Yeux",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/kaimigou-82422-16_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate style 3D sculpted figurine render of an original compact, cute, nimble first-stage amphibious marsupial-crocodilian creature in an energetic full-body three-quarter front battle stance. It has a rounded cyan-blue crocodilian head with a sturdy blunt snout, two small white lower fangs peeking out, expressive glossy crimson-amber anime eyes beneath warm sandy-tan natural brow plates, and a tiny cream droplet-shaped forehead crest. Smooth sandy-tan protective shoulder pads and forearm cuffs blend seamlessly onto its cyan-blue body. Across its chest and rounded belly sits a cream-beige marsupial pouch bordered by a smooth tan curved rim and a soft aqua-tinted center patch. Three smooth coral-red triangular dorsal fin-scales run down its back onto a thick, tapering cyan-blue tail. Short nimble arms end in three cream claws, and stout legs stand on broad padded feet. Clean Nintendo CGI quality with smooth matte-satin physical 3D shading, soft rim highlights, lineless geometry, zero 2D black outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated cleanly on a pure transparent background.",
+      "back": "Render the exact same compact amphibious marsupial-crocodilian creature from the reference image in a true three-quarter back battle view designed for the player's side of the screen. The creature is turned away with its head in lost profile facing forward-right, NOT looking back at the camera. Its cyan-blue back, sandy-tan brow ridges and shoulder pads, three smooth coral-red dorsal fin-scales, and thick tapering tail face the viewer clearly, while the cream-beige belly pouch rim curves slightly into side profile. Preserve identical colors, smooth matte-satin 3D figurine shading, compact proportions, lineless geometry, zero 2D outlines, zero ground shadow, and zero outer glow, isolated on a pure transparent background.",
+      "gif": "Single unbroken continuous 3-second 3D CGI battle animation on a solid pure pitch-black background (#000000) with a fixed camera. Animate the exact compact cyan-blue and sandy-tan creature from the reference image executing a dynamic watery bite-and-surge attack: it crouches briefly, puffs its cream belly pouch glowing bright cyan-blue, lunges forward with reactive aqua water splashes bursting around its snapping jaws, and lands cleanly before hopping back smoothly into its idle battle stance. Expressive Nintendo 3D motion, reactive blue rim lighting, no scene cuts, no text, no UI, no dialogue."
+    },
+    "created_at": "2026-12-18T08:27:24Z"
+  },
+  {
+    "id": "nidobraise-82458-31",
+    "name": "Nidobraise",
+    "parents": [
+      "Salamèche",
+      "Nidoking"
+    ],
+    "types": [
+      "Feu",
+      "Poison"
+    ],
+    "category": "Pokémon Pic Igné",
+    "signature_move": "Corne Pyrotox",
+    "fx_color": "#E84393",
+    "lore": "Malgré sa petite taille, la corne nacrée de Nidobraise chauffe jusqu'à sécréter une toxine brûlante au combat. La flamme bicolore au bout de sa queue crépite d'autant plus fort qu'il est prêt à charger.",
+    "stats": {
+      "PV": 60,
+      "ATK": 78,
+      "DEF": 60,
+      "ATK S": 72,
+      "DEF S": 62,
+      "VIT": 75
+    },
+    "moves": [
+      {
+        "name": "Corne Pyrotox",
+        "type": "Poison",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Flammèche",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Dard-Venin",
+        "type": "Poison",
+        "category": "Physique",
+        "power": 15,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Koud'Korne",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Griffe",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Morsure",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Double Pied",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 30,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Danse Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Groz'Yeux",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      }
+    ],
+    "image_front": "./data/assets/nidobraise-82458-31_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original compact bipedal salamander-beast creature, cute nimble first-stage proportions, smooth matte-satin physical 3D shading. Its body has vibrant coral-orange skin paired with a segmented warm cream-ivory chest and belly plate. A smooth plum-purple armored brow ridge and large pointed angular ears frame its round head, with a single stubby glossy pearl-white nasal horn on its snout and expressive glossy anime-inspired amber eyes. A subtle plum collar crest with faint warm magma fissures wraps its nape, leading to three small rounded dorsal spine nubs down its back. Short sturdy arms and legs end in tiny rounded white claws. Its thick tapered tail curves up behind it, tipped with a lively dual-tone flame having a bright orange core and a glowing magenta-violet outer aura. Lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body three-quarter front view in a confident battle-ready stance on a transparent background.",
+      "back": "Render the EXACT same compact coral-orange and plum-purple horned salamander creature from the reference image in a true three-quarter back battle view designed for the player side of a battle screen. The back of its plum-crowned head, large pointed ears, magma-fissured nape collar, three small rounded dorsal spine nubs, and thick tapered tail with its glowing orange-and-violet tip face the camera. Its head is angled in lost profile facing forward-right, NOT looking back at the camera. Preserve identical colors, smooth matte-satin 3D shading, segmented cream belly edge, and proportions, zero ground shadow, isolated on a transparent background.",
+      "gif": "Single unbroken continuous 3-second battle-attack animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact compact coral-orange and plum-purple horned salamander creature from the reference image executing its signature attack: it lowers its head, ignites its pearl-white nasal horn and tail flame in bright fiery magenta-violet energy, lunges forward with a snappy 3D Nintendo game dash and upward horn slash releasing a burst of glowing embers and toxic sparks with reactive lighting on its body, then hops smoothly back into its idle battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:27:53Z"
+  },
+  {
+    "id": "mewrasier-82496-19",
+    "name": "Mewrasier",
+    "parents": [
+      "Typhlosion",
+      "Mew"
+    ],
+    "types": [
+      "Feu",
+      "Psy"
+    ],
+    "category": "Pokémon Braise Astrale",
+    "signature_move": "Éruption Astrale",
+    "fx_color": "#FF4D88",
+    "lore": "La collerette de flammes autour de son cou brûle à une température stellaire qu'il contrôle par télékinésie. On raconte que la lueur rose de sa queue contient l'écho des premières étoiles.",
+    "stats": {
+      "PV": 88,
+      "ATK": 90,
+      "DEF": 88,
+      "ATK S": 108,
+      "DEF S": 93,
+      "VIT": 103
+    },
+    "moves": [
+      {
+        "name": "Éruption Astrale",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Éclair",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lance-Soleil",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Danse Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Ultralaser",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 150,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Hurlement",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/mewrasier-82496-19_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original elite mythic fire-psychic feline-mustelid creature, isolated full-body three-quarter front view on a pure transparent background. The creature stands upright in an agile, confident hero battle stance with sleek compact proportions and smooth matte-satin physical 3D shading. Its dorsal fur and upper body are deep midnight-indigo, seamlessly transitioning into a warm pastel rose-cream underside, chest, and lower muzzle, accented by a subtle pale-pink crescent crest on its chest. Its rounded feline head features pointed triangular ears and large, expressive glossy sapphire-blue eyes. Short, nimble clawed forepaws contrast with powerful hind legs ending in large, padded three-toed feet. Around its neck and upper shoulders, sleek dark vents emit a stylized collar of luminous magenta-and-amber plasma flames. A long, graceful, whip-like tail curves upward behind it, shifting from indigo to rose-pink and terminating in a bulbous ember-crystal tip orbited by tiny sparks. Lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, clean studio rim lighting.",
+      "back": "3D CGI figurine edit of the exact same feline-mustelid creature from the reference image, rendered in a true three-quarter back battle view for the player side of an arena, isolated on a transparent background. The creature faces forward-right with its head in lost profile, NOT looking back at the camera, showing the back of its pointed midnight-indigo ears, smooth slate-indigo spine, and powerful hind legs with large three-toed feet. Its luminous magenta-and-amber flame collar flares cleanly from the upper-back neck vents, while its long, rose-tipped whip-like tail and glowing ember-crystal bulb curve prominently in the foreground. Preserve identical colors, matte-satin 3D materials, and proportions, lineless, zero 2D outlines, zero ground shadow.",
+      "gif": "Single unbroken continuous 3-second battle animation on a solid pure pitch-black background (#000000), fixed camera. Animate the exact creature from the reference image executing its signature attack with dynamic 3D game motion: its magenta-amber neck collar flares brightly as it gathers a glowing pink-gold plasma orb between its forepaws and lunges slightly to unleash a vivid burst of star-like fire energy forward with reactive lighting, then returns smoothly to its poised idle battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:28:34Z"
+  },
+  {
+    "id": "braisoudou-82528-24",
+    "name": "Braisoudou",
+    "parents": [
+      "Héricendre",
+      "Rondoudou"
+    ],
+    "types": [
+      "Feu",
+      "Fée"
+    ],
+    "category": "Pokémon Douce Flamme",
+    "signature_move": "Berceuse Ardente",
+    "fx_color": "#FF7A5C",
+    "lore": "Lorsque ce petit être enfle sa poche vocale nacrée, les évents de son dos libèrent une chaleur apaisante parfumée aux braises douces. Ses mélodies chaleureuses endorment ses adversaires sous une pluie d'étincelles rosées.",
+    "stats": {
+      "PV": 76,
+      "ATK": 48,
+      "DEF": 32,
+      "ATK S": 54,
+      "DEF S": 38,
+      "VIT": 42
+    },
+    "moves": [
+      {
+        "name": "Berceuse Ardente",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Flammèche",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Berceuse",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 55,
+        "pp": 15
+      },
+      {
+        "name": "Boul'Armure",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 40
+      },
+      {
+        "name": "Vive-Attaque",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Voix Enjôleuse",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Câlinerie",
+        "type": "Fée",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Brouillard",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Coup d'Boule",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/braisoudou-82528-24_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original cute compact fantasy creature in a lively full-body three-quarter front view, isolated on a transparent background. It has a plump, bouncy spherical pastel blush-pink body with a smooth warm-ivory lower belly patch and a slightly rounded, expressive muzzle. Large glossy teal-blue anime-inspired eyes gleam above a subtle pearlescent throat pouch that faintly shimmers with warm peach light. Two pointed triangular ears with muted indigo-slate tips frame a single curled, flame-shaped tuft resting softly on its forehead. Four neat circular dorsal vents rimmed in indigo-slate sit across its upper back, emitting vibrant, stylized sculpted plumes of rose-orange and golden-amber fire. Stubby rounded arms and nimble small feet keep it balanced in an energetic ready pose. Smooth matte-satin physical 3D shading, soft studio subsurface scattering, crisp clean volumes, completely lineless, zero 2D black outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the exact same creature from the reference image in a true three-quarter back battle view designed for the player side, isolated on a transparent background. The camera faces the creature's back, showcasing the four indigo-slate-rimmed circular dorsal vents across its pastel blush-pink upper back blazing with rose-orange and golden-amber sculpted flames, along with the rear of its triangular indigo-tipped ears and stubby rounded limbs. Its head is turned in a strict lost profile facing forward-right, NOT looking back at the camera, with only the edge of its cheek and forehead tuft visible. Preserve identical colors, smooth matte-satin 3D shading, proportions, and lineless figurine finish, with zero ground shadow and zero drop shadow.",
+      "gif": "Single unbroken continuous 3-second battle-attack animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image executing its glowing fire-melody attack: it inhales deeply as its pearlescent throat pouch and dorsal flames flare brightly in warm rose-amber, then opens its mouth to sing a sweeping wave of shimmering peach-gold musical embers forward with dynamic, bouncy 3D Nintendo game motion and reactive warm lighting across its pink body before smoothly settling back into its idle battle stance. No scene cuts, no text, no UI, no dialogue."
+    },
+    "created_at": "2026-12-18T08:28:54Z"
+  },
+  {
+    "id": "pethal-82553-56",
+    "name": "Péthal",
+    "parents": [
+      "Rafflesia",
+      "Terhal"
+    ],
+    "types": [
+      "Plante",
+      "Acier"
+    ],
+    "category": "Pokémon Bulbe Acier",
+    "signature_move": "Pollen Magnétique",
+    "fx_color": "#FF5C77",
+    "lore": "Il lévite grâce au champ magnétique généré par ses épais pétales d'alliage organique. Lorsqu'il se sent menacé, il disperse un nuage de pollen métallisé qui immobilise ses adversaires.",
+    "stats": {
+      "PV": 60,
+      "ATK": 65,
+      "DEF": 85,
+      "ATK S": 75,
+      "DEF S": 75,
+      "VIT": 40
+    },
+    "moves": [
+      {
+        "name": "Pollen Magnétique",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Tête de Fer",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psykoud'Boul",
+        "type": "Psy",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 90,
+        "pp": 15
+      },
+      {
+        "name": "Méga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Danse-Fleur",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Mur de Fer",
+        "type": "Acier",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poudre Dodo",
+        "type": "Plante",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 75,
+        "pp": 15
+      },
+      {
+        "name": "Toxik",
+        "type": "Poison",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Acide",
+        "type": "Poison",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Vampigraine",
+        "type": "Plante",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Métal-Laser",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 140,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Bélier",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 85,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/pethal-82553-56_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original, compact, cute levitating botanical-metallic creature in a full-body three-quarter front view, isolated on a transparent background. Its smooth, rounded teardrop torso is deep cobalt-navy blue with a subtle satin finish. Crowning its upper head is a thick, sculpted crimson-red five-petal flower dome speckled with smooth cream-white spots and edged with a sleek brushed-silver metallic rim. Set neatly beneath a curved silver brow plate is a single large, expressive glossy crimson-amber anime-inspired eye. Nestled in the center of its chest is a small, warm golden-yellow floral stamen core. It hovers gracefully with two stubby cobalt-blue arm-buds tipped with three blunt silver claws, and a short tapered rear root-tail ending in a smooth silver cap. Clean stylized 3D volumes, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the EXACT same compact botanical-metallic creature from the reference image in a true three-quarter back battle view designed for the player's side, isolated on a transparent background. Its head is in lost profile facing forward-right, NOT looking back at the camera. Facing the viewer are the back of the spotted crimson-red flower dome with its brushed-silver collar rim, the smooth cobalt-navy rounded back, the short silver-clawed arm-buds, and the tapered silver-capped rear root-tail hovering mid-air. Preserve identical colors, satin-metallic materials, and cute compact proportions, lineless, zero 2D outlines, zero ground shadow, zero drop shadow.",
+      "gif": "Single unbroken continuous 3-second animation on a solid pure pitch-black background (#000000) with a fixed camera. Animate the exact levitating creature from the reference image hovering in battle idle, then tilting forward as its spotted crimson petal crown spins rapidly and its golden chest core releases a bright swirling burst of rose-pink and gold magnetic pollen motes with reactive lighting and crisp 3D Nintendo game motion, before smoothly settling back into its calm floating stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:29:24Z"
+  },
+  {
+    "id": "dracali-82581-81",
+    "name": "Dracali",
+    "parents": [
+      "Minidraco",
+      "Aquali"
+    ],
+    "types": [
+      "Eau",
+      "Dragon"
+    ],
+    "category": "Pokémon Dragon Marin",
+    "signature_move": "Souffle Abyssal",
+    "fx_color": "#2EE6D6",
+    "lore": "Né au confluent des courants marins et des sources sacrées, ce jeune dragon à l'allure d'ondin glisse sans bruit sous les vagues. La perle d'eau sertie sur son poitrail emmagasine l'énergie des abysses pour la libérer en un souffle tourbillonnant.",
+    "stats": {
+      "PV": 85,
+      "ATK": 64,
+      "DEF": 53,
+      "ATK S": 80,
+      "DEF S": 72,
+      "VIT": 58
+    },
+    "moves": [
+      {
+        "name": "Souffle Abyssal",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Draco-Rage",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Onde Boréale",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Morsure",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Ligotage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 15,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Brume",
+        "type": "Glace",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Mimi-Queue",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      }
+    ],
+    "image_front": "./data/assets/dracali-82581-81_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original cute compact amphibious sea-dragon creature in a lively full-body three-quarter front view, isolated on a pure transparent background. The nimble quadruped has smooth satin cerulean-blue skin with a creamy-ivory underbelly, standing on four short rounded webbed paws. Its sleek otter-like body tapers seamlessly into a long, curled serpentine tail ending in a translucent seafoam-teal forked crescent fluke. A row of tiny soft rounded dorsal finlets runs along its spine. Its rounded baby-dragon head features a gentle muzzle, a small smooth pearl-white crest bump on the forehead, and large glossy dark-navy anime-inspired eyes with bright highlights. Flared scalloped cream-and-teal aquatic wing-fins curve back from its temples into a neat ruffled creamy-white collar frill around its neck, with a glowing translucent azure hydro-orb embedded cleanly on its chest. Smooth matte-satin physical 3D shading, clean appealing stylized volumes, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the exact same amphibious sea-dragon creature from the reference image in a true three-quarter back battle view for the player side, isolated on a transparent background. The creature faces forward-right in lost profile, NOT looking back at the camera, clearly displaying the back of its cerulean-blue head, the rear of its scalloped wing-fins and creamy neck frill, its curved spine lined with small soft dorsal finlets, and its long curled serpentine tail with the translucent seafoam-teal forked fluke swept toward the foreground. Preserve identical proportions, smooth matte-satin 3D figurine shading, colors, and materials, lineless, zero 2D outlines, zero ground shadow, zero drop shadow.",
+      "gif": "Single unbroken continuous 3-second shot, fixed camera, solid pure pitch-black background (#000000). Animate the exact amphibious sea-dragon creature from the reference image in its battle stance: it plants its webbed paws, arches its neck frill, and charges its chest hydro-orb with bright turquoise energy before lunging forward to unleash a swirling aqua-teal abyssal beam toward the right, casting dynamic reactive cyan lighting across its glossy eyes and satin scales, then smoothly recoils back into its alert idle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:29:55Z"
+  },
+  {
+    "id": "dracoflore-82610-75",
+    "name": "Dracoflore",
+    "parents": [
+      "Florizarre",
+      "Dracaufeu"
+    ],
+    "types": [
+      "Feu",
+      "Plante"
+    ],
+    "category": "Pokémon Flore Ardente",
+    "signature_move": "Éruption Florale",
+    "fx_color": "#FF6B2B",
+    "lore": "Ses ailes aux membranes de pétales captent la lumière du soleil pour alimenter le brasier qui fleurit au bout de sa queue. Lorsqu'il rugit en plein vol, il libère une nuée de braises parfumées qui embrasent tout sur son passage.",
+    "stats": {
+      "PV": 80,
+      "ATK": 84,
+      "DEF": 82,
+      "ATK S": 106,
+      "DEF S": 92,
+      "VIT": 90
+    },
+    "moves": [
+      {
+        "name": "Éruption Florale",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lance-Soleil",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Danse Fleurs",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Cru-Ailes",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Tranch'Herbe",
+        "type": "Plante",
+        "category": "Physique",
+        "power": 55,
+        "accuracy": 95,
+        "pp": 25
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Damoclès",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Danse Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Toxik",
+        "type": "Poison",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Ultralaser",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 150,
+        "accuracy": 90,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/dracoflore-82610-75_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine style CGI render of a powerful yet appealing bipedal draconic-botanical creature, full-body three-quarter front view, isolated on a transparent background. Its sturdy, smooth-scaled body features rich seafoam-teal skin with subtle deep jade dorsal spots and a segmented warm cream-amber underbelly. It has a broad, expressive draconic head with two swept-back jade-tipped horns, glowing amber-crimson anime-inspired glossy eyes, and a leafy emerald-and-gold botanical collar ruff framing its neck and shoulders. Growing from its upper back are two majestic wings whose ribbed green arms stretch wide into vibrant coral-crimson petal-shaped membranes veined with warm gold. Its thick tapering tail culminates in a blooming green calyx cradling a bright, lively orange-yellow flame. Compact heroic proportions, short clawed hands and sturdy three-toed clawed feet. Smooth matte-satin physical 3D shading, clean stylized Nintendo volumes, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Super Smash Bros. Ultimate 3D sculpted figurine style CGI edit of the exact same bipedal seafoam-teal draconic-botanical creature from the reference image, rendered in a true three-quarter back battle view for a player-side battle camera, isolated on a transparent background. The creature faces away and slightly toward the upper right, with its head in lost profile facing forward-right and NOT looking back at the camera. The back of its swept-back horns, emerald-and-gold shoulder leaf ruff, deep jade dorsal spots, spread coral-crimson petal-shaped wings with golden veins, and thick tail ending in a blooming calyx with a bright orange flame are clearly visible. Preserve identical colors, materials, proportions, smooth matte-satin 3D shading, lineless, zero ground shadow.",
+      "gif": "Single unbroken continuous 3-second 3D CGI battle animation on a solid pure pitch-black background (#000000) with a fixed camera. Animate the exact bipedal seafoam-teal draconic-botanical creature from the reference image in dynamic Nintendo game motion: it spreads its coral-crimson petal wings wide, arches back while its emerald collar and fiery calyx tail flare brightly, and unleashes a swirling burst of glowing orange fire and radiant golden-crimson petals forward with reactive warm lighting across its scales, before snapping smoothly back into its alert idle battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:30:26Z"
+  },
+  {
+    "id": "astreclat-82642-54",
+    "name": "Astréclat",
+    "parents": [
+      "Électhor",
+      "Jirachi"
+    ],
+    "types": [
+      "Électrik",
+      "Psy"
+    ],
+    "category": "Pokémon Astre Foudre",
+    "signature_move": "Orage Astral",
+    "fx_color": "#FFD83B",
+    "lore": "Né au cœur des tempêtes d'étoiles filantes, il canalise l'énergie des comètes dans ses ailes acérées. Quand le troisième œil sur son torse s'ouvre, un seul battement d'ailes suffit à exaucer les vœux par la foudre.",
+    "stats": {
+      "PV": 95,
+      "ATK": 90,
+      "DEF": 90,
+      "ATK S": 120,
+      "DEF S": 100,
+      "VIT": 100
+    },
+    "moves": [
+      {
+        "name": "Orage Astral",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Fatal-Foudre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Rafale Psy",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Vol",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Bec Vrillé",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Mur Lumière",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Hâte",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Ultralaser",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 150,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Météores",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/astreclat-82642-54_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an imposing, regal celestial storm-raptor creature in a dynamic three-quarter front battle pose. Its sleek avian body features a smooth pearl-white feathered torso adorned with a sculpted brushed-gold crescent collar and an ornate almond-shaped third-eye emblem nestled in the center of its chest. Sweeping back from its head is a three-pointed star-shaped crown of satin ivory-gold that transitions seamlessly into jagged, canary-yellow lightning plumage. It has a sharp, polished golden beak and expressive, glossy sapphire-teal anime-inspired eyes. Its broad, powerful wings consist of layered, sharp-edged bright yellow and deep charcoal-slate feathers, while two long, flowing seafoam-teal wish-ribbon plumes tipped with small golden star-charms trail gracefully from its tail base. Slender metallic-gold avian legs end in crisp ivory talons. Rendered with clean, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body view on a completely transparent background.",
+      "back": "Render the EXACT same celestial storm-raptor creature from the reference image in a true three-quarter back battle view for the player side, with its head turned in lost profile facing forward-right and NOT looking back at the camera. Show the back of the three-pointed ivory-gold star crown, the sweeping jagged canary-yellow and dark charcoal-slate wing feathers spread powerfully, the smooth pearl-white back plumage, and the two long seafoam-teal wish-ribbon tail plumes tipped with golden stars facing the camera. Preserve identical colors, matte-satin 3D sculpted figurine materials, and proportions, zero ground shadow, isolated on a transparent background.",
+      "gif": "Single unbroken continuous 3-second animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact celestial storm-raptor creature from the reference image executing its signature attack: it spreads its jagged yellow wings wide, the chest eye emblem flashes bright gold, and a crackling burst of golden lightning bolts and orbiting star-sparks erupts forward with dynamic 3D game motion and reactive lighting on its feathers, before smoothly tucking its wings back into its idle hovering battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:30:56Z"
+  },
+  {
+    "id": "ectopi-82675-44",
+    "name": "Éctopi",
+    "parents": [
+      "Fantominus",
+      "Togepi"
+    ],
+    "types": [
+      "Spectre",
+      "Fée"
+    ],
+    "category": "Pokémon Coque Spectrale",
+    "signature_move": "Vœu Spectral",
+    "fx_color": "#C084FC",
+    "lore": "Né d'une coquille oubliée imprégnée d'ectoplasme, il flotte joyeusement en répandant une brume sucrée aux reflets violets. Quiconque observe la perle dorée de sa queue voit ses rêves les plus doux teintés d'une malice spectrale.",
+    "stats": {
+      "PV": 34,
+      "ATK": 26,
+      "DEF": 48,
+      "ATK S": 72,
+      "DEF S": 50,
+      "VIT": 50
+    },
+    "moves": [
+      {
+        "name": "Vœu Spectral",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Éclat Magique",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Pouvoir Lunaire",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Léchouille",
+        "type": "Spectre",
+        "category": "Physique",
+        "power": 30,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Coup d'Boule",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Onde Folie",
+        "type": "Spectre",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Toxik",
+        "type": "Poison",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Hypnose",
+        "type": "Psy",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 60,
+        "pp": 20
+      },
+      {
+        "name": "Métronome",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Mur Lumière",
+        "type": "Psy",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      }
+    ],
+    "image_front": "./data/assets/ectopi-82675-44_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine render of a cute, compact, mischievous fantasy spirit-egg creature, full-body three-quarter front view isolated on a pure transparent background. The creature's lower body is a smooth, rounded ivory-white cracked eggshell cradle marked with subtle raised magenta and violet triangle-shard patterns, with two tiny stubby dark-plum feet peeking out beneath its bottom curve. Nestled snugly inside the jagged upper rim of the shell sits a round, velvety charcoal-violet head enveloped by a billowing, semi-translucent amethyst and lilac mist collar that curls around the rim like a soft vapor ruff. Its head features three gentle flame-like wispy crest tufts on top, large expressive glossy anime-inspired eyes with bright ivory sclera and luminous magenta irises, and a playful wide grin revealing two tiny round white fangs. From a star-shaped notch on the rear of the eggshell emerges a short curling wisp tail of lavender vapor tipped with a glowing pale-gold pearl orb. Smooth matte-satin physical 3D shading with delicate subsurface scattering on the mist and porcelain-smooth sheen on the shell, appealing compact proportions, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the EXACT same spirit-egg creature from the reference image in a true three-quarter back battle view isolated on a pure transparent background. Show the back of the ivory-white cracked eggshell with its magenta and violet triangle markings, the short curling lavender vapor tail tipped with a pale-gold pearl emerging from the rear star-shaped notch, and the back of the charcoal-violet head with its translucent lilac mist collar and wispy crest tufts. Keep the head turned forward-right in lost profile, NOT looking back at the camera. Preserve identical colors, smooth matte-satin 3D figurine materials, and proportions, lineless, zero ground shadow, zero 2D outlines.",
+      "gif": "Single unbroken continuous 3-second animation on a solid pure pitch-black background (#000000), fixed camera, no scene cuts, no text, no dialogue. Animate the exact creature from the reference image rising slightly as its lilac mist collar and pearl-tipped vapor tail flare with bright violet-magenta energy. It performs a quick playful spin, lunges forward, and bursts forth a swirling ring of luminous violet star-wisps with dynamic 3D Nintendo game motion and reactive lighting, then returns smoothly to its buoyant idle battle stance."
+    },
+    "created_at": "2026-12-18T08:31:25Z"
+  },
+  {
+    "id": "altalosse-82706-26",
+    "name": "Altalosse",
+    "parents": [
+      "Métalosse",
+      "Altaria"
+    ],
+    "types": [
+      "Acier",
+      "Dragon"
+    ],
+    "category": "Pokémon Cumulacier",
+    "signature_move": "Strato-Comète",
+    "fx_color": "#64E9FF",
+    "lore": "Capable de condenser l'humidité des hautes altitudes sur sa carapace d'acier, il fend les nuages à une vitesse supersonique. Son chant cristallin fait vibrer son diadème métallique avant chaque assaut céleste.",
+    "stats": {
+      "PV": 80,
+      "ATK": 100,
+      "DEF": 110,
+      "ATK S": 85,
+      "DEF S": 95,
+      "VIT": 75
+    },
+    "moves": [
+      {
+        "name": "Strato-Comète",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Vol",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Hâte",
+        "type": "Psy",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Mur Lumière",
+        "type": "Psy",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Berceuse",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 55,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/altalosse-82706-26_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original elite sky-dragon steel creature, isolated full-body three-quarter front view on a transparent background. The creature hovers gracefully with a compact, muscular cerulean-blue avian-draconic torso, two sleek clawed forelimbs tucked near its chest, and a tapering tail tipped with a fluffy cloud plume. Its head features a smooth, sculpted brushed-silver X-shaped facial crest framing expressive, glossy crimson anime-inspired eyes and a short metallic beak-like snout, with two sweeping silver-tipped cerulean ribbon plumes curving backward from its crown. A gleaming silver four-pointed star crest adorns its chest. Rising from sculpted silver shoulder plates are two large, buoyant, pearlescent white cloud-like wings with soft sculpted volume. Smooth matte-satin physical 3D shading across the cerulean scales, fluffy cloud plumage, and brushed-platinum metal plates. Lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, crisp studio rim lighting.",
+      "back": "Edit to render the EXACT same creature from the reference image in a true three-quarter back battle view for the player side of a battle screen, isolated on a transparent background. The creature hovers facing forward-right with its head in lost profile, NOT looking back at the camera. Its sweeping silver-tipped cerulean crown plumes, broad pearlescent white cloud wings anchored by brushed-silver shoulder plates, cerulean back scales, and fluffy cloud-tipped tail face the camera clearly. Preserve the exact same cerulean-blue, white, and brushed-silver colors, smooth matte-satin 3D sculpted figurine materials, and compact proportions. Lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "gif": "Single unbroken continuous 3-second battle animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image in its floating idle stance, then executing its signature aerial comet attack: its silver facial X-crest and chest star flash bright cyan-silver (#64E9FF), its cloud wings flare wide, and it lunges forward in a spinning metallic-mist comet burst with reactive cyan rim lighting, before smoothly gliding back to idle stance. No scene cuts, no text, no UI, no dialogue."
+    },
+    "created_at": "2026-12-18T08:32:01Z"
+  }
+]
