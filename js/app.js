@@ -1,13 +1,20 @@
 (() => {
   const POPULAR_PARENTS = [
-    "Pikachu", "Dracaufeu", "Tortank", "Florizarre", "Dracolosse", "Ectoplasma",
-    "Lokhlass", "Arcanin", "Feunard", "Alakazam", "Léviator", "Ronflex",
-    "Kangourex", "Rafflesia", "Nidoking", "Insécateur", "Voltali", "Aquali",
-    "Pyroli", "Mewtwo", "Noctali", "Mentali", "Pharamp", "Cizayox",
-    "Tyranocif", "Démolosse", "Scarhino", "Aligatueur", "Typhlosion", "Méganium",
-    "Lugia", "Libégon", "Gardevoir", "Milobellus", "Métalosse", "Braségali",
-    "Laggron", "Jungko", "Absol", "Altaria", "Galeking", "Drattak",
-    "Ténéfix", "Rayquaza"
+    "Abra", "Absol", "Alakazam", "Aligatueur", "Altaria", "Aquali",
+    "Arcanin", "Arcko", "Artikodin", "Braségali", "Bulbizarre", "Caninos",
+    "Carapuce", "Celebi", "Cizayox", "Démolosse", "Deoxys", "Draby",
+    "Dracaufeu", "Dracolosse", "Drattak", "Ectoplasma", "Électhor", "Embrylex",
+    "Entei", "Évoli", "Fantominus", "Farfuret", "Feunard", "Florizarre",
+    "Galekid", "Galeking", "Gardevoir", "Germignon", "Gobou", "Goupix",
+    "Groudon", "Héricendre", "Ho-Oh", "Insécateur", "Jirachi", "Jungko",
+    "Kaiminus", "Kangourex", "Kraknoix", "Kyogre", "Laggron", "Latias",
+    "Latios", "Léviator", "Libégon", "Lokhlass", "Lugia", "Marill",
+    "Méganium", "Mentali", "Métalosse", "Mew", "Mewtwo", "Miaouss",
+    "Milobellus", "Minidraco", "Mysdibule", "Nidoking", "Noctali", "Osselait",
+    "Pharamp", "Pikachu", "Poussifeu", "Psykokwak", "Pyroli", "Rafflesia",
+    "Raikou", "Rayquaza", "Rondoudou", "Ronflex", "Salamèche", "Scarhino",
+    "Suicune", "Sulfura", "Tarsal", "Ténéfix", "Terhal", "Togepi",
+    "Tortank", "Typhlosion", "Tyranocif", "Voltali",
   ];
 
   // Table complète des 18 types Pokémon (défenseur -> multiplicateurs par attaquant)
@@ -136,6 +143,16 @@
   function sumStats(stats) {
     return Object.values(stats || {}).reduce((a, b) => a + Number(b || 0), 0);
   }
+
+  function getBstTier(stats) {
+    const bst = sumStats(stats);
+    if (bst >= 650) return { label: "Légendaire", cls: "tier-legendary" };
+    if (bst >= 590) return { label: "Pseudo-Lég.", cls: "tier-pseudo" };
+    if (bst >= 500) return { label: "Élite", cls: "tier-elite" };
+    if (bst >= 420) return { label: "Intermédiaire", cls: "tier-mid" };
+    return { label: "Base", cls: "tier-base" };
+  }
+
 
   function isPokefightReady(c) {
     return Boolean(
@@ -648,7 +665,7 @@
               <span class="meta-pill">${(item.parents || []).join(" × ")}</span>
             </div>
             <div class="pill-row" style="margin-bottom:0">
-              <span class="meta-pill">${item.category || ""}</span>
+              <span class="meta-pill">${item.category || ""}</span> <span class="tier-badge ${getBstTier(item.stats).cls}">${getBstTier(item.stats).label}</span>
             </div>
           </div>
           <button class="info-btn" type="button" title="Stats complètes, attaques &amp; infos">i</button>
@@ -875,7 +892,7 @@
             <span class="status-badge ${c.status}">${statusLabels[c.status] || c.status}</span>
             ${isPokefightReady(c) ? `<span class="ready-badge">★ PRÊT</span>` : ""}
           </div>
-          <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""} • BST ${sumStats(c.stats)}</div>
+          <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""} • BST ${sumStats(c.stats)} <span class="tier-badge ${getBstTier(c.stats).cls}">${getBstTier(c.stats).label}</span></div>
           <div class="asset-badges">
             <span class="asset-pill ${c.image_front ? "ok" : ""}">Face ${c.image_front ? "✓" : "—"}</span>
             <span class="asset-pill ${c.image_back ? "ok" : ""}">Dos ${isJobRunning(c.id, "back") ? "⏳" : (c.image_back ? "✓" : "—")}</span>
@@ -1025,6 +1042,7 @@
         ${(item.types || []).map(t => `<span class="type-pill" style="background:${(window.TYPE_COLORS && window.TYPE_COLORS[t]) || "#475569"}">${t}</span>`).join("")}
         <span class="meta-pill">${(item.parents || []).join(" × ")}</span>
         ${item.category ? `<span class="meta-pill">${item.category}</span>` : ""}
+        <span class="tier-badge ${getBstTier(item.stats).cls}">${getBstTier(item.stats).label}</span>
         ${isPokefightReady(item) ? `<span class="ready-badge">★ PRÊT POKEFIGHT</span>` : ""}
         <button class="ghost-btn" style="padding:4px 10px; font-size:0.7rem; margin-left:auto;" type="button" id="toggleEditCardBtn">${modalEditMode ? "Annuler" : "✎ Éditer"}</button>
       </div>
