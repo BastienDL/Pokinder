@@ -1293,3 +1293,287 @@ html, body {
   font-weight: 800;
   color: #fff;
 }
+
+
+/* =========================================================
+   AJOUTS V5 : LIGHTBOX, SWIPE FICHE, RECHERCHE/TRI, FAIBLESSES, ÉDITION, FUSION
+   ========================================================= */
+.icon-btn.fusion-add-btn {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 59, 107, 0.85), rgba(255, 140, 36, 0.85));
+  border-color: rgba(255, 180, 120, 0.5);
+}
+
+.search-controls {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.search-input, .mini-select, .full-select {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0e17;
+  color: var(--text);
+  font-size: 0.78rem;
+}
+
+.full-select { width: 100%; padding: 10px 12px; font-size: 0.85rem; }
+
+.ready-badge {
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #fbbf24);
+  color: #1f1300;
+  letter-spacing: 0.02em;
+}
+
+.sheet-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sheet-counter {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.nav-arrow-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.nav-arrow-btn:active { transform: scale(0.9); }
+
+.modal-preview-stage {
+  cursor: zoom-in;
+}
+
+.zoom-hint {
+  position: absolute;
+  bottom: 8px;
+  right: 10px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #cbd5e1;
+  pointer-events: none;
+}
+
+/* LIGHTBOX PLEIN ÉCRAN */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.96);
+  backdrop-filter: blur(12px);
+  display: none;
+  flex-direction: column;
+  z-index: 250;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+}
+
+.lightbox-backdrop.open { display: flex; }
+
+.lightbox-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lightbox-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.lightbox-stage img {
+  max-width: 94%;
+  max-height: 86%;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+  user-select: none;
+}
+
+.lightbox-stage img.is-real-gif {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle at center, #000 54%, transparent 74%);
+  mask-image: radial-gradient(circle at center, #000 54%, transparent 74%);
+}
+
+.lb-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 23, 42, 0.72);
+  color: #fff;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+}
+
+.lb-arrow.left { left: 4px; }
+.lb-arrow.right { right: 4px; }
+
+.lightbox-controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 10px;
+  flex-shrink: 0;
+}
+
+.lb-tab {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lb-tab.active {
+  background: linear-gradient(135deg, var(--cyan), var(--blue));
+  color: #031521;
+  border-color: transparent;
+}
+
+.lb-tab:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* TABLE DES FAIBLESSES & RÉSISTANCES */
+.matchup-box {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.matchup-group {
+  margin-bottom: 8px;
+}
+
+.matchup-group:last-child { margin-bottom: 0; }
+
+.matchup-lbl {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.matchup-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.eff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.eff-mult {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+}
+
+/* ÉDITION RAPIDE DANS LA FICHE */
+.edit-panel {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.07);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.edit-panel textarea {
+  width: 100%;
+  min-height: 68px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0e17;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  resize: vertical;
+}
+
+.edit-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.edit-stats-grid input {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0b0e17;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.fusion-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
