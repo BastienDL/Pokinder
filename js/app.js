@@ -7,6 +7,10 @@
   let currentPage = "swipe"; // swipe | matches
   let currentFilter = "all";
 
+  // PWA Install Prompt
+  let deferredPwaPrompt = null;
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
   // Verrou anti-double-clic : { "cardId:back": { startedAt, label } }
   const activeJobs = new Map();
   let pollTimer = null;
@@ -24,13 +28,63 @@
   const genProgressText = document.getElementById("genProgressText");
   const genProgressTimer = document.getElementById("genProgressTimer");
   const genProgressFill = document.getElementById("genProgressFill");
+  const installPwaBtn = document.getElementById("installPwaBtn");
+  const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
+  const pwaStatusText = document.getElementById("pwaStatusText");
+
+  // Enregistrement Service Worker (requis pour l'installation PWA native)
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+
+  function refreshPwaUi() {
+    if (isStandalone) {
+      installPwaBtn.classList.add("is-installed");
+      installPwaBtn.title = "Pokinder est déjà installé en PWA ✓";
+      if (pwaStatusText) pwaStatusText.textContent = "Pokinder tourne déjà en mode application (PWA) ✓";
+      if (settingsInstallPwaBtn) settingsInstallPwaBtn.textContent = "Installée ✓";
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPwaPrompt = e;
+    installPwaBtn.style.display = "grid";
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPwaPrompt = null;
+    installPwaBtn.classList.add("is-installed");
+    showToast("📲 Pokinder installé sur ton écran d'accueil !");
+  });
+
+  async function triggerPwaInstall() {
+    if (isStandalone) {
+      return showToast("✅ Pokinder est déjà installé en mode appli !");
+    }
+    if (deferredPwaPrompt) {
+      deferredPwaPrompt.prompt();
+      const { outcome } = await deferredPwaPrompt.userChoice;
+      deferredPwaPrompt = null;
+      if (outcome === "accepted") showToast("📲 Installation de Pokinder lancée !");
+      return;
+    }
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIOS) {
+      showToast("📲 Sur iPhone : Partager (↑) → Sur l'écran d'accueil");
+    } else {
+      showToast("📲 Menu navigateur (⋮) → Installer l'application");
+    }
+  }
 
   function showToast(msg) {
     const t = document.getElementById("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove("show"), 2800);
+    t._timer = setTimeout(() => t.classList.remove("show"), 2900);
   }
 
   function sumStats(stats) {
@@ -59,6 +113,36 @@
     `).join("");
   }
 
+  function movesHTML(moves) {
+    if (!Array.isArray(moves) || moves.length === 0) return "";
+    return `
+      <div class="moves-section">
+        <div class="moves-section-title">
+          <span>Attaques (${moves.length})</span>
+          <span style="color:var(--muted); font-weight:600; font-size:0.68rem;">Puiss. / Cat.</span>
+        </div>
+        <div class="moves-grid">
+          ${moves.map(m => {
+            const color = (window.TYPE_COLORS && window.TYPE_COLORS[m.type]) || "#475569";
+            const pwr = m.power ? `${m.power}` : "—";
+            return `
+              <div class="move-card">
+                <div class="move-card-top">
+                  <span class="move-name" title="${m.name}">${m.name}</span>
+                  <span class="move-type-dot" style="background:${color}">${m.type || "?"}</span>
+                </div>
+                <div class="move-meta">
+                  <span>${m.category || "Spécial"}</span>
+                  <span>Pui ${pwr} • PP ${m.pp || 15}</span>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
   function isJobRunning(cardId, kind) {
     return activeJobs.has(`${cardId}:${kind}`);
   }
@@ -83,7 +167,6 @@
     genProgressTimer.textContent = `${elapsed}s`;
     genProgressFill.style.width = `${pct}%`;
 
-    // Timeout de sécurité après 3 min
     if (elapsed > 180) {
       activeJobs.clear();
       updateProgressBanner();
@@ -99,23 +182,13 @@
       ? `Génération DOS pour ${card.name}...`
       : `Génération GIF pour ${card.name}...`;
 
-    activeJobs.set(key, {
-      cardId: card.id,
-      kind,
-      label,
-      startedAt: Date.now()
-    });
-
+    activeJobs.set(key, { cardId: card.id, kind, label, startedAt: Date.now() });
     updateProgressBanner();
     renderDeck();
     if (currentPage === "matches") renderMatches();
 
-    if (!progressTick) {
-      progressTick = setInterval(updateProgressBanner, 1000);
-    }
-    if (!pollTimer) {
-      pollTimer = setInterval(() => checkJobsCompletion(), 10000);
-    }
+    if (!progressTick) progressTick = setInterval(updateProgressBanner, 1000);
+    if (!pollTimer) pollTimer = setInterval(() => checkJobsCompletion(), 10000);
   }
 
   async function checkJobsCompletion() {
@@ -154,7 +227,6 @@
   }
 
   async function fetchAllRemoteData(silent = false) {
-    // 1. pending.json
     try {
       const res = await fetch(`./data/pending.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error("No pending.json");
@@ -168,13 +240,12 @@
           animation_gif: item.animation_gif ? withCacheBust(item.animation_gif) : null
         }));
       } else if (!silent) {
-        deck = structuredClone(window.DEMO_DECK).map(x => ({ ...x, status: "pending" }));
+        deck = [];
       }
     } catch {
       if (!silent) deck = structuredClone(window.DEMO_DECK).map(x => ({ ...x, status: "pending" }));
     }
 
-    // 2. approved.json
     try {
       const resApp = await fetch(`./data/approved.json?t=${Date.now()}`, { cache: "no-store" });
       if (resApp.ok) {
@@ -192,16 +263,12 @@
               });
             }
           });
-          approved.forEach(x => {
-            if (x && x.id && !map.has(x.id)) map.set(x.id, { ...x, status: "approved" });
-          });
           approved = Array.from(map.values());
           localStorage.setItem("pokinder_approved", JSON.stringify(approved));
         }
       }
     } catch { /* optionnel */ }
 
-    // 3. history.json (inclut les rejetés)
     try {
       const resHist = await fetch(`./data/history.json?t=${Date.now()}`, { cache: "no-store" });
       if (resHist.ok) {
@@ -229,7 +296,6 @@
 
   function getAllCreatures() {
     const map = new Map();
-    // Priorité : approved > pending > history
     approved.forEach(x => map.set(x.id, { ...x, status: "approved" }));
     deck.forEach(x => {
       if (!map.has(x.id)) map.set(x.id, { ...x, status: "pending" });
@@ -240,6 +306,38 @@
       }
     });
     return Array.from(map.values());
+  }
+
+  // Changer Like / Dislike depuis la page Matchs ou la fiche (i)
+  function setCreatureStatus(item, newStatus) {
+    if (!item || !item.id) return;
+
+    // Retirer de pending si présent
+    deck = deck.filter(x => x.id !== item.id);
+
+    if (newStatus === "approved") {
+      const entry = { ...item, status: "approved", approved_at: new Date().toISOString() };
+      approved = [entry, ...approved.filter(x => x.id !== item.id)];
+      remoteHistory = remoteHistory.filter(x => x.id !== item.id);
+      localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      showToast(`💚 ${item.name} passé en Validé !`);
+      if (window.GitHubBridge.isConfigured()) {
+        window.GitHubBridge.dispatch("pokinder_approve", { id: item.id, name: item.name });
+      }
+    } else {
+      const entry = { ...item, status: "rejected" };
+      approved = approved.filter(x => x.id !== item.id);
+      remoteHistory = [entry, ...remoteHistory.filter(x => x.id !== item.id)];
+      localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      showToast(`✖ ${item.name} passé en Rejeté`);
+      if (window.GitHubBridge.isConfigured()) {
+        window.GitHubBridge.dispatch("pokinder_reject", { id: item.id, name: item.name });
+      }
+    }
+
+    updateCounters();
+    renderDeck();
+    if (currentPage === "matches") renderMatches();
   }
 
   function switchPage(page) {
@@ -392,7 +490,7 @@
               <span class="meta-pill">${item.category || ""}</span>
             </div>
           </div>
-          <button class="info-btn" type="button" title="Stats complètes, assets &amp; infos">i</button>
+          <button class="info-btn" type="button" title="Stats complètes, attaques &amp; infos">i</button>
         </div>
       </div>
     `;
@@ -413,16 +511,11 @@
 
   function toggleFlip(cardEl, item) {
     if (isJobRunning(item.id, "back")) return;
-
     if (!item.image_back) {
       requestAssetGeneration(item, "back");
       return;
     }
-
-    if (cardEl.dataset.gifMode === "on") {
-      toggleGifMode(cardEl, item, true);
-    }
-
+    if (cardEl.dataset.gifMode === "on") toggleGifMode(cardEl, item, true);
     const nextSide = cardEl.dataset.side === "front" ? "back" : "front";
     cardEl.dataset.side = nextSide;
     cardEl.querySelector(".flip-label").textContent = nextSide === "back" ? "FACE" : "DOS";
@@ -530,7 +623,6 @@
 
       const rot = dx * 0.055;
       card.style.transform = `translate3d(${dx}px, ${dy * 0.4}px, 0) rotate(${rot}deg)`;
-
       likeStamp.style.opacity = Math.max(0, Math.min(1, (dx - 25) / 90));
       nopeStamp.style.opacity = Math.max(0, Math.min(1, (-dx - 25) / 90));
 
@@ -587,32 +679,13 @@
     }
 
     historyStack.push({ item, action });
-    deck.shift();
     currentView = "studio";
-
-    if (action === "like") {
-      const entry = { ...item, status: "approved", approved_at: new Date().toISOString() };
-      approved = [entry, ...approved.filter(x => x.id !== item.id)];
-      localStorage.setItem("pokinder_approved", JSON.stringify(approved));
-      showToast(`💚 ${item.name} validé pour Pokefight !`);
-
-      if (window.GitHubBridge.isConfigured()) {
-        window.GitHubBridge.dispatch("pokinder_approve", { id: entry.id, name: entry.name });
-      }
-    } else {
-      remoteHistory = [{ ...item, status: "rejected" }, ...remoteHistory.filter(x => x.id !== item.id)];
-      showToast(`✖ ${item.name} écarté (retrouvable dans Matchs)`);
-      if (window.GitHubBridge.isConfigured()) {
-        window.GitHubBridge.dispatch("pokinder_reject", { id: item.id, name: item.name });
-      }
-    }
-
-    updateCounters();
+    setCreatureStatus(item, action === "like" ? "approved" : "rejected");
     setTimeout(renderDeck, 260);
   }
 
   /* =========================================================
-     PAGE MATCHS & CRÉATURES
+     PAGE MATCHS & CRÉATURES (AVEC BOUTONS LIKE / DISLIKE)
      ========================================================= */
   function renderMatches() {
     const all = getAllCreatures();
@@ -653,9 +726,20 @@
             <span class="asset-pill ${c.animation_gif ? "ok" : ""}">GIF ${isJobRunning(c.id, "gif") ? "⏳" : (c.animation_gif ? "✓" : "—")}</span>
           </div>
         </div>
-        <span style="color:var(--muted); font-size:1.1rem;">›</span>
+        <div class="match-actions">
+          <button class="mini-vote-btn nope ${c.status === "rejected" ? "active" : ""}" type="button" data-vote="rejected" data-id="${c.id}" title="Rejeter">✖</button>
+          <button class="mini-vote-btn like ${c.status === "approved" ? "active" : ""}" type="button" data-vote="approved" data-id="${c.id}" title="Valider">♥</button>
+        </div>
       </div>
     `).join("");
+
+    listEl.querySelectorAll("[data-vote]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const found = all.find(x => x.id === btn.dataset.id);
+        if (found) setCreatureStatus(found, btn.dataset.vote);
+      };
+    });
 
     listEl.querySelectorAll("[data-open-id]").forEach(row => {
       row.onclick = () => {
@@ -666,7 +750,7 @@
   }
 
   /* =========================================================
-     MODALE FICHE COMPLÈTE (STATS + ASSETS + GÉNÉRATION)
+     MODALE FICHE COMPLÈTE (STATS + 12 ATTAQUES + VOTE + ASSETS)
      ========================================================= */
   function openModal(id) { document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -697,6 +781,11 @@
         </button>
       </div>
 
+      <div class="modal-vote-bar">
+        <button class="vote-toggle-btn nope ${item.status === "rejected" ? "active" : ""}" type="button" id="modalVoteNope">✖ Rejeter</button>
+        <button class="vote-toggle-btn like ${item.status === "approved" ? "active" : ""}" type="button" id="modalVoteLike">♥ Valider (Pokefight)</button>
+      </div>
+
       <div class="pill-row" style="margin-bottom:10px;">
         ${(item.types || []).map(t => `<span class="type-pill" style="background:${(window.TYPE_COLORS && window.TYPE_COLORS[t]) || "#475569"}">${t}</span>`).join("")}
         <span class="meta-pill">${(item.parents || []).join(" × ")}</span>
@@ -713,6 +802,8 @@
         <strong>Attaque signature : ${item.signature_move || "—"}</strong>
         Total des statistiques de base (BST) : <strong>${sumStats(item.stats)}</strong>
       </div>
+
+      ${movesHTML(item.moves)}
 
       ${item.prompts ? `
       <div class="prompt-copy-row">
@@ -746,6 +837,18 @@
       [tabFront, tabBack, tabGif].forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
     }
+
+    document.getElementById("modalVoteLike").onclick = () => {
+      item.status = "approved";
+      setCreatureStatus(item, "approved");
+      openInfoModal(item);
+    };
+
+    document.getElementById("modalVoteNope").onclick = () => {
+      item.status = "rejected";
+      setCreatureStatus(item, "rejected");
+      openInfoModal(item);
+    };
 
     tabFront.onclick = () => {
       previewImg.classList.remove("is-real-gif");
@@ -810,6 +913,8 @@
   }
 
   // Navigation & Controls
+  installPwaBtn.onclick = triggerPwaInstall;
+  settingsInstallPwaBtn.onclick = triggerPwaInstall;
   document.getElementById("navHomeBtn").onclick = () => switchPage("swipe");
   document.getElementById("backToSwipeBtn").onclick = () => switchPage("swipe");
   toggleMatchesBtn.onclick = () => switchPage(currentPage === "matches" ? "swipe" : "matches");
@@ -831,7 +936,7 @@
   document.getElementById("btnRewind").onclick = () => {
     if (!historyStack.length) return showToast("Rien à annuler");
     const last = historyStack.pop();
-    deck.unshift(last.item);
+    deck.unshift({ ...last.item, status: "pending" });
     if (last.action === "like") {
       approved = approved.filter(x => x.id !== last.item.id);
       localStorage.setItem("pokinder_approved", JSON.stringify(approved));
@@ -909,5 +1014,6 @@
     else if (key === "g" && topCard && deck[0]) toggleGifMode(topCard, deck[0]);
   });
 
+  refreshPwaUi();
   loadDeck();
 })();
