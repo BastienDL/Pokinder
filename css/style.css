@@ -1130,3 +1130,166 @@ html, body {
 }
 
 .toast.show { transform: translateX(-50%) translateY(0); }
+
+
+/* =========================================================
+   AJOUTS V4 : LIKE/DISLIKE DANS MATCHS, 12 ATTAQUES, PWA
+   ========================================================= */
+.icon-btn.pwa-btn {
+  color: var(--cyan);
+  border-color: rgba(34, 211, 238, 0.35);
+}
+
+.icon-btn.pwa-btn.is-installed {
+  color: var(--green);
+  border-color: rgba(34, 229, 139, 0.35);
+}
+
+.pwa-install-card {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pwa-install-card strong {
+  display: block;
+  font-size: 0.84rem;
+  color: #e0f2fe;
+}
+
+.pwa-install-card p {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.match-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.mini-vote-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.mini-vote-btn:active { transform: scale(0.88); }
+.mini-vote-btn.like.active {
+  background: rgba(34, 229, 139, 0.2);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.mini-vote-btn.nope.active {
+  background: rgba(255, 59, 107, 0.2);
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+.modal-vote-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vote-toggle-btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.vote-toggle-btn.like.active {
+  background: rgba(34, 229, 139, 0.2);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.vote-toggle-btn.nope.active {
+  background: rgba(255, 59, 107, 0.2);
+  border-color: var(--pink);
+  color: var(--pink);
+}
+
+/* LISTE DES 12 ATTAQUES DANS LA FICHE */
+.moves-section {
+  margin-top: 12px;
+}
+
+.moves-section-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.moves-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.move-card {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.move-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.move-name {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.move-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 0.64rem;
+  color: var(--muted);
+}
+
+.move-type-dot {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: #fff;
+}
