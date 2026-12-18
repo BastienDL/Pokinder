@@ -119,6 +119,10 @@ Return ONLY valid JSON with these exact keys:
     "DEF S": 90,
     "VIT": 90
   },
+  "moves": [
+    {"name": "Nom de l'attaque signature (FR)", "type": "Type1 in French", "category": "Spécial", "power": 95, "accuracy": 95, "pp": 10},
+    {"name": "11 autres attaques cohérentes en français inspirées des types et des sample_moves_en des deux parents (mélange Physique, Spécial et Statut)", "type": "Type2 in French", "category": "Physique", "power": 80, "accuracy": 100, "pp": 15}
+  ],
   "prompts": {
     "front": "Detailed English 3D CGI render prompt (130-200 words) specifying Super Smash Bros. Ultimate 3D sculpted figurine rendering, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body three-quarter front view on a transparent background.",
     "back": "Detailed English 3D CGI edit prompt (80-120 words) instructing to render the EXACT same creature from the reference image in a true three-quarter back battle view (head in lost profile, NOT looking at the camera), preserving identical colors, materials, and proportions, zero ground shadow, isolated on a transparent background.",
@@ -127,7 +131,7 @@ Return ONLY valid JSON with these exact keys:
 }
 
 Allowed French types ONLY: Plante, Normal, Ténèbres, Dragon, Eau, Électrik, Spectre, Acier, Feu, Fée, Sol, Glace, Combat, Vol, Insecte, Roche, Poison, Psy.
-Keep Base Stat Total (sum of 6 stats) balanced between 500 and 580.
+Keep Base Stat Total (sum of 6 stats) balanced between 500 and 580. The "moves" array MUST contain EXACTLY 12 moves in French (starting with signature_move), coherent with the creature types and parents.
 """
 
 
@@ -177,10 +181,16 @@ def fetch_pokeapi_context(slug: str) -> dict[str, Any]:
         if r.status_code != 200:
             return {}
         d = r.json()
+        moves_en = []
+        for m in d.get("moves", []):
+            m_name = (m.get("move") or {}).get("name")
+            if m_name:
+                moves_en.append(m_name)
         return {
             "types_en": [t["type"]["name"] for t in d.get("types", [])],
             "height_m": round(d.get("height", 10) / 10.0, 1),
             "weight_kg": round(d.get("weight", 100) / 10.0, 1),
+            "sample_moves_en": moves_en[:24],
         }
     except Exception:
         return {}

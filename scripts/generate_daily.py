@@ -1,8 +1,8 @@
 """
-Pokinder — Générateur de batch quotidien (Jalon 2)
-Usage :
-  python scripts/generate_daily.py --count 5
-  python scripts/generate_daily.py --count 1 --append
+Pokinder — Générateur de batch quotidien (V4)
+- Sauvegarde les 12 attaques cohérentes (PokéAPI + Gemini)
+- Archive automatiquement les créatures non swipées de l'ancien pending.json dans history.json
+  avant de le remplacer, afin qu'AUCUNE créature générée ne soit jamais perdue.
 """
 
 from __future__ import annotations
@@ -51,6 +51,25 @@ def pick_unique_pairs(count: int, used: set[tuple[str, str]]) -> list[tuple[tupl
     return chosen
 
 
+def archive_previous_pending(old_pending: list[dict]) -> None:
+    """Conserve les anciennes cartes non swipées dans history.json pour qu'elles restent visibles dans Matchs."""
+    if not old_pending:
+        return
+    history = load_json(HISTORY_PATH, [])
+    approved = load_json(APPROVED_PATH, [])
+    known_ids = {x.get("id") for x in history if isinstance(x, dict)} | {
+        x.get("id") for x in approved if isinstance(x, dict)
+    }
+    added = 0
+    for item in old_pending:
+        if isinstance(item, dict) and item.get("id") and item["id"] not in known_ids:
+            history.insert(0, {**item, "status": item.get("status") or "pending"})
+            added += 1
+    if added:
+        save_json(HISTORY_PATH, history[:500])
+        print(f"[Archive] {added} ancienne(s) créature(s) de pending.json sauvegardée(s) dans history.json.")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Génère les fusions quotidiennes Pokinder.")
     parser.add_argument("--count", type=int, default=5, help="Nombre de fusions à générer (défaut: 5)")
@@ -64,7 +83,10 @@ def main() -> None:
     if not pairs:
         raise SystemExit("Aucune nouvelle paire disponible dans le pool.")
 
-    existing_pending = load_json(PENDING_PATH, []) if args.append else []
+    existing_pending = load_json(PENDING_PATH, [])
+    if not args.append:
+        archive_previous_pending(existing_pending)
+
     generated: list[dict] = []
 
     for idx, (p1, p2) in enumerate(pairs, start=1):
@@ -76,6 +98,7 @@ def main() -> None:
             front_path = ASSETS_DIR / front_filename
 
             print(f"  -> Nom inventé : {spec['name']} ({' / '.join(spec.get('types', []))})")
+            print(f"  -> Attaques générées : {len(spec.get('moves', []))}")
             print(f"  -> Génération PNG 3D transparent : {front_filename}...")
             generate_front_png(spec["prompts"]["front"], front_path)
 
@@ -89,6 +112,7 @@ def main() -> None:
                 "fx_color": spec.get("fx_color", "#38bdf8"),
                 "lore": spec.get("lore", ""),
                 "stats": spec["stats"],
+                "moves": spec.get("moves", []),
                 "image_front": f"./data/assets/{front_filename}",
                 "image_back": None,
                 "animation_gif": None,

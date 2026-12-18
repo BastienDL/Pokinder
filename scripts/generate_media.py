@@ -158,9 +158,11 @@ def main() -> None:
 
     elif event_type == "pokinder_reject":
         pending = [x for x in pending if x.get("id") != card_id]
+        approved = [x for x in approved if x.get("id") != card_id]
         save_json(PENDING_PATH, pending)
+        save_json(APPROVED_PATH, approved)
         upsert_history(card, "rejected")
-        print(f"[OK] {card.get('name')} retiré de pending.json et conservé dans history.json.")
+        print(f"[OK] {card.get('name')} passé en rejeté dans history.json.")
 
     else:
         print(f"[WARN] Événement inconnu : {event_type}")
