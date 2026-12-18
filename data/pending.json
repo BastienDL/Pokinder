@@ -30,7 +30,105 @@
       "back": "Render the exact same bipedal martial-drake creature from the reference image in a true three-quarter back battle view designed for a player-side battle camera. The creature's head is turned forward-right in lost profile, NOT looking back at the camera. Show the back of its V-shaped crimson head crest, its cobalt-blue back, the three serrated crimson hydrothermal dorsal fin-plates, the shaggy cream-white forearm cuffs, and its thick blue tail ending in the split flame-shaped crimson fin facing toward the viewer. Preserve identical cobalt-blue, cream-ivory, dark-charcoal, and crimson colors, smooth matte-satin 3D figurine shading, proportions, and lineless style. Zero ground shadow, zero drop shadow, isolated full-body on a transparent background.",
       "gif": "Single unbroken continuous 3-second animation on a solid pure pitch-black background (#000000) with a completely fixed camera. Animate the exact creature from the reference image executing its signature attack: starting from its balanced fighting stance, it leaps into a swift spinning high kick as its crimson dorsal fins and split tail fin flare brightly with pressurized orange-red steam and boiling water droplets, unleashing a sweeping arc of glowing scarlet vapor with reactive warm lighting across its cobalt-blue scales, then lands cleanly and settles smoothly back into its idle battle stance. No scene cuts, no dialogue, no text."
     },
-    "created_at": "2026-12-17T23:45:58Z"
+    "created_at": "2026-12-17T23:45:58Z",
+    "moves": [
+      {
+        "name": "Geyser Écarlate",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Pied Brûleur",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Hydro-Queue",
+        "type": "Eau",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Boutefeu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Cascade",
+        "type": "Eau",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ébullition",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Stratopercut",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 90,
+        "pp": 15
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Rapace",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Déflagration",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 85,
+        "pp": 5
+      },
+      {
+        "name": "Danse Draco",
+        "type": "Dragon",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Gonflette",
+        "type": "Combat",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      }
+    ]
   },
   {
     "id": "pharaltis-51169-12",
@@ -63,6 +161,104 @@
       "back": "Super Smash Bros. Ultimate 3D sculpted figurine edit rendering the EXACT same electric-dragon sky creature from the reference image in a true three-quarter back battle view for the player side, isolated on a transparent background. The back of the sky-blue head, the swept-back ribbon crests, the lush billowing white cloud-plumage wings, and the sky-blue upper back face the camera. Its head is turned in lost profile facing forward-right, NOT looking back at the camera. The charcoal-ringed tail curves dynamically to the side, showcasing the glowing crimson tail-orb nestled in its white cloud tuft. Preserve identical sunlit-yellow and sky-blue colors, matte-satin 3D materials, and compact proportions, lineless, zero 2D outlines, zero ground shadow.",
       "gif": "Single unbroken continuous 3-second battle-attack animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image executing its signature attack: it spreads its billowing white cloud wings wide while its crimson forehead and tail orbs flare brightly, crackling with golden-cyan electric arcs and reactive lighting across its smooth 3D body. With dynamic Nintendo game motion, it lunges slightly forward to release a radiant electrical burst, then smoothly returns to its idle battle stance. No scene cuts, no dialogue, no text."
     },
-    "created_at": "2026-12-17T23:46:18Z"
+    "created_at": "2026-12-17T23:46:18Z",
+    "moves": [
+      {
+        "name": "Foudre Nébuleuse",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Draco-Météore",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 130,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Pouvoir Lunaire",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vent Violent",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Coup d'Jus",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Rayon Gemme",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Change Éclair",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Cotogarde",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Atterrissage",
+        "type": "Vol",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      }
+    ]
   }
 ]
