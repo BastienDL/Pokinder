@@ -1,4 +1,42 @@
 (() => {
+  const POPULAR_PARENTS = [
+    "Pikachu", "Dracaufeu", "Tortank", "Florizarre", "Dracolosse", "Ectoplasma",
+    "Lokhlass", "Arcanin", "Feunard", "Alakazam", "Léviator", "Ronflex",
+    "Kangourex", "Rafflesia", "Nidoking", "Insécateur", "Voltali", "Aquali",
+    "Pyroli", "Mewtwo", "Noctali", "Mentali", "Pharamp", "Cizayox",
+    "Tyranocif", "Démolosse", "Scarhino", "Aligatueur", "Typhlosion", "Méganium",
+    "Lugia", "Libégon", "Gardevoir", "Milobellus", "Métalosse", "Braségali",
+    "Laggron", "Jungko", "Absol", "Altaria", "Galeking", "Drattak",
+    "Ténéfix", "Rayquaza"
+  ];
+
+  // Table complète des 18 types Pokémon (défenseur -> multiplicateurs par attaquant)
+  const ALL_TYPES = [
+    "Normal", "Feu", "Eau", "Électrik", "Plante", "Glace", "Combat", "Poison", "Sol",
+    "Vol", "Psy", "Insecte", "Roche", "Spectre", "Dragon", "Ténèbres", "Acier", "Fée"
+  ];
+
+  const TYPE_CHART = {
+    "Normal":   { weak: ["Combat"], resist: [], immune: ["Spectre"] },
+    "Feu":      { weak: ["Eau", "Sol", "Roche"], resist: ["Feu", "Plante", "Glace", "Insecte", "Acier", "Fée"], immune: [] },
+    "Eau":      { weak: ["Électrik", "Plante"], resist: ["Feu", "Eau", "Glace", "Acier"], immune: [] },
+    "Électrik": { weak: ["Sol"], resist: ["Électrik", "Vol", "Acier"], immune: [] },
+    "Plante":   { weak: ["Feu", "Glace", "Poison", "Vol", "Insecte"], resist: ["Eau", "Électrik", "Plante", "Sol"], immune: [] },
+    "Glace":    { weak: ["Feu", "Combat", "Roche", "Acier"], resist: ["Glace"], immune: [] },
+    "Combat":   { weak: ["Vol", "Psy", "Fée"], resist: ["Insecte", "Roche", "Ténèbres"], immune: [] },
+    "Poison":   { weak: ["Sol", "Psy"], resist: ["Plante", "Combat", "Poison", "Insecte", "Fée"], immune: [] },
+    "Sol":      { weak: ["Eau", "Plante", "Glace"], resist: ["Poison", "Roche"], immune: ["Électrik"] },
+    "Vol":      { weak: ["Électrik", "Glace", "Roche"], resist: ["Plante", "Combat", "Insecte"], immune: ["Sol"] },
+    "Psy":      { weak: ["Insecte", "Spectre", "Ténèbres"], resist: ["Combat", "Psy"], immune: [] },
+    "Insecte":  { weak: ["Feu", "Vol", "Roche"], resist: ["Plante", "Combat", "Sol"], immune: [] },
+    "Roche":    { weak: ["Eau", "Plante", "Combat", "Sol", "Acier"], resist: ["Normal", "Feu", "Poison", "Vol"], immune: [] },
+    "Spectre":  { weak: ["Spectre", "Ténèbres"], resist: ["Poison", "Insecte"], immune: ["Normal", "Combat"] },
+    "Dragon":   { weak: ["Glace", "Dragon", "Fée"], resist: ["Feu", "Eau", "Électrik", "Plante"], immune: [] },
+    "Ténèbres": { weak: ["Combat", "Insecte", "Fée"], resist: ["Spectre", "Ténèbres"], immune: ["Psy"] },
+    "Acier":    { weak: ["Feu", "Combat", "Sol"], resist: ["Normal", "Plante", "Glace", "Vol", "Psy", "Insecte", "Roche", "Dragon", "Acier", "Fée"], immune: ["Poison"] },
+    "Fée":      { weak: ["Poison", "Acier"], resist: ["Combat", "Insecte", "Ténèbres"], immune: ["Dragon"] }
+  };
+
   let deck = [];
   let historyStack = [];
   let approved = JSON.parse(localStorage.getItem("pokinder_approved") || "[]");
@@ -6,12 +44,24 @@
   let currentView = "studio"; // studio | arena | stats
   let currentPage = "swipe"; // swipe | matches
   let currentFilter = "all";
+  let currentSearch = "";
+  let currentTypeFilter = "";
+  let currentSort = "recent";
 
-  // PWA Install Prompt
+  // Navigation en boucle dans la fiche (i) & Lightbox
+  let modalList = [];
+  let modalIndex = 0;
+  let modalAssetSide = "front"; // front | back | gif
+  let modalEditMode = false;
+
+  // Fusion modal mode
+  let fusionMode = "manual"; // manual | random
+
+  // PWA
   let deferredPwaPrompt = null;
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 
-  // Verrou anti-double-clic : { "cardId:back": { startedAt, label } }
+  // Verrou anti-double-clic & suivi auto
   const activeJobs = new Map();
   let pollTimer = null;
   let progressTick = null;
@@ -32,7 +82,6 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  // Enregistrement Service Worker (requis pour l'installation PWA native)
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -61,9 +110,7 @@
   });
 
   async function triggerPwaInstall() {
-    if (isStandalone) {
-      return showToast("✅ Pokinder est déjà installé en mode appli !");
-    }
+    if (isStandalone) return showToast("✅ Pokinder est déjà installé en mode appli !");
     if (deferredPwaPrompt) {
       deferredPwaPrompt.prompt();
       const { outcome } = await deferredPwaPrompt.userChoice;
@@ -72,11 +119,10 @@
       return;
     }
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    if (isIOS) {
-      showToast("📲 Sur iPhone : Partager (↑) → Sur l'écran d'accueil");
-    } else {
-      showToast("📲 Menu navigateur (⋮) → Installer l'application");
-    }
+    showToast(isIOS
+      ? "📲 Sur iPhone : Partager (↑) → Sur l'écran d'accueil"
+      : "📲 Menu navigateur (⋮) → Installer l'application"
+    );
   }
 
   function showToast(msg) {
@@ -89,6 +135,70 @@
 
   function sumStats(stats) {
     return Object.values(stats || {}).reduce((a, b) => a + Number(b || 0), 0);
+  }
+
+  function isPokefightReady(c) {
+    return Boolean(
+      c &&
+      c.status === "approved" &&
+      c.image_front &&
+      c.image_back &&
+      c.animation_gif &&
+      Array.isArray(c.moves) &&
+      c.moves.length >= 12
+    );
+  }
+
+  function completenessScore(c) {
+    let s = 0;
+    if (c.image_front) s += 1;
+    if (c.image_back) s += 1;
+    if (c.animation_gif) s += 1;
+    if (Array.isArray(c.moves) && c.moves.length >= 12) s += 1;
+    if (c.status === "approved") s += 1;
+    return s;
+  }
+
+  function computeTypeMatchups(types) {
+    const weak = [];
+    const resist = [];
+    const immune = [];
+    const defTypes = (types || []).filter(t => TYPE_CHART[t]);
+    if (!defTypes.length) return { weak, resist, immune };
+
+    for (const atk of ALL_TYPES) {
+      let mult = 1;
+      for (const def of defTypes) {
+        const entry = TYPE_CHART[def];
+        if (entry.immune.includes(atk)) mult *= 0;
+        else if (entry.weak.includes(atk)) mult *= 2;
+        else if (entry.resist.includes(atk)) mult *= 0.5;
+      }
+      if (mult === 0) immune.push({ type: atk, mult: "×0" });
+      else if (mult >= 2) weak.push({ type: atk, mult: mult === 4 ? "×4" : "×2", raw: mult });
+      else if (mult < 1) resist.push({ type: atk, mult: mult === 0.25 ? "×¼" : "×½", raw: mult });
+    }
+    weak.sort((a, b) => b.raw - a.raw);
+    resist.sort((a, b) => a.raw - b.raw);
+    return { weak, resist, immune };
+  }
+
+  function matchupsHTML(types) {
+    const { weak, resist, immune } = computeTypeMatchups(types);
+    if (!weak.length && !resist.length && !immune.length) return "";
+
+    const pill = (item) => {
+      const col = (window.TYPE_COLORS && window.TYPE_COLORS[item.type]) || "#475569";
+      return `<span class="eff-pill" style="background:${col}">${item.type}<span class="eff-mult">${item.mult}</span></span>`;
+    };
+
+    return `
+      <div class="matchup-box">
+        ${weak.length ? `<div class="matchup-group"><div class="matchup-lbl">Faiblesses</div><div class="matchup-pills">${weak.map(pill).join("")}</div></div>` : ""}
+        ${resist.length ? `<div class="matchup-group"><div class="matchup-lbl">Résistances</div><div class="matchup-pills">${resist.map(pill).join("")}</div></div>` : ""}
+        ${immune.length ? `<div class="matchup-group"><div class="matchup-lbl">Immunités</div><div class="matchup-pills">${immune.map(pill).join("")}</div></div>` : ""}
+      </div>
+    `;
   }
 
   function cardGradient(types) {
@@ -167,7 +277,7 @@
     genProgressTimer.textContent = `${elapsed}s`;
     genProgressFill.style.width = `${pct}%`;
 
-    if (elapsed > 180) {
+    if (elapsed > 210) {
       activeJobs.clear();
       updateProgressBanner();
       renderDeck();
@@ -176,29 +286,33 @@
     }
   }
 
-  function startTrackedJob(card, kind) {
-    const key = `${card.id}:${kind}`;
-    const label = kind === "back"
-      ? `Génération DOS pour ${card.name}...`
-      : `Génération GIF pour ${card.name}...`;
-
-    activeJobs.set(key, { cardId: card.id, kind, label, startedAt: Date.now() });
+  function startTrackedJob(cardId, label, kind, extra = {}) {
+    const key = `${cardId}:${kind}`;
+    activeJobs.set(key, { cardId, kind, label, startedAt: Date.now(), ...extra });
     updateProgressBanner();
     renderDeck();
     if (currentPage === "matches") renderMatches();
-
     if (!progressTick) progressTick = setInterval(updateProgressBanner, 1000);
     if (!pollTimer) pollTimer = setInterval(() => checkJobsCompletion(), 10000);
   }
 
   async function checkJobsCompletion() {
     if (activeJobs.size === 0) return;
+    const prevCount = getAllCreatures().length;
     await fetchAllRemoteData(true);
 
     const all = getAllCreatures();
     let completedAny = false;
 
     for (const [key, job] of Array.from(activeJobs.entries())) {
+      if (job.kind === "fusion") {
+        if (all.length > (job.initialCount || prevCount)) {
+          activeJobs.delete(key);
+          completedAny = true;
+          showToast("✨ Nouvelle(s) fusion(s) prête(s) dans le deck !");
+        }
+        continue;
+      }
       const found = all.find(x => x.id === job.cardId);
       if (!found) continue;
       const done = job.kind === "back" ? Boolean(found.image_back) : Boolean(found.animation_gif);
@@ -214,6 +328,7 @@
 
     if (completedAny) {
       updateProgressBanner();
+      updateCounters();
       renderDeck();
       if (currentPage === "matches") renderMatches();
     }
@@ -231,7 +346,7 @@
       const res = await fetch(`./data/pending.json?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error("No pending.json");
       const json = await res.json();
-      if (Array.isArray(json) && json.length > 0) {
+      if (Array.isArray(json)) {
         deck = json.map(item => ({
           ...item,
           status: "pending",
@@ -239,8 +354,6 @@
           image_back: item.image_back ? withCacheBust(item.image_back) : null,
           animation_gif: item.animation_gif ? withCacheBust(item.animation_gif) : null
         }));
-      } else if (!silent) {
-        deck = [];
       }
     } catch {
       if (!silent) deck = structuredClone(window.DEMO_DECK).map(x => ({ ...x, status: "pending" }));
@@ -308,11 +421,36 @@
     return Array.from(map.values());
   }
 
-  // Changer Like / Dislike depuis la page Matchs ou la fiche (i)
+  function getFilteredMatches() {
+    const all = getAllCreatures();
+    const q = currentSearch.trim().toLowerCase();
+
+    const filtered = all.filter(c => {
+      if (currentFilter === "ready" && !isPokefightReady(c)) return false;
+      if (currentFilter === "approved" && c.status !== "approved") return false;
+      if (currentFilter === "pending" && c.status !== "pending") return false;
+      if (currentFilter === "rejected" && c.status !== "rejected") return false;
+      if (currentFilter === "incomplete" && (c.image_back && c.animation_gif)) return false;
+      if (currentTypeFilter && !(c.types || []).includes(currentTypeFilter)) return false;
+      if (q) {
+        const hay = `${c.name || ""} ${(c.parents || []).join(" ")} ${(c.types || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    filtered.sort((a, b) => {
+      if (currentSort === "bst") return sumStats(b.stats) - sumStats(a.stats);
+      if (currentSort === "complete") return completenessScore(b) - completenessScore(a);
+      if (currentSort === "name") return (a.name || "").localeCompare(b.name || "", "fr");
+      return String(b.created_at || b.at || "").localeCompare(String(a.created_at || a.at || ""));
+    });
+
+    return { all, filtered };
+  }
+
   function setCreatureStatus(item, newStatus) {
     if (!item || !item.id) return;
-
-    // Retirer de pending si présent
     deck = deck.filter(x => x.id !== item.id);
 
     if (newStatus === "approved") {
@@ -340,6 +478,23 @@
     if (currentPage === "matches") renderMatches();
   }
 
+  function saveCardEdits(item, updates) {
+    Object.assign(item, updates);
+    [deck, approved, remoteHistory].forEach(col => {
+      col.forEach(x => { if (x.id === item.id) Object.assign(x, updates); });
+    });
+    localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+    renderDeck();
+    if (currentPage === "matches") renderMatches();
+
+    if (window.GitHubBridge.isConfigured()) {
+      window.GitHubBridge.dispatch("pokinder_update_card", { id: item.id, ...updates });
+      showToast(`💾 Fiche de ${item.name} sauvegardée & envoyée sur GitHub`);
+    } else {
+      showToast(`💾 Fiche de ${item.name} modifiée en local`);
+    }
+  }
+
   function switchPage(page) {
     currentPage = page;
     swipePage.classList.toggle("active", page === "swipe");
@@ -360,7 +515,6 @@
     if (isJobRunning(item.id, kind)) {
       return showToast("⏳ Génération déjà en cours pour cette créature");
     }
-
     if (!window.GitHubBridge.isConfigured()) {
       openModal("settingsModal");
       return showToast("⚙ Renseigne d'abord ton token GitHub");
@@ -377,7 +531,11 @@
 
     openConfirm(title, msg, cost, async () => {
       const eventName = isBack ? "pokinder_generate_back" : "pokinder_generate_gif";
-      startTrackedJob(item, kind);
+      startTrackedJob(
+        item.id,
+        isBack ? `Génération DOS pour ${item.name}...` : `Génération GIF pour ${item.name}...`,
+        kind
+      );
       const res = await window.GitHubBridge.dispatch(eventName, {
         id: item.id,
         name: item.name,
@@ -395,6 +553,9 @@
     });
   }
 
+  /* =========================================================
+     SWIPE DECK
+     ========================================================= */
   function createCardEl(item, isTop) {
     const el = document.createElement("article");
     el.className = "card" + (isTop ? "" : " is-next");
@@ -523,7 +684,6 @@
 
   function toggleGifMode(cardEl, item, forceOff = false) {
     if (isJobRunning(item.id, "gif")) return;
-
     const btn = cardEl.querySelector(".gif-btn");
     const label = btn.querySelector(".gif-label");
     const frontImg = cardEl.querySelector(".front-img");
@@ -562,12 +722,14 @@
         <div class="empty-state">
           <div style="font-size:2.6rem">✨</div>
           <h2>Batch du jour terminé !</h2>
-          <p>Retrouve toutes tes créatures dans l'onglet Matchs ou synchronise le dernier batch GitHub.</p>
-          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;">
-            <button class="primary-btn" type="button" id="emptyOpenMatches">Ouvrir Matchs (${approved.length})</button>
-            <button class="ghost-btn" type="button" id="emptySync">Synchroniser ↻</button>
+          <p>Lance une nouvelle fusion IA ou explore tes créatures dans l'onglet Matchs.</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button class="primary-btn" type="button" id="emptyNewFusion">+ Nouvelle fusion</button>
+            <button class="ghost-btn" type="button" id="emptyOpenMatches">Matchs (${approved.length})</button>
+            <button class="ghost-btn" type="button" id="emptySync">↻</button>
           </div>
         </div>`;
+      document.getElementById("emptyNewFusion").onclick = () => openModal("fusionModal");
       document.getElementById("emptyOpenMatches").onclick = () => switchPage("matches");
       document.getElementById("emptySync").onclick = () => loadDeck(true);
       return;
@@ -594,7 +756,7 @@
 
     card.querySelector(".info-btn").addEventListener("click", (e) => {
       e.stopPropagation();
-      openInfoModal(item);
+      openInfoModal(item, deck);
     });
 
     card.querySelectorAll(".story-bar").forEach(bar => {
@@ -685,25 +847,18 @@
   }
 
   /* =========================================================
-     PAGE MATCHS & CRÉATURES (AVEC BOUTONS LIKE / DISLIKE)
+     PAGE MATCHS & CRÉATURES
      ========================================================= */
   function renderMatches() {
-    const all = getAllCreatures();
+    const { all, filtered } = getFilteredMatches();
     const listEl = document.getElementById("matchesList");
     const subEl = document.getElementById("matchesSummary");
 
-    const filtered = all.filter(c => {
-      if (currentFilter === "approved") return c.status === "approved";
-      if (currentFilter === "pending") return c.status === "pending";
-      if (currentFilter === "rejected") return c.status === "rejected";
-      if (currentFilter === "incomplete") return !c.image_back || !c.animation_gif;
-      return true;
-    });
-
-    subEl.textContent = `${filtered.length} créature(s) affichée(s) sur ${all.length}`;
+    const readyCount = all.filter(isPokefightReady).length;
+    subEl.textContent = `${filtered.length} / ${all.length} créature(s) • ${readyCount} prête(s) Pokefight`;
 
     if (!filtered.length) {
-      listEl.innerHTML = `<p style="color:var(--muted); font-size:0.84rem; padding:24px 8px; text-align:center;">Aucune créature dans ce filtre.</p>`;
+      listEl.innerHTML = `<p style="color:var(--muted); font-size:0.84rem; padding:24px 8px; text-align:center;">Aucune créature ne correspond à ces critères.</p>`;
       return;
     }
 
@@ -718,12 +873,14 @@
           <div class="match-top">
             <span class="match-name">${c.name}</span>
             <span class="status-badge ${c.status}">${statusLabels[c.status] || c.status}</span>
+            ${isPokefightReady(c) ? `<span class="ready-badge">★ PRÊT</span>` : ""}
           </div>
-          <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""}</div>
+          <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""} • BST ${sumStats(c.stats)}</div>
           <div class="asset-badges">
             <span class="asset-pill ${c.image_front ? "ok" : ""}">Face ${c.image_front ? "✓" : "—"}</span>
             <span class="asset-pill ${c.image_back ? "ok" : ""}">Dos ${isJobRunning(c.id, "back") ? "⏳" : (c.image_back ? "✓" : "—")}</span>
             <span class="asset-pill ${c.animation_gif ? "ok" : ""}">GIF ${isJobRunning(c.id, "gif") ? "⏳" : (c.animation_gif ? "✓" : "—")}</span>
+            <span class="asset-pill ${(c.moves && c.moves.length >= 12) ? "ok" : ""}">${(c.moves || []).length} att.</span>
           </div>
         </div>
         <div class="match-actions">
@@ -736,21 +893,70 @@
     listEl.querySelectorAll("[data-vote]").forEach(btn => {
       btn.onclick = (e) => {
         e.stopPropagation();
-        const found = all.find(x => x.id === btn.dataset.id);
+        const found = filtered.find(x => x.id === btn.dataset.id);
         if (found) setCreatureStatus(found, btn.dataset.vote);
       };
     });
 
     listEl.querySelectorAll("[data-open-id]").forEach(row => {
       row.onclick = () => {
-        const found = all.find(x => x.id === row.dataset.openId);
-        if (found) openInfoModal(found);
+        const found = filtered.find(x => x.id === row.dataset.openId);
+        if (found) openInfoModal(found, filtered);
       };
     });
   }
 
   /* =========================================================
-     MODALE FICHE COMPLÈTE (STATS + 12 ATTAQUES + VOTE + ASSETS)
+     LIGHTBOX PLEIN ÉCRAN (ZOOM IMAGE / GIF + NAVIGATION BOUCLE)
+     ========================================================= */
+  const lightboxModal = document.getElementById("lightboxModal");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+
+  function renderLightbox() {
+    const item = modalList[modalIndex];
+    if (!item) return;
+
+    let src = item.image_front || item.image || "";
+    if (modalAssetSide === "back" && item.image_back) src = item.image_back;
+    else if (modalAssetSide === "gif" && item.animation_gif) src = item.animation_gif;
+    else modalAssetSide = "front";
+
+    lightboxTitle.textContent = `${item.name} (${modalIndex + 1}/${modalList.length})`;
+    lightboxImg.src = src;
+    lightboxImg.alt = item.name;
+    lightboxImg.classList.toggle("is-real-gif", modalAssetSide === "gif");
+
+    document.querySelectorAll("#lightboxControls .lb-tab").forEach(btn => {
+      const side = btn.dataset.lbAsset;
+      btn.classList.toggle("active", side === modalAssetSide);
+      if (side === "back") btn.disabled = !item.image_back;
+      if (side === "gif") btn.disabled = !item.animation_gif;
+    });
+  }
+
+  function openLightbox() {
+    renderLightbox();
+    lightboxModal.classList.add("open");
+  }
+
+  function closeLightbox() {
+    lightboxModal.classList.remove("open");
+  }
+
+  function stepModalCreature(delta) {
+    if (!modalList.length) return;
+    modalIndex = (modalIndex + delta + modalList.length) % modalList.length;
+    modalEditMode = false;
+    const item = modalList[modalIndex];
+    if (modalAssetSide === "back" && !item.image_back) modalAssetSide = "front";
+    if (modalAssetSide === "gif" && !item.animation_gif) modalAssetSide = "front";
+    renderInfoModalContent();
+    if (lightboxModal.classList.contains("open")) renderLightbox();
+  }
+
+  /* =========================================================
+     MODALE FICHE COMPLÈTE (SWIPE BOUCLE + FAIBLESSES + ÉDITION)
      ========================================================= */
   function openModal(id) { document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
@@ -761,22 +967,51 @@
       .catch(() => showToast(`⚠ Impossible de copier automatiquement`));
   }
 
-  function openInfoModal(item) {
+  function openInfoModal(item, sourceList = null) {
+    const list = Array.isArray(sourceList) && sourceList.length ? sourceList : getAllCreatures();
+    modalList = list;
+    const idx = list.findIndex(x => x.id === item.id);
+    modalIndex = idx >= 0 ? idx : 0;
+    modalAssetSide = "front";
+    modalEditMode = false;
+    renderInfoModalContent();
+    openModal("infoModal");
+  }
+
+  function renderInfoModalContent() {
+    const item = modalList[modalIndex];
+    if (!item) return;
+
     const backBusy = isJobRunning(item.id, "back");
     const gifBusy = isJobRunning(item.id, "gif");
 
+    let activeSrc = item.image_front || item.image || "";
+    if (modalAssetSide === "back" && item.image_back) activeSrc = item.image_back;
+    else if (modalAssetSide === "gif" && item.animation_gif) activeSrc = item.animation_gif;
+    else modalAssetSide = "front";
+
     document.getElementById("infoTitle").textContent = `${item.name} • BST ${sumStats(item.stats)}`;
+    document.getElementById("infoCounter").textContent = modalList.length > 1
+      ? `${modalIndex + 1} / ${modalList.length} • Glisser ← →`
+      : "1 / 1";
+
+    document.getElementById("infoPrevBtn").style.visibility = modalList.length > 1 ? "visible" : "hidden";
+    document.getElementById("infoNextBtn").style.visibility = modalList.length > 1 ? "visible" : "hidden";
+
+    const st = item.stats || { PV: 80, ATK: 80, DEF: 80, "ATK S": 80, "DEF S": 80, VIT: 80 };
+
     document.getElementById("infoBody").innerHTML = `
-      <div class="modal-preview-stage">
-        <img id="modalPreviewImg" src="${item.image_front || item.image || ""}" alt="${item.name}" />
+      <div class="modal-preview-stage" id="modalPreviewStage" title="Cliquer pour agrandir en plein écran">
+        <img id="modalPreviewImg" class="${modalAssetSide === "gif" ? "is-real-gif" : ""}" src="${activeSrc}" alt="${item.name}" />
+        <span class="zoom-hint">🔍 Agrandir</span>
       </div>
 
       <div class="asset-tabs">
-        <button class="asset-tab-btn active" type="button" id="tabFront">Face ✓</button>
-        <button class="asset-tab-btn ${item.image_back ? "" : "missing"}" type="button" id="tabBack" ${backBusy ? "disabled" : ""}>
+        <button class="asset-tab-btn ${modalAssetSide === "front" ? "active" : ""}" type="button" id="tabFront">Face ✓</button>
+        <button class="asset-tab-btn ${modalAssetSide === "back" ? "active" : ""} ${item.image_back ? "" : "missing"}" type="button" id="tabBack" ${backBusy ? "disabled" : ""}>
           ${backBusy ? "Dos ⏳" : (item.image_back ? "Dos ✓" : "+ Générer Dos")}
         </button>
-        <button class="asset-tab-btn ${item.animation_gif ? "" : "missing"}" type="button" id="tabGif" ${gifBusy ? "disabled" : ""}>
+        <button class="asset-tab-btn ${modalAssetSide === "gif" ? "active" : ""} ${item.animation_gif ? "" : "missing"}" type="button" id="tabGif" ${gifBusy ? "disabled" : ""}>
           ${gifBusy ? "GIF ⏳" : (item.animation_gif ? "GIF ✓" : "+ Générer GIF")}
         </button>
       </div>
@@ -786,11 +1021,31 @@
         <button class="vote-toggle-btn like ${item.status === "approved" ? "active" : ""}" type="button" id="modalVoteLike">♥ Valider (Pokefight)</button>
       </div>
 
-      <div class="pill-row" style="margin-bottom:10px;">
+      <div class="pill-row" style="margin-bottom:10px; align-items:center;">
         ${(item.types || []).map(t => `<span class="type-pill" style="background:${(window.TYPE_COLORS && window.TYPE_COLORS[t]) || "#475569"}">${t}</span>`).join("")}
         <span class="meta-pill">${(item.parents || []).join(" × ")}</span>
         ${item.category ? `<span class="meta-pill">${item.category}</span>` : ""}
+        ${isPokefightReady(item) ? `<span class="ready-badge">★ PRÊT POKEFIGHT</span>` : ""}
+        <button class="ghost-btn" style="padding:4px 10px; font-size:0.7rem; margin-left:auto;" type="button" id="toggleEditCardBtn">${modalEditMode ? "Annuler" : "✎ Éditer"}</button>
       </div>
+
+      ${modalEditMode ? `
+      <div class="edit-panel">
+        <div class="field"><label>Nom</label><input id="edName" type="text" value="${(item.name || "").replace(/"/g, "&quot;")}" /></div>
+        <div class="field"><label>Catégorie</label><input id="edCat" type="text" value="${(item.category || "").replace(/"/g, "&quot;")}" /></div>
+        <div class="field"><label>Attaque signature</label><input id="edSig" type="text" value="${(item.signature_move || "").replace(/"/g, "&quot;")}" /></div>
+        <div class="field"><label>Lore Pokédex</label><textarea id="edLore">${item.lore || ""}</textarea></div>
+        <label style="display:block; font-size:0.74rem; color:var(--muted); font-weight:700; margin-bottom:6px;">Stats de base</label>
+        <div class="edit-stats-grid">
+          <div><small style="color:var(--muted)">PV</small><input id="edPV" type="number" min="1" max="255" value="${st["PV"] || 80}" /></div>
+          <div><small style="color:var(--muted)">ATK</small><input id="edATK" type="number" min="1" max="255" value="${st["ATK"] || 80}" /></div>
+          <div><small style="color:var(--muted)">DEF</small><input id="edDEF" type="number" min="1" max="255" value="${st["DEF"] || 80}" /></div>
+          <div><small style="color:var(--muted)">ATK S</small><input id="edATKS" type="number" min="1" max="255" value="${st["ATK S"] || 80}" /></div>
+          <div><small style="color:var(--muted)">DEF S</small><input id="edDEFS" type="number" min="1" max="255" value="${st["DEF S"] || 80}" /></div>
+          <div><small style="color:var(--muted)">VIT</small><input id="edVIT" type="number" min="1" max="255" value="${st["VIT"] || 80}" /></div>
+        </div>
+        <button class="primary-btn" style="width:100%" type="button" id="saveEditCardBtn">Enregistrer la fiche</button>
+      </div>` : ""}
 
       ${item.lore ? `<p style="font-size:0.84rem; color:#cbd5e1; line-height:1.48; margin-bottom:10px;">${item.lore}</p>` : ""}
 
@@ -803,6 +1058,7 @@
         Total des statistiques de base (BST) : <strong>${sumStats(item.stats)}</strong>
       </div>
 
+      ${matchupsHTML(item.types)}
       ${movesHTML(item.moves)}
 
       ${item.prompts ? `
@@ -828,54 +1084,70 @@
       </div>
     `;
 
-    const previewImg = document.getElementById("modalPreviewImg");
-    const tabFront = document.getElementById("tabFront");
-    const tabBack = document.getElementById("tabBack");
-    const tabGif = document.getElementById("tabGif");
+    document.getElementById("modalPreviewStage").onclick = () => openLightbox();
 
-    function setActiveTab(btn) {
-      [tabFront, tabBack, tabGif].forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+    document.getElementById("toggleEditCardBtn").onclick = () => {
+      modalEditMode = !modalEditMode;
+      renderInfoModalContent();
+    };
+
+    if (modalEditMode) {
+      document.getElementById("saveEditCardBtn").onclick = () => {
+        const updates = {
+          name: document.getElementById("edName").value.trim() || item.name,
+          category: document.getElementById("edCat").value.trim(),
+          signature_move: document.getElementById("edSig").value.trim(),
+          lore: document.getElementById("edLore").value.trim(),
+          stats: {
+            PV: Number(document.getElementById("edPV").value) || 80,
+            ATK: Number(document.getElementById("edATK").value) || 80,
+            DEF: Number(document.getElementById("edDEF").value) || 80,
+            "ATK S": Number(document.getElementById("edATKS").value) || 80,
+            "DEF S": Number(document.getElementById("edDEFS").value) || 80,
+            VIT: Number(document.getElementById("edVIT").value) || 80
+          }
+        };
+        modalEditMode = false;
+        saveCardEdits(item, updates);
+        renderInfoModalContent();
+      };
     }
 
     document.getElementById("modalVoteLike").onclick = () => {
       item.status = "approved";
       setCreatureStatus(item, "approved");
-      openInfoModal(item);
+      renderInfoModalContent();
     };
 
     document.getElementById("modalVoteNope").onclick = () => {
       item.status = "rejected";
       setCreatureStatus(item, "rejected");
-      openInfoModal(item);
+      renderInfoModalContent();
     };
 
-    tabFront.onclick = () => {
-      previewImg.classList.remove("is-real-gif");
-      previewImg.src = item.image_front || item.image || "";
-      setActiveTab(tabFront);
+    document.getElementById("tabFront").onclick = () => {
+      modalAssetSide = "front";
+      renderInfoModalContent();
     };
 
-    tabBack.onclick = () => {
+    document.getElementById("tabBack").onclick = () => {
       if (!item.image_back) {
         closeModal("infoModal");
         requestAssetGeneration(item, "back");
         return;
       }
-      previewImg.classList.remove("is-real-gif");
-      previewImg.src = item.image_back;
-      setActiveTab(tabBack);
+      modalAssetSide = "back";
+      renderInfoModalContent();
     };
 
-    tabGif.onclick = () => {
+    document.getElementById("tabGif").onclick = () => {
       if (!item.animation_gif) {
         closeModal("infoModal");
         requestAssetGeneration(item, "gif");
         return;
       }
-      previewImg.classList.add("is-real-gif");
-      previewImg.src = item.animation_gif;
-      setActiveTab(tabGif);
+      modalAssetSide = "gif";
+      renderInfoModalContent();
     };
 
     if (item.prompts) {
@@ -888,36 +1160,177 @@
       const f = e.target.files?.[0];
       if (!f) return;
       item.image_front = URL.createObjectURL(f);
-      previewImg.src = item.image_front;
       renderDeck();
       if (currentPage === "matches") renderMatches();
+      renderInfoModalContent();
     };
     document.getElementById("upBack").onchange = (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
       item.image_back = URL.createObjectURL(f);
+      modalAssetSide = "back";
       renderDeck();
       if (currentPage === "matches") renderMatches();
-      openInfoModal(item);
+      renderInfoModalContent();
     };
     document.getElementById("upGif").onchange = (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
       item.animation_gif = URL.createObjectURL(f);
+      modalAssetSide = "gif";
       renderDeck();
       if (currentPage === "matches") renderMatches();
-      openInfoModal(item);
+      renderInfoModalContent();
     };
-
-    openModal("infoModal");
   }
 
+  // Swipe tactile horizontal en boucle sur la fiche (i) ET la Lightbox
+  function bindHorizontalSwipe(el, onLeft, onRight) {
+    let sx = 0, sy = 0;
+    el.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+
+    el.addEventListener("touchend", (e) => {
+      if (!sx || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      sx = 0; sy = 0;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) onLeft();
+        else onRight();
+      }
+    }, { passive: true });
+  }
+
+  bindHorizontalSwipe(document.getElementById("infoSheet"), () => {
+    if (!modalEditMode) stepModalCreature(1);
+  }, () => {
+    if (!modalEditMode) stepModalCreature(-1);
+  });
+
+  bindHorizontalSwipe(document.getElementById("lightboxStage"), () => stepModalCreature(1), () => stepModalCreature(-1));
+
+  /* =========================================================
+     INIT DES SÉLECTEURS (TYPES & PARENTS FUSION)
+     ========================================================= */
+  const typeSelect = document.getElementById("matchTypeFilter");
+  ALL_TYPES.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    typeSelect.appendChild(opt);
+  });
+
+  const selA = document.getElementById("fusionParentA");
+  const selB = document.getElementById("fusionParentB");
+  POPULAR_PARENTS.forEach((p, i) => {
+    const o1 = document.createElement("option");
+    o1.value = p; o1.textContent = p;
+    selA.appendChild(o1);
+    const o2 = document.createElement("option");
+    o2.value = p; o2.textContent = p;
+    if (i === 1) o2.selected = true;
+    selB.appendChild(o2);
+  });
+
+  document.getElementById("fusionTabManual").onclick = () => {
+    fusionMode = "manual";
+    document.getElementById("fusionTabManual").classList.add("active");
+    document.getElementById("fusionTabRandom").classList.remove("active");
+    document.getElementById("fusionManualBox").hidden = false;
+    document.getElementById("fusionRandomBox").hidden = true;
+  };
+
+  document.getElementById("fusionTabRandom").onclick = () => {
+    fusionMode = "random";
+    document.getElementById("fusionTabRandom").classList.add("active");
+    document.getElementById("fusionTabManual").classList.remove("active");
+    document.getElementById("fusionManualBox").hidden = true;
+    document.getElementById("fusionRandomBox").hidden = false;
+  };
+
+  document.getElementById("launchFusionBtn").onclick = () => {
+    if (!window.GitHubBridge.isConfigured()) {
+      closeModal("fusionModal");
+      openModal("settingsModal");
+      return showToast("⚙ Renseigne d'abord ton token GitHub");
+    }
+
+    let payload = { mode: fusionMode };
+    let msg = "";
+    let cost = "";
+
+    if (fusionMode === "manual") {
+      const pa = selA.value;
+      const pb = selB.value;
+      if (pa === pb) return showToast("⚠ Choisis deux parents différents");
+      payload = { mode: "manual", parent_a: pa, parent_b: pb, count: 1 };
+      msg = `Générer la fusion ${pa} × ${pb} (PNG 3D transparent + stats + 12 attaques PokéAPI) ?`;
+      cost = "💰 Coût API estimé : ~0,04 € (1 image 3D 1K + texte JSON)";
+    } else {
+      const cnt = Number(document.getElementById("fusionCount").value) || 1;
+      payload = { mode: "random", count: cnt };
+      msg = `Générer ${cnt} nouvelle(s) fusion(s) aléatoire(s) (PNG 3D + stats + 12 attaques) ?`;
+      cost = `💰 Coût API estimé : ~${(cnt * 0.04).toFixed(2).replace(".", ",")} €`;
+    }
+
+    closeModal("fusionModal");
+    openConfirm("Lancer la fusion IA ?", msg, cost, async () => {
+      const initialCount = getAllCreatures().length;
+      const jobId = `fusion-${Date.now()}`;
+      startTrackedJob(jobId, fusionMode === "manual" ? `Fusion ${payload.parent_a} × ${payload.parent_b}...` : `Génération de ${payload.count} fusion(s)...`, "fusion", { initialCount });
+      const res = await window.GitHubBridge.dispatch("pokinder_generate_custom", payload);
+      if (!res.ok) {
+        activeJobs.delete(`${jobId}:fusion`);
+        updateProgressBanner();
+        showToast(`⚠ Erreur GitHub (${res.reason})`);
+      } else {
+        showToast("🚀 Fusion lancée sur GitHub Actions ! Arrivée auto dans ~45s...");
+      }
+    });
+  };
+
   // Navigation & Controls
+  document.getElementById("openFusionBtn").onclick = () => openModal("fusionModal");
   installPwaBtn.onclick = triggerPwaInstall;
   settingsInstallPwaBtn.onclick = triggerPwaInstall;
   document.getElementById("navHomeBtn").onclick = () => switchPage("swipe");
   document.getElementById("backToSwipeBtn").onclick = () => switchPage("swipe");
   toggleMatchesBtn.onclick = () => switchPage(currentPage === "matches" ? "swipe" : "matches");
+
+  document.getElementById("infoPrevBtn").onclick = () => stepModalCreature(-1);
+  document.getElementById("infoNextBtn").onclick = () => stepModalCreature(1);
+  document.getElementById("lbPrevBtn").onclick = () => stepModalCreature(-1);
+  document.getElementById("lbNextBtn").onclick = () => stepModalCreature(1);
+  document.getElementById("closeLightboxBtn").onclick = closeLightbox;
+  lightboxModal.addEventListener("click", (e) => {
+    if (e.target === lightboxModal || e.target === document.getElementById("lightboxStage")) closeLightbox();
+  });
+
+  document.querySelectorAll("#lightboxControls .lb-tab").forEach(btn => {
+    btn.onclick = () => {
+      if (btn.disabled) return;
+      modalAssetSide = btn.dataset.lbAsset;
+      renderLightbox();
+      renderInfoModalContent();
+    };
+  });
+
+  document.getElementById("matchSearchInput").oninput = (e) => {
+    currentSearch = e.target.value;
+    renderMatches();
+  };
+  typeSelect.onchange = (e) => {
+    currentTypeFilter = e.target.value;
+    renderMatches();
+  };
+  document.getElementById("matchSortSelect").onchange = (e) => {
+    currentSort = e.target.value;
+    renderMatches();
+  };
 
   document.querySelectorAll("#matchesFilters .filter-chip").forEach(chip => {
     chip.onclick = () => {
@@ -1004,7 +1417,21 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if (!e.key || document.querySelector(".modal-backdrop.open") || currentPage !== "swipe") return;
+    if (!e.key) return;
+    if (lightboxModal.classList.contains("open")) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepModalCreature(-1);
+      else if (e.key === "ArrowRight") stepModalCreature(1);
+      return;
+    }
+    if (document.getElementById("infoModal").classList.contains("open")) {
+      if (modalEditMode) return;
+      if (e.key === "ArrowLeft") stepModalCreature(-1);
+      else if (e.key === "ArrowRight") stepModalCreature(1);
+      else if (e.key === "Escape") closeModal("infoModal");
+      return;
+    }
+    if (document.querySelector(".modal-backdrop.open") || currentPage !== "swipe") return;
     const key = e.key.toLowerCase();
     const topCard = deckStage.querySelector(".card:not(.is-next)");
     if (e.key === "ArrowLeft") commitSwipe("nope");
