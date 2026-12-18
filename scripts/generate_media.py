@@ -1,15 +1,17 @@
 """
 Pokinder — Traitement des événements mobile (GitHub Actions repository_dispatch)
-v3 :
-  - AUTO_GIF_ON_APPROVE = false par défaut (économie de budget : le GIF ne se lance que sur clic confirmé)
-  - pokinder_reject conserve la fiche complète dans history.json pour la page Matchs
-  - pokinder_generate_back / pokinder_generate_gif mettent à jour pending.json, approved.json et history.json
+v5 :
+  - pokinder_generate_back / pokinder_generate_gif
+  - pokinder_approve / pokinder_reject (bascule Like <-> Dislike)
+  - pokinder_generate_custom : lance une fusion aléatoire ou ciblée (2 parents choisis) depuis l'appli
+  - pokinder_update_card : sauvegarde les modifications rapides (nom, catégorie, lore, stats, attaque signature)
 """
 
 from __future__ import annotations
 
 import json
 import os
+import random
 import time
 from pathlib import Path
 
@@ -18,11 +20,15 @@ from pokinder_core import (
     ASSETS_DIR,
     HISTORY_PATH,
     PENDING_PATH,
+    POPULAR_GEN1_3,
     ROOT,
+    design_fusion_spec,
     generate_attack_webp,
     generate_back_png,
+    generate_front_png,
     load_json,
     save_json,
+    slugify,
 )
 
 
@@ -100,27 +106,105 @@ def upsert_history(card: dict, status: str) -> None:
     save_json(HISTORY_PATH, history[:500])
 
 
+def lookup_parent(name: str) -> tuple[str, str, int]:
+    for entry in POPULAR_GEN1_3:
+        if entry[0].lower() == name.strip().lower():
+            return entry
+    return (name.strip(), slugify(name), 1)
+
+
+def handle_custom_fusion(payload: dict, pending: list[dict], approved: list[dict], history: list[dict]) -> None:
+    mode = payload.get("mode", "random")
+    count = max(1, min(int(payload.get("count") or 1), 5))
+
+    pairs: list[tuple[tuple[str, str, int], tuple[str, str, int]]] = []
+    if mode == "manual" and payload.get("parent_a") and payload.get("parent_b"):
+        pairs.append((lookup_parent(payload["parent_a"]), lookup_parent(payload["parent_b"])))
+    else:
+        used: set[tuple[str, str]] = set()
+        for col in (pending, approved, history):
+            for it in col:
+                p = it.get("parents") if isinstance(it, dict) else None
+                if isinstance(p, list) and len(p) == 2:
+                    used.add(tuple(sorted([str(p[0]), str(p[1])])))
+        attempts = 0
+        while len(pairs) < count and attempts < 400:
+            attempts += 1
+            a, b = random.sample(POPULAR_GEN1_3, 2)
+            key = tuple(sorted([a[0], b[0]]))
+            if key in used:
+                continue
+            used.add(key)
+            pairs.append((a, b))
+
+    generated: list[dict] = []
+    for p1, p2 in pairs:
+        print(f"[Pokinder] Nouvelle fusion à la demande : {p1[0]} x {p2[0]}")
+        spec = design_fusion_spec(p1, p2)
+        uid = f"{slugify(spec['name'])}-{int(time.time()) % 100000}-{random.randint(10, 99)}"
+        front_filename = f"{uid}_front.png"
+        front_path = ASSETS_DIR / front_filename
+        generate_front_png(spec["prompts"]["front"], front_path)
+
+        card = {
+            "id": uid,
+            "name": spec["name"],
+            "parents": spec["parents"],
+            "types": spec["types"],
+            "category": spec["category"],
+            "signature_move": spec["signature_move"],
+            "fx_color": spec.get("fx_color", "#38bdf8"),
+            "lore": spec.get("lore", ""),
+            "stats": spec["stats"],
+            "moves": spec.get("moves", []),
+            "image_front": f"./data/assets/{front_filename}",
+            "image_back": None,
+            "animation_gif": None,
+            "prompts": spec["prompts"],
+            "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }
+        generated.append(card)
+        print(f"[OK] {card['name']} généré !")
+
+    if generated:
+        save_json(PENDING_PATH, generated + pending)
+
+
 def main() -> None:
     event_type = os.getenv("EVENT_TYPE", "").strip()
     payload = json.loads(os.getenv("EVENT_PAYLOAD", "{}") or "{}")
-    # Par défaut FALSE pour éviter de consommer du budget vidéo sur chaque swipe droit
     auto_gif_on_approve = (os.getenv("AUTO_GIF_ON_APPROVE") or "false").strip().lower() == "true"
 
-    card_id = payload.get("id")
-    print(f"[Pokinder] Événement : {event_type} | id={card_id}")
-    if not card_id:
-        raise SystemExit("Payload sans 'id'.")
+    print(f"[Pokinder] Événement : {event_type}")
 
     pending = load_json(PENDING_PATH, [])
     approved = load_json(APPROVED_PATH, [])
     history = load_json(HISTORY_PATH, [])
-    card = find_card(card_id, pending, approved, history)
 
+    if event_type == "pokinder_generate_custom":
+        handle_custom_fusion(payload, pending, approved, history)
+        return
+
+    card_id = payload.get("id")
+    if not card_id:
+        raise SystemExit("Payload sans 'id'.")
+
+    card = find_card(card_id, pending, approved, history)
     if not card:
         print(f"[Pokinder] Carte '{card_id}' introuvable. Ignoré.")
         return
 
-    if event_type == "pokinder_generate_back":
+    if event_type == "pokinder_update_card":
+        allowed_fields = ("name", "category", "lore", "signature_move", "stats")
+        updates = {k: payload[k] for k in allowed_fields if k in payload and payload[k] is not None}
+        if updates:
+            sync_card_fields(card_id, updates, pending, approved, history)
+            save_json(PENDING_PATH, pending)
+            save_json(APPROVED_PATH, approved)
+            save_json(HISTORY_PATH, history)
+            print(f"[OK] Fiche '{card_id}' mise à jour : {list(updates.keys())}")
+
+    elif event_type == "pokinder_generate_back":
         back_url = ensure_back_asset(card)
         sync_card_fields(card_id, {"image_back": back_url}, pending, approved, history)
         save_json(PENDING_PATH, pending)
