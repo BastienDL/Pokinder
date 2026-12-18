@@ -1,5 +1,139 @@
 [
   {
+    "id": "nidobraise-82458-31",
+    "name": "Nidobraise",
+    "parents": [
+      "Salamèche",
+      "Nidoking"
+    ],
+    "types": [
+      "Feu",
+      "Poison"
+    ],
+    "category": "Pokémon Pic Igné",
+    "signature_move": "Corne Pyrotox",
+    "fx_color": "#E84393",
+    "lore": "Malgré sa petite taille, la corne nacrée de Nidobraise chauffe jusqu'à sécréter une toxine brûlante au combat. La flamme bicolore au bout de sa queue crépite d'autant plus fort qu'il est prêt à charger.",
+    "stats": {
+      "PV": 60,
+      "ATK": 78,
+      "DEF": 60,
+      "ATK S": 72,
+      "DEF S": 62,
+      "VIT": 75
+    },
+    "moves": [
+      {
+        "name": "Corne Pyrotox",
+        "type": "Poison",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Flammèche",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Dard-Venin",
+        "type": "Poison",
+        "category": "Physique",
+        "power": 15,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Koud'Korne",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Griffe",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Morsure",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Double Pied",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 30,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Danse Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Groz'Yeux",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      }
+    ],
+    "image_front": "./data/assets/nidobraise-82458-31_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original compact bipedal salamander-beast creature, cute nimble first-stage proportions, smooth matte-satin physical 3D shading. Its body has vibrant coral-orange skin paired with a segmented warm cream-ivory chest and belly plate. A smooth plum-purple armored brow ridge and large pointed angular ears frame its round head, with a single stubby glossy pearl-white nasal horn on its snout and expressive glossy anime-inspired amber eyes. A subtle plum collar crest with faint warm magma fissures wraps its nape, leading to three small rounded dorsal spine nubs down its back. Short sturdy arms and legs end in tiny rounded white claws. Its thick tapered tail curves up behind it, tipped with a lively dual-tone flame having a bright orange core and a glowing magenta-violet outer aura. Lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body three-quarter front view in a confident battle-ready stance on a transparent background.",
+      "back": "Render the EXACT same compact coral-orange and plum-purple horned salamander creature from the reference image in a true three-quarter back battle view designed for the player side of a battle screen. The back of its plum-crowned head, large pointed ears, magma-fissured nape collar, three small rounded dorsal spine nubs, and thick tapered tail with its glowing orange-and-violet tip face the camera. Its head is angled in lost profile facing forward-right, NOT looking back at the camera. Preserve identical colors, smooth matte-satin 3D shading, segmented cream belly edge, and proportions, zero ground shadow, isolated on a transparent background.",
+      "gif": "Single unbroken continuous 3-second battle-attack animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact compact coral-orange and plum-purple horned salamander creature from the reference image executing its signature attack: it lowers its head, ignites its pearl-white nasal horn and tail flame in bright fiery magenta-violet energy, lunges forward with a snappy 3D Nintendo game dash and upward horn slash releasing a burst of glowing embers and toxic sparks with reactive lighting on its body, then hops smoothly back into its idle battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:27:53Z",
+    "status": "approved",
+    "approved_at": "2026-12-18T08:36:19Z",
+    "at": "2026-12-18T08:36:19Z"
+  },
+  {
     "id": "kaimigou-82422-16",
     "name": "Kaimigou",
     "parents": [
