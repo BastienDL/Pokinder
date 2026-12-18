@@ -29,6 +29,12 @@
       <div class="batch-pill" id="batchPill" title="Synchroniser avec GitHub">Batch • 0/0 ↻</div>
 
       <div class="top-actions">
+        <button class="icon-btn fusion-add-btn" id="openFusionBtn" type="button" title="Lancer une nouvelle fusion IA" aria-label="Nouvelle fusion">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+
         <button class="icon-btn pwa-btn" id="installPwaBtn" type="button" title="Installer en application (PWA)" aria-label="Installer Pokinder en PWA">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
@@ -56,7 +62,7 @@
       </div>
     </header>
 
-    <!-- BARRE DE PROGRESSION GLOBALE (GÉNÉRATION IA EN COURS) -->
+    <!-- BARRE DE PROGRESSION GLOBALE -->
     <div class="gen-progress-banner" id="genProgressBanner" hidden>
       <div class="gen-progress-top">
         <span id="genProgressText">Génération IA en cours sur GitHub...</span>
@@ -67,11 +73,10 @@
       </div>
     </div>
 
-    <!-- VUE 1 : SWIPE (STYLE TINDER ÉPURÉ) -->
+    <!-- VUE 1 : SWIPE -->
     <section class="page-view active" id="swipePage">
       <main class="deck-stage" id="deckStage"></main>
 
-      <!-- BARRE ÉPURÉE : 3 BOUTONS UNIQUEMENT (RETOUR, NOPE, LIKE) -->
       <nav class="controls controls-3" aria-label="Actions de curation">
         <button class="ctrl-btn sm rewind" id="btnRewind" type="button" title="Annuler le dernier swipe (R)">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
@@ -91,7 +96,7 @@
       </nav>
     </section>
 
-    <!-- VUE 2 : PAGE MATCHS & CRÉATURES (STYLE TINDER) -->
+    <!-- VUE 2 : PAGE MATCHS & CRÉATURES -->
     <section class="page-view" id="matchesPage">
       <div class="matches-header">
         <div>
@@ -101,8 +106,23 @@
         <button class="ghost-btn" id="backToSwipeBtn" type="button">← Swipe</button>
       </div>
 
+      <!-- RECHERCHE + TRI + TYPE -->
+      <div class="search-controls">
+        <input id="matchSearchInput" class="search-input" type="search" placeholder="Rechercher nom ou parent..." autocomplete="off" />
+        <select id="matchTypeFilter" class="mini-select" aria-label="Filtrer par type">
+          <option value="">Tous types</option>
+        </select>
+        <select id="matchSortSelect" class="mini-select" aria-label="Trier par">
+          <option value="recent">Récents</option>
+          <option value="bst">BST ↓</option>
+          <option value="complete">Complétude</option>
+          <option value="name">Nom A-Z</option>
+        </select>
+      </div>
+
       <div class="filter-bar" id="matchesFilters">
         <button class="filter-chip active" data-filter="all" type="button">Tous</button>
+        <button class="filter-chip" data-filter="ready" type="button">★ Prêt Pokefight</button>
         <button class="filter-chip" data-filter="approved" type="button">Validés</button>
         <button class="filter-chip" data-filter="pending" type="button">En attente</button>
         <button class="filter-chip" data-filter="rejected" type="button">Rejetés</button>
@@ -112,21 +132,92 @@
       <div class="matches-list" id="matchesList"></div>
 
       <div class="matches-footer">
-        <button class="primary-btn" style="flex:1" id="exportJsonBtn" type="button">Exporter approved.json (Pokefight)</button>
+        <button class="primary-btn" style="flex:1" id="exportJsonBtn" type="button">Exporter approved.json</button>
         <button class="ghost-btn" id="syncMatchesBtn" type="button" title="Resynchroniser avec GitHub">↻</button>
       </div>
     </section>
   </div>
 
-  <!-- MODAL: FICHE COMPLÈTE (STATS + 12 ATTAQUES + LIKE/DISLIKE + ASSETS) -->
+  <!-- MODAL: FICHE COMPLÈTE (AVEC SWIPE EN BOUCLE + LIGHTBOX + FAIBLESSES + ÉDITION) -->
   <div class="modal-backdrop" id="infoModal">
-    <div class="sheet">
+    <div class="sheet" id="infoSheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3 id="infoTitle">Fiche Créature</h3>
+        <div class="sheet-nav-group">
+          <button class="nav-arrow-btn" id="infoPrevBtn" type="button" title="Précédent (←)">‹</button>
+          <div>
+            <h3 id="infoTitle">Fiche Créature</h3>
+            <span class="sheet-counter" id="infoCounter"></span>
+          </div>
+          <button class="nav-arrow-btn" id="infoNextBtn" type="button" title="Suivant (→)">›</button>
+        </div>
         <button class="ghost-btn" type="button" data-close-modal="infoModal">Fermer</button>
       </div>
       <div id="infoBody"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX PLEIN ÉCRAN (ZOOM IMAGE / GIF) -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Aperçu plein écran">
+    <div class="lightbox-topbar">
+      <span class="lightbox-title" id="lightboxTitle">Créature</span>
+      <button class="ghost-btn" id="closeLightboxBtn" type="button">✕ Fermer</button>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <button class="lb-arrow left" id="lbPrevBtn" type="button" aria-label="Précédent">‹</button>
+      <img id="lightboxImg" src="" alt="" />
+      <button class="lb-arrow right" id="lbNextBtn" type="button" aria-label="Suivant">›</button>
+    </div>
+    <div class="lightbox-controls" id="lightboxControls">
+      <button class="lb-tab active" data-lb-asset="front" type="button">Face</button>
+      <button class="lb-tab" data-lb-asset="back" type="button">Dos</button>
+      <button class="lb-tab" data-lb-asset="gif" type="button">GIF</button>
+    </div>
+  </div>
+
+  <!-- MODAL: LANCER UNE NOUVELLE FUSION IA -->
+  <div class="modal-backdrop" id="fusionModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Nouvelle Fusion IA</h3>
+        <button class="ghost-btn" type="button" data-close-modal="fusionModal">Fermer</button>
+      </div>
+      <p class="sheet-desc">
+        Déclenche GitHub Actions pour générer de nouvelles créatures 3D (vue Face + stats + 12 attaques PokéAPI) directement depuis Pokinder.
+      </p>
+
+      <div class="fusion-mode-tabs">
+        <button class="asset-tab-btn active" id="fusionTabManual" type="button">Choix des 2 parents</button>
+        <button class="asset-tab-btn" id="fusionTabRandom" type="button">Tirage aléatoire</button>
+      </div>
+
+      <div id="fusionManualBox">
+        <div class="field">
+          <label for="fusionParentA">Parent 1</label>
+          <select id="fusionParentA" class="full-select"></select>
+        </div>
+        <div class="field">
+          <label for="fusionParentB">Parent 2</label>
+          <select id="fusionParentB" class="full-select"></select>
+        </div>
+      </div>
+
+      <div id="fusionRandomBox" hidden>
+        <div class="field">
+          <label for="fusionCount">Nombre de fusions aléatoires (1 à 5)</label>
+          <select id="fusionCount" class="full-select">
+            <option value="1" selected>1 fusion (~0,04 €)</option>
+            <option value="2">2 fusions (~0,08 €)</option>
+            <option value="3">3 fusions (~0,12 €)</option>
+            <option value="5">5 fusions (~0,20 €)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sheet-footer-actions">
+        <button class="primary-btn" style="flex:1" id="launchFusionBtn" type="button">Lancer la génération</button>
+      </div>
     </div>
   </div>
 
@@ -156,7 +247,7 @@
         <button class="ghost-btn" type="button" data-close-modal="settingsModal">Fermer</button>
       </div>
       <p class="sheet-desc">
-        Renseigne ton dépôt GitHub et un <strong>Fine-grained Personal Access Token</strong> (stocké uniquement dans le <code>localStorage</code> de cet appareil) pour lancer les générations <strong>DOS</strong>, <strong>GIF</strong> et synchroniser tes swipes.
+        Renseigne ton dépôt GitHub et un <strong>Fine-grained Personal Access Token</strong> (stocké uniquement dans le <code>localStorage</code> de cet appareil) pour lancer les générations <strong>Face</strong>, <strong>DOS</strong>, <strong>GIF</strong> et synchroniser tes fiches.
       </p>
       <div class="field">
         <label for="ghRepo">Dépôt GitHub (utilisateur/depot)</label>
