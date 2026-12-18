@@ -1,5 +1,138 @@
 [
   {
+    "id": "pharaltis-51169-12",
+    "name": "Pharaltis",
+    "parents": [
+      "Pharamp",
+      "Altaria"
+    ],
+    "types": [
+      "Électrik",
+      "Dragon"
+    ],
+    "category": "Pokémon Phare-Nuage",
+    "signature_move": "Foudre Nébuleuse",
+    "fx_color": "#4DE8FF",
+    "lore": "Ses ailes de nuages duveteux emmagasinent l'électricité statique des hautes altitudes pour alimenter ses orbes cramoisis. Jadis, les navigateurs célestes suivaient sa lueur perçante à travers les tempêtes les plus denses.",
+    "stats": {
+      "PV": 85,
+      "ATK": 75,
+      "DEF": 85,
+      "ATK S": 115,
+      "DEF S": 105,
+      "VIT": 80
+    },
+    "image_front": "./data/assets/pharaltis-51169-12_front.png",
+    "image_back": null,
+    "animation_gif": "./data/assets/pharaltis-51169-12_attack.webp",
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original bipedal electric-dragon sky creature, full-body three-quarter front view isolated on a transparent background. The creature stands gracefully on sturdy rounded golden-yellow three-toed feet, featuring a sleek sunlit-yellow belly and a smooth sky-blue neck, back, and rounded draconic head. Expressive, glossy anime-inspired dark eyes with crisp specular highlights sit beneath a glowing translucent crimson beacon gem embedded cleanly in its forehead, flanked by two sleek swept-back sky-blue ribbon crests. Wrapping around its shoulders and extending into broad, buoyant wings is a plush mantle of billowing, sculpted white storm-cloud plumage with soft matte-satin shading. Its long, tapering sky-blue and charcoal-ringed dragon tail curves upward, ending in a fluffy white cloud tuft that cradles a second glowing crimson orb. Clean, smooth, appealing stylized 3D volumes with subtle kawaii Nintendo charm, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Super Smash Bros. Ultimate 3D sculpted figurine edit rendering the EXACT same electric-dragon sky creature from the reference image in a true three-quarter back battle view for the player side, isolated on a transparent background. The back of the sky-blue head, the swept-back ribbon crests, the lush billowing white cloud-plumage wings, and the sky-blue upper back face the camera. Its head is turned in lost profile facing forward-right, NOT looking back at the camera. The charcoal-ringed tail curves dynamically to the side, showcasing the glowing crimson tail-orb nestled in its white cloud tuft. Preserve identical sunlit-yellow and sky-blue colors, matte-satin 3D materials, and compact proportions, lineless, zero 2D outlines, zero ground shadow.",
+      "gif": "Single unbroken continuous 3-second battle-attack animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image executing its signature attack: it spreads its billowing white cloud wings wide while its crimson forehead and tail orbs flare brightly, crackling with golden-cyan electric arcs and reactive lighting across its smooth 3D body. With dynamic Nintendo game motion, it lunges slightly forward to release a radiant electrical burst, then smoothly returns to its idle battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-17T23:46:18Z",
+    "moves": [
+      {
+        "name": "Foudre Nébuleuse",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Draco-Météore",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 130,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Pouvoir Lunaire",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vent Violent",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Coup d'Jus",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Rayon Gemme",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Change Éclair",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Cotogarde",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Atterrissage",
+        "type": "Vol",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      }
+    ],
+    "status": "approved",
+    "approved_at": "2026-12-18T08:22:06Z"
+  },
+  {
     "id": "braisigatr-51149-29",
     "name": "Braisigatr",
     "parents": [
