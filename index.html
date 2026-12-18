@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#0b0d14" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
@@ -16,7 +17,7 @@
   <div class="app-shell">
     <!-- TOP BAR -->
     <header class="topbar">
-      <div class="brand">
+      <div class="brand" id="navHomeBtn" role="button" tabindex="0" title="Retour au Swipe">
         <div class="brand-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
             <path d="M12.5 2c2.5 3.1 5.5 6.1 5.5 10.6a6 6 0 1 1-12 0c0-2.3 1.1-4.3 2.5-6.1.5 1.8 1.5 2.7 2.5 2.7 1 0 1.8-1.9 1.5-7.2z"/>
@@ -25,10 +26,10 @@
         <span>Pokinder</span>
       </div>
 
-      <div class="batch-pill" id="batchPill">Batch du jour • 5/5</div>
+      <div class="batch-pill" id="batchPill" title="Synchroniser avec GitHub">Batch • 0/0 ↻</div>
 
       <div class="top-actions">
-        <button class="icon-btn" id="openDexBtn" type="button" title="Validés pour Pokefight" aria-label="Voir les Pokémon validés">
+        <button class="icon-btn" id="toggleMatchesBtn" type="button" title="Page Matchs &amp; Créatures" aria-label="Ouvrir la page Matchs">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <circle cx="12" cy="12" r="9"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
@@ -47,40 +48,69 @@
       </div>
     </header>
 
-    <!-- CARD DECK STAGE -->
-    <main class="deck-stage" id="deckStage"></main>
+    <!-- BARRE DE PROGRESSION GLOBALE (GÉNÉRATION IA EN COURS) -->
+    <div class="gen-progress-banner" id="genProgressBanner" hidden>
+      <div class="gen-progress-top">
+        <span id="genProgressText">Génération IA en cours sur GitHub...</span>
+        <span id="genProgressTimer">0s</span>
+      </div>
+      <div class="gen-progress-track">
+        <div class="gen-progress-fill" id="genProgressFill"></div>
+      </div>
+    </div>
 
-    <!-- BOTTOM 5 TINDER CONTROLS -->
-    <nav class="controls" aria-label="Actions de curation">
-      <button class="ctrl-btn sm rewind" id="btnRewind" type="button" title="Annuler le dernier swipe (R)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-        </svg>
-      </button>
-      <button class="ctrl-btn lg nope" id="btnNope" type="button" title="Rejeter (←)">
-        <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
-      <button class="ctrl-btn sm super" id="btnSuper" type="button" title="Super-Like Star Pokefight (↑)">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-      </button>
-      <button class="ctrl-btn lg like" id="btnLike" type="button" title="Valider pour Pokefight (→)">
-        <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-        </svg>
-      </button>
-      <button class="ctrl-btn sm arena" id="btnArena" type="button" title="Aperçu Arène Pokefight (A)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-        </svg>
-      </button>
-    </nav>
+    <!-- VUE 1 : SWIPE (STYLE TINDER ÉPURÉ) -->
+    <section class="page-view active" id="swipePage">
+      <main class="deck-stage" id="deckStage"></main>
+
+      <!-- BARRE ÉPURÉE : 3 BOUTONS UNIQUEMENT (RETOUR, NOPE, LIKE) -->
+      <nav class="controls controls-3" aria-label="Actions de curation">
+        <button class="ctrl-btn sm rewind" id="btnRewind" type="button" title="Annuler le dernier swipe (R)">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn lg nope" id="btnNope" type="button" title="Rejeter (←)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn lg like" id="btnLike" type="button" title="Valider pour Pokefight (→)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </button>
+      </nav>
+    </section>
+
+    <!-- VUE 2 : PAGE MATCHS & CRÉATURES (STYLE TINDER) -->
+    <section class="page-view" id="matchesPage">
+      <div class="matches-header">
+        <div>
+          <h2>Matchs &amp; Créatures</h2>
+          <p class="matches-sub" id="matchesSummary">Toutes les fusions générées</p>
+        </div>
+        <button class="ghost-btn" id="backToSwipeBtn" type="button">← Swipe</button>
+      </div>
+
+      <div class="filter-bar" id="matchesFilters">
+        <button class="filter-chip active" data-filter="all" type="button">Tous</button>
+        <button class="filter-chip" data-filter="approved" type="button">Validés</button>
+        <button class="filter-chip" data-filter="pending" type="button">En attente</button>
+        <button class="filter-chip" data-filter="rejected" type="button">Rejetés</button>
+        <button class="filter-chip" data-filter="incomplete" type="button">Incomplets</button>
+      </div>
+
+      <div class="matches-list" id="matchesList"></div>
+
+      <div class="matches-footer">
+        <button class="primary-btn" style="flex:1" id="exportJsonBtn" type="button">Exporter approved.json (Pokefight)</button>
+        <button class="ghost-btn" id="syncMatchesBtn" type="button" title="Resynchroniser avec GitHub">↻</button>
+      </div>
+    </section>
   </div>
 
-  <!-- MODAL: DETAILS + IMPORTS LOCAUX (FACE / DOS / GIF) + PROMPTS -->
+  <!-- MODAL: FICHE COMPLÈTE (STATS + ASSETS + GÉNÉRATION + IMPORT LOCAL) -->
   <div class="modal-backdrop" id="infoModal">
     <div class="sheet">
       <div class="sheet-handle"></div>
@@ -92,18 +122,19 @@
     </div>
   </div>
 
-  <!-- MODAL: POKEDEX VALIDÉS POUR POKEFIGHT -->
-  <div class="modal-backdrop" id="dexModal">
-    <div class="sheet">
+  <!-- MODAL: CONFIRMATION DE GÉNÉRATION (ANTI-DÉPENSE ACCIDENTELLE) -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="sheet confirm-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3>Validés pour Pokefight</h3>
-        <button class="ghost-btn" type="button" data-close-modal="dexModal">Fermer</button>
+        <h3 id="confirmTitle">Confirmer la génération</h3>
+        <button class="ghost-btn" type="button" data-close-modal="confirmModal">Annuler</button>
       </div>
-      <div id="dexList"></div>
+      <p class="sheet-desc" id="confirmMessage"></p>
+      <div class="cost-pill" id="confirmCost"></div>
       <div class="sheet-footer-actions">
-        <button class="primary-btn" style="flex:1" id="exportJsonBtn" type="button">Exporter approved.json</button>
-        <button class="ghost-btn" id="clearDexBtn" type="button">Vider</button>
+        <button class="ghost-btn" style="flex:1" type="button" data-close-modal="confirmModal">Annuler</button>
+        <button class="primary-btn" style="flex:1" id="confirmProceedBtn" type="button">Confirmer &amp; lancer</button>
       </div>
     </div>
   </div>
@@ -117,11 +148,11 @@
         <button class="ghost-btn" type="button" data-close-modal="settingsModal">Fermer</button>
       </div>
       <p class="sheet-desc">
-        Renseigne ton dépôt GitHub et un <strong>Fine-grained Personal Access Token</strong> (stocké uniquement dans le <code>localStorage</code> de cet appareil). Il permet au bouton <strong>GIF</strong>, au bouton <strong>Retourner</strong> (si le dos n'existe pas encore) et au <strong>Swipe Droit</strong> de lancer automatiquement tes workflows Gemini.
+        Renseigne ton dépôt GitHub et un <strong>Fine-grained Personal Access Token</strong> (stocké uniquement dans le <code>localStorage</code> de cet appareil) pour lancer les générations <strong>DOS</strong>, <strong>GIF</strong> et la sauvegarde des swipes.
       </p>
       <div class="field">
         <label for="ghRepo">Dépôt GitHub (utilisateur/depot)</label>
-        <input id="ghRepo" type="text" placeholder="ex: tonpseudo/pokinder" autocomplete="off" />
+        <input id="ghRepo" type="text" placeholder="ex: BastienDL/Pokinder" autocomplete="off" />
       </div>
       <div class="field">
         <label for="ghToken">Token GitHub (permissions : Actions &amp; Contents R/W)</label>
