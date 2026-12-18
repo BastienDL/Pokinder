@@ -29,6 +29,14 @@
       <div class="batch-pill" id="batchPill" title="Synchroniser avec GitHub">Batch • 0/0 ↻</div>
 
       <div class="top-actions">
+        <button class="icon-btn pwa-btn" id="installPwaBtn" type="button" title="Installer en application (PWA)" aria-label="Installer Pokinder en PWA">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+        </button>
+
         <button class="icon-btn" id="toggleMatchesBtn" type="button" title="Page Matchs &amp; Créatures" aria-label="Ouvrir la page Matchs">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
             <circle cx="12" cy="12" r="9"/>
@@ -110,7 +118,7 @@
     </section>
   </div>
 
-  <!-- MODAL: FICHE COMPLÈTE (STATS + ASSETS + GÉNÉRATION + IMPORT LOCAL) -->
+  <!-- MODAL: FICHE COMPLÈTE (STATS + 12 ATTAQUES + LIKE/DISLIKE + ASSETS) -->
   <div class="modal-backdrop" id="infoModal">
     <div class="sheet">
       <div class="sheet-handle"></div>
@@ -122,7 +130,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CONFIRMATION DE GÉNÉRATION (ANTI-DÉPENSE ACCIDENTELLE) -->
+  <!-- MODAL: CONFIRMATION DE GÉNÉRATION -->
   <div class="modal-backdrop" id="confirmModal">
     <div class="sheet confirm-sheet">
       <div class="sheet-handle"></div>
@@ -139,16 +147,16 @@
     </div>
   </div>
 
-  <!-- MODAL: PASSERELLE GITHUB ACTIONS -->
+  <!-- MODAL: PASSERELLE GITHUB ACTIONS + INSTALLATION PWA -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3>Passerelle GitHub Actions</h3>
+        <h3>Paramètres &amp; Passerelle</h3>
         <button class="ghost-btn" type="button" data-close-modal="settingsModal">Fermer</button>
       </div>
       <p class="sheet-desc">
-        Renseigne ton dépôt GitHub et un <strong>Fine-grained Personal Access Token</strong> (stocké uniquement dans le <code>localStorage</code> de cet appareil) pour lancer les générations <strong>DOS</strong>, <strong>GIF</strong> et la sauvegarde des swipes.
+        Renseigne ton dépôt GitHub et un <strong>Fine-grained Personal Access Token</strong> (stocké uniquement dans le <code>localStorage</code> de cet appareil) pour lancer les générations <strong>DOS</strong>, <strong>GIF</strong> et synchroniser tes swipes.
       </p>
       <div class="field">
         <label for="ghRepo">Dépôt GitHub (utilisateur/depot)</label>
@@ -161,6 +169,14 @@
       <div class="sheet-footer-actions">
         <button class="primary-btn" style="flex:1" id="saveGhBtn" type="button">Enregistrer</button>
         <button class="ghost-btn" id="clearGhBtn" type="button">Effacer</button>
+      </div>
+
+      <div class="pwa-install-card">
+        <div>
+          <strong>Application mobile (PWA)</strong>
+          <p id="pwaStatusText">Installe Pokinder sur ton écran d'accueil en plein écran.</p>
+        </div>
+        <button class="ghost-btn" id="settingsInstallPwaBtn" type="button">Installer en PWA</button>
       </div>
     </div>
   </div>
