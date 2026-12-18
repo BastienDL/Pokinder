@@ -38,6 +38,8 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
           IMAGE_PROVIDER: ${{ vars.IMAGE_PROVIDER || 'gemini' }}
+          TEXT_PROVIDER: ${{ vars.TEXT_PROVIDER || vars.IMAGE_PROVIDER || 'gemini' }}
+          FAL_TEXT_MODEL: ${{ vars.FAL_TEXT_MODEL }}
           FAL_IMAGE_MODEL: ${{ vars.FAL_IMAGE_MODEL }}
           FAL_EDIT_MODEL: ${{ vars.FAL_EDIT_MODEL }}
           FAL_VIDEO_MODEL: ${{ vars.FAL_VIDEO_MODEL }}
