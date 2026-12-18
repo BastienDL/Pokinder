@@ -40,50 +40,94 @@ VIDEO_RESOLUTION = os.getenv("GEMINI_VIDEO_RESOLUTION") or "720p"
 
 # Pool de Pokémon populaires (Gen 1 à 3) : (Nom FR, slug PokéAPI, Gen)
 POPULAR_GEN1_3: list[tuple[str, str, int]] = [
+    ("Bulbizarre", "bulbasaur", 1),
+    ("Salamèche", "charmander", 1),
+    ("Carapuce", "squirtle", 1),
     ("Pikachu", "pikachu", 1),
+    ("Goupix", "vulpix", 1),
+    ("Rondoudou", "jigglypuff", 1),
+    ("Miaouss", "meowth", 1),
+    ("Psykokwak", "psyduck", 1),
+    ("Caninos", "growlithe", 1),
+    ("Abra", "abra", 1),
+    ("Fantominus", "gastly", 1),
+    ("Osselait", "cubone", 1),
+    ("Évoli", "eevee", 1),
+    ("Minidraco", "dratini", 1),
+    ("Germignon", "chikorita", 2),
+    ("Héricendre", "cyndaquil", 2),
+    ("Kaiminus", "totodile", 2),
+    ("Togepi", "togepi", 2),
+    ("Marill", "marill", 2),
+    ("Farfuret", "sneasel", 2),
+    ("Embrylex", "larvitar", 2),
+    ("Arcko", "treecko", 3),
+    ("Poussifeu", "torchic", 3),
+    ("Gobou", "mudkip", 3),
+    ("Tarsal", "ralts", 3),
+    ("Ténéfix", "sableye", 3),
+    ("Mysdibule", "mawile", 3),
+    ("Galekid", "aron", 3),
+    ("Kraknoix", "trapinch", 3),
+    ("Draby", "bagon", 3),
+    ("Terhal", "beldum", 3),
+    ("Florizarre", "venusaur", 1),
     ("Dracaufeu", "charizard", 1),
     ("Tortank", "blastoise", 1),
-    ("Florizarre", "venusaur", 1),
-    ("Dracolosse", "dragonite", 1),
-    ("Ectoplasma", "gengar", 1),
-    ("Lokhlass", "lapras", 1),
-    ("Arcanin", "arcanine", 1),
-    ("Feunard", "ninetales", 1),
-    ("Alakazam", "alakazam", 1),
-    ("Léviator", "gyarados", 1),
-    ("Ronflex", "snorlax", 1),
-    ("Kangourex", "kangaskhan", 1),
-    ("Rafflesia", "vileplume", 1),
     ("Nidoking", "nidoking", 1),
+    ("Feunard", "ninetales", 1),
+    ("Rafflesia", "vileplume", 1),
+    ("Arcanin", "arcanine", 1),
+    ("Alakazam", "alakazam", 1),
+    ("Ectoplasma", "gengar", 1),
+    ("Kangourex", "kangaskhan", 1),
     ("Insécateur", "scyther", 1),
-    ("Voltali", "jolteon", 1),
+    ("Léviator", "gyarados", 1),
+    ("Lokhlass", "lapras", 1),
     ("Aquali", "vaporeon", 1),
+    ("Voltali", "jolteon", 1),
     ("Pyroli", "flareon", 1),
-    ("Mewtwo", "mewtwo", 1),
-    ("Noctali", "umbreon", 2),
-    ("Mentali", "espeon", 2),
-    ("Pharamp", "ampharos", 2),
-    ("Cizayox", "scizor", 2),
-    ("Tyranocif", "tyranitar", 2),
-    ("Démolosse", "houndoom", 2),
-    ("Scarhino", "heracross", 2),
-    ("Aligatueur", "feraligatr", 2),
-    ("Typhlosion", "typhlosion", 2),
+    ("Ronflex", "snorlax", 1),
     ("Méganium", "meganium", 2),
-    ("Lugia", "lugia", 2),
-    ("Libégon", "flygon", 3),
-    ("Gardevoir", "gardevoir", 3),
-    ("Milobellus", "milotic", 3),
-    ("Métalosse", "metagross", 3),
+    ("Typhlosion", "typhlosion", 2),
+    ("Aligatueur", "feraligatr", 2),
+    ("Pharamp", "ampharos", 2),
+    ("Mentali", "espeon", 2),
+    ("Noctali", "umbreon", 2),
+    ("Cizayox", "scizor", 2),
+    ("Scarhino", "heracross", 2),
+    ("Démolosse", "houndoom", 2),
+    ("Jungko", "sceptile", 3),
     ("Braségali", "blaziken", 3),
     ("Laggron", "swampert", 3),
-    ("Jungko", "sceptile", 3),
-    ("Absol", "absol", 3),
-    ("Altaria", "altaria", 3),
+    ("Gardevoir", "gardevoir", 3),
     ("Galeking", "aggron", 3),
+    ("Libégon", "flygon", 3),
+    ("Altaria", "altaria", 3),
+    ("Milobellus", "milotic", 3),
+    ("Absol", "absol", 3),
+    ("Dracolosse", "dragonite", 1),
+    ("Tyranocif", "tyranitar", 2),
     ("Drattak", "salamence", 3),
-    ("Ténéfix", "sableye", 3),
+    ("Métalosse", "metagross", 3),
+    ("Artikodin", "articuno", 1),
+    ("Électhor", "zapdos", 1),
+    ("Sulfura", "moltres", 1),
+    ("Mewtwo", "mewtwo", 1),
+    ("Mew", "mew", 1),
+    ("Raikou", "raikou", 2),
+    ("Entei", "entei", 2),
+    ("Suicune", "suicune", 2),
+    ("Lugia", "lugia", 2),
+    ("Ho-Oh", "ho-oh", 2),
+    ("Celebi", "celebi", 2),
+    ("Latias", "latias", 3),
+    ("Latios", "latios", 3),
+    ("Kyogre", "kyogre", 3),
+    ("Groudon", "groudon", 3),
     ("Rayquaza", "rayquaza", 3),
+    ("Jirachi", "jirachi", 3),
+    ("Deoxys", "deoxys-normal", 3),
 ]
 
 # =============================================================================
@@ -131,7 +175,7 @@ Return ONLY valid JSON with these exact keys:
 }
 
 Allowed French types ONLY: Plante, Normal, Ténèbres, Dragon, Eau, Électrik, Spectre, Acier, Feu, Fée, Sol, Glace, Combat, Vol, Insecte, Roche, Poison, Psy.
-Keep Base Stat Total (sum of 6 stats) balanced between 500 and 580. The "moves" array MUST contain EXACTLY 12 moves in French (starting with signature_move), coherent with the creature types and parents.
+Calibrate the 6 stats naturally to match the target Base Stat Total (BST) given in the user message (which reflects the true power tier of both parents, from ~300 base creatures up to ~680+ legendaries). Also match visual proportions/aura to that tier (cute compact base form vs imposing legendary). The "moves" array MUST contain EXACTLY 12 moves in French (starting with signature_move), coherent with the creature types and parents.
 """
 
 
@@ -186,10 +230,26 @@ def fetch_pokeapi_context(slug: str) -> dict[str, Any]:
             m_name = (m.get("move") or {}).get("name")
             if m_name:
                 moves_en.append(m_name)
+        stat_map = {
+            "hp": "PV",
+            "attack": "ATK",
+            "defense": "DEF",
+            "special-attack": "ATK S",
+            "special-defense": "DEF S",
+            "speed": "VIT",
+        }
+        base_stats = {}
+        for s in d.get("stats", []):
+            sname = (s.get("stat") or {}).get("name")
+            if sname in stat_map:
+                base_stats[stat_map[sname]] = int(s.get("base_stat", 70))
+        bst = sum(base_stats.values()) if base_stats else None
         return {
             "types_en": [t["type"]["name"] for t in d.get("types", [])],
             "height_m": round(d.get("height", 10) / 10.0, 1),
             "weight_kg": round(d.get("weight", 100) / 10.0, 1),
+            "base_stats": base_stats,
+            "bst": bst,
             "sample_moves_en": moves_en[:24],
         }
     except Exception:
@@ -219,10 +279,38 @@ def design_fusion_spec(parent_a: tuple[str, str, int], parent_b: tuple[str, str,
     meta_a = fetch_pokeapi_context(slug_a)
     meta_b = fetch_pokeapi_context(slug_b)
 
+    bst_a = meta_a.get("bst")
+    bst_b = meta_b.get("bst")
+    if isinstance(bst_a, int) and isinstance(bst_b, int):
+        avg_bst = round((bst_a + bst_b) / 2)
+    elif isinstance(bst_a, int):
+        avg_bst = bst_a
+    elif isinstance(bst_b, int):
+        avg_bst = bst_b
+    else:
+        avg_bst = 520
+
+    min_bst = max(260, round(avg_bst * 0.95))
+    max_bst = min(720, round(avg_bst * 1.05))
+    if avg_bst < 420:
+        tier_hint = "Base / First-stage creature (compact, cute, nimble proportions)"
+    elif avg_bst < 500:
+        tier_hint = "Intermediate / Mid-stage creature (balanced agile build)"
+    elif avg_bst < 590:
+        tier_hint = "Elite / Final-evolution creature (strong, iconic hero build)"
+    elif avg_bst < 650:
+        tier_hint = "Pseudo-Legendary creature (imposing, powerful silhouette)"
+    else:
+        tier_hint = "Legendary / Mythical creature (majestic, regal, extraordinary presence)"
+
     user_msg = (
         f"Create a cohesive original creature fusion inspired by:\n"
         f"- Parent 1: {name_a} (English/API name: {slug_a}, Gen {gen_a}, meta: {json.dumps(meta_a)})\n"
         f"- Parent 2: {name_b} (English/API name: {slug_b}, Gen {gen_b}, meta: {json.dumps(meta_b)})\n\n"
+        f"POWER TIER & STATS CALIBRATION:\n"
+        f"- Target Base Stat Total (sum of PV+ATK+DEF+ATK S+DEF S+VIT): between {min_bst} and {max_bst} (parents average: {avg_bst}).\n"
+        f"- Tier archetype: {tier_hint}.\n"
+        f"- Blend each individual stat naturally from both parents' base_stats.\n\n"
         f"Remember: NEVER mention '{name_a}', '{slug_a}', '{name_b}', '{slug_b}', or 'Pokemon' inside prompts.front, prompts.back, or prompts.gif."
     )
 
