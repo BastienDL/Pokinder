@@ -33,7 +33,7 @@ jobs:
       - name: Installer les dépendances Python
         run: pip install -r requirements.txt
 
-      - name: Exécuter l'action Pokinder
+      - name: Exécuter l'action Pokinder et publier sur GitHub Pages
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
@@ -43,18 +43,39 @@ jobs:
           FAL_IMAGE_MODEL: ${{ vars.FAL_IMAGE_MODEL }}
           FAL_EDIT_MODEL: ${{ vars.FAL_EDIT_MODEL }}
           FAL_VIDEO_MODEL: ${{ vars.FAL_VIDEO_MODEL }}
+          FAL_BG_REMOVE_MODEL: ${{ vars.FAL_BG_REMOVE_MODEL }}
           GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           GEMINI_VIDEO_MODEL: ${{ vars.GEMINI_VIDEO_MODEL }}
           AUTO_GIF_ON_APPROVE: ${{ vars.AUTO_GIF_ON_APPROVE || 'false' }}
           EVENT_TYPE: ${{ github.event.action }}
           EVENT_PAYLOAD: ${{ toJson(github.event.client_payload) }}
-        run: python scripts/generate_media.py
-
-      - name: Publier les mises à jour sur GitHub Pages
         run: |
+          set -euo pipefail
           git config user.name "pokinder-bot"
           git config user.email "pokinder-bot@users.noreply.github.com"
-          git add data/
-          git diff --staged --quiet || git commit -m "feat(action): ${{ github.event.action }}"
-          git push
+
+          python scripts/generate_media.py
+
+          for attempt in 1 2 3 4 5 6; do
+            git add data/
+            if git diff --staged --quiet; then
+              echo "[Git] Aucun changement à publier."
+              exit 0
+            fi
+            git commit -m "feat(action): ${{ github.event.action }}"
+            if git push origin HEAD:main; then
+              echo "[Git] Publication réussie (tentative $attempt)."
+              exit 0
+            fi
+            echo "[Git] Push rejeté (action concurrente) — resynchronisation avec origin/main (tentative $attempt/6)..."
+            git reset --mixed HEAD~1
+            git fetch origin main
+            # Les fichiers générés non suivis (ex: _back.png / _attack.webp) sont conservés sur disque
+            git reset --hard origin/main
+            # Ré-applique proprement la modification JSON sans rappeler l'IA
+            python scripts/generate_media.py
+            sleep $((attempt * 2))
+          done
+          echo "[Git] Échec du push après 6 tentatives."
+          exit 1

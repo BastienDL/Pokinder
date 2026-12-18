@@ -1,10 +1,12 @@
-name: Pokinder — Lot Quotidien (IA)
+# Planification automatique (cron) suspendue : ce workflow ne tourne JAMAIS seul.
+# La génération se fait désormais depuis l'IHM Pokinder (bouton +), par série de 3 max.
+name: Pokinder — Lot Manuel (IA, sans cron)
 
 on:
   workflow_dispatch:
     inputs:
       count:
-        description: "Nombre de fusions à générer (1 à 10)"
+        description: "Nombre de fusions à générer (1 à 3)"
         required: false
         default: "3"
       append:
@@ -31,7 +33,7 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
-      - name: Générer les fusions 3D (PNG transparent)
+      - name: Générer les fusions 3D et publier sur GitHub Pages
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FAL_KEY: ${{ secrets.FAL_KEY }}
@@ -41,21 +43,40 @@ jobs:
           FAL_IMAGE_MODEL: ${{ vars.FAL_IMAGE_MODEL }}
           FAL_EDIT_MODEL: ${{ vars.FAL_EDIT_MODEL }}
           FAL_VIDEO_MODEL: ${{ vars.FAL_VIDEO_MODEL }}
+          FAL_BG_REMOVE_MODEL: ${{ vars.FAL_BG_REMOVE_MODEL }}
           GEMINI_TEXT_MODEL: ${{ vars.GEMINI_TEXT_MODEL }}
           GEMINI_IMAGE_MODEL: ${{ vars.GEMINI_IMAGE_MODEL }}
           GEMINI_VIDEO_MODEL: ${{ vars.GEMINI_VIDEO_MODEL }}
         run: |
+          set -euo pipefail
+          git config user.name "pokinder-bot"
+          git config user.email "pokinder-bot@users.noreply.github.com"
+
           COUNT="${{ github.event.inputs.count || '3' }}"
           APPEND_FLAG=""
           if [ "${{ github.event.inputs.append }}" = "true" ]; then
             APPEND_FLAG="--append"
           fi
+
           python scripts/generate_daily.py --count "$COUNT" $APPEND_FLAG
 
-      - name: Publier le nouveau batch sur GitHub Pages
-        run: |
-          git config user.name "pokinder-bot"
-          git config user.email "pokinder-bot@users.noreply.github.com"
-          git add data/
-          git diff --staged --quiet || git commit -m "feat(daily): nouveau batch Pokinder"
-          git push
+          for attempt in 1 2 3 4 5 6; do
+            git add data/
+            if git diff --staged --quiet; then
+              echo "[Git] Aucun changement à publier."
+              exit 0
+            fi
+            git commit -m "feat(daily): nouvelle serie Pokinder"
+            if git push origin HEAD:main; then
+              echo "[Git] Publication réussie (tentative $attempt)."
+              exit 0
+            fi
+            echo "[Git] Push rejeté (action concurrente) — resynchronisation avec origin/main (tentative $attempt/6)..."
+            git reset --mixed HEAD~1
+            git fetch origin main
+            git reset --hard origin/main
+            python scripts/generate_daily.py --count "$COUNT" $APPEND_FLAG
+            sleep $((attempt * 2))
+          done
+          echo "[Git] Échec du push après 6 tentatives."
+          exit 1
