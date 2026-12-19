@@ -1,13 +1,13 @@
-const APP_VERSION = "1.1.7";
+const APP_VERSION = "2.0.0";
 const CACHE_NAME = `pokinder-shell-v${APP_VERSION}`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/style.css?v=1.1.7",
-  "./js/app.js?v=1.1.7",
-  "./js/data-demo.js?v=1.1.7",
-  "./js/github-bridge.js?v=1.1.7"
+  "./css/style.css?v=2.0.0",
+  "./js/app.js?v=2.0.0",
+  "./js/data-demo.js?v=2.0.0",
+  "./js/github-bridge.js?v=2.0.0"
 ];
 
 self.addEventListener("install", (event) => {
@@ -39,6 +39,10 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Ne jamais mettre en cache version.json ni /data/
+  if (url.pathname.endsWith("/delete.json")) {
+    event.respondWith(new Response("[]", { status: 403, headers: { "Content-Type": "application/json" } }));
+    return;
+  }
   if (url.pathname.endsWith("/version.json") || url.pathname.includes("/data/")) {
     event.respondWith(fetch(event.request, { cache: "no-store" }));
     return;

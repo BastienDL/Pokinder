@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=1.1.7" />
+  <link rel="stylesheet" href="./css/style.css?v=2.0.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -73,6 +73,12 @@
       </div>
     </header>
 
+    <!-- BANDEAU MODE INVITÉ / PROMPT-FIRST (SANS PASSERELLE GITHUB) -->
+    <div class="guest-mode-banner" id="guestModeBanner" hidden>
+      <span>✨ Mode Invité • <strong>Prompts &amp; Import local</strong> (lecture seule GitHub)</span>
+      <button class="guest-config-btn" id="guestOpenSettingsBtn" type="button">⚙ Passerelle</button>
+    </div>
+
     <!-- BARRE DE PROGRESSION GLOBALE -->
     <div class="gen-progress-banner" id="genProgressBanner" hidden>
       <div class="gen-progress-top">
@@ -88,19 +94,24 @@
     <section class="page-view active" id="swipePage">
       <main class="deck-stage" id="deckStage"></main>
 
-      <nav class="controls controls-3" aria-label="Actions de curation">
+      <nav class="controls controls-4" aria-label="Actions de curation">
         <button class="ctrl-btn sm rewind" id="btnRewind" type="button" title="Annuler le dernier swipe (R)">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
           </svg>
         </button>
         <button class="ctrl-btn lg nope" id="btnNope" type="button" title="Rejeter (←)">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
           </svg>
         </button>
+        <button class="ctrl-btn md superlike" id="btnSuperLike" type="button" title="Super Like (↑ ou S)">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        </button>
         <button class="ctrl-btn lg like" id="btnLike" type="button" title="Valider pour Pokefight (→)">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
         </button>
@@ -125,6 +136,7 @@
         </select>
         <select id="matchSortSelect" class="mini-select" aria-label="Trier par">
           <option value="recent">Récents</option>
+          <option value="superlike">★ Super Likes</option>
           <option value="bst">BST ↓</option>
           <option value="complete">Complétude</option>
           <option value="name">Nom A-Z</option>
@@ -133,7 +145,8 @@
 
       <div class="filter-bar" id="matchesFilters">
         <button class="filter-chip active" data-filter="all" type="button">Tous</button>
-        <button class="filter-chip" data-filter="ready" type="button">★ Prêt Pokefight</button>
+        <button class="filter-chip super-chip" data-filter="superliked" type="button">★ Super Likes</button>
+        <button class="filter-chip" data-filter="ready" type="button">Prêt Pokefight</button>
         <button class="filter-chip" data-filter="approved" type="button">Validés</button>
         <button class="filter-chip" data-filter="pending" type="button">En attente</button>
         <button class="filter-chip" data-filter="rejected" type="button">Rejetés</button>
@@ -203,8 +216,8 @@
         <h3>Nouvelle Fusion IA</h3>
         <button class="ghost-btn" type="button" data-close-modal="fusionModal">Fermer</button>
       </div>
-      <p class="sheet-desc">
-        Déclenche GitHub Actions pour générer de nouvelles créatures 3D (vue Face + stats + 12 attaques PokéAPI) directement depuis Pokinder.
+      <p class="sheet-desc" id="fusionModalDesc">
+        Génère via GitHub Actions ou copie le Master Prompt pour créer tes propres fusions dans Gemini / ton IA préférée, puis importe-les directement ici.
       </p>
 
       <div class="fusion-mode-tabs">
@@ -357,6 +370,37 @@
     </div>
   </div>
 
+  <!-- MODAL: ASSISTANT PROMPT & IMPORT RAPIDE (DOS / GIF / VIDÉO — V2.0.0) -->
+  <div class="modal-backdrop" id="promptHelperModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="promptHelperTitle">Prompt &amp; Import rapide</h3>
+        <button class="ghost-btn" type="button" data-close-modal="promptHelperModal">Fermer</button>
+      </div>
+      <p class="sheet-desc" id="promptHelperDesc">
+        Copie le prompt ci-dessous dans Gemini (ou ton IA favorite) avec l'image de face, puis importe le résultat directement ici.
+      </p>
+
+      <div class="prompt-helper-actions" id="promptHelperActions">
+        <button class="primary-btn" style="width:100%" id="promptHelperCopyPrimary" type="button">📋 Copier le prompt</button>
+        <button class="ghost-btn" style="width:100%" id="promptHelperCopySecondary" type="button" hidden>🎬 Copier le prompt Vidéo</button>
+      </div>
+
+      <div class="fusion-prompt-preview" style="margin-top:10px; margin-bottom:12px;">
+        <div class="fusion-prompt-preview-head">
+          <span id="promptHelperPreviewLabel">Aperçu du prompt</span>
+        </div>
+        <textarea id="promptHelperTextarea" readonly rows="4"></textarea>
+      </div>
+
+      <div class="upload-box prompt-helper-upload">
+        <label for="promptHelperFile" id="promptHelperFileLabel">📥 Importer le fichier généré</label>
+        <input type="file" id="promptHelperFile" accept="image/*" />
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: CARTE POKÉMON ULTRA-HOLOGRAPHIQUE VIVANTE (V1.1.0) -->
   <div class="tcg-backdrop" id="tcgModal" role="dialog" aria-modal="true" aria-label="Carte Pokémon Holographique">
     <div class="tcg-topbar">
@@ -393,9 +437,10 @@
     <div class="tcg-footer-controls">
       <button class="tcg-ctrl-pill active" id="tcgLivingBtn" type="button">✨ Vivant : ON</button>
       <button class="tcg-ctrl-pill" id="tcgFlipCardBtn" type="button">↺ Retourner</button>
-      <button class="tcg-ctrl-pill tcg-save-pill" id="tcgSaveBtn" type="button">💾 Sauvegarder</button>
+      <button class="tcg-ctrl-pill tcg-download-pill" id="tcgDownloadBtn" type="button">⬇ Télécharger</button>
+      <button class="tcg-ctrl-pill tcg-share-pill" id="tcgShareBtn" type="button">📤 Partager</button>
     </div>
-    <p class="tcg-hint" id="tcgHint">Glisse ton doigt sur la carte pour jouer avec les reflets 3D • Touche l'image pour l'animer</p>
+    <p class="tcg-hint" id="tcgHint">Incline au doigt pour la 3D • Grand glissement ← → pour changer de carte • Touche l'image pour l'animer</p>
   </div>
 
   <!-- MODAL: PASSERELLE GITHUB ACTIONS + INSTALLATION PWA -->
@@ -432,7 +477,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v1.1.7)</strong>
+          <strong>Mise à jour &amp; Cache (v2.0.0)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -441,7 +486,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "1.1.7";
+    window.POKINDER_VERSION = "2.0.0";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -453,11 +498,11 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=1.1.7"></script>
-  <script src="./js/github-bridge.js?v=1.1.7"></script>
-  <script src="./js/app.js?v=1.1.7"></script>
+  <script src="./js/data-demo.js?v=2.0.0"></script>
+  <script src="./js/github-bridge.js?v=2.0.0"></script>
+  <script src="./js/app.js?v=2.0.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.7</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.0.0</div>
 </body>
 </html>
