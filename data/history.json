@@ -1,5 +1,139 @@
 [
   {
+    "id": "palmidon-51220-35",
+    "name": "Palmidon",
+    "parents": [
+      "Léviator",
+      "Noadkoko"
+    ],
+    "types": [
+      "Eau",
+      "Plante"
+    ],
+    "category": "Pokémon Hydro-Palme",
+    "signature_move": "Siphon Chlorophylle",
+    "fx_color": "#4CAF50",
+    "lore": "Ce gardien des lagunes tropicales possède un corps serpentin recouvert d'écorce flexible et d'écailles turquoises. Ses trois têtes pensantes agissent en harmonie pour canaliser l'énergie solaire à travers les courants marins.",
+    "stats": {
+      "PV": 95,
+      "ATK": 110,
+      "DEF": 82,
+      "ATK S": 92,
+      "DEF S": 88,
+      "VIT": 68
+    },
+    "moves": [
+      {
+        "name": "Siphon Chlorophylle",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Hydro-Canon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Lance-Soleil",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Danse Draco",
+        "type": "Dragon",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Cascade",
+        "type": "Eau",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Hypnose",
+        "type": "Psy",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 60,
+        "pp": 20
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ultralaser",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 150,
+        "accuracy": 90,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/palmidon-51220-35_front.png",
+    "image_back": "./data/assets/palmidon-51220-35_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "A high-end 3D CGI studio render of a majestic serpentine sea-dragon with tropical plant biology. The creature has a long, segmented body featuring a blend of teal aquatic scales on the underbelly and a brown, textured bark-like dorsal ridge. Instead of a single head, it features a thick neck splitting into three distinct, rounded, palm-fruit-shaped heads with wide, joyful expressions and glossy black 3D glass-sphere eyes. Large, vibrant emerald-green palm fronds sprout from behind the heads like a regal crest. The fins along its body are translucent leafy membranes. Rendered as a tangible vinyl collectible figurine with smooth matte-satin PVC surfaces, soft volumetric ambient occlusion, and subtle subsurface scattering. The lighting is soft and professional, highlighting the rounded 3D volumes. Isolated on a pure flat white background, three-quarter front view, no ground shadows, Super Smash Bros Ultimate style.",
+      "back": "A true three-quarter back battle view of the same serpentine tropical dragon creature. The camera focuses on the thick, bark-textured dorsal segments and the back of the three palm-fruit heads. The large emerald palm fronds are prominently displayed from behind, showing their thick, sculpted veins. The long tail tapers off towards the bottom-left with leafy fin stabilizers. The heads are turned in lost profile toward the upper-right. Identical smooth 3D PVC materials, matte finish, and soft volumetric lighting as the front view. Isolated on a transparent background, no ground shadows, professional 3D figurine aesthetic.",
+      "gif": "A single continuous 3-second 3D animation on a solid black background. The creature coils its serpentine body, and its three heads simultaneously glow with bright green bio-luminescence. They roar in unison, launching a swirling vortex of glowing green leaves and high-pressure turquoise water spirals toward the camera. The impact creates bright green and blue lighting flashes on the creature's bark-textured skin. After the blast, the creature smoothly recoils back into a floating idle battle stance with swaying palm fronds."
+    },
+    "created_at": "2026-12-19T03:33:52Z",
+    "status": "approved",
+    "approved_at": "2026-12-19T13:05:16Z",
+    "at": "2026-12-19T13:05:16Z"
+  },
+  {
     "id": "absorai-95521-97",
     "name": "Absoraï",
     "parents": [
@@ -4230,139 +4364,6 @@
       "gif": "Super Smash Bros. Ultimate 3D CGI battle-action render on a solid pure pitch-black background (#000000). Depict the EXACT same armored titan-kaiju creature slamming its massive glowing silver-steel gauntlets downward as its chest X-crest flares electric cyan-silver, shattering the air with jagged floating rock shards and metallic shockwave rings. Smooth lineless 3D figurine style, dramatic reactive lighting, zero text, zero UI."
     },
     "created_at": "2026-12-18T02:03:00Z",
-    "status": "pending",
-    "at": "2026-12-19T13:03:19Z"
-  },
-  {
-    "id": "palmidon-51220-35",
-    "name": "Palmidon",
-    "parents": [
-      "Léviator",
-      "Noadkoko"
-    ],
-    "types": [
-      "Eau",
-      "Plante"
-    ],
-    "category": "Pokémon Hydro-Palme",
-    "signature_move": "Siphon Chlorophylle",
-    "fx_color": "#4CAF50",
-    "lore": "Ce gardien des lagunes tropicales possède un corps serpentin recouvert d'écorce flexible et d'écailles turquoises. Ses trois têtes pensantes agissent en harmonie pour canaliser l'énergie solaire à travers les courants marins.",
-    "stats": {
-      "PV": 95,
-      "ATK": 110,
-      "DEF": 82,
-      "ATK S": 92,
-      "DEF S": 88,
-      "VIT": 68
-    },
-    "moves": [
-      {
-        "name": "Siphon Chlorophylle",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Hydro-Canon",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Lance-Soleil",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Mâchouille",
-        "type": "Ténèbres",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Psyko",
-        "type": "Psy",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Danse Draco",
-        "type": "Dragon",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Giga-Sangsue",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Cascade",
-        "type": "Eau",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Séisme",
-        "type": "Sol",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Hypnose",
-        "type": "Psy",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 60,
-        "pp": 20
-      },
-      {
-        "name": "Plaquage",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Ultralaser",
-        "type": "Normal",
-        "category": "Spécial",
-        "power": 150,
-        "accuracy": 90,
-        "pp": 5
-      }
-    ],
-    "image_front": "./data/assets/palmidon-51220-35_front.png",
-    "image_back": "./data/assets/palmidon-51220-35_back.png",
-    "animation_gif": null,
-    "prompts": {
-      "front": "A high-end 3D CGI studio render of a majestic serpentine sea-dragon with tropical plant biology. The creature has a long, segmented body featuring a blend of teal aquatic scales on the underbelly and a brown, textured bark-like dorsal ridge. Instead of a single head, it features a thick neck splitting into three distinct, rounded, palm-fruit-shaped heads with wide, joyful expressions and glossy black 3D glass-sphere eyes. Large, vibrant emerald-green palm fronds sprout from behind the heads like a regal crest. The fins along its body are translucent leafy membranes. Rendered as a tangible vinyl collectible figurine with smooth matte-satin PVC surfaces, soft volumetric ambient occlusion, and subtle subsurface scattering. The lighting is soft and professional, highlighting the rounded 3D volumes. Isolated on a pure flat white background, three-quarter front view, no ground shadows, Super Smash Bros Ultimate style.",
-      "back": "A true three-quarter back battle view of the same serpentine tropical dragon creature. The camera focuses on the thick, bark-textured dorsal segments and the back of the three palm-fruit heads. The large emerald palm fronds are prominently displayed from behind, showing their thick, sculpted veins. The long tail tapers off towards the bottom-left with leafy fin stabilizers. The heads are turned in lost profile toward the upper-right. Identical smooth 3D PVC materials, matte finish, and soft volumetric lighting as the front view. Isolated on a transparent background, no ground shadows, professional 3D figurine aesthetic.",
-      "gif": "A single continuous 3-second 3D animation on a solid black background. The creature coils its serpentine body, and its three heads simultaneously glow with bright green bio-luminescence. They roar in unison, launching a swirling vortex of glowing green leaves and high-pressure turquoise water spirals toward the camera. The impact creates bright green and blue lighting flashes on the creature's bark-textured skin. After the blast, the creature smoothly recoils back into a floating idle battle stance with swaying palm fronds."
-    },
-    "created_at": "2026-12-19T03:33:52Z",
     "status": "pending",
     "at": "2026-12-19T13:03:19Z"
   },
