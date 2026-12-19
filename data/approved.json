@@ -712,7 +712,7 @@
       }
     ],
     "image_front": "./data/assets/nebulocrapaud-45246-34_front.png",
-    "image_back": null,
+    "image_back": "./data/assets/nebulocrapaud-45246-34_back.png",
     "animation_gif": null,
     "prompts": {
       "front": "A high-quality 3D CGI studio render of an original creature, designed as a tangible vinyl collectible figurine. The creature is a plump, bipedal amphibian with a smooth lime-green matte-satin skin and a pale yellow belly featuring a subtle swirl pattern. Its head features a single, elegant purple curled antenna. Crucially, its two three-fingered hands are detached from its body, floating freely in the air with a ghostly violet vapor trailing from the wrists. It has large, glossy 3D glass-sphere eyes with slit pupils. The creature is hovering slightly off the ground, surrounded by a faint, semi-transparent purple mist. Rendered in Blender Cycles with soft volumetric ambient occlusion, rich depth, and smooth rounded PVC surfaces. Isolated full-body three-quarter front view on a pure flat white background, no shadows.",
