@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=1.1.3" />
+  <link rel="stylesheet" href="./css/style.css?v=1.1.4" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -269,8 +269,11 @@
       </p>
       <div class="replay-choice-stack">
         <button class="primary-btn" style="width:100%" id="replayDemoBtn" type="button">🎮 Mode Démo (local, sans toucher GitHub)</button>
-        <button class="ghost-btn" style="width:100%" id="replaySyncBtn" type="button">💾 Ré-évaluer &amp; sauvegarder sur GitHub</button>
+        <button class="ghost-btn" style="width:100%" id="replaySyncBtn" type="button">🔄 Reset complet sur GitHub (tout dans pending, 0 validé)</button>
       </div>
+      <p style="font-size:0.7rem; color:var(--muted); margin-top:10px; line-height:1.4; text-align:center;">
+        Le reset complet remplit <code>pending.json</code> avec tous tes Pokémon et vide <code>approved.json</code> tout en conservant 100 % des images, Dos, GIF et cartes Holo.
+      </p>
     </div>
   </div>
 
@@ -349,7 +352,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v1.1.3)</strong>
+          <strong>Mise à jour &amp; Cache (v1.1.4)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -358,7 +361,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "1.1.3";
+    window.POKINDER_VERSION = "1.1.4";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -370,11 +373,11 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=1.1.3"></script>
-  <script src="./js/github-bridge.js?v=1.1.3"></script>
-  <script src="./js/app.js?v=1.1.3"></script>
+  <script src="./js/data-demo.js?v=1.1.4"></script>
+  <script src="./js/github-bridge.js?v=1.1.4"></script>
+  <script src="./js/app.js?v=1.1.4"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.3</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.4</div>
 </body>
 </html>

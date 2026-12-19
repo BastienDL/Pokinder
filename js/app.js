@@ -115,7 +115,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "1.1.3";
+  const APP_VERSION = window.POKINDER_VERSION || "1.1.4";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -390,7 +390,8 @@
     const eventByKind = {
       back: "pokinder_generate_back",
       gif: "pokinder_generate_gif",
-      fusion: "pokinder_generate_custom"
+      fusion: "pokinder_generate_custom",
+      replay: "pokinder_replay_all"
     };
     const expectedName = eventByKind[job.kind];
     if (!expectedName) return null;
@@ -479,7 +480,7 @@
     const firstJob = activeJobs.values().next().value;
     const elapsed = Math.floor((Date.now() - firstJob.startedAt) / 1000);
     const fusionCnt = firstJob.kind === "fusion" ? (firstJob.count || 1) : 1;
-    const estTotal = firstJob.kind === "gif" ? 85 : (firstJob.kind === "fusion" ? 45 * fusionCnt : 55);
+    const estTotal = firstJob.kind === "gif" ? 85 : (firstJob.kind === "fusion" ? 45 * fusionCnt : (firstJob.kind === "replay" ? 20 : 55));
     const maxWait = firstJob.kind === "fusion" && fusionCnt > 1 ? 300 : 210;
     const pct = Math.min(94, Math.max(10, Math.round((elapsed / estTotal) * 100)));
 
@@ -513,13 +514,44 @@
     if (activeJobs.size === 0 || isPollingJobs) return;
     isPollingJobs = true;
     try {
-      const prevCount = getAllCreatures().length;
-      await fetchAllRemoteData(true);
-
-      const all = getAllCreatures();
       let changedAny = false;
 
-      for (const [key, job] of Array.from(activeJobs.entries())) {
+      // Suivi dédié du Reset complet (ne pas écraser le deck local avec l'ancien pending vide tant que GitHub n'a pas fini)
+      const replayJob = activeJobs.get("global:replay");
+      if (replayJob) {
+        try {
+          const [remPending, remApproved] = await Promise.all([
+            fetchJsonDirect("./data/pending.json"),
+            fetchJsonDirect("./data/approved.json").catch(() => [])
+          ]);
+          const expectedMin = Math.max(1, (replayJob.expectedCount || 1) - historyStack.length);
+          const pendingReady = Array.isArray(remPending) && remPending.length >= expectedMin;
+          const approvedCleared = Array.isArray(remApproved) && remApproved.length <= historyStack.length;
+          if (pendingReady && approvedCleared) {
+            activeJobs.delete("global:replay");
+            replayBackup = [];
+            changedAny = true;
+            await fetchAllRemoteData(true);
+            showToast(`✅ Reset complet enregistré sur GitHub (${remPending.length} Pokémon dans pending.json) !`);
+          } else if (Date.now() - replayJob.startedAt > 12000) {
+            const failureReason = await checkLatestActionFailure(replayJob);
+            if (failureReason) {
+              activeJobs.delete("global:replay");
+              changedAny = true;
+              showToast(`❌ Échec du reset GitHub (${failureReason}) — vérifie l'onglet Actions`);
+            }
+          }
+        } catch { /* attente prochain poll */ }
+      }
+
+      const hasOtherJobs = Array.from(activeJobs.values()).some(j => j.kind !== "replay");
+      if (hasOtherJobs) {
+        const prevCount = getAllCreatures().length;
+        await fetchAllRemoteData(true);
+        const all = getAllCreatures();
+
+        for (const [key, job] of Array.from(activeJobs.entries())) {
+          if (job.kind === "replay") continue;
         if (job.kind === "fusion") {
           const initialIds = job.initialIds instanceof Set ? job.initialIds : null;
           const newCards = initialIds ? all.filter(x => x && x.id && !initialIds.has(x.id)) : [];
@@ -565,6 +597,8 @@
             showToast(`❌ Échec GitHub Actions (${failureReason}) — vérifie l'onglet Actions`);
           }
         }
+      }
+
       }
 
       if (changedAny) {
@@ -706,7 +740,7 @@
     return arr;
   }
 
-  function startReplayAll(mode = "demo") {
+  async function startReplayAll(mode = "demo") {
     const all = getAllCreatures();
     if (!all.length) {
       return showToast("Aucune créature en base à rejouer");
@@ -717,21 +751,47 @@
     historyStack = [];
     currentView = "studio";
 
-    const shuffled = shuffleCreatures(all).map(x => ({ ...x, status: "pending" }));
+    const shuffled = shuffleCreatures(all).map(x => {
+      const copy = { ...x, status: "pending" };
+      delete copy.approved_at;
+      return copy;
+    });
     deck = shuffled;
+    approved = [];
 
     if (mode === "demo") {
-      // Partie toute fraîche comme si c'était la 1re fois (sans toucher GitHub ni localStorage)
-      approved = [];
+      // Partie toute fraîche en local (sans toucher GitHub ni localStorage)
       remoteHistory = [];
       showToast(`🎮 Rejouer All (Démo) : ${deck.length} Pokémon prêts à être choisis !`);
-    } else {
-      showToast(`🔄 Ré-évaluation lancée : ${deck.length} Pokémon de retour dans le deck !`);
+      switchPage("swipe");
+      updateCounters();
+      renderDeck();
+      return;
     }
 
+    // Mode "sync" : Reset complet local + GitHub (pending.json rempli de tous les Pokémon, approved.json vidé)
+    remoteHistory = shuffled.map(x => ({ ...x, status: "pending" }));
+    localStorage.setItem("pokinder_approved", "[]");
     switchPage("swipe");
     updateCounters();
     renderDeck();
+
+    if (window.GitHubBridge.isConfigured()) {
+      const order = shuffled.length <= 250 ? shuffled.map(x => x.id) : [];
+      startTrackedJob("global", `Reset complet sur GitHub (${shuffled.length} Pokémon)...`, "replay", {
+        expectedCount: shuffled.length
+      });
+      const res = await window.GitHubBridge.dispatch("pokinder_replay_all", { order });
+      if (!res.ok) {
+        activeJobs.delete("global:replay");
+        updateProgressBanner();
+        showToast(`⚠ Reset local OK, mais erreur GitHub (${res.reason || "échec"})`);
+      } else {
+        showToast(`🔄 Reset complet envoyé sur GitHub : ${shuffled.length} Pokémon → pending.json, validés à 0 !`);
+      }
+    } else {
+      showToast(`🔄 Reset local : ${deck.length} Pokémon dans le deck (configure GitHub pour sauvegarder)`);
+    }
   }
 
   function handleReplayAllClick() {
@@ -1957,7 +2017,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.3`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.4`;
     }
   }
 
@@ -2294,7 +2354,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V1.1.3</span>
+            <span>© Pokinder V1.1.4</span>
           </div>
         </div>
       </div>
@@ -2312,7 +2372,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.3</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.4</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>

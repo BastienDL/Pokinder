@@ -199,6 +199,89 @@ def handle_custom_fusion(payload: dict, pending: list[dict], approved: list[dict
     print(f"\n[OK] {len(generated)} fusion(s) ajoutée(s) à pending.json.")
 
 
+def _merge_card_records(existing: dict | None, incoming: dict) -> dict:
+    """Fusionne deux copies d'une même créature sans perdre d'assets ni de métadonnées."""
+    if not existing:
+        return dict(incoming)
+    merged = {**existing, **incoming}
+    for field in (
+        "image_front",
+        "image_back",
+        "animation_gif",
+        "tcg_card",
+        "prompts",
+        "lore",
+        "category",
+        "signature_move",
+        "fx_color",
+    ):
+        if not merged.get(field) and existing.get(field):
+            merged[field] = existing[field]
+    if (not isinstance(merged.get("moves"), list) or not merged.get("moves")) and isinstance(existing.get("moves"), list):
+        merged["moves"] = existing["moves"]
+    if (not isinstance(merged.get("stats"), dict) or not merged.get("stats")) and isinstance(existing.get("stats"), dict):
+        merged["stats"] = existing["stats"]
+    return merged
+
+
+def _clean_asset_url(val: str | None) -> str | None:
+    if not val or not isinstance(val, str):
+        return None
+    return val.split("?")[0]
+
+
+def handle_replay_all(payload: dict, pending: list[dict], approved: list[dict], history: list[dict]) -> None:
+    """Reset complet : remet 100% des Pokémon de la base dans pending.json et vide approved.json."""
+    by_id: dict[str, dict] = {}
+    for collection in (history, pending, approved):
+        if not isinstance(collection, list):
+            continue
+        for item in collection:
+            if not isinstance(item, dict) or not item.get("id"):
+                continue
+            cid = str(item["id"])
+            by_id[cid] = _merge_card_records(by_id.get(cid), item)
+
+    if not by_id:
+        print("[Pokinder] Aucune créature en base à réinitialiser.")
+        return
+
+    now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    cleaned_by_id: dict[str, dict] = {}
+    for cid, card in by_id.items():
+        clean_card = dict(card)
+        clean_card.pop("approved_at", None)
+        clean_card.pop("at", None)
+        clean_card["status"] = "pending"
+        clean_card["image_front"] = _clean_asset_url(clean_card.get("image_front")) or f"./data/assets/{cid}_front.png"
+        clean_card["image_back"] = _clean_asset_url(clean_card.get("image_back"))
+        clean_card["animation_gif"] = _clean_asset_url(clean_card.get("animation_gif"))
+        cleaned_by_id[cid] = clean_card
+
+    requested_order = payload.get("order")
+    ordered_cards: list[dict] = []
+    if isinstance(requested_order, list) and requested_order:
+        seen: set[str] = set()
+        for cid in requested_order:
+            key = str(cid)
+            if key in cleaned_by_id and key not in seen:
+                ordered_cards.append(cleaned_by_id[key])
+                seen.add(key)
+        for cid, card in cleaned_by_id.items():
+            if cid not in seen:
+                ordered_cards.append(card)
+    else:
+        ordered_cards = list(cleaned_by_id.values())
+        random.shuffle(ordered_cards)
+
+    new_history = [{**c, "status": "pending", "at": now_iso} for c in ordered_cards]
+
+    save_json(PENDING_PATH, ordered_cards)
+    save_json(APPROVED_PATH, [])
+    save_json(HISTORY_PATH, new_history[:500])
+    print(f"[OK] Reset complet : {len(ordered_cards)} Pokémon replacés dans pending.json, approved.json vidé.")
+
+
 def main() -> None:
     event_type = os.getenv("EVENT_TYPE", "").strip()
     payload = json.loads(os.getenv("EVENT_PAYLOAD", "{}") or "{}")
@@ -212,6 +295,10 @@ def main() -> None:
 
     if event_type == "pokinder_generate_custom":
         handle_custom_fusion(payload, pending, approved, history)
+        return
+
+    if event_type == "pokinder_replay_all":
+        handle_replay_all(payload, pending, approved, history)
         return
 
     card_id = payload.get("id")
