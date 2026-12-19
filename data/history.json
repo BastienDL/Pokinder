@@ -1661,7 +1661,36 @@
       }
     ],
     "status": "rejected",
-    "at": "2026-12-19T02:59:06Z"
+    "at": "2026-12-19T02:59:06Z",
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Électrik",
+            "Normal"
+          ],
+          "dmg": "110",
+          "name": "Pince Dynamo",
+          "type": "Électrik"
+        },
+        {
+          "cost": [
+            "Acier",
+            "Électrik",
+            "Normal"
+          ],
+          "dmg": "120",
+          "name": "Queue de Fer",
+          "type": "Acier"
+        }
+      ],
+      "holo": "gold",
+      "hp": 220,
+      "living": false,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T05:43:45.443Z",
+      "stage": "NIV. 2 ★"
+    }
   },
   {
     "id": "chabral-95383-46",
