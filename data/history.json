@@ -1,5 +1,169 @@
 [
   {
+    "id": "dracanium-51194-65",
+    "name": "Dracanium",
+    "parents": [
+      "Méganium",
+      "Dracaufeu"
+    ],
+    "types": [
+      "Plante",
+      "Feu"
+    ],
+    "category": "Pokémon Dragon Flore",
+    "signature_move": "Éruption Florale",
+    "fx_color": "#FF6B1A",
+    "lore": "Ses pétales cramoisis embaument l'air d'une chaleur apaisante qui fait éclore les plantes alentour. En combat, le bourgeon ardent de sa queue s'embrase et libère un torrent de braises parfumées.",
+    "stats": {
+      "PV": 88,
+      "ATK": 82,
+      "DEF": 90,
+      "ATK S": 105,
+      "DEF S": 90,
+      "VIT": 80
+    },
+    "image_front": "./data/assets/dracanium-51194-65_front.png",
+    "image_back": "./data/assets/dracanium-51194-65_back.png",
+    "animation_gif": "./data/assets/dracanium-51194-65_attack.webp",
+    "prompts": {
+      "front": "A high-end Super Smash Bros. Ultimate style 3D CGI sculpted figurine render of an original bipedal floral-dragon creature in a dynamic three-quarter front battle stance, isolated on a completely transparent background. The creature has a sturdy, smooth, leaf-green reptilian body with a warm cream-beige chest and belly plate, blending sleek draconic proportions with gentle rounded charm. Two swept-back, curved golden-amber stamen-horns tipped with glowing ember-pollen buds sweep cleanly from the top of its smooth snouted head, framing expressive, glossy amber anime-inspired eyes. Around its long neck blooms an iconic, thick collar of velvety crimson-red and sunset-orange tropical petals edged in warm gold. Broad, sleek draconic wings unfold from its shoulders with emerald-green outer membranes and warm amber-orange inner webbing. Its tapering green tail curls upward, terminating in a blooming fiery lotus bud cradling a bright living flame. Smooth matte-satin physical 3D shading, clean sculpted volumes, lineless, zero 2D black outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the EXACT same floral-dragon creature from the reference image in a true three-quarter back battle view for the player's side of a battle screen, isolated on a transparent background. Viewed from behind and slightly left, its broad emerald-green wings, the back of its crimson-and-orange petal neck collar, swept-back golden stamen-horns, and curling tail with its blooming fiery lotus flame face toward the camera. Its head is turned in lost profile facing forward-right, NOT looking back at the camera. Preserve identical colors, proportions, and smooth matte-satin 3D sculpted figurine shading, lineless with zero ground shadow, zero drop shadow, and zero outer glow.",
+      "gif": "Single unbroken continuous 3-second shot, fixed camera, solid pure pitch-black background (#000000). Animate the exact floral-dragon creature from the reference image executing its signature attack: it inhales deeply as its crimson petal collar and fiery tail lotus flare brightly, then lunges forward to unleash a swirling stream of bright orange-gold embers and blazing petals, casting warm reactive lighting over its smooth 3D form, before smoothly returning to its idle battle stance. Dynamic 3D Nintendo game motion, no scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-17T23:46:49Z",
+    "star": false,
+    "moves": [
+      {
+        "name": "Éruption Florale",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lance-Soleil",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Danse Fleurs",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Eco-Sphère",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Déflagration",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 85,
+        "pp": 5
+      },
+      {
+        "name": "Lame d'Air",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Dracogriffe",
+        "type": "Dragon",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Zénith",
+        "type": "Feu",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Synthèse",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Aromathérapie",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "status": "approved",
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Feu",
+            "Normal"
+          ],
+          "dmg": "110",
+          "name": "Éruption Florale",
+          "type": "Feu"
+        },
+        {
+          "cost": [
+            "Feu",
+            "Plante",
+            "Normal"
+          ],
+          "dmg": "130",
+          "name": "Déflagration",
+          "type": "Feu"
+        }
+      ],
+      "holo": "rainbow",
+      "hp": 240,
+      "living": true,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T03:32:03.665Z",
+      "stage": "NIV. 2 ★"
+    },
+    "approved_at": "2026-12-19T17:41:21Z",
+    "at": "2026-12-19T17:41:21Z"
+  },
+  {
     "id": "latitank-64815-99",
     "name": "Latitank",
     "parents": [
@@ -5364,169 +5528,6 @@
       }
     ],
     "status": "pending",
-    "at": "2026-12-19T13:03:19Z"
-  },
-  {
-    "id": "dracanium-51194-65",
-    "name": "Dracanium",
-    "parents": [
-      "Méganium",
-      "Dracaufeu"
-    ],
-    "types": [
-      "Plante",
-      "Feu"
-    ],
-    "category": "Pokémon Dragon Flore",
-    "signature_move": "Éruption Florale",
-    "fx_color": "#FF6B1A",
-    "lore": "Ses pétales cramoisis embaument l'air d'une chaleur apaisante qui fait éclore les plantes alentour. En combat, le bourgeon ardent de sa queue s'embrase et libère un torrent de braises parfumées.",
-    "stats": {
-      "PV": 88,
-      "ATK": 82,
-      "DEF": 90,
-      "ATK S": 105,
-      "DEF S": 90,
-      "VIT": 80
-    },
-    "image_front": "./data/assets/dracanium-51194-65_front.png",
-    "image_back": "./data/assets/dracanium-51194-65_back.png",
-    "animation_gif": "./data/assets/dracanium-51194-65_attack.webp",
-    "prompts": {
-      "front": "A high-end Super Smash Bros. Ultimate style 3D CGI sculpted figurine render of an original bipedal floral-dragon creature in a dynamic three-quarter front battle stance, isolated on a completely transparent background. The creature has a sturdy, smooth, leaf-green reptilian body with a warm cream-beige chest and belly plate, blending sleek draconic proportions with gentle rounded charm. Two swept-back, curved golden-amber stamen-horns tipped with glowing ember-pollen buds sweep cleanly from the top of its smooth snouted head, framing expressive, glossy amber anime-inspired eyes. Around its long neck blooms an iconic, thick collar of velvety crimson-red and sunset-orange tropical petals edged in warm gold. Broad, sleek draconic wings unfold from its shoulders with emerald-green outer membranes and warm amber-orange inner webbing. Its tapering green tail curls upward, terminating in a blooming fiery lotus bud cradling a bright living flame. Smooth matte-satin physical 3D shading, clean sculpted volumes, lineless, zero 2D black outlines, zero ground shadow, zero drop shadow, zero outer glow.",
-      "back": "Render the EXACT same floral-dragon creature from the reference image in a true three-quarter back battle view for the player's side of a battle screen, isolated on a transparent background. Viewed from behind and slightly left, its broad emerald-green wings, the back of its crimson-and-orange petal neck collar, swept-back golden stamen-horns, and curling tail with its blooming fiery lotus flame face toward the camera. Its head is turned in lost profile facing forward-right, NOT looking back at the camera. Preserve identical colors, proportions, and smooth matte-satin 3D sculpted figurine shading, lineless with zero ground shadow, zero drop shadow, and zero outer glow.",
-      "gif": "Single unbroken continuous 3-second shot, fixed camera, solid pure pitch-black background (#000000). Animate the exact floral-dragon creature from the reference image executing its signature attack: it inhales deeply as its crimson petal collar and fiery tail lotus flare brightly, then lunges forward to unleash a swirling stream of bright orange-gold embers and blazing petals, casting warm reactive lighting over its smooth 3D form, before smoothly returning to its idle battle stance. Dynamic 3D Nintendo game motion, no scene cuts, no dialogue, no text."
-    },
-    "created_at": "2026-12-17T23:46:49Z",
-    "star": false,
-    "moves": [
-      {
-        "name": "Éruption Florale",
-        "type": "Feu",
-        "category": "Spécial",
-        "power": 95,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Lance-Flammes",
-        "type": "Feu",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Lance-Soleil",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Danse Fleurs",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Giga-Sangsue",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Eco-Sphère",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Déflagration",
-        "type": "Feu",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 85,
-        "pp": 5
-      },
-      {
-        "name": "Lame d'Air",
-        "type": "Vol",
-        "category": "Spécial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15
-      },
-      {
-        "name": "Dracogriffe",
-        "type": "Dragon",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Zénith",
-        "type": "Feu",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 5
-      },
-      {
-        "name": "Synthèse",
-        "type": "Plante",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 5
-      },
-      {
-        "name": "Aromathérapie",
-        "type": "Plante",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 5
-      }
-    ],
-    "status": "pending",
-    "tcg_card": {
-      "attacks": [
-        {
-          "cost": [
-            "Feu",
-            "Normal"
-          ],
-          "dmg": "110",
-          "name": "Éruption Florale",
-          "type": "Feu"
-        },
-        {
-          "cost": [
-            "Feu",
-            "Plante",
-            "Normal"
-          ],
-          "dmg": "130",
-          "name": "Déflagration",
-          "type": "Feu"
-        }
-      ],
-      "holo": "rainbow",
-      "hp": 240,
-      "living": true,
-      "rarity": "★ HOLO",
-      "saved_at": "2026-12-19T03:32:03.665Z",
-      "stage": "NIV. 2 ★"
-    },
     "at": "2026-12-19T13:03:19Z"
   }
 ]
