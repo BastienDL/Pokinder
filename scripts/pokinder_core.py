@@ -27,7 +27,9 @@ DATA_DIR = ROOT / "data"
 ASSETS_DIR = DATA_DIR / "assets"
 PENDING_PATH = DATA_DIR / "pending.json"
 APPROVED_PATH = DATA_DIR / "approved.json"
+SUPERLIKES_PATH = DATA_DIR / "superlikes.json"
 HISTORY_PATH = DATA_DIR / "history.json"
+DELETE_PATH = DATA_DIR / "delete.json"
 
 ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 

@@ -21,8 +21,10 @@ from PIL import Image
 from pokinder_core import (
     APPROVED_PATH,
     ASSETS_DIR,
+    DELETE_PATH,
     HISTORY_PATH,
     PENDING_PATH,
+    SUPERLIKES_PATH,
     POPULAR_GEN1_3,
     ROOT,
     _convert_mp4_to_webp,
@@ -285,8 +287,12 @@ def handle_replay_all(payload: dict, pending: list[dict], approved: list[dict], 
 
     new_history = [{**c, "status": "pending", "at": now_iso} for c in ordered_cards]
 
+    deleted_ids = {str(x.get("id")) for x in load_json(DELETE_PATH, []) if isinstance(x, dict) and x.get("id")}
+    ordered_cards = [c for c in ordered_cards if str(c.get("id")) not in deleted_ids]
+    new_history = [c for c in new_history if str(c.get("id")) not in deleted_ids]
     save_json(PENDING_PATH, ordered_cards)
     save_json(APPROVED_PATH, [])
+    save_json(SUPERLIKES_PATH, [])
     save_json(HISTORY_PATH, new_history[:500])
     print(f"[OK] Reset complet : {len(ordered_cards)} Pokémon replacés dans pending.json, approved.json vidé.")
 
@@ -432,6 +438,29 @@ def handle_import_pokemon(payload: dict, pending: list[dict], approved: list[dic
         print(f"[OK] {card['name']} importé dans pending.json !")
 
 
+def enforce_id_consistency(
+    pending: list[dict],
+    approved: list[dict],
+    superlikes: list[dict],
+    history: list[dict],
+    deleted: list[dict],
+) -> tuple[list[dict], list[dict], list[dict], list[dict]]:
+    """Garde-fou d'unicité : aucun ID supprimé dans les listes actives, et aucun doublon pending/approved."""
+    deleted_ids = {str(x.get("id")) for x in deleted if isinstance(x, dict) and x.get("id")}
+    approved_ids = {str(x.get("id")) for x in approved if isinstance(x, dict) and x.get("id") and str(x.get("id")) not in deleted_ids}
+
+    clean_approved = [x for x in approved if isinstance(x, dict) and x.get("id") and str(x.get("id")) not in deleted_ids]
+    clean_pending = [
+        x for x in pending
+        if isinstance(x, dict) and x.get("id")
+        and str(x.get("id")) not in deleted_ids
+        and str(x.get("id")) not in approved_ids
+    ]
+    clean_superlikes = [x for x in superlikes if isinstance(x, dict) and x.get("id") and str(x.get("id")) not in deleted_ids]
+    clean_history = [x for x in history if isinstance(x, dict) and x.get("id") and str(x.get("id")) not in deleted_ids]
+    return clean_pending, clean_approved, clean_superlikes, clean_history
+
+
 def main() -> None:
     event_type = os.getenv("EVENT_TYPE", "").strip()
     payload = json.loads(os.getenv("EVENT_PAYLOAD", "{}") or "{}")
@@ -441,7 +470,9 @@ def main() -> None:
 
     pending = load_json(PENDING_PATH, [])
     approved = load_json(APPROVED_PATH, [])
+    superlikes = load_json(SUPERLIKES_PATH, [])
     history = load_json(HISTORY_PATH, [])
+    deleted = load_json(DELETE_PATH, [])
 
     if event_type == "pokinder_generate_custom":
         handle_custom_fusion(payload, pending, approved, history)
@@ -459,7 +490,7 @@ def main() -> None:
     if not card_id:
         raise SystemExit("Payload sans 'id'.")
 
-    card = find_card(card_id, pending, approved, history)
+    card = find_card(card_id, pending, approved, superlikes, history)
     if not card:
         print(f"[Pokinder] Carte '{card_id}' introuvable. Ignoré.")
         return
@@ -468,7 +499,7 @@ def main() -> None:
         allowed_fields = ("name", "category", "lore", "signature_move", "stats", "tcg_card")
         updates = {k: payload[k] for k in allowed_fields if k in payload and payload[k] is not None}
         if updates:
-            sync_card_fields(card_id, updates, pending, approved, history)
+            sync_card_fields(card_id, updates, pending, approved, superlikes, history)
             save_json(PENDING_PATH, pending)
             save_json(APPROVED_PATH, approved)
             save_json(HISTORY_PATH, history)
@@ -476,17 +507,21 @@ def main() -> None:
 
     elif event_type == "pokinder_generate_back":
         back_url = ensure_back_asset(card)
-        sync_card_fields(card_id, {"image_back": back_url}, pending, approved, history)
+        sync_card_fields(card_id, {"image_back": back_url}, pending, approved, superlikes, history)
+        pending, approved, superlikes, history = enforce_id_consistency(pending, approved, superlikes, history, deleted)
         save_json(PENDING_PATH, pending)
         save_json(APPROVED_PATH, approved)
+        save_json(SUPERLIKES_PATH, superlikes)
         save_json(HISTORY_PATH, history)
         print(f"[OK] Vue de dos prête : {back_url}")
 
     elif event_type == "pokinder_generate_gif":
         anim_url = ensure_attack_asset(card)
-        sync_card_fields(card_id, {"animation_gif": anim_url}, pending, approved, history)
+        sync_card_fields(card_id, {"animation_gif": anim_url}, pending, approved, superlikes, history)
+        pending, approved, superlikes, history = enforce_id_consistency(pending, approved, superlikes, history, deleted)
         save_json(PENDING_PATH, pending)
         save_json(APPROVED_PATH, approved)
+        save_json(SUPERLIKES_PATH, superlikes)
         save_json(HISTORY_PATH, history)
         print(f"[OK] Animation prête : {anim_url}")
 
@@ -545,7 +580,7 @@ def main() -> None:
                     stale.unlink()
 
             final_rel = f"./data/assets/{out_name}"
-            sync_card_fields(card_id, {"animation_gif": final_rel}, pending, approved, history)
+            sync_card_fields(card_id, {"animation_gif": final_rel}, pending, approved, superlikes, history)
             save_json(PENDING_PATH, pending)
             save_json(APPROVED_PATH, approved)
             save_json(HISTORY_PATH, history)
@@ -562,7 +597,7 @@ def main() -> None:
 
             field = "image_front" if kind == "front" else "image_back"
             final_rel = f"./data/assets/{out_name}"
-            sync_card_fields(card_id, {field: final_rel}, pending, approved, history)
+            sync_card_fields(card_id, {field: final_rel}, pending, approved, superlikes, history)
             save_json(PENDING_PATH, pending)
             save_json(APPROVED_PATH, approved)
             save_json(HISTORY_PATH, history)
@@ -598,18 +633,66 @@ def main() -> None:
                 p.unlink()
                 deleted_files.append(p.name)
 
-        sync_card_fields(card_id, {field: None}, pending, approved, history)
+        sync_card_fields(card_id, {field: None}, pending, approved, superlikes, history)
+        pending, approved, superlikes, history = enforce_id_consistency(pending, approved, superlikes, history, deleted)
         save_json(PENDING_PATH, pending)
         save_json(APPROVED_PATH, approved)
+        save_json(SUPERLIKES_PATH, superlikes)
         save_json(HISTORY_PATH, history)
         print(f"[OK] Asset {kind.upper()} supprimé pour '{card_id}' (fichiers retirés : {deleted_files or 'aucun'}).")
+
+    elif event_type == "pokinder_superlike":
+        now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        updates: dict = {
+            "status": "approved",
+            "super_liked": True,
+            "super_liked_at": now_iso,
+            "approved_at": card.get("approved_at") or now_iso,
+        }
+        if auto_gif_on_approve:
+            try:
+                updates["animation_gif"] = ensure_attack_asset(card)
+            except Exception as exc:
+                print(f"[WARN] Animation non générée : {exc}")
+
+        merged = {**card, **updates}
+        approved = [merged] + [x for x in approved if x.get("id") != card_id]
+        superlikes = [merged] + [x for x in superlikes if x.get("id") != card_id]
+        pending = [x for x in pending if x.get("id") != card_id]
+        pending, approved, superlikes, history = enforce_id_consistency(pending, approved, superlikes, history, deleted)
+
+        save_json(APPROVED_PATH, approved)
+        save_json(SUPERLIKES_PATH, superlikes)
+        save_json(PENDING_PATH, pending)
+        upsert_history(merged, "approved")
+        print(f"[OK] {merged['name']} enregistré dans superlikes.json + approved.json !")
+
+    elif event_type == "pokinder_delete_pokemon":
+        now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        archived = {**card, "status": "deleted", "deleted_at": now_iso}
+        deleted = [archived] + [x for x in deleted if x.get("id") != card_id]
+        pending = [x for x in pending if x.get("id") != card_id]
+        approved = [x for x in approved if x.get("id") != card_id]
+        superlikes = [x for x in superlikes if x.get("id") != card_id]
+        history = [x for x in history if x.get("id") != card_id]
+
+        save_json(DELETE_PATH, deleted)
+        save_json(PENDING_PATH, pending)
+        save_json(APPROVED_PATH, approved)
+        save_json(SUPERLIKES_PATH, superlikes)
+        save_json(HISTORY_PATH, history)
+        print(f"[OK] {card.get('name')} supprimé définitivement de l'appli et archivé dans delete.json.")
 
     elif event_type == "pokinder_reject":
         pending = [x for x in pending if x.get("id") != card_id]
         approved = [x for x in approved if x.get("id") != card_id]
+        superlikes = [x for x in superlikes if x.get("id") != card_id]
+        clean_rejected = {**card, "super_liked": False}
+        clean_rejected.pop("super_liked_at", None)
         save_json(PENDING_PATH, pending)
         save_json(APPROVED_PATH, approved)
-        upsert_history(card, "rejected")
+        save_json(SUPERLIKES_PATH, superlikes)
+        upsert_history(clean_rejected, "rejected")
         print(f"[OK] {card.get('name')} passé en rejeté dans history.json.")
 
     else:
