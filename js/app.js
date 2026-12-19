@@ -44,6 +44,24 @@
     "Vol", "Psy", "Insecte", "Roche", "Spectre", "Dragon", "Ténèbres", "Acier", "Fée"
   ];
 
+  const POKEMON_DEX_IDS = {"Bulbizarre": 1, "Florizarre": 3, "Salamèche": 4, "Dracaufeu": 6, "Carapuce": 7, "Tortank": 9, "Papilusion": 12, "Dardargnan": 15, "Roucarnage": 18, "Arbok": 24, "Pikachu": 25, "Raichu": 26, "Sablaireau": 28, "Nidoqueen": 31, "Nidoking": 34, "Mélofée": 35, "Goupix": 37, "Feunard": 38, "Rondoudou": 39, "Mystherbe": 43, "Rafflesia": 45, "Parasect": 47, "Aéromite": 49, "Taupiqueur": 50, "Miaouss": 52, "Persian": 53, "Psykokwak": 54, "Akwakwak": 55, "Colossinge": 57, "Caninos": 58, "Arcanin": 59, "Tartard": 62, "Abra": 63, "Alakazam": 65, "Mackogneur": 68, "Empiflor": 71, "Tentacruel": 73, "Grolem": 76, "Galopa": 78, "Ramoloss": 79, "Flagadoss": 80, "Magnéton": 82, "Canarticho": 83, "Lamantine": 87, "Grotadmorv": 89, "Crustabri": 91, "Fantominus": 92, "Spectrum": 93, "Ectoplasma": 94, "Onix": 95, "Krabboss": 99, "Noadkoko": 103, "Osselait": 104, "Ossatueur": 105, "Kicklee": 106, "Tygnon": 107, "Smogogo": 110, "Rhinoféros": 112, "Saquedeneu": 114, "Kangourex": 115, "Staross": 121, "Insécateur": 123, "Élektek": 125, "Magmar": 126, "Scarabrute": 127, "Tauros": 128, "Magicarpe": 129, "Léviator": 130, "Lokhlass": 131, "Évoli": 133, "Aquali": 134, "Voltali": 135, "Pyroli": 136, "Porygon": 137, "Amonistar": 139, "Kabutops": 141, "Ptéra": 142, "Ronflex": 143, "Artikodin": 144, "Électhor": 145, "Sulfura": 146, "Minidraco": 147, "Dracolosse": 149, "Mewtwo": 150, "Mew": 151, "Germignon": 152, "Méganium": 154, "Héricendre": 155, "Typhlosion": 157, "Kaiminus": 158, "Aligatueur": 160, "Noarfang": 164, "Migalos": 168, "Nostenfer": 169, "Lanturn": 171, "Togepi": 175, "Togetic": 176, "Xatu": 178, "Wattouat": 179, "Pharamp": 181, "Joliflor": 182, "Marill": 183, "Azumarill": 184, "Simularbre": 185, "Tarpaud": 186, "Cotovol": 189, "Capumain": 190, "Yanma": 193, "Axoloto": 194, "Maraiste": 195, "Mentali": 196, "Noctali": 197, "Cornèbre": 198, "Roigada": 199, "Feuforêve": 200, "Qulbutoké": 202, "Girafarig": 203, "Foretress": 205, "Scorplane": 207, "Steelix": 208, "Cizayox": 212, "Caratroc": 213, "Scarhino": 214, "Farfuret": 215, "Teddiursa": 216, "Ursaring": 217, "Volcaropod": 219, "Cochignon": 221, "Corayon": 222, "Octillery": 224, "Démanta": 226, "Airmure": 227, "Démolosse": 229, "Hyporoi": 230, "Donphan": 232, "Porygon2": 233, "Écrémeuh": 241, "Leuphorie": 242, "Raikou": 243, "Entei": 244, "Suicune": 245, "Embrylex": 246, "Tyranocif": 248, "Lugia": 249, "Ho-Oh": 250, "Celebi": 251, "Arcko": 252, "Jungko": 254, "Poussifeu": 255, "Braségali": 257, "Gobou": 258, "Laggron": 260, "Grahyèna": 262, "Linéon": 264, "Charmillon": 267, "Ludicolo": 272, "Tengalice": 275, "Hélédelle": 277, "Tarsal": 280, "Gardevoir": 282, "Maskadra": 284, "Chapignon": 286, "Monaflèmit": 289, "Ninjask": 291, "Munja": 292, "Brouhabam": 295, "Hariyama": 297, "Skitty": 300, "Ténéfix": 302, "Mysdibule": 303, "Galekid": 304, "Galeking": 306, "Charmina": 308, "Élecsprint": 310, "Rosélia": 315, "Sharpedo": 319, "Wailord": 321, "Camérupt": 323, "Chartor": 324, "Kraknoix": 328, "Libégon": 330, "Cacturne": 332, "Altaria": 334, "Mangriff": 335, "Séviper": 336, "Séléroc": 337, "Solaroc": 338, "Colhomard": 342, "Kaorine": 344, "Vacilys": 346, "Armaldo": 348, "Milobellus": 350, "Morphéo": 351, "Kecleon": 352, "Branette": 354, "Téraclope": 356, "Tropius": 357, "Absol": 359, "Oniglali": 362, "Kaimorse": 365, "Draby": 371, "Drattak": 373, "Terhal": 374, "Métalosse": 376, "Regirock": 377, "Regice": 378, "Registeel": 379, "Latias": 380, "Latios": 381, "Kyogre": 382, "Groudon": 383, "Rayquaza": 384, "Jirachi": 385, "Deoxys": 386};
+
+  function getPokeApiArtworkUrl(name) {
+    const id = POKEMON_DEX_IDS[name];
+    if (!id) return "";
+    return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
+  }
+
+  // File d'attente séquentielle pour espacer les dispatches GitHub lors des swipes rapides
+  let ghDispatchChain = Promise.resolve();
+  function enqueueGitHubDispatch(eventType, payload) {
+    ghDispatchChain = ghDispatchChain
+      .then(() => window.GitHubBridge.dispatch(eventType, payload))
+      .then((res) => new Promise(resolve => setTimeout(() => resolve(res), 650)))
+      .catch(() => ({ ok: false }));
+    return ghDispatchChain;
+  }
+
   const TYPE_CHART = {
     "Normal":   { weak: ["Combat"], resist: [], immune: ["Spectre"] },
     "Feu":      { weak: ["Eau", "Sol", "Roche"], resist: ["Feu", "Plante", "Glace", "Insecte", "Acier", "Fée"], immune: [] },
@@ -72,7 +90,7 @@
   let remoteHistory = [];
   let currentView = "studio"; // studio | arena | stats
   let currentPage = "swipe"; // swipe | matches
-  let currentFilter = "all";
+  let currentFilter = "superliked";
   let currentSearch = "";
   let currentTypeFilter = "";
   let currentSort = "recent";
@@ -117,7 +135,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.0.0";
+  const APP_VERSION = window.POKINDER_VERSION || "2.1.0";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -953,6 +971,13 @@
   async function loadDeck(notify = false) {
     replaySessionMode = null;
     replayBackup = [];
+    if (!deck.length && deckStage) {
+      deckStage.innerHTML = `
+        <div class="deck-loading-state">
+          <div class="deck-spinner" aria-hidden="true"></div>
+          <span>Chargement du Pokédex...</span>
+        </div>`;
+    }
     await fetchAllRemoteData(false);
     historyStack = [];
     renderDeck();
@@ -1123,7 +1148,7 @@
       }
       showToast(isDemoReplay ? `⭐ Super Like sur ${item.name} !` : `⭐ ${item.name} ajouté aux Super Likes + Matchs !`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
-        window.GitHubBridge.dispatch("pokinder_superlike", { id: item.id, name: item.name });
+        enqueueGitHubDispatch("pokinder_superlike", { id: item.id, name: item.name });
       }
     } else if (newStatus === "approved") {
       const wasSuper = Boolean(item.super_liked || superlikes.some(x => x.id === item.id));
@@ -1135,7 +1160,7 @@
       }
       showToast(isDemoReplay ? `💚 Match avec ${item.name} !` : `💚 ${item.name} passé en Validé !`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
-        window.GitHubBridge.dispatch("pokinder_approve", { id: item.id, name: item.name });
+        enqueueGitHubDispatch("pokinder_approve", { id: item.id, name: item.name });
       }
     } else {
       const entry = { ...item, status: "rejected", super_liked: false };
@@ -1149,7 +1174,7 @@
       }
       showToast(isDemoReplay ? `✖ ${item.name} passé` : `✖ ${item.name} passé en Rejeté`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
-        window.GitHubBridge.dispatch("pokinder_reject", { id: item.id, name: item.name });
+        enqueueGitHubDispatch("pokinder_reject", { id: item.id, name: item.name });
       }
     }
 
@@ -1764,7 +1789,7 @@
       return;
     }
 
-    const statusLabels = { approved: "Validé", pending: "En attente", rejected: "Rejeté" };
+    const statusLabels = { approved: "Liké", pending: "En attente", rejected: "Disliké" };
 
     listEl.innerHTML = filtered.map(c => `
       <div class="match-row" data-open-id="${c.id}">
@@ -2343,15 +2368,131 @@
 
   const selA = document.getElementById("fusionParentA");
   const selB = document.getElementById("fusionParentB");
-  POPULAR_PARENTS.forEach((p, i) => {
+  POPULAR_PARENTS.forEach((p) => {
     const o1 = document.createElement("option");
     o1.value = p; o1.textContent = p;
     selA.appendChild(o1);
     const o2 = document.createElement("option");
     o2.value = p; o2.textContent = p;
-    if (i === 1) o2.selected = true;
     selB.appendChild(o2);
   });
+  selA.value = POKEMON_DEX_IDS["Dracaufeu"] ? "Dracaufeu" : POPULAR_PARENTS[0];
+  selB.value = POKEMON_DEX_IDS["Aquali"] ? "Aquali" : POPULAR_PARENTS[1];
+
+  let activePickerSlot = "A"; // "A" | "B"
+
+  function syncVisualFusionParents() {
+    const pa = selA.value || POPULAR_PARENTS[0];
+    const pb = selB.value || POPULAR_PARENTS[1];
+    const idA = POKEMON_DEX_IDS[pa] || 0;
+    const idB = POKEMON_DEX_IDS[pb] || 0;
+
+    const imgA = document.getElementById("fusionParentAImg");
+    const imgB = document.getElementById("fusionParentBImg");
+    const nameA = document.getElementById("fusionParentAName");
+    const nameB = document.getElementById("fusionParentBName");
+    const numA = document.getElementById("fusionParentANum");
+    const numB = document.getElementById("fusionParentBNum");
+
+    if (imgA) { imgA.src = getPokeApiArtworkUrl(pa); imgA.alt = pa; }
+    if (imgB) { imgB.src = getPokeApiArtworkUrl(pb); imgB.alt = pb; }
+    if (nameA) nameA.textContent = pa;
+    if (nameB) nameB.textContent = pb;
+    if (numA) numA.textContent = idA ? `#${String(idA).padStart(3, "0")}` : "";
+    if (numB) numB.textContent = idB ? `#${String(idB).padStart(3, "0")}` : "";
+  }
+
+  function renderPokemonPickerGrid(query = "") {
+    const grid = document.getElementById("pokemonPickerGrid");
+    if (!grid) return;
+    const q = String(query || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const curSelected = activePickerSlot === "A" ? selA.value : selB.value;
+    const otherSelected = activePickerSlot === "A" ? selB.value : selA.value;
+
+    const list = POPULAR_PARENTS.filter(name => {
+      if (!q) return true;
+      const norm = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      const idStr = String(POKEMON_DEX_IDS[name] || "");
+      return norm.includes(q) || idStr.includes(q);
+    });
+
+    if (!list.length) {
+      grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:20px; font-size:0.82rem;">Aucun Pokémon trouvé.</p>`;
+      return;
+    }
+
+    grid.innerHTML = list.map(name => {
+      const id = POKEMON_DEX_IDS[name] || 0;
+      const cls = [
+        "poke-pick-tile",
+        name === curSelected ? "is-selected" : "",
+        name === otherSelected ? "is-other-parent" : ""
+      ].filter(Boolean).join(" ");
+      return `
+        <button class="${cls}" type="button" data-pick-name="${name}">
+          <img src="${getPokeApiArtworkUrl(name)}" alt="${name}" loading="lazy" decoding="async" />
+          <span>${name}</span>
+          <small>#${String(id).padStart(3, "0")}</small>
+        </button>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-pick-name]").forEach(btn => {
+      btn.onclick = () => {
+        const chosen = btn.dataset.pickName;
+        if (activePickerSlot === "A") {
+          if (chosen === selB.value) selB.value = selA.value;
+          selA.value = chosen;
+        } else {
+          if (chosen === selA.value) selA.value = selB.value;
+          selB.value = chosen;
+        }
+        syncVisualFusionParents();
+        hideFusionPromptPreview();
+        closeModal("pokemonPickerModal");
+      };
+    });
+  }
+
+  function openPokemonPicker(slot) {
+    activePickerSlot = slot;
+    const titleEl = document.getElementById("pokemonPickerTitle");
+    const searchEl = document.getElementById("pokemonPickerSearch");
+    if (titleEl) titleEl.textContent = slot === "A" ? "Choisir le Parent 1" : "Choisir le Parent 2";
+    if (searchEl) searchEl.value = "";
+    renderPokemonPickerGrid("");
+    openModal("pokemonPickerModal");
+  }
+
+  function rollRandomParent(slot) {
+    const other = slot === "A" ? selB.value : selA.value;
+    const candidates = POPULAR_PARENTS.filter(p => p !== other);
+    const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+    if (!chosen) return;
+    if (slot === "A") selA.value = chosen;
+    else selB.value = chosen;
+    syncVisualFusionParents();
+    hideFusionPromptPreview();
+  }
+
+  const pickParentABtn = document.getElementById("pickParentABtn");
+  const pickParentBBtn = document.getElementById("pickParentBBtn");
+  const diceParentABtn = document.getElementById("diceParentABtn");
+  const diceParentBBtn = document.getElementById("diceParentBBtn");
+  const pokemonPickerSearch = document.getElementById("pokemonPickerSearch");
+  const pokemonPickerRandomBtn = document.getElementById("pokemonPickerRandomBtn");
+
+  if (pickParentABtn) pickParentABtn.onclick = () => openPokemonPicker("A");
+  if (pickParentBBtn) pickParentBBtn.onclick = () => openPokemonPicker("B");
+  if (diceParentABtn) diceParentABtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("A"); };
+  if (diceParentBBtn) diceParentBBtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("B"); };
+  if (pokemonPickerSearch) pokemonPickerSearch.addEventListener("input", (e) => renderPokemonPickerGrid(e.target.value));
+  if (pokemonPickerRandomBtn) {
+    pokemonPickerRandomBtn.onclick = () => {
+      rollRandomParent(activePickerSlot);
+      closeModal("pokemonPickerModal");
+    };
+  }
+  syncVisualFusionParents();
 
   const fusionPromptPreviewBox = document.getElementById("fusionPromptPreviewBox");
   const fusionPromptSummary = document.getElementById("fusionPromptSummary");
@@ -2490,7 +2631,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.0.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.1.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3001,6 +3142,7 @@
      ========================================================= */
   const tcgModal = document.getElementById("tcgModal");
   const tcgCardScene = document.getElementById("tcgCardScene");
+  const tcgCardFanUnder = document.getElementById("tcgCardFanUnder");
   const tcgCard3d = document.getElementById("tcgCard3d");
   const tcgCardFront = document.getElementById("tcgCardFront");
   const tcgCardBack = document.getElementById("tcgCardBack");
@@ -3038,7 +3180,7 @@
     if (tcgHoloMode === "cosmos") {
       return interacting ? "0.82" : "0.58";
     }
-    return interacting ? "0.58" : "0.32";
+    return interacting ? "0.68" : "0.40";
   }
 
   function applyTcgHoloVisuals() {
@@ -3053,7 +3195,10 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.0.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.0`;
+    }
+    if (tcgModal && tcgModal.classList.contains("open")) {
+      renderTcgFanUnder(tcgFanPreviewDelta);
     }
   }
 
@@ -3311,6 +3456,69 @@
     tcgIdleRaf = requestAnimationFrame(tick);
   }
 
+  let tcgFanPreviewDelta = 1;
+
+  function renderTcgFanUnder(delta = 1) {
+    if (!tcgCardFanUnder) return;
+    if (!tcgList || tcgList.length <= 1) {
+      tcgCardFanUnder.hidden = true;
+      return;
+    }
+    tcgFanPreviewDelta = delta;
+    const nextIdx = (tcgIndex + delta + tcgList.length) % tcgList.length;
+    const nextItem = tcgList[nextIdx];
+    if (!nextItem) {
+      tcgCardFanUnder.hidden = true;
+      return;
+    }
+
+    const pType = (nextItem.types && nextItem.types[0]) || "Normal";
+    const theme = TCG_THEMES[pType] || TCG_THEMES.Normal;
+    const stageInfo = getTcgStageInfo(nextItem);
+    const hp = computeTcgHp(nextItem);
+
+    tcgCardFanUnder.hidden = false;
+    tcgCardFanUnder.className = `tcg-card-fan-under holo-${tcgHoloMode}`;
+    tcgCardFanUnder.style.setProperty("--tcg-bg", theme.bg);
+    tcgCardFanUnder.style.setProperty("--tcg-art-bg", theme.art);
+    tcgCardFanUnder.style.setProperty("--tcg-ink", theme.ink);
+    tcgCardFanUnder.style.setProperty("--tcg-panel-bg", theme.panel);
+    tcgCardFanUnder.style.setProperty("--tcg-panel-border", theme.border);
+    tcgCardFanUnder.style.setProperty("--holo-angle", "125deg");
+
+    const baseX = delta > 0 ? 18 : -18;
+    const baseRot = delta > 0 ? 6.5 : -6.5;
+    tcgCardFanUnder.style.transform = `translate3d(${baseX}px, 10px, 0) rotate(${baseRot}deg) scale(0.92)`;
+    tcgCardFanUnder.style.opacity = "0.62";
+    tcgCardFanUnder.style.filter = "brightness(0.76)";
+
+    tcgCardFanUnder.innerHTML = `
+      <div class="tcg-card-3d holo-${tcgHoloMode}" style="pointer-events:none;">
+        <div class="tcg-face tcg-face-front">
+          <div class="tcg-inner-card">
+            <div class="tcg-header">
+              <div class="tcg-title-group">
+                <span class="tcg-stage-pill">${stageInfo.badge}</span>
+                <span class="tcg-poke-name">${nextItem.name}</span>
+              </div>
+              <div class="tcg-hp-group">
+                <span class="tcg-hp-lbl">PV</span>
+                <span class="tcg-hp-val">${hp}</span>
+                ${renderEnergyPip(pType)}
+              </div>
+            </div>
+            <div class="tcg-art-shell">
+              <div class="tcg-art-window">
+                <img class="tcg-sprite-front" style="animation:none;" src="${nextItem.image_front || nextItem.image || ""}" alt="${nextItem.name}" draggable="false" />
+              </div>
+            </div>
+            <div class="tcg-art-caption">${nextItem.category || "Pokémon Fusion"} • ${(nextItem.parents || []).join(" × ")}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderTcgCard() {
     const item = tcgList[tcgIndex];
     if (!item) return;
@@ -3415,7 +3623,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.0.0</span>
+            <span>© Pokinder V2.1.0</span>
           </div>
         </div>
       </div>
@@ -3433,7 +3641,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.0.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -3460,6 +3668,7 @@
       };
     }
 
+    renderTcgFanUnder(1);
     scheduleTcgLivingCycle(item, false);
   }
 
@@ -3490,9 +3699,10 @@
     tcgModal.classList.remove("open");
   }
 
+  let tcgStepping = false;
+
   function stepTcgCard(delta, animateDeal = true) {
-    if (!tcgList.length) return;
-    if (tcgList.length === 1) return;
+    if (!tcgList.length || tcgList.length === 1 || tcgStepping) return;
 
     const applyNext = () => {
       tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
@@ -3508,19 +3718,26 @@
       return;
     }
 
+    tcgStepping = true;
+    renderTcgFanUnder(delta);
+
     const outCls = delta > 0 ? "deal-out-left" : "deal-out-right";
-    const inCls = delta > 0 ? "deal-in-from-right" : "deal-in-from-left";
-    tcgCardScene.classList.remove("deal-out-left", "deal-out-right", "deal-in-from-right", "deal-in-from-left");
+    tcgCardScene.classList.remove("deal-out-left", "deal-out-right", "is-dragging-deal");
+    tcgCardScene.style.transform = "";
     tcgCardScene.classList.add(outCls);
 
+    if (tcgCardFanUnder) {
+      tcgCardFanUnder.classList.remove("is-dragging");
+      tcgCardFanUnder.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+      tcgCardFanUnder.style.opacity = "1";
+      tcgCardFanUnder.style.filter = "brightness(1)";
+    }
+
     setTimeout(() => {
-      applyNext();
       tcgCardScene.classList.remove(outCls);
-      tcgCardScene.classList.add(inCls);
-      setTimeout(() => {
-        tcgCardScene.classList.remove(inCls);
-      }, 310);
-    }, 220);
+      applyNext();
+      tcgStepping = false;
+    }, 250);
   }
 
   // Manipulation 3D fluide au doigt/souris + grand glissement horizontal pour changer de carte
@@ -3558,6 +3775,14 @@
     tcgCardScene.classList.remove("is-dragging-deal");
     tcgCardScene.style.transform = "";
     tcgCard3d.style.setProperty("--holo-opacity", getTcgHoloOpacity(false));
+    if (tcgCardFanUnder && !tcgStepping) {
+      tcgCardFanUnder.classList.remove("is-dragging");
+      const baseX = tcgFanPreviewDelta > 0 ? 18 : -18;
+      const baseRot = tcgFanPreviewDelta > 0 ? 6.5 : -6.5;
+      tcgCardFanUnder.style.transform = `translate3d(${baseX}px, 10px, 0) rotate(${baseRot}deg) scale(0.92)`;
+      tcgCardFanUnder.style.opacity = "0.62";
+      tcgCardFanUnder.style.filter = "brightness(0.76)";
+    }
   }
 
   tcgCardScene.addEventListener("pointerdown", (e) => {
@@ -3578,11 +3803,26 @@
       tcgLastDy = e.clientY - tcgDownY;
       updateTcgTiltFromPoint(e.clientX, e.clientY);
 
-      // Si le geste devient un grand glissement horizontal, accompagner visuellement la glissade
-      if (tcgList.length > 1 && Math.abs(tcgLastDx) > 48 && Math.abs(tcgLastDx) > Math.abs(tcgLastDy) * 1.5) {
+      // Effet éventail de cartes : au-delà de 36px horizontal, la carte glisse et pivote pendant que la suivante se redresse
+      if (tcgList.length > 1 && Math.abs(tcgLastDx) > 36 && Math.abs(tcgLastDx) > Math.abs(tcgLastDy) * 1.45) {
+        const dirDelta = tcgLastDx < 0 ? 1 : -1;
+        if (tcgFanPreviewDelta !== dirDelta) renderTcgFanUnder(dirDelta);
+
         tcgCardScene.classList.add("is-dragging-deal");
-        const dragOffset = (tcgLastDx - Math.sign(tcgLastDx) * 48) * 0.55;
-        tcgCardScene.style.transform = `translate3d(${dragOffset.toFixed(1)}px, 0, 0) rotate(${(dragOffset * 0.04).toFixed(2)}deg)`;
+        const dragOffset = (tcgLastDx - Math.sign(tcgLastDx) * 36) * 0.78;
+        const rotFan = dragOffset * 0.075;
+        const dropY = Math.abs(dragOffset) * 0.08;
+        tcgCardScene.style.transform = `translate3d(${dragOffset.toFixed(1)}px, ${dropY.toFixed(1)}px, 0) rotate(${rotFan.toFixed(2)}deg)`;
+
+        if (tcgCardFanUnder) {
+          const prog = Math.min(1, Math.abs(dragOffset) / 135);
+          const startX = dirDelta > 0 ? 18 : -18;
+          const startRot = dirDelta > 0 ? 6.5 : -6.5;
+          tcgCardFanUnder.classList.add("is-dragging");
+          tcgCardFanUnder.style.transform = `translate3d(${(startX * (1 - prog)).toFixed(1)}px, ${(10 * (1 - prog)).toFixed(1)}px, 0) rotate(${(startRot * (1 - prog)).toFixed(2)}deg) scale(${(0.92 + prog * 0.08).toFixed(3)})`;
+          tcgCardFanUnder.style.opacity = `${(0.62 + prog * 0.38).toFixed(2)}`;
+          tcgCardFanUnder.style.filter = `brightness(${(0.76 + prog * 0.24).toFixed(2)})`;
+        }
       } else {
         tcgCardScene.style.transform = "";
       }
@@ -3650,7 +3890,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.0.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.1.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -3939,7 +4179,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.0.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.1.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
