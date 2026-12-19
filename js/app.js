@@ -2305,17 +2305,11 @@
         const vidP = buildVideoPrompt(item);
         const pack = [
           `=== ${item.name.toUpperCase()} — PACK PROMPTS POKINDER ===`,
-          frontP ? `[FACE]
-${frontP}` : "",
-          backP ? `[DOS]
-${backP}` : "",
-          `[GIF SPÉCIAL]
-${gifP}`,
-          `[VIDÉO]
-${vidP}`
-        ].filter(Boolean).join("
-
-");
+          frontP ? `[FACE]\n${frontP}` : "",
+          backP ? `[DOS]\n${backP}` : "",
+          `[GIF SPÉCIAL]\n${gifP}`,
+          `[VIDÉO]\n${vidP}`
+        ].filter(Boolean).join("\n\n");
         copyPrompt(pack, "Pack complet");
       };
     }
