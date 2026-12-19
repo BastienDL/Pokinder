@@ -156,7 +156,7 @@
       "VIT": 80
     },
     "image_front": "./data/assets/pharaltis-51169-12_front.png",
-    "image_back": null,
+    "image_back": "./data/assets/pharaltis-51169-12_back.png",
     "animation_gif": "./data/assets/pharaltis-51169-12_attack.webp",
     "prompts": {
       "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original bipedal electric-dragon sky creature, full-body three-quarter front view isolated on a transparent background. The creature stands gracefully on sturdy rounded golden-yellow three-toed feet, featuring a sleek sunlit-yellow belly and a smooth sky-blue neck, back, and rounded draconic head. Expressive, glossy anime-inspired dark eyes with crisp specular highlights sit beneath a glowing translucent crimson beacon gem embedded cleanly in its forehead, flanked by two sleek swept-back sky-blue ribbon crests. Wrapping around its shoulders and extending into broad, buoyant wings is a plush mantle of billowing, sculpted white storm-cloud plumage with soft matte-satin shading. Its long, tapering sky-blue and charcoal-ringed dragon tail curves upward, ending in a fluffy white cloud tuft that cradles a second glowing crimson orb. Clean, smooth, appealing stylized 3D volumes with subtle kawaii Nintendo charm, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
