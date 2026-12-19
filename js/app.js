@@ -115,7 +115,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "1.1.4";
+  const APP_VERSION = window.POKINDER_VERSION || "1.1.6";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -315,6 +315,81 @@
   }
 
   const rawAssetOverrides = new Map();
+  const localVideoBlobUrls = new Set();
+
+  function isVideoAsset(url) {
+    if (!url || typeof url !== "string") return false;
+    if (localVideoBlobUrls.has(url)) return true;
+    const clean = url.split("?")[0].split("#")[0].toLowerCase();
+    return /\.(mp4|webm|mov|m4v|ogv)$/.test(clean);
+  }
+
+  function isVideoFile(file) {
+    if (!file) return false;
+    if (file.type && file.type.toLowerCase().startsWith("video/")) return true;
+    return /\.(mp4|webm|mov|m4v|ogv)$/i.test(file.name || "");
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        const idx = res.indexOf(",");
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = () => reject(new Error("Lecture fichier impossible"));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadFileToGitHub(repoPath, base64Content, commitMsg) {
+    if (!window.GitHubBridge || !window.GitHubBridge.isConfigured()) {
+      return { ok: false, reason: "Token GitHub non configuré" };
+    }
+    const cfg = window.GitHubBridge.getConfig();
+    if (!cfg || !cfg.repo || !cfg.token) {
+      return { ok: false, reason: "Configuration GitHub incomplète" };
+    }
+    const cleanPath = repoPath.replace(/^\.\//, "");
+    const url = `https://api.github.com/repos/${cfg.repo}/contents/${cleanPath}`;
+    const headers = {
+      Authorization: `Bearer ${cfg.token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    let existingSha = null;
+    try {
+      const checkRes = await fetch(`${url}?ref=main`, { headers, cache: "no-store" });
+      if (checkRes.ok) {
+        const meta = await checkRes.json();
+        existingSha = meta && meta.sha ? meta.sha : null;
+      }
+    } catch { /* nouveau fichier */ }
+
+    const body = {
+      message: commitMsg,
+      content: base64Content,
+      branch: "main"
+    };
+    if (existingSha) body.sha = existingSha;
+
+    const putRes = await fetch(url, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify(body)
+    });
+    if (!putRes.ok) {
+      let detail = `HTTP ${putRes.status}`;
+      try {
+        const errJson = await putRes.json();
+        if (errJson && errJson.message) detail = `${putRes.status} (${errJson.message})`;
+      } catch { /* ignore */ }
+      return { ok: false, reason: detail };
+    }
+    return { ok: true };
+  }
 
   function withCacheBust(url, preferRaw = false) {
     if (!url || url.startsWith("data:") || url.startsWith("blob:")) return url;
@@ -391,7 +466,8 @@
       back: "pokinder_generate_back",
       gif: "pokinder_generate_gif",
       fusion: "pokinder_generate_custom",
-      replay: "pokinder_replay_all"
+      replay: "pokinder_replay_all",
+      import: "pokinder_import_asset"
     };
     const expectedName = eventByKind[job.kind];
     if (!expectedName) return null;
@@ -480,7 +556,7 @@
     const firstJob = activeJobs.values().next().value;
     const elapsed = Math.floor((Date.now() - firstJob.startedAt) / 1000);
     const fusionCnt = firstJob.kind === "fusion" ? (firstJob.count || 1) : 1;
-    const estTotal = firstJob.kind === "gif" ? 85 : (firstJob.kind === "fusion" ? 45 * fusionCnt : (firstJob.kind === "replay" ? 20 : 55));
+    const estTotal = firstJob.kind === "gif" ? 85 : (firstJob.kind === "fusion" ? 45 * fusionCnt : (firstJob.kind === "replay" ? 20 : (firstJob.kind === "import" ? 40 : 55)));
     const maxWait = firstJob.kind === "fusion" && fusionCnt > 1 ? 300 : 210;
     const pct = Math.min(94, Math.max(10, Math.round((elapsed / estTotal) * 100)));
 
@@ -566,6 +642,22 @@
             activeJobs.delete(key);
             changedAny = true;
             showToast(`✨ ${addedCount > 1 ? addedCount + " nouvelles fusions prêtes" : "Nouvelle fusion prête"} dans le deck !`);
+            continue;
+          }
+        } else if (job.kind === "import") {
+          const found = all.find(x => x.id === job.cardId);
+          const targetField = job.targetKind === "front" ? "image_front" : (job.targetKind === "back" ? "image_back" : "animation_gif");
+          const curVal = found && found[targetField] ? String(found[targetField]).split("?")[0] : "";
+          const ready = Boolean(found && curVal && !curVal.startsWith("blob:") && (job.prevVal !== curVal || (Date.now() - job.startedAt > 18000 && !curVal.includes("_import_"))));
+          if (ready) {
+            const liveUrl = await ensureLiveAssetUrl(curVal);
+            [deck, approved, remoteHistory, replayBackup, modalList].forEach(col => {
+              if (!Array.isArray(col)) return;
+              col.forEach(x => { if (x && x.id === found.id) x[targetField] = liveUrl; });
+            });
+            activeJobs.delete(key);
+            changedAny = true;
+            showToast(`✅ Import ${job.targetKind.toUpperCase()} enregistré sur GitHub pour ${found.name} !`);
             continue;
           }
         } else {
@@ -1068,6 +1160,7 @@
           <div class="creature-flipper">
             <div class="creature-face front">
               <img class="creature-img front-img" src="${frontSrc}" alt="${item.name} (face)" draggable="false" />
+              <video class="creature-img creature-video front-video is-real-gif" autoplay loop muted playsinline hidden></video>
             </div>
             <div class="creature-face back">
               <img class="creature-img back-img" src="${backSrc}" alt="${item.name} (dos)" draggable="false" />
@@ -1143,12 +1236,19 @@
     const btn = cardEl.querySelector(".gif-btn");
     const label = btn.querySelector(".gif-label");
     const frontImg = cardEl.querySelector(".front-img");
+    const frontVideo = cardEl.querySelector(".front-video");
     const isOn = cardEl.dataset.gifMode === "on";
 
     if (isOn || forceOff) {
       cardEl.dataset.gifMode = "off";
       btn.classList.remove("is-playing");
       label.textContent = item.animation_gif ? "PLAY GIF" : "GIF";
+      if (frontVideo) {
+        frontVideo.pause();
+        frontVideo.hidden = true;
+        frontVideo.removeAttribute("src");
+      }
+      frontImg.hidden = false;
       frontImg.classList.remove("is-real-gif");
       frontImg.src = item.image_front || item.image || "";
       return;
@@ -1164,8 +1264,20 @@
       cardEl.querySelector(".flip-label").textContent = "DOS";
     }
 
-    frontImg.src = item.animation_gif;
-    frontImg.classList.add("is-real-gif");
+    if (isVideoAsset(item.animation_gif) && frontVideo) {
+      frontImg.hidden = true;
+      frontVideo.src = item.animation_gif;
+      frontVideo.hidden = false;
+      frontVideo.play().catch(() => {});
+    } else {
+      if (frontVideo) {
+        frontVideo.pause();
+        frontVideo.hidden = true;
+      }
+      frontImg.hidden = false;
+      frontImg.src = item.animation_gif;
+      frontImg.classList.add("is-real-gif");
+    }
     cardEl.dataset.gifMode = "on";
     btn.classList.add("is-playing");
     label.textContent = "STOP";
@@ -1389,6 +1501,7 @@
      ========================================================= */
   const lightboxModal = document.getElementById("lightboxModal");
   const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxVideo = document.getElementById("lightboxVideo");
   const lightboxTitle = document.getElementById("lightboxTitle");
 
   function renderLightbox() {
@@ -1401,9 +1514,22 @@
     else modalAssetSide = "front";
 
     lightboxTitle.textContent = `${item.name} (${modalIndex + 1}/${modalList.length})`;
-    lightboxImg.src = src;
-    lightboxImg.alt = item.name;
-    lightboxImg.classList.toggle("is-real-gif", modalAssetSide === "gif");
+    if (modalAssetSide === "gif" && isVideoAsset(src) && lightboxVideo) {
+      lightboxImg.hidden = true;
+      lightboxVideo.src = src;
+      lightboxVideo.hidden = false;
+      lightboxVideo.play().catch(() => {});
+    } else {
+      if (lightboxVideo) {
+        lightboxVideo.pause();
+        lightboxVideo.hidden = true;
+        lightboxVideo.removeAttribute("src");
+      }
+      lightboxImg.hidden = false;
+      lightboxImg.src = src;
+      lightboxImg.alt = item.name;
+      lightboxImg.classList.toggle("is-real-gif", modalAssetSide === "gif");
+    }
 
     document.querySelectorAll("#lightboxControls .lb-tab").forEach(btn => {
       const side = btn.dataset.lbAsset;
@@ -1431,6 +1557,10 @@
   }
 
   function closeLightbox() {
+    if (lightboxVideo) {
+      lightboxVideo.pause();
+      lightboxVideo.hidden = true;
+    }
     lightboxModal.classList.remove("open");
   }
 
@@ -1452,9 +1582,58 @@
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
   function copyPrompt(text, label) {
-    navigator.clipboard?.writeText(text)
-      .then(() => showToast(`📋 Prompt ${label} copié !`))
-      .catch(() => showToast(`⚠ Impossible de copier automatiquement`));
+    const val = String(text || "").trim();
+    if (!val) return showToast(`⚠ Aucun prompt ${label} disponible`);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val)
+        .then(() => showToast(`📋 Prompt ${label} copié !`))
+        .catch(() => fallbackCopyText(val, label));
+    } else {
+      fallbackCopyText(val, label);
+    }
+  }
+
+  function fallbackCopyText(text, label) {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(ok ? `📋 Prompt ${label} copié !` : `⚠ Impossible de copier automatiquement`);
+    } catch {
+      showToast(`⚠ Impossible de copier automatiquement`);
+    }
+  }
+
+  function buildSpecialGifPrompt(item) {
+    const rawAnim = (item && item.prompts && (item.prompts.gif || item.prompts.video)) || "";
+    const sigMove = (item && item.signature_move) || "signature battle attack";
+    const fxColor = (item && item.fx_color) || "#38bdf8";
+    const cleanedCore = rawAnim
+      ? rawAnim
+          .replace(/\b3-second\b/gi, "seamless looping")
+          .replace(/\bshot\b/gi, "animated GIF loop")
+          .trim()
+      : `Animate the exact 3D sculpted creature from the reference image performing its signature battle attack (${sigMove}) with glowing ${fxColor} energy effects and reactive lighting, then smoothly returning to its idle battle stance.`;
+
+    return [
+      "Génère un GIF animé en boucle (looping animated GIF, format GIF uniquement, pas de vidéo MP4) à partir de l'image de référence jointe.",
+      "Format : carré 1:1, caméra totalement fixe, fond 100% noir pur (#000000), boucle fluide et continue, aucun texte, aucune interface, aucune coupure de scène.",
+      "Conserve exactement le design, les couleurs, les proportions et le rendu figurine 3D lisse de la créature sur l'image jointe.",
+      `Animation : ${cleanedCore}`
+    ].join("\n\n");
+  }
+
+  function buildVideoPrompt(item) {
+    const rawVideo = (item && item.prompts && (item.prompts.video || item.prompts.gif)) || "";
+    if (rawVideo.trim()) return rawVideo.trim();
+    const sigMove = (item && item.signature_move) || "signature battle attack";
+    return `Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000). Animate the exact 3D sculpted creature from the reference image executing its signature attack (${sigMove}) with dynamic Nintendo 3D game motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no dialogue, no text.`;
   }
 
   function openInfoModal(item, sourceList = null) {
@@ -1501,7 +1680,7 @@
             <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
           </svg>
         </button>` : ""}
-        <img id="modalPreviewImg" class="${modalAssetSide === "gif" ? "is-real-gif" : ""}" src="${activeSrc}" alt="${item.name}" />
+        ${modalAssetSide === "gif" && isVideoAsset(activeSrc) ? `<video id="modalPreviewImg" class="is-real-gif" src="${activeSrc}" autoplay loop muted playsinline></video>` : `<img id="modalPreviewImg" class="${modalAssetSide === "gif" ? "is-real-gif" : ""}" src="${activeSrc}" alt="${item.name}" />`}
         <span class="zoom-hint">🔍 Agrandir</span>
       </div>
 
@@ -1567,25 +1746,25 @@
       ${matchupsHTML(item.types)}
       ${movesHTML(item.moves)}
 
-      ${item.prompts ? `
       <div class="prompt-copy-row">
-        <button class="ghost-btn" type="button" id="copyFrontPrompt">📋 Prompt Face</button>
-        <button class="ghost-btn" type="button" id="copyBackPrompt">📋 Prompt Dos</button>
-        <button class="ghost-btn" type="button" id="copyGifPrompt">📋 Prompt GIF</button>
-      </div>` : ""}
+        ${item.prompts && item.prompts.front ? `<button class="ghost-btn" type="button" id="copyFrontPrompt">📋 Prompt Face</button>` : ""}
+        ${item.prompts && item.prompts.back ? `<button class="ghost-btn" type="button" id="copyBackPrompt">📋 Prompt Dos</button>` : ""}
+        <button class="ghost-btn prompt-gif-btn" type="button" id="copyGifPrompt">📋 Prompt GIF</button>
+        <button class="ghost-btn prompt-video-btn" type="button" id="copyVideoPrompt">🎬 Prompt Vidéo</button>
+      </div>
 
       <div class="upload-grid">
         <div class="upload-box">
-          <label for="upFront">Remplacer FACE en local (PNG / JPG)</label>
+          <label for="upFront">Importer / remplacer FACE (PNG / JPG / WebP)</label>
           <input type="file" accept="image/*" id="upFront" />
         </div>
         <div class="upload-box">
-          <label for="upBack">Remplacer DOS en local (PNG / JPG)</label>
+          <label for="upBack">Importer / remplacer DOS (PNG / JPG / WebP)</label>
           <input type="file" accept="image/*" id="upBack" />
         </div>
         <div class="upload-box">
-          <label for="upGif">Remplacer GIF en local (GIF / WebP)</label>
-          <input type="file" accept="image/gif,image/webp,image/*" id="upGif" />
+          <label for="upGif">Importer / remplacer Animation (MP4 / WebM / GIF / WebP)</label>
+          <input type="file" accept="image/gif,image/webp,video/mp4,video/webm,video/quicktime,video/*,image/*" id="upGif" />
         </div>
       </div>
     `;
@@ -1667,37 +1846,117 @@
       renderInfoModalContent();
     };
 
-    if (item.prompts) {
-      document.getElementById("copyFrontPrompt").onclick = () => copyPrompt(item.prompts.front, "Face");
-      document.getElementById("copyBackPrompt").onclick = () => copyPrompt(item.prompts.back, "Dos");
-      document.getElementById("copyGifPrompt").onclick = () => copyPrompt(item.prompts.gif, "GIF");
+    const btnCopyFront = document.getElementById("copyFrontPrompt");
+    if (btnCopyFront && item.prompts && item.prompts.front) {
+      btnCopyFront.onclick = () => copyPrompt(item.prompts.front, "Face");
+    }
+    const btnCopyBack = document.getElementById("copyBackPrompt");
+    if (btnCopyBack && item.prompts && item.prompts.back) {
+      btnCopyBack.onclick = () => copyPrompt(item.prompts.back, "Dos");
+    }
+    const btnCopyGif = document.getElementById("copyGifPrompt");
+    if (btnCopyGif) {
+      btnCopyGif.onclick = () => copyPrompt(buildSpecialGifPrompt(item), "GIF spécial");
+    }
+    const btnCopyVideo = document.getElementById("copyVideoPrompt");
+    if (btnCopyVideo) {
+      btnCopyVideo.onclick = () => copyPrompt(buildVideoPrompt(item), "Vidéo");
+    }
+
+    function handleLocalAssetImport(kind, file) {
+      if (!file) return;
+      const field = kind === "front" ? "image_front" : (kind === "back" ? "image_back" : "animation_gif");
+      const prevVal = item[field] ? String(item[field]).split("?")[0] : "";
+      const blobUrl = URL.createObjectURL(file);
+      const isVid = kind === "gif" && isVideoFile(file);
+      if (isVid) localVideoBlobUrls.add(blobUrl);
+
+      [deck, approved, remoteHistory, replayBackup, modalList].forEach(col => {
+        if (!Array.isArray(col)) return;
+        col.forEach(x => { if (x && x.id === item.id) x[field] = blobUrl; });
+      });
+      item[field] = blobUrl;
+
+      if (kind === "back") modalAssetSide = "back";
+      else if (kind === "gif") modalAssetSide = "gif";
+      else modalAssetSide = "front";
+
+      renderDeck();
+      if (currentPage === "matches") renderMatches();
+      renderInfoModalContent();
+
+      if (replaySessionMode === "demo" || !window.GitHubBridge.isConfigured()) {
+        showToast(`✅ ${kind === "gif" ? (isVid ? "Vidéo" : "Animation") : kind.toUpperCase()} chargée en local !`);
+        return;
+      }
+
+      const maxBytes = 20 * 1024 * 1024;
+      if (file.size > maxBytes) {
+        showToast("⚠ Fichier > 20 Mo : aperçu local OK, mais trop lourd pour GitHub.");
+        return;
+      }
+
+      const sizeMo = (file.size / (1024 * 1024)).toFixed(2).replace(".", ",");
+      const title = isVid ? "Importer cette vidéo sur GitHub ?" : `Sauvegarder ${kind.toUpperCase()} sur GitHub ?`;
+      const msg = isVid
+        ? `Envoyer ta vidéo (${sizeMo} Mo) pour ${item.name} sur GitHub ? GitHub Actions la convertira automatiquement en WebP animé léger (512×512) pour Pokinder et la Carte Holo.`
+        : `Envoyer ce fichier (${sizeMo} Mo) dans data/assets/ pour ${item.name} et mettre à jour la base GitHub ?`;
+      const cost = "💾 Import gratuit (0 € API) — conversion & normalisation automatiques";
+
+      openConfirm(title, msg, cost, async () => {
+        const extMatch = (file.name || "").match(/\.([a-z0-9]+)$/i);
+        let ext = extMatch ? extMatch[1].toLowerCase() : (isVid ? "mp4" : "png");
+        if (!["png", "jpg", "jpeg", "webp", "gif", "mp4", "webm", "mov", "m4v"].includes(ext)) {
+          ext = isVid ? "mp4" : "png";
+        }
+        const tempRel = `data/assets/${item.id}_import_${kind}.${ext}`;
+        showToast(`⬆ Envoi de ${file.name || "fichier"} sur GitHub (${sizeMo} Mo)...`);
+        try {
+          const b64 = await fileToBase64(file);
+          const upRes = await uploadFileToGitHub(tempRel, b64, `feat(import): upload ${kind} pour ${item.name}`);
+          if (!upRes.ok) {
+            showToast(`⚠ Échec upload GitHub (${upRes.reason}) — aperçu local conservé`);
+            return;
+          }
+          startTrackedJob(
+            item.id,
+            isVid ? `Conversion vidéo -> WebP pour ${item.name}...` : `Enregistrement ${kind.toUpperCase()} pour ${item.name}...`,
+            "import",
+            { targetKind: kind, prevVal }
+          );
+          const dispRes = await window.GitHubBridge.dispatch("pokinder_import_asset", {
+            id: item.id,
+            name: item.name,
+            kind,
+            source_path: tempRel
+          });
+          if (!dispRes.ok) {
+            activeJobs.delete(`${item.id}:import`);
+            updateProgressBanner();
+            showToast(`⚠ Fichier envoyé, mais erreur dispatch (${dispRes.reason})`);
+          } else {
+            showToast(isVid ? "🚀 Vidéo envoyée ! Conversion en WebP animé en cours..." : "🚀 Fichier envoyé ! Mise à jour de la base en cours...");
+          }
+        } catch (err) {
+          showToast(`⚠ Erreur import : ${err && err.message ? err.message : "échec"}`);
+        }
+      });
     }
 
     document.getElementById("upFront").onchange = (e) => {
       const f = e.target.files?.[0];
-      if (!f) return;
-      item.image_front = URL.createObjectURL(f);
-      renderDeck();
-      if (currentPage === "matches") renderMatches();
-      renderInfoModalContent();
+      handleLocalAssetImport("front", f);
+      e.target.value = "";
     };
     document.getElementById("upBack").onchange = (e) => {
       const f = e.target.files?.[0];
-      if (!f) return;
-      item.image_back = URL.createObjectURL(f);
-      modalAssetSide = "back";
-      renderDeck();
-      if (currentPage === "matches") renderMatches();
-      renderInfoModalContent();
+      handleLocalAssetImport("back", f);
+      e.target.value = "";
     };
     document.getElementById("upGif").onchange = (e) => {
       const f = e.target.files?.[0];
-      if (!f) return;
-      item.animation_gif = URL.createObjectURL(f);
-      modalAssetSide = "gif";
-      renderDeck();
-      if (currentPage === "matches") renderMatches();
-      renderInfoModalContent();
+      handleLocalAssetImport("gif", f);
+      e.target.value = "";
     };
   }
 
@@ -1753,12 +2012,126 @@
     selB.appendChild(o2);
   });
 
+  const fusionPromptPreviewBox = document.getElementById("fusionPromptPreviewBox");
+  const fusionPromptSummary = document.getElementById("fusionPromptSummary");
+  const fusionPromptTextarea = document.getElementById("fusionPromptTextarea");
+  const rerollFusionPromptBtn = document.getElementById("rerollFusionPromptBtn");
+
+  function hideFusionPromptPreview() {
+    if (fusionPromptPreviewBox) fusionPromptPreviewBox.hidden = true;
+  }
+
+  function pickUnusedRandomPairs(count) {
+    const used = new Set();
+    getAllCreatures().forEach(c => {
+      if (c && Array.isArray(c.parents) && c.parents.length === 2) {
+        used.add([String(c.parents[0]), String(c.parents[1])].sort().join("||"));
+      }
+    });
+    const chosen = [];
+    let attempts = 0;
+    while (chosen.length < count && attempts < 400) {
+      attempts += 1;
+      const idxA = Math.floor(Math.random() * POPULAR_PARENTS.length);
+      let idxB = Math.floor(Math.random() * POPULAR_PARENTS.length);
+      if (idxB === idxA) continue;
+      const a = POPULAR_PARENTS[idxA];
+      const b = POPULAR_PARENTS[idxB];
+      const key = [a, b].sort().join("||");
+      if (used.has(key)) continue;
+      used.add(key);
+      chosen.push([a, b]);
+    }
+    return chosen;
+  }
+
+  function buildNewFusionMasterPrompt(pairs) {
+    const isSeries = pairs.length > 1;
+    const pairsList = pairs.map((p, i) => `- Fusion ${i + 1} : ${p[0]} × ${p[1]}`).join("\n");
+    const todayIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+
+    return [
+      `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales de créatures` : "UNE nouvelle fusion originale de créature"} inspirée(s) de :`,
+      pairsList,
+      "",
+      "RÈGLES DE DESIGN STRICTES :",
+      "1. Substitution organique (jamais un collage maladroit de parties en double) + 1 à 2 traits biologiques signatures originaux.",
+      "2. Style visuel OBLIGATOIRE : figurine 3D sculptée en vinyle/argile matte-satin (rendu Blender Cycles / Super Smash Bros. Ultimate / Nintendo Amiibo / Pixar 3D), volumes arrondis et profonds, yeux 3D brillants en verre, zéro contour noir 2D, zéro cel-shading, zéro illustration 2D plate, zéro ombre au sol, fond blanc pur (#FFFFFF).",
+      "3. Stats calibrées naturellement sur la moyenne BST des 2 parents, et EXACTEMENT 12 attaques cohérentes en français (la 1re étant l'attaque signature).",
+      "4. Prompts sans noms officiels de Pokémon (description 100% physique/biologique/couleurs) dans prompts.front, prompts.back, prompts.gif et prompts.video.",
+      "",
+      `FORMAT DE SORTIE : renvoie ${isSeries ? "un tableau JSON valide contenant les " + pairs.length + " fiches" : "un objet JSON valide"} au schéma exact Pokinder :`,
+      "{",
+      '  "id": "nom-slug-12345-99",',
+      '  "name": "Nom valise français accrocheur",',
+      '  "parents": ["Parent1", "Parent2"],',
+      '  "types": ["Type1 FR", "Type2 FR"],',
+      '  "category": "Pokémon [2 mots FR]",',
+      '  "signature_move": "Attaque signature FR",',
+      '  "fx_color": "#HEX",',
+      '  "lore": "Deux courtes phrases Pokédex évocatrices en français.",',
+      '  "stats": { "PV": 85, "ATK": 90, "DEF": 85, "ATK S": 95, "DEF S": 90, "VIT": 90 },',
+      '  "moves": [ { "name": "...", "type": "Type FR", "category": "Physique|Spécial|Statut", "power": 90, "accuracy": 100, "pp": 15 } /* 12 attaques */ ],',
+      '  "image_front": "./data/assets/<id>_front.png",',
+      '  "image_back": null,',
+      '  "animation_gif": null,',
+      '  "prompts": {',
+      '    "front": "Prompt anglais détaillé (130-180 mots) : 3D CGI studio render of a physical sculpted matte-satin vinyl figurine (Blender Cycles / Smash Bros. Ultimate), three-quarter front view, isolated on pure flat white background (#FFFFFF), zero outlines, zero ground shadow.",',
+      '    "back": "Prompt anglais d\'édition (80-120 mots) : true three-quarter BACK battle view in lost profile (head NOT looking back at camera), identical sculpted 3D figurine materials & colors, isolated on pure white (#FFFFFF), zero ground shadow.",',
+      '    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D creature executing its signature attack with glowing energy effects, then returning smoothly to idle stance. No text, no UI.",',
+      '    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no text, no UI."',
+      '  },',
+      `  "created_at": "${todayIso}"`,
+      "}",
+      "",
+      "Types FR autorisés uniquement : Plante, Normal, Ténèbres, Dragon, Eau, Électrik, Spectre, Acier, Feu, Fée, Sol, Glace, Combat, Vol, Insecte, Roche, Poison, Psy.",
+      isSeries
+        ? "Commence par me donner les fiches JSON complètes des créatures, puis propose-moi de générer leurs images 3D de FACE une par une."
+        : "Donne-moi la fiche JSON complète, puis génère directement son image 3D de FACE (figurine 3D sculptée sur fond blanc pur #FFFFFF, sans ombre au sol)."
+    ].join("\n");
+  }
+
+  function generateAndCopyFusionPrompt() {
+    let pairs = [];
+    if (fusionMode === "manual") {
+      const pa = selA.value;
+      const pb = selB.value;
+      if (pa === pb) return showToast("⚠ Choisis deux parents différents");
+      pairs = [[pa, pb]];
+    } else {
+      const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
+      pairs = pickUnusedRandomPairs(cnt);
+      if (!pairs.length) return showToast("⚠ Impossible de tirer une paire inédite");
+    }
+
+    const promptText = buildNewFusionMasterPrompt(pairs);
+    const pairSummary = pairs.map(p => `${p[0]} × ${p[1]}`).join(" • ");
+
+    if (fusionPromptSummary) {
+      fusionPromptSummary.textContent = fusionMode === "manual"
+        ? `Fusion : ${pairSummary}`
+        : `Tirage : ${pairSummary}`;
+    }
+    if (rerollFusionPromptBtn) {
+      rerollFusionPromptBtn.hidden = fusionMode !== "random";
+    }
+    if (fusionPromptTextarea) {
+      fusionPromptTextarea.value = promptText;
+    }
+    if (fusionPromptPreviewBox) {
+      fusionPromptPreviewBox.hidden = false;
+    }
+
+    copyPrompt(promptText, fusionMode === "manual" ? `Fusion (${pairSummary})` : `Série (${pairSummary})`);
+  }
+
   document.getElementById("fusionTabManual").onclick = () => {
     fusionMode = "manual";
     document.getElementById("fusionTabManual").classList.add("active");
     document.getElementById("fusionTabRandom").classList.remove("active");
     document.getElementById("fusionManualBox").hidden = false;
     document.getElementById("fusionRandomBox").hidden = true;
+    hideFusionPromptPreview();
   };
 
   document.getElementById("fusionTabRandom").onclick = () => {
@@ -1767,7 +2140,13 @@
     document.getElementById("fusionTabManual").classList.remove("active");
     document.getElementById("fusionManualBox").hidden = true;
     document.getElementById("fusionRandomBox").hidden = false;
+    hideFusionPromptPreview();
   };
+
+  document.getElementById("copyFusionPromptBtn").onclick = () => generateAndCopyFusionPrompt();
+  if (rerollFusionPromptBtn) {
+    rerollFusionPromptBtn.onclick = () => generateAndCopyFusionPrompt();
+  }
 
   document.getElementById("launchFusionBtn").onclick = () => {
     if (!window.GitHubBridge.isConfigured()) {
@@ -1833,7 +2212,7 @@
     closeModal("replayModal");
     startReplayAll("sync");
   };
-  document.getElementById("openFusionBtn").onclick = () => openModal("fusionModal");
+  document.getElementById("openFusionBtn").onclick = () => { hideFusionPromptPreview(); openModal("fusionModal"); };
   installPwaBtn.onclick = triggerPwaInstall;
   settingsInstallPwaBtn.onclick = triggerPwaInstall;
   document.getElementById("navHomeBtn").onclick = () => switchPage("swipe");
@@ -2017,7 +2396,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.4`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.6`;
     }
   }
 
@@ -2312,7 +2691,7 @@
             <div class="tcg-art-deco"></div>
             ${hasGif ? `<span class="tcg-living-chip"><span class="tcg-living-dot"></span><span id="tcgLivingChipText">PORTRAIT</span></span>` : ""}
             <img class="tcg-sprite-front" src="${item.image_front || item.image || ""}" alt="${item.name}" draggable="false" />
-            ${hasGif ? `<img class="tcg-sprite-gif" src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />` : ""}
+            ${hasGif ? (isVideoAsset(item.animation_gif) ? `<video class="tcg-sprite-gif" src="${item.animation_gif}" autoplay loop muted playsinline></video>` : `<img class="tcg-sprite-gif" src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />`) : ""}
           </div>
         </div>
 
@@ -2354,7 +2733,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V1.1.4</span>
+            <span>© Pokinder V1.1.6</span>
           </div>
         </div>
       </div>
@@ -2372,7 +2751,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.4</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.6</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
