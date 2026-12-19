@@ -9,6 +9,7 @@ v5 :
 
 from __future__ import annotations
 
+import io
 import json
 import os
 import random
@@ -25,6 +26,10 @@ from pokinder_core import (
     POPULAR_GEN1_3,
     ROOT,
     _convert_mp4_to_webp,
+    _fal_image_to_data_uri,
+    _fal_remove_background,
+    _has_real_transparency,
+    _image_provider,
     _normalize_sprite_png,
     design_fusion_spec,
     generate_attack_webp,
@@ -286,6 +291,147 @@ def handle_replay_all(payload: dict, pending: list[dict], approved: list[dict], 
     print(f"[OK] Reset complet : {len(ordered_cards)} Pokémon replacés dans pending.json, approved.json vidé.")
 
 
+def _process_imported_sprite(src_path: Path, out_path: Path) -> Path:
+    """Détoure proprement (BiRefNet si opaque + FAL_KEY dispo, sinon local) et normalise en PNG RGBA 1024x1024."""
+    raw_img = Image.open(src_path).convert("RGBA")
+    if not _has_real_transparency(raw_img) and _image_provider() == "fal" and (os.getenv("FAL_KEY") or os.getenv("FAL_API_KEY")):
+        try:
+            data_uri = _fal_image_to_data_uri(src_path, bg_rgb=(255, 255, 255), max_side=1024)
+            cutout_bytes = _fal_remove_background(data_uri)
+            if cutout_bytes:
+                raw_img = Image.open(io.BytesIO(cutout_bytes)).convert("RGBA")
+        except Exception as exc:
+            print(f"[WARN] Détourage BiRefNet ignoré lors de l'import ({exc}) — fallback local.")
+    final_img = _normalize_sprite_png(raw_img)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    final_img.save(out_path, format="PNG", optimize=True)
+    return out_path
+
+
+def _safe_asset_path(rel_path: str | None) -> Path | None:
+    if not rel_path or not isinstance(rel_path, str):
+        return None
+    candidate = (ROOT / rel_path.lstrip("./")).resolve()
+    if not str(candidate).startswith(str(ASSETS_DIR.resolve())):
+        raise SystemExit(f"Chemin source non autorisé : {rel_path}")
+    return candidate
+
+
+def handle_import_pokemon(payload: dict, pending: list[dict], approved: list[dict], history: list[dict]) -> None:
+    """Importe un nouveau Pokémon complet (JSON + Face + optionnels Dos/Animation) dans Pokinder."""
+    card_id = (payload.get("id") or "").strip()
+    card_json_path = _safe_asset_path(payload.get("card_json_path"))
+    front_src = _safe_asset_path(payload.get("front_path"))
+    back_src = _safe_asset_path(payload.get("back_path"))
+    gif_src = _safe_asset_path(payload.get("gif_path"))
+    target_status = (payload.get("target_status") or "pending").strip().lower()
+
+    cache_path = Path(f"/tmp/pokinder_import_card_{slugify(card_id or 'card')}.json")
+    raw_card: dict | None = None
+
+    if card_json_path and card_json_path.exists():
+        raw_card = load_json(card_json_path, None)
+        if isinstance(raw_card, dict):
+            save_json(cache_path, raw_card)
+    elif cache_path.exists():
+        raw_card = load_json(cache_path, None)
+    elif isinstance(payload.get("card"), dict):
+        raw_card = dict(payload["card"])
+
+    if not isinstance(raw_card, dict) or not raw_card.get("name"):
+        raise SystemExit("Fiche JSON introuvable ou invalide pour pokinder_import_pokemon.")
+
+    uid = card_id or str(raw_card.get("id") or "").strip()
+    if not uid:
+        uid = f"{slugify(str(raw_card['name']))}-{int(time.time()) % 100000}-{random.randint(10, 99)}"
+
+    # 1) Image de FACE (obligatoire) -> détourage + PNG 1024x1024
+    front_out = ASSETS_DIR / f"{uid}_front.png"
+    if front_src and front_src.exists():
+        print(f"[Pokinder] Import FACE -> {front_out.name}")
+        _process_imported_sprite(front_src, front_out)
+        if front_src != front_out and front_src.exists():
+            front_src.unlink()
+    elif not (front_out.exists() and front_out.stat().st_size > 1000):
+        raise FileNotFoundError(f"Image FACE importée introuvable pour '{uid}'.")
+
+    # 2) Image de DOS (optionnelle)
+    back_rel: str | None = None
+    back_out = ASSETS_DIR / f"{uid}_back.png"
+    if back_src and back_src.exists():
+        print(f"[Pokinder] Import DOS -> {back_out.name}")
+        _process_imported_sprite(back_src, back_out)
+        if back_src != back_out and back_src.exists():
+            back_src.unlink()
+        back_rel = f"./data/assets/{back_out.name}"
+    elif back_out.exists() and back_out.stat().st_size > 1000:
+        back_rel = f"./data/assets/{back_out.name}"
+
+    # 3) Animation GIF / WebP / Vidéo MP4 (optionnelle)
+    gif_rel: str | None = None
+    if gif_src and gif_src.exists():
+        ext = gif_src.suffix.lower()
+        is_video = ext in (".mp4", ".webm", ".mov", ".m4v", ".ogv")
+        out_name = f"{uid}_attack.gif" if ext == ".gif" else f"{uid}_attack.webp"
+        gif_out = ASSETS_DIR / out_name
+        if is_video:
+            print(f"[Pokinder] Conversion vidéo importée {gif_src.name} -> {out_name} (ffmpeg)...")
+            _convert_mp4_to_webp(gif_src, gif_out)
+        elif gif_src != gif_out:
+            shutil.copy2(gif_src, gif_out)
+        if gif_src != gif_out and gif_src.exists():
+            gif_src.unlink()
+        gif_rel = f"./data/assets/{out_name}"
+    else:
+        for existing_ext in (".webp", ".gif"):
+            cand = ASSETS_DIR / f"{uid}_attack{existing_ext}"
+            if cand.exists() and cand.stat().st_size > 1000:
+                gif_rel = f"./data/assets/{cand.name}"
+                break
+
+    # Nettoyer le fichier JSON temporaire du dépôt
+    if card_json_path and card_json_path.exists():
+        card_json_path.unlink()
+
+    now_iso = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    card = {
+        **raw_card,
+        "id": uid,
+        "name": str(raw_card.get("name") or "Fusion").strip(),
+        "parents": raw_card.get("parents") if isinstance(raw_card.get("parents"), list) else [],
+        "types": raw_card.get("types") if isinstance(raw_card.get("types"), list) and raw_card.get("types") else ["Normal"],
+        "category": str(raw_card.get("category") or "Pokémon Fusion").strip(),
+        "signature_move": str(raw_card.get("signature_move") or "Assaut Fusion").strip(),
+        "fx_color": str(raw_card.get("fx_color") or "#38bdf8").strip(),
+        "lore": str(raw_card.get("lore") or "").strip(),
+        "stats": raw_card.get("stats") if isinstance(raw_card.get("stats"), dict) else {"PV": 80, "ATK": 80, "DEF": 80, "ATK S": 80, "DEF S": 80, "VIT": 80},
+        "moves": raw_card.get("moves") if isinstance(raw_card.get("moves"), list) else [],
+        "image_front": f"./data/assets/{front_out.name}",
+        "image_back": back_rel,
+        "animation_gif": gif_rel,
+        "created_at": str(raw_card.get("created_at") or now_iso),
+    }
+
+    if target_status == "approved":
+        card["status"] = "approved"
+        card["approved_at"] = now_iso
+        approved = [card] + [x for x in approved if x.get("id") != uid]
+        pending = [x for x in pending if x.get("id") != uid]
+        save_json(APPROVED_PATH, approved)
+        save_json(PENDING_PATH, pending)
+        upsert_history(card, "approved")
+        print(f"[OK] {card['name']} importé directement dans approved.json !")
+    else:
+        card["status"] = "pending"
+        card.pop("approved_at", None)
+        pending = [card] + [x for x in pending if x.get("id") != uid]
+        approved = [x for x in approved if x.get("id") != uid]
+        save_json(PENDING_PATH, pending)
+        save_json(APPROVED_PATH, approved)
+        upsert_history(card, "pending")
+        print(f"[OK] {card['name']} importé dans pending.json !")
+
+
 def main() -> None:
     event_type = os.getenv("EVENT_TYPE", "").strip()
     payload = json.loads(os.getenv("EVENT_PAYLOAD", "{}") or "{}")
@@ -303,6 +449,10 @@ def main() -> None:
 
     if event_type == "pokinder_replay_all":
         handle_replay_all(payload, pending, approved, history)
+        return
+
+    if event_type == "pokinder_import_pokemon":
+        handle_import_pokemon(payload, pending, approved, history)
         return
 
     card_id = payload.get("id")
@@ -404,10 +554,7 @@ def main() -> None:
             out_name = f"{card_id}_{kind}.png"
             out_path = ASSETS_DIR / out_name
             if src_path.exists():
-                raw_img = Image.open(src_path).convert("RGBA")
-                final_img = _normalize_sprite_png(raw_img)
-                out_path.parent.mkdir(parents=True, exist_ok=True)
-                final_img.save(out_path, format="PNG", optimize=True)
+                _process_imported_sprite(src_path, out_path)
                 if src_path != out_path and src_path.exists():
                     src_path.unlink()
             elif not (out_path.exists() and out_path.stat().st_size > 1000):
