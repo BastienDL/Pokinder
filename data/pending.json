@@ -1,5 +1,138 @@
 [
   {
+    "id": "latitank-64815-99",
+    "name": "Latitank",
+    "parents": [
+      "Latias",
+      "Tortank"
+    ],
+    "types": [
+      "Eau",
+      "Dragon"
+    ],
+    "category": "Pokémon Jet Blindé",
+    "signature_move": "Hydro-Réacteur",
+    "fx_color": "#0EA5E9",
+    "lore": "Ses canons dorsaux pressurisés propulsent des jets d'eau supersoniques tout en le faisant planer au ras des océans. Le prisme saphir incrusté dans son plastron réfracte la lumière pour dissimuler sa carapace aérodynamique en plein vol.",
+    "stats": {
+      "PV": 80,
+      "ATK": 80,
+      "DEF": 95,
+      "ATK S": 105,
+      "DEF S": 115,
+      "VIT": 90
+    },
+    "moves": [
+      {
+        "name": "Hydro-Réacteur",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Ball'Brume",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Aurasphère",
+        "type": "Combat",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Luminocanon",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Exuviation",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 15
+      },
+      {
+        "name": "Plénitude",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Soin",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/latitank-64815-99_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front view, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow. Subject: a cohesive original bipedal aerodynamic jet-turtle dragon creature with compact, sturdy stylized proportions and deep rounded clay-like 3D volumes, poised in a confident heroic battle stance. Its muscular body blends smooth ocean-cerulean and pearl-white matte-satin skin with a sculpted warm cream-ivory segmented belly plastron featuring a luminous translucent sapphire-blue triangular prism gem embedded flush in the center of its chest. Fused organically onto its back is a sleek crimson-scarlet carapace rimmed in pearl-white whose sides sweep outward into compact crimson delta-wing fins, with twin brushed-silver hydro-jet thruster cannons emerging cleanly from the upper shell shoulders. Its sculpted head features a smooth pearl-white snout, a crimson-scarlet forehead mask sweeping back into twin crimson-and-white triangular ear-fins, and large glossy 3D glass-sphere golden-amber eyes. Sturdy cerulean arms with crimson forearm fins and ivory claws balance above strong clawed feet and a cerulean tail topped with a crimson rudder fin. Soft volumetric studio lighting and rich ambient occlusion.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted 3D bipedal aerodynamic jet-turtle dragon figurine in lost profile, facing forward-right with the head NOT looking back at the camera. Prominently display the back of its twin crimson-and-white triangular ear-fins, its sleek crimson-scarlet aerodynamic carapace rimmed in pearl-white, the twin brushed-silver hydro-jet thruster cannons emerging from the upper shell shoulders, the swept-back compact crimson delta-wing fins, its sturdy ocean-cerulean arms with crimson forearm fins, and its cerulean tail topped with the crimson rudder fin. Identical matte-satin vinyl figurine materials, rounded 3D volumes, and studio lighting, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero ground shadow.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted bipedal aerodynamic jet-turtle dragon creature executing its signature attack: its translucent sapphire-blue chest triangle flares brightly as it plants its clawed feet, leans forward, spreads its crimson delta-wing fins, and fires twin pressurized spiral jets of glowing azure hydro-energy and radiant cyan draconic starlight from its brushed-silver shoulder cannons, casting bright reactive blue-cyan light across its matte-satin carapace and cerulean body, then returning smoothly to its idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted bipedal aerodynamic jet-turtle dragon creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: its luminous sapphire-blue chest prism pulses intensely as it braces on its clawed feet, flares its crimson delta-wing fins outward, and tilts its twin brushed-silver shoulder cannons forward to unleash a roaring dual spiral torrent of glowing ocean-cyan hydro beams and shimmering draconic light before recoiling slightly and settling smoothly back into its poised battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-19T16:58:39Z",
+    "status": "pending"
+  },
+  {
     "id": "dracoflore-82610-75",
     "name": "Dracoflore",
     "parents": [
