@@ -1452,7 +1452,7 @@
       }
     ],
     "image_front": "./data/assets/mariflex-95444-52_front.png",
-    "image_back": null,
+    "image_back": "./data/assets/mariflex-95444-52_back.png",
     "animation_gif": "./data/assets/mariflex-95444-52_attack.webp",
     "prompts": {
       "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of a cute, plump, compact aquatic bear-mouse creature in a three-quarter front battle stance, isolated full-body on a transparent background. Smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow. It has a round, buoyant, softly chubby body colored deep cerulean-teal on its back and head, contrasted by a large cream-white oval belly patch extending up over its lower face and rounded snout. Two large, flat circular paddle-ears with coral-pink inner linings sit atop its head. Its cheerful, sleepy half-lidded glossy dark eyes frame a tiny upturned nose and gentle smile. Around its neck rests an original plush, scalloped cream-white fleece collar shaped like a buoyant travel pillow. Stubby clawed arms and short padded feet with pale cream paw pads balance its compact frame. Behind it extends a thin dark zigzag tail tipped with a glossy, translucent sky-blue water orb. Harmonious three-tone palette, Nintendo-style appealing proportions.",
