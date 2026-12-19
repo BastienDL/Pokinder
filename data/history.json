@@ -1,5 +1,139 @@
 [
   {
+    "id": "luquaza-61948-99",
+    "name": "Luquaza",
+    "parents": [
+      "Lugia",
+      "Rayquaza"
+    ],
+    "types": [
+      "Dragon",
+      "Psy"
+    ],
+    "category": "Pokémon Dragon Céleste",
+    "signature_move": "Aéro-Météore",
+    "fx_color": "#14B8A6",
+    "lore": "Né de la rencontre entre les courants abyssaux et la couche d'ozone, il calme les ouragans d'un simple battement de ses ailes nacrées. Les anneaux dorés qui enserrent son corps serpentin canalisent une pression atmosphérique capable de fendre les nuages.",
+    "stats": {
+      "PV": 105,
+      "ATK": 120,
+      "DEF": 110,
+      "ATK S": 120,
+      "DEF S": 120,
+      "VIT": 105
+    },
+    "moves": [
+      {
+        "name": "Aéro-Météore",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Aéroblast",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Draco-Ascension",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Vitesse Extrême",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Danse Draco",
+        "type": "Dragon",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Plénitude",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Soin",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Colère",
+        "type": "Dragon",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      }
+    ],
+    "image_front": "./data/assets/luquaza-61948-99_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front view, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow. Subject: a cohesive original serpentine celestial dragon creature poised in a compact upright coiled S-curve aerial battle stance with deep rounded clay-like 3D volumes and stylized Nintendo proportions. Its sinuous muscular body blends smooth pearl-white matte-satin skin with sleek deep jade-emerald sculpted back scales, a pale ocean-azure segmented belly plate, and luminous golden orbital ring bands wrapped cleanly around its torso and coiled tail. Its noble dragon head features swept-back twin jade-and-gold horn crests, sleek dark-emerald brow ridges framing large glossy 3D glass-sphere amber-gold eyes, and a calm determined expression. Broad pearl-white sculpted wing-arms sweep outward, fanning into five rounded jade-emerald flight-finger plumes accented with golden rings. Curved deep-sapphire dorsal fin-blades run neatly along its spine, ending in a sculpted jade-and-gold crescent tail fin. Soft volumetric studio lighting and rich ambient occlusion.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted 3D serpentine celestial dragon figurine in lost profile, facing forward-right with the head NOT looking back at the camera. Prominently display the back of its twin jade-and-gold horn crests, the row of curved deep-sapphire dorsal fin-blades running along its jade-emerald scaled spine, the back of its broad pearl-white wing-arms fanning into five jade-emerald flight plumes with golden bands, and its coiled pearl-white and emerald serpentine tail encircled by golden orbital rings ending in the jade-and-gold crescent tail fin. Identical matte-satin vinyl figurine materials, rounded 3D volumes, and studio lighting, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero ground shadow.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted serpentine celestial dragon creature executing its signature attack: its golden orbital body rings and sapphire dorsal fins flare brightly as it coils upward, sweeps its broad pearl-white and jade-emerald wing-arms forward, and unleashes a spiraling tempest of glowing turquoise wind ribbons and emerald-gold draconic starlight orbs, casting vibrant reactive cyan-gold light across its matte-satin scales, then settling smoothly back into its coiled idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted serpentine celestial dragon creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: the golden orbital rings around its coiled body illuminate intensely as it rears up gracefully, unfurls its pearl-white and jade-emerald wing-arms wide, and launches a surging vortex of luminous teal cyclone winds and emerald-gold meteoric energy forward before gliding smoothly back into its upright coiled battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-19T05:31:17Z",
+    "status": "pending",
+    "at": "2026-12-19T05:34:47Z"
+  },
+  {
     "id": "ecreoxys-1259-95",
     "name": "Écréoxys",
     "parents": [
