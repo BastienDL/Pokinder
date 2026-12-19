@@ -3546,3 +3546,134 @@ html, body {
   border-color: rgba(246, 213, 92, 0.45);
   color: #fef08a;
 }
+
+
+/* =========================================================
+   AJOUTS V1.1.5 : LECTURE VIDÉO NATIVE (MP4 / WEBM / MOV)
+   ========================================================= */
+.creature-video {
+  width: 84%;
+  height: 84%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.creature-video[hidden],
+.creature-img[hidden],
+.lightbox-stage img[hidden],
+.lightbox-stage video[hidden] {
+  display: none !important;
+}
+
+.modal-preview-stage video {
+  max-height: 170px;
+  max-width: 90%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.modal-preview-stage video.is-real-gif {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle at center, #000 54%, transparent 74%);
+  mask-image: radial-gradient(circle at center, #000 54%, transparent 74%);
+}
+
+.lightbox-stage video {
+  max-width: 94%;
+  max-height: 86%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.lightbox-stage video.is-real-gif {
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle at center, #000 54%, transparent 74%);
+  mask-image: radial-gradient(circle at center, #000 54%, transparent 74%);
+}
+
+video.tcg-sprite-gif {
+  object-fit: cover;
+}
+
+
+/* =========================================================
+   AJOUTS V1.1.6 : PROMPTS GIF / VIDÉO & PROMPT NOUVELLE FUSION
+   ========================================================= */
+.prompt-copy-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.prompt-copy-row .ghost-btn {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.74rem;
+  text-align: center;
+}
+
+.prompt-copy-row .prompt-gif-btn {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+}
+
+.prompt-copy-row .prompt-video-btn {
+  border-color: rgba(192, 132, 252, 0.45);
+  background: rgba(168, 85, 247, 0.12);
+  color: #e9d5ff;
+}
+
+.fusion-actions-col {
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fusion-prompt-btn {
+  border-color: rgba(56, 189, 248, 0.48);
+  background: rgba(56, 189, 248, 0.12);
+  color: #bae6fd;
+}
+
+.fusion-prompt-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+}
+
+.fusion-prompt-preview {
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.fusion-prompt-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #bae6fd;
+}
+
+.mini-reroll-btn {
+  padding: 4px 9px;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
+
+.fusion-prompt-preview textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #070a12;
+  color: #cbd5e1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  line-height: 1.38;
+  resize: vertical;
+}
