@@ -115,7 +115,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "1.1.6";
+  const APP_VERSION = window.POKINDER_VERSION || "1.1.7";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -343,6 +343,69 @@
     });
   }
 
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return btoa(bin);
+  }
+
+  function slugifyName(name) {
+    return String(name || "fusion")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "fusion";
+  }
+
+  function extractJsonCardsFromText(rawText) {
+    let text = String(rawText || "").trim();
+    if (!text) return { ok: false, error: "Colle le JSON ou sélectionne un fichier .json." };
+
+    // Retirer d'éventuelles balises markdown ```json ... ```
+    const fenceMatch = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenceMatch && fenceMatch[1]) {
+      text = fenceMatch[1].trim();
+    }
+
+    // Extraire le bloc JSON principal si entouré de texte de chat
+    if (!text.startsWith("{") && !text.startsWith("[")) {
+      const firstObj = text.indexOf("{");
+      const firstArr = text.indexOf("[");
+      let start = -1;
+      let endChar = "}";
+      if (firstArr !== -1 && (firstObj === -1 || firstArr < firstObj)) {
+        start = firstArr;
+        endChar = "]";
+      } else if (firstObj !== -1) {
+        start = firstObj;
+        endChar = "}";
+      }
+      if (start !== -1) {
+        const end = text.lastIndexOf(endChar);
+        if (end > start) text = text.slice(start, end + 1);
+      }
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(text);
+    } catch (e) {
+      return { ok: false, error: `JSON invalide : ${e.message}` };
+    }
+
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    const validCards = list.filter(x => x && typeof x === "object" && typeof x.name === "string" && x.name.trim());
+    if (!validCards.length) {
+      return { ok: false, error: "Aucune fiche Pokémon valide détectée (champ \"name\" manquant)." };
+    }
+    return { ok: true, cards: validCards };
+  }
+
   async function uploadFileToGitHub(repoPath, base64Content, commitMsg) {
     if (!window.GitHubBridge || !window.GitHubBridge.isConfigured()) {
       return { ok: false, reason: "Token GitHub non configuré" };
@@ -467,7 +530,8 @@
       gif: "pokinder_generate_gif",
       fusion: "pokinder_generate_custom",
       replay: "pokinder_replay_all",
-      import: "pokinder_import_asset"
+      import: "pokinder_import_asset",
+      import_pokemon: "pokinder_import_pokemon"
     };
     const expectedName = eventByKind[job.kind];
     if (!expectedName) return null;
@@ -556,7 +620,7 @@
     const firstJob = activeJobs.values().next().value;
     const elapsed = Math.floor((Date.now() - firstJob.startedAt) / 1000);
     const fusionCnt = firstJob.kind === "fusion" ? (firstJob.count || 1) : 1;
-    const estTotal = firstJob.kind === "gif" ? 85 : (firstJob.kind === "fusion" ? 45 * fusionCnt : (firstJob.kind === "replay" ? 20 : (firstJob.kind === "import" ? 40 : 55)));
+    const estTotal = firstJob.kind === "gif" ? 85 : (firstJob.kind === "fusion" ? 45 * fusionCnt : (firstJob.kind === "replay" ? 20 : ((firstJob.kind === "import" || firstJob.kind === "import_pokemon") ? 40 : 55)));
     const maxWait = firstJob.kind === "fusion" && fusionCnt > 1 ? 300 : 210;
     const pct = Math.min(94, Math.max(10, Math.round((elapsed / estTotal) * 100)));
 
@@ -620,14 +684,57 @@
         } catch { /* attente prochain poll */ }
       }
 
-      const hasOtherJobs = Array.from(activeJobs.values()).some(j => j.kind !== "replay");
+      // Suivi dédié des imports complets de Pokémon (ne pas écraser l'aperçu local tant que GitHub n'a pas commité)
+      for (const [key, job] of Array.from(activeJobs.entries())) {
+        if (job.kind !== "import_pokemon") continue;
+        try {
+          const targetFile = job.targetStatus === "approved" ? "./data/approved.json" : "./data/pending.json";
+          const remList = await fetchJsonDirect(targetFile);
+          const found = Array.isArray(remList) ? remList.find(x => x && x.id === job.cardId) : null;
+          if (found && found.image_front && !String(found.image_front).startsWith("blob:")) {
+            const liveFront = await ensureLiveAssetUrl(found.image_front);
+            const liveBack = found.image_back ? await ensureLiveAssetUrl(found.image_back) : null;
+            const liveGif = found.animation_gif ? await ensureLiveAssetUrl(found.animation_gif) : null;
+            const updatedCard = {
+              ...found,
+              status: job.targetStatus === "approved" ? "approved" : "pending",
+              image_front: liveFront,
+              image_back: liveBack,
+              animation_gif: liveGif
+            };
+            if (job.targetStatus === "approved") {
+              approved = [updatedCard, ...approved.filter(x => x.id !== found.id)];
+              localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+            } else {
+              const idxInDeck = deck.findIndex(x => x && x.id === found.id);
+              if (idxInDeck >= 0) deck[idxInDeck] = updatedCard;
+              else deck.unshift(updatedCard);
+            }
+            remoteHistory = [updatedCard, ...remoteHistory.filter(x => x.id !== found.id)];
+            activeJobs.delete(key);
+            changedAny = true;
+            showToast(`✅ ${found.name} importé et détouré sur GitHub !`);
+            continue;
+          }
+          if (Date.now() - job.startedAt > 12000) {
+            const failureReason = await checkLatestActionFailure(job);
+            if (failureReason) {
+              activeJobs.delete(key);
+              changedAny = true;
+              showToast(`❌ Échec de l'import GitHub (${failureReason}) — vérifie l'onglet Actions`);
+            }
+          }
+        } catch { /* attente prochain poll */ }
+      }
+
+      const hasOtherJobs = Array.from(activeJobs.values()).some(j => j.kind !== "replay" && j.kind !== "import_pokemon");
       if (hasOtherJobs) {
         const prevCount = getAllCreatures().length;
         await fetchAllRemoteData(true);
         const all = getAllCreatures();
 
         for (const [key, job] of Array.from(activeJobs.entries())) {
-          if (job.kind === "replay") continue;
+          if (job.kind === "replay" || job.kind === "import_pokemon") continue;
         if (job.kind === "fusion") {
           const initialIds = job.initialIds instanceof Set ? job.initialIds : null;
           const newCards = initialIds ? all.filter(x => x && x.id && !initialIds.has(x.id)) : [];
@@ -2148,6 +2255,316 @@
     rerollFusionPromptBtn.onclick = () => generateAndCopyFusionPrompt();
   }
 
+  /* =========================================================
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V1.1.7
+     ========================================================= */
+  const importJsonText = document.getElementById("importJsonText");
+  const importJsonFile = document.getElementById("importJsonFile");
+  const importJsonStatus = document.getElementById("importJsonStatus");
+  const importArrayPickerBox = document.getElementById("importArrayPickerBox");
+  const importArraySelect = document.getElementById("importArraySelect");
+  const importFrontFile = document.getElementById("importFrontFile");
+  const importFrontPreview = document.getElementById("importFrontPreview");
+  const importFrontPlaceholder = document.getElementById("importFrontPlaceholder");
+  const importBackFile = document.getElementById("importBackFile");
+  const importGifFile = document.getElementById("importGifFile");
+  const importDirectApprove = document.getElementById("importDirectApprove");
+
+  let parsedImportCards = [];
+  let importFrontPreviewUrl = null;
+
+  function resetImportPokemonModal() {
+    parsedImportCards = [];
+    if (importJsonText) importJsonText.value = "";
+    if (importJsonFile) importJsonFile.value = "";
+    if (importJsonStatus) {
+      importJsonStatus.hidden = true;
+      importJsonStatus.textContent = "";
+      importJsonStatus.className = "import-json-status";
+    }
+    if (importArrayPickerBox) importArrayPickerBox.hidden = true;
+    if (importArraySelect) importArraySelect.innerHTML = "";
+    if (importFrontFile) importFrontFile.value = "";
+    if (importBackFile) importBackFile.value = "";
+    if (importGifFile) importGifFile.value = "";
+    if (importDirectApprove) importDirectApprove.checked = false;
+    if (importFrontPreviewUrl) {
+      URL.revokeObjectURL(importFrontPreviewUrl);
+      importFrontPreviewUrl = null;
+    }
+    if (importFrontPreview) {
+      importFrontPreview.hidden = true;
+      importFrontPreview.removeAttribute("src");
+    }
+    if (importFrontPlaceholder) importFrontPlaceholder.hidden = false;
+  }
+
+  function updateImportJsonStatusBadge() {
+    if (!importJsonStatus) return;
+    if (!parsedImportCards.length) return;
+    const idx = importArraySelect && !importArrayPickerBox.hidden ? Number(importArraySelect.value) || 0 : 0;
+    const card = parsedImportCards[idx] || parsedImportCards[0];
+    if (!card) return;
+    const typesTxt = Array.isArray(card.types) && card.types.length ? card.types.join(" / ") : "Normal";
+    const parentsTxt = Array.isArray(card.parents) && card.parents.length ? card.parents.join(" × ") : "Fusion";
+    const bst = sumStats(card.stats);
+    const movesCnt = Array.isArray(card.moves) ? card.moves.length : 0;
+    importJsonStatus.className = "import-json-status ok";
+    importJsonStatus.textContent = `✓ ${card.name} • ${typesTxt} • ${parentsTxt}${bst ? " • BST " + bst : ""} • ${movesCnt} att.`;
+    importJsonStatus.hidden = false;
+  }
+
+  function validateImportJsonInput() {
+    const raw = importJsonText ? importJsonText.value : "";
+    if (!raw.trim()) {
+      parsedImportCards = [];
+      if (importJsonStatus) importJsonStatus.hidden = true;
+      if (importArrayPickerBox) importArrayPickerBox.hidden = true;
+      return;
+    }
+    const res = extractJsonCardsFromText(raw);
+    if (!res.ok) {
+      parsedImportCards = [];
+      if (importArrayPickerBox) importArrayPickerBox.hidden = true;
+      if (importJsonStatus) {
+        importJsonStatus.className = "import-json-status err";
+        importJsonStatus.textContent = `⚠ ${res.error}`;
+        importJsonStatus.hidden = false;
+      }
+      return;
+    }
+    parsedImportCards = res.cards;
+    if (parsedImportCards.length > 1 && importArrayPickerBox && importArraySelect) {
+      importArraySelect.innerHTML = parsedImportCards
+        .map((c, i) => `<option value="${i}">${i + 1}. ${c.name} (${(c.parents || []).join(" × ")})</option>`)
+        .join("");
+      importArrayPickerBox.hidden = false;
+    } else if (importArrayPickerBox) {
+      importArrayPickerBox.hidden = true;
+    }
+    updateImportJsonStatusBadge();
+  }
+
+  document.getElementById("openImportPokemonBtn").onclick = () => {
+    closeModal("fusionModal");
+    resetImportPokemonModal();
+    openModal("importPokemonModal");
+  };
+
+  if (importJsonText) {
+    importJsonText.addEventListener("input", validateImportJsonInput);
+  }
+  if (importArraySelect) {
+    importArraySelect.addEventListener("change", updateImportJsonStatusBadge);
+  }
+
+  document.getElementById("pasteImportJsonBtn").onclick = async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.readText) {
+        const txt = await navigator.clipboard.readText();
+        if (txt && txt.trim()) {
+          importJsonText.value = txt;
+          validateImportJsonInput();
+          showToast("📋 JSON collé depuis le presse-papiers !");
+          return;
+        }
+      }
+      showToast("ℹ Appui long dans la zone JSON → Coller");
+    } catch {
+      showToast("ℹ Appui long dans la zone JSON → Coller");
+    }
+  };
+
+  if (importJsonFile) {
+    importJsonFile.onchange = async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const text = await f.text();
+        importJsonText.value = text;
+        validateImportJsonInput();
+        showToast(`📁 ${f.name} chargé !`);
+      } catch {
+        showToast("⚠ Impossible de lire ce fichier JSON");
+      }
+      e.target.value = "";
+    };
+  }
+
+  if (importFrontFile) {
+    importFrontFile.onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (importFrontPreviewUrl) URL.revokeObjectURL(importFrontPreviewUrl);
+      importFrontPreviewUrl = URL.createObjectURL(f);
+      if (importFrontPreview) {
+        importFrontPreview.src = importFrontPreviewUrl;
+        importFrontPreview.hidden = false;
+      }
+      if (importFrontPlaceholder) importFrontPlaceholder.hidden = true;
+    };
+  }
+
+  document.getElementById("confirmImportPokemonBtn").onclick = async () => {
+    validateImportJsonInput();
+    if (!parsedImportCards.length) {
+      return showToast("⚠ Colle d'abord une fiche JSON valide");
+    }
+    const frontFile = importFrontFile && importFrontFile.files?.[0];
+    if (!frontFile) {
+      return showToast("⚠ Sélectionne l'image de FACE du Pokémon");
+    }
+    const backFile = importBackFile && importBackFile.files?.[0];
+    const gifFile = importGifFile && importGifFile.files?.[0];
+
+    const idx = importArraySelect && !importArrayPickerBox.hidden ? Number(importArraySelect.value) || 0 : 0;
+    const rawCard = structuredClone(parsedImportCards[idx] || parsedImportCards[0]);
+
+    const existingIds = new Set(getAllCreatures().map(c => c && c.id).filter(Boolean));
+    let uid = String(rawCard.id || "").trim();
+    if (!uid || existingIds.has(uid)) {
+      uid = `${slugifyName(rawCard.name)}-${Date.now() % 100000}-${Math.floor(10 + Math.random() * 89)}`;
+    }
+
+    const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    const targetStatus = importDirectApprove && importDirectApprove.checked ? "approved" : "pending";
+
+    const frontBlob = URL.createObjectURL(frontFile);
+    const backBlob = backFile ? URL.createObjectURL(backFile) : null;
+    const gifBlob = gifFile ? URL.createObjectURL(gifFile) : null;
+    if (gifFile && gifBlob && isVideoFile(gifFile)) {
+      localVideoBlobUrls.add(gifBlob);
+    }
+
+    const cleanCardForGitHub = {
+      ...rawCard,
+      id: uid,
+      name: String(rawCard.name || "Fusion").trim(),
+      parents: Array.isArray(rawCard.parents) ? rawCard.parents : [],
+      types: Array.isArray(rawCard.types) && rawCard.types.length ? rawCard.types : ["Normal"],
+      category: String(rawCard.category || "Pokémon Fusion").trim(),
+      signature_move: String(rawCard.signature_move || "Assaut Fusion").trim(),
+      fx_color: String(rawCard.fx_color || "#38bdf8").trim(),
+      lore: String(rawCard.lore || "").trim(),
+      stats: (rawCard.stats && typeof rawCard.stats === "object")
+        ? rawCard.stats
+        : { PV: 80, ATK: 80, DEF: 80, "ATK S": 80, "DEF S": 80, VIT: 80 },
+      moves: Array.isArray(rawCard.moves) ? rawCard.moves : [],
+      image_front: `./data/assets/${uid}_front.png`,
+      image_back: backFile ? `./data/assets/${uid}_back.png` : null,
+      animation_gif: gifFile ? `./data/assets/${uid}_attack.webp` : null,
+      created_at: String(rawCard.created_at || nowIso)
+    };
+
+    const localCard = {
+      ...cleanCardForGitHub,
+      status: targetStatus,
+      image_front: frontBlob,
+      image_back: backBlob,
+      animation_gif: gifBlob
+    };
+
+    // Injection locale immédiate pour feedback instantané
+    if (targetStatus === "approved") {
+      localCard.approved_at = nowIso;
+      approved = [localCard, ...approved.filter(x => x.id !== uid)];
+      if (replaySessionMode !== "demo") {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      }
+      remoteHistory = [localCard, ...remoteHistory.filter(x => x.id !== uid)];
+    } else {
+      deck = [localCard, ...deck.filter(x => x.id !== uid)];
+      remoteHistory = [localCard, ...remoteHistory.filter(x => x.id !== uid)];
+    }
+
+    closeModal("importPokemonModal");
+    if (targetStatus === "approved") {
+      switchPage("matches");
+    } else {
+      switchPage("swipe");
+    }
+    updateCounters();
+    renderDeck();
+    if (currentPage === "matches") renderMatches();
+
+    if (replaySessionMode === "demo" || !window.GitHubBridge.isConfigured()) {
+      showToast(`✅ ${localCard.name} ajouté en local ! (Configure GitHub pour le sauvegarder en base)`);
+      return;
+    }
+
+    const maxBytes = 20 * 1024 * 1024;
+    if (frontFile.size > maxBytes || (backFile && backFile.size > maxBytes) || (gifFile && gifFile.size > maxBytes)) {
+      showToast(`⚠ ${localCard.name} visible en local, mais un fichier dépasse 20 Mo pour GitHub.`);
+      return;
+    }
+
+    const extOf = (file, fallback) => {
+      const m = (file.name || "").match(/\.([a-z0-9]+)$/i);
+      const ext = m ? m[1].toLowerCase() : fallback;
+      return ["png", "jpg", "jpeg", "webp", "gif", "mp4", "webm", "mov", "m4v"].includes(ext) ? ext : fallback;
+    };
+
+    showToast(`⬆ Envoi de ${localCard.name} sur GitHub...`);
+    try {
+      const frontRel = `data/assets/${uid}_import_front.${extOf(frontFile, "png")}`;
+      const upFront = await uploadFileToGitHub(frontRel, await fileToBase64(frontFile), `feat(import): face pour ${localCard.name}`);
+      if (!upFront.ok) {
+        showToast(`⚠ Échec upload Face (${upFront.reason}) — aperçu local conservé`);
+        return;
+      }
+
+      let backRel = null;
+      if (backFile) {
+        backRel = `data/assets/${uid}_import_back.${extOf(backFile, "png")}`;
+        const upBack = await uploadFileToGitHub(backRel, await fileToBase64(backFile), `feat(import): dos pour ${localCard.name}`);
+        if (!upBack.ok) {
+          showToast(`⚠ Échec upload Dos (${upBack.reason})`);
+          backRel = null;
+        }
+      }
+
+      let gifRel = null;
+      if (gifFile) {
+        gifRel = `data/assets/${uid}_import_gif.${extOf(gifFile, isVideoFile(gifFile) ? "mp4" : "webp")}`;
+        const upGif = await uploadFileToGitHub(gifRel, await fileToBase64(gifFile), `feat(import): animation pour ${localCard.name}`);
+        if (!upGif.ok) {
+          showToast(`⚠ Échec upload Animation (${upGif.reason})`);
+          gifRel = null;
+        }
+      }
+
+      const jsonRel = `data/assets/${uid}_import_card.json`;
+      const jsonB64 = utf8ToBase64(JSON.stringify(cleanCardForGitHub, null, 2));
+      const upJson = await uploadFileToGitHub(jsonRel, jsonB64, `feat(import): fiche JSON pour ${localCard.name}`);
+      if (!upJson.ok) {
+        showToast(`⚠ Échec upload JSON (${upJson.reason}) — aperçu local conservé`);
+        return;
+      }
+
+      startTrackedJob(uid, `Import & détourage de ${localCard.name}...`, "import_pokemon", {
+        targetStatus
+      });
+      const dispRes = await window.GitHubBridge.dispatch("pokinder_import_pokemon", {
+        id: uid,
+        name: localCard.name,
+        card_json_path: jsonRel,
+        front_path: frontRel,
+        back_path: backRel,
+        gif_path: gifRel,
+        target_status: targetStatus
+      });
+      if (!dispRes.ok) {
+        activeJobs.delete(`${uid}:import_pokemon`);
+        updateProgressBanner();
+        showToast(`⚠ Fichiers envoyés, mais erreur dispatch (${dispRes.reason})`);
+      } else {
+        showToast(`🚀 ${localCard.name} envoyé ! Détourage & ajout en base en cours...`);
+      }
+    } catch (err) {
+      showToast(`⚠ Erreur import : ${err && err.message ? err.message : "échec"}`);
+    }
+  };
+
   document.getElementById("launchFusionBtn").onclick = () => {
     if (!window.GitHubBridge.isConfigured()) {
       closeModal("fusionModal");
@@ -2396,7 +2813,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.6`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.7`;
     }
   }
 
@@ -2733,7 +3150,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V1.1.6</span>
+            <span>© Pokinder V1.1.7</span>
           </div>
         </div>
       </div>
@@ -2751,7 +3168,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.6</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.7</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
