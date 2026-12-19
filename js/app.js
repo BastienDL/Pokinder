@@ -135,7 +135,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.1.0";
+  const APP_VERSION = window.POKINDER_VERSION || "2.1.2";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -2631,7 +2631,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.1.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.1.2
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3195,7 +3195,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.2`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -3378,7 +3378,84 @@
     ];
   }
 
+  const tcgAnimDurationCache = new Map();
+  let tcgLivingRunId = 0;
+
+  function parseWebpDurationMs(bytes) {
+    if (!bytes || bytes.length < 12) return 0;
+    if (
+      bytes[0] !== 0x52 || bytes[1] !== 0x49 || bytes[2] !== 0x46 || bytes[3] !== 0x46 ||
+      bytes[8] !== 0x57 || bytes[9] !== 0x45 || bytes[10] !== 0x42 || bytes[11] !== 0x50
+    ) return 0;
+    let pos = 12;
+    let total = 0;
+    while (pos + 8 <= bytes.length) {
+      const isAnmf =
+        bytes[pos] === 0x41 && bytes[pos + 1] === 0x4E &&
+        bytes[pos + 2] === 0x4D && bytes[pos + 3] === 0x46;
+      const chunkSize =
+        (bytes[pos + 4]) |
+        (bytes[pos + 5] << 8) |
+        (bytes[pos + 6] << 16) |
+        ((bytes[pos + 7] << 24) >>> 0);
+      const payload = pos + 8;
+      if (isAnmf && payload + 15 <= bytes.length) {
+        const d = bytes[payload + 12] | (bytes[payload + 13] << 8) | (bytes[payload + 14] << 16);
+        total += d > 0 ? d : 40;
+      }
+      pos = payload + chunkSize + (chunkSize & 1);
+    }
+    return total;
+  }
+
+  function parseGifDurationMs(bytes) {
+    if (!bytes || bytes.length < 14) return 0;
+    if (bytes[0] !== 0x47 || bytes[1] !== 0x49 || bytes[2] !== 0x46) return 0;
+    let total = 0;
+    let i = 0;
+    const n = bytes.length;
+    while (i < n - 7) {
+      if (bytes[i] === 0x21 && bytes[i + 1] === 0xF9 && bytes[i + 2] === 0x04 && bytes[i + 7] === 0x00) {
+        const delayCs = bytes[i + 4] | (bytes[i + 5] << 8);
+        total += delayCs > 0 ? delayCs * 10 : 100;
+        i += 8;
+      } else {
+        i += 1;
+      }
+    }
+    return total;
+  }
+
+  async function getAnimationDurationMs(url, mediaEl = null) {
+    if (!url) return 3600;
+    const key = String(url).split("?")[0];
+    if (tcgAnimDurationCache.has(key)) return tcgAnimDurationCache.get(key);
+
+    if (mediaEl && mediaEl.tagName === "VIDEO" && Number.isFinite(mediaEl.duration) && mediaEl.duration > 0) {
+      const ms = Math.max(1500, Math.min(30000, Math.round(mediaEl.duration * 1000)));
+      tcgAnimDurationCache.set(key, ms);
+      return ms;
+    }
+
+    try {
+      const res = await fetch(url);
+      if (res.ok) {
+        const buf = await res.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        const parsed = parseWebpDurationMs(bytes) || parseGifDurationMs(bytes);
+        if (parsed >= 800) {
+          const clamped = Math.max(1500, Math.min(30000, parsed));
+          tcgAnimDurationCache.set(key, clamped);
+          return clamped;
+        }
+      }
+    } catch { /* fallback 3600ms */ }
+
+    return 3600;
+  }
+
   function stopTcgTimers() {
+    tcgLivingRunId += 1;
     if (tcgLivingTimer) {
       clearTimeout(tcgLivingTimer);
       tcgLivingTimer = null;
@@ -3389,41 +3466,129 @@
     }
   }
 
-  function setTcgLivingPhase(isLiving) {
+  function setTcgLivingPhase(phase) {
+    const mode = phase === true ? "anim" : (phase === false ? "face" : (phase || "face"));
     const win = document.getElementById("tcgArtWindow");
     const chipTxt = document.getElementById("tcgLivingChipText");
-    if (tcgCard3d) tcgCard3d.classList.toggle("is-card-living", isLiving);
+    const isAnim = mode === "anim";
+    const isBack = mode === "back";
+
+    if (tcgCard3d) tcgCard3d.classList.toggle("is-card-living", isAnim);
     if (!win) return;
-    win.classList.toggle("is-living", isLiving);
-    if (chipTxt) chipTxt.textContent = isLiving ? "ANIMÉ" : "PORTRAIT";
+
+    win.classList.toggle("is-living", isAnim);
+    win.classList.toggle("is-back", isBack);
+    win.dataset.phase = mode;
+
+    if (chipTxt) {
+      chipTxt.textContent = isAnim ? "ANIMÉ" : (isBack ? "DOS" : "PORTRAIT");
+    }
+
+    const animEl = win.querySelector(".tcg-sprite-gif");
+    if (animEl) {
+      if (animEl.tagName === "VIDEO") {
+        if (isAnim) {
+          try { animEl.currentTime = 0; } catch { /* ignore */ }
+          animEl.play().catch(() => {});
+        } else {
+          animEl.pause();
+        }
+      } else if (isAnim) {
+        // Redémarrer le WebP/GIF depuis l'image 0 pour que l'animation complète soit synchronisée
+        const origSrc = animEl.dataset.animSrc || animEl.getAttribute("src");
+        if (origSrc) {
+          animEl.dataset.animSrc = origSrc;
+          animEl.removeAttribute("src");
+          void animEl.offsetWidth;
+          animEl.setAttribute("src", origSrc);
+        }
+      }
+    }
   }
 
   function scheduleTcgLivingCycle(item, immediate = false) {
+    tcgLivingRunId += 1;
+    const runId = tcgLivingRunId;
     if (tcgLivingTimer) {
       clearTimeout(tcgLivingTimer);
       tcgLivingTimer = null;
     }
-    if (!item || !item.animation_gif || !tcgLivingEnabled) {
-      setTcgLivingPhase(false);
+
+    const hasGif = Boolean(item && item.animation_gif);
+    const hasBack = Boolean(item && item.image_back);
+
+    if (!item || (!hasGif && !hasBack) || !tcgLivingEnabled) {
+      setTcgLivingPhase("face");
       return;
     }
 
-    const runPlay = () => {
-      if (!tcgModal.classList.contains("open") || !tcgLivingEnabled) return;
-      setTcgLivingPhase(true);
-      // Rejoue le GIF 3,6s puis revient en douceur au portrait Face 2,2s (effet Harry Potter)
-      tcgLivingTimer = setTimeout(() => {
-        if (!tcgModal.classList.contains("open")) return;
-        setTcgLivingPhase(false);
-        tcgLivingTimer = setTimeout(runPlay, 2200);
-      }, 3600);
+    const FACE_MS = 2500;
+    const BACK_MS = 1500;
+
+    const isStillValid = () =>
+      runId === tcgLivingRunId && tcgModal.classList.contains("open") && tcgLivingEnabled;
+
+    const runBack = () => {
+      if (!isStillValid()) return;
+      if (!hasBack) {
+        runFace();
+        return;
+      }
+      setTcgLivingPhase("back");
+      tcgLivingTimer = setTimeout(runFace, BACK_MS);
     };
 
-    if (immediate) {
-      runPlay();
+    const runAnim = async () => {
+      if (!isStillValid()) return;
+      if (!hasGif) {
+        runBack();
+        return;
+      }
+      setTcgLivingPhase("anim");
+      const win = document.getElementById("tcgArtWindow");
+      const animEl = win ? win.querySelector(".tcg-sprite-gif") : null;
+
+      if (animEl && animEl.tagName === "VIDEO") {
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          animEl.onended = null;
+          if (tcgLivingTimer) {
+            clearTimeout(tcgLivingTimer);
+            tcgLivingTimer = null;
+          }
+          runBack();
+        };
+        animEl.onended = done;
+        const estMs = await getAnimationDurationMs(item.animation_gif, animEl);
+        if (!isStillValid() || finished) return;
+        // Filet de sécurité (+600ms) si onended ne se déclenche pas
+        tcgLivingTimer = setTimeout(done, estMs + 600);
+        return;
+      }
+
+      const durMs = await getAnimationDurationMs(item.animation_gif, animEl);
+      if (!isStillValid()) return;
+      tcgLivingTimer = setTimeout(runBack, durMs);
+    };
+
+    const runFace = () => {
+      if (!isStillValid()) return;
+      setTcgLivingPhase("face");
+      tcgLivingTimer = setTimeout(() => {
+        if (hasGif) runAnim();
+        else runBack();
+      }, FACE_MS);
+    };
+
+    if (immediate === "back") {
+      runBack();
+    } else if (immediate === true || immediate === "anim") {
+      if (hasGif) runAnim();
+      else runBack();
     } else {
-      setTcgLivingPhase(false);
-      tcgLivingTimer = setTimeout(runPlay, 1300);
+      runFace();
     }
   }
 
@@ -3458,7 +3623,13 @@
 
   let tcgFanPreviewDelta = 1;
 
-  function renderTcgFanUnder(delta = 1) {
+  function hideTcgFanUnder() {
+    if (!tcgCardFanUnder) return;
+    tcgCardFanUnder.classList.remove("is-visible", "is-dragging");
+    tcgCardFanUnder.style.opacity = "0";
+  }
+
+  function renderTcgFanUnder(delta = 1, reveal = false) {
     if (!tcgCardFanUnder) return;
     if (!tcgList || tcgList.length <= 1) {
       tcgCardFanUnder.hidden = true;
@@ -3489,8 +3660,14 @@
     const baseX = delta > 0 ? 18 : -18;
     const baseRot = delta > 0 ? 6.5 : -6.5;
     tcgCardFanUnder.style.transform = `translate3d(${baseX}px, 10px, 0) rotate(${baseRot}deg) scale(0.92)`;
-    tcgCardFanUnder.style.opacity = "0.62";
     tcgCardFanUnder.style.filter = "brightness(0.76)";
+    if (reveal) {
+      tcgCardFanUnder.classList.add("is-visible");
+      tcgCardFanUnder.style.opacity = "0.62";
+    } else {
+      tcgCardFanUnder.classList.remove("is-visible");
+      tcgCardFanUnder.style.opacity = "0";
+    }
 
     tcgCardFanUnder.innerHTML = `
       <div class="tcg-card-3d holo-${tcgHoloMode}" style="pointer-events:none;">
@@ -3537,15 +3714,17 @@
     const cardNum = String(tcgIndex + 1).padStart(3, "0");
     const totalNum = String(tcgList.length).padStart(3, "0");
     const hasGif = Boolean(item.animation_gif);
+    const hasBack = Boolean(item.image_back);
+    const hasLiving = hasGif || hasBack;
 
     const savedTag = item.tcg_card ? ` • ✓ Sauvegardée (${TCG_HOLO_LABELS[item.tcg_card.holo] || "Holo"})` : "";
     tcgModalTitle.textContent = `${item.name} (${tcgIndex + 1}/${tcgList.length})`;
-    tcgModalSub.textContent = `${stageInfo.rarity} • ${hasGif ? "Portrait Vivant" : "Portrait 3D"}${savedTag}`;
+    tcgModalSub.textContent = `${stageInfo.rarity} • ${hasLiving ? "Portrait Vivant" : "Portrait 3D"}${savedTag}`;
 
     document.getElementById("tcgPrevBtn").style.visibility = tcgList.length > 1 ? "visible" : "hidden";
     document.getElementById("tcgNextBtn").style.visibility = tcgList.length > 1 ? "visible" : "hidden";
 
-    tcgLivingBtn.hidden = !hasGif;
+    tcgLivingBtn.hidden = !hasLiving;
     tcgLivingBtn.classList.toggle("active", tcgLivingEnabled);
     tcgLivingBtn.textContent = tcgLivingEnabled ? "✨ Vivant : ON" : "✨ Vivant : OFF";
     applyTcgHoloVisuals();
@@ -3576,12 +3755,13 @@
         </div>
 
         <div class="tcg-art-shell">
-          <div class="tcg-art-window" id="tcgArtWindow" title="${hasGif ? "Toucher pour animer le portrait" : "Portrait 3D"}">
+          <div class="tcg-art-window" id="tcgArtWindow" data-phase="face" title="${hasLiving ? "Toucher pour passer à l'étape suivante" : "Portrait 3D"}">
             <div class="tcg-art-aura"></div>
             <div class="tcg-art-deco"></div>
-            ${hasGif ? `<span class="tcg-living-chip"><span class="tcg-living-dot"></span><span id="tcgLivingChipText">PORTRAIT</span></span>` : ""}
+            ${hasLiving ? `<span class="tcg-living-chip"><span class="tcg-living-dot"></span><span id="tcgLivingChipText">PORTRAIT</span></span>` : ""}
             <img class="tcg-sprite-front" src="${item.image_front || item.image || ""}" alt="${item.name}" draggable="false" />
-            ${hasGif ? (isVideoAsset(item.animation_gif) ? `<video class="tcg-sprite-gif" src="${item.animation_gif}" autoplay loop muted playsinline></video>` : `<img class="tcg-sprite-gif" src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />`) : ""}
+            ${hasBack ? `<img class="tcg-sprite-back" src="${item.image_back}" alt="${item.name} (dos)" draggable="false" />` : ""}
+            ${hasGif ? (isVideoAsset(item.animation_gif) ? `<video class="tcg-sprite-gif" src="${item.animation_gif}" muted playsinline preload="auto"></video>` : `<img class="tcg-sprite-gif" src="${item.animation_gif}" data-anim-src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />`) : ""}
           </div>
         </div>
 
@@ -3623,7 +3803,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.1.0</span>
+            <span>© Pokinder V2.1.2</span>
           </div>
         </div>
       </div>
@@ -3641,7 +3821,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.2</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -3649,21 +3829,21 @@
     `;
 
     const artWin = document.getElementById("tcgArtWindow");
-    if (artWin && hasGif) {
+    if (artWin && hasLiving) {
       artWin.onclick = (e) => {
         e.stopPropagation();
-        const currentlyLiving = artWin.classList.contains("is-living");
-        if (currentlyLiving) {
-          setTcgLivingPhase(false);
-          if (tcgLivingTimer) clearTimeout(tcgLivingTimer);
-          if (tcgLivingEnabled) {
-            tcgLivingTimer = setTimeout(() => scheduleTcgLivingCycle(item, true), 2600);
-          }
-        } else {
+        const curPhase = artWin.dataset.phase || "face";
+        if (!tcgLivingEnabled) {
           tcgLivingEnabled = true;
           tcgLivingBtn.classList.add("active");
           tcgLivingBtn.textContent = "✨ Vivant : ON";
-          scheduleTcgLivingCycle(item, true);
+        }
+        if (curPhase === "face") {
+          scheduleTcgLivingCycle(item, hasGif ? "anim" : "back");
+        } else if (curPhase === "anim") {
+          scheduleTcgLivingCycle(item, hasBack ? "back" : false);
+        } else {
+          scheduleTcgLivingCycle(item, false);
         }
       };
     }
@@ -3719,7 +3899,7 @@
     }
 
     tcgStepping = true;
-    renderTcgFanUnder(delta);
+    renderTcgFanUnder(delta, true);
 
     const outCls = delta > 0 ? "deal-out-left" : "deal-out-right";
     tcgCardScene.classList.remove("deal-out-left", "deal-out-right", "is-dragging-deal");
@@ -3728,6 +3908,7 @@
 
     if (tcgCardFanUnder) {
       tcgCardFanUnder.classList.remove("is-dragging");
+      tcgCardFanUnder.classList.add("is-visible");
       tcgCardFanUnder.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
       tcgCardFanUnder.style.opacity = "1";
       tcgCardFanUnder.style.filter = "brightness(1)";
@@ -3776,12 +3957,7 @@
     tcgCardScene.style.transform = "";
     tcgCard3d.style.setProperty("--holo-opacity", getTcgHoloOpacity(false));
     if (tcgCardFanUnder && !tcgStepping) {
-      tcgCardFanUnder.classList.remove("is-dragging");
-      const baseX = tcgFanPreviewDelta > 0 ? 18 : -18;
-      const baseRot = tcgFanPreviewDelta > 0 ? 6.5 : -6.5;
-      tcgCardFanUnder.style.transform = `translate3d(${baseX}px, 10px, 0) rotate(${baseRot}deg) scale(0.92)`;
-      tcgCardFanUnder.style.opacity = "0.62";
-      tcgCardFanUnder.style.filter = "brightness(0.76)";
+      hideTcgFanUnder();
     }
   }
 
@@ -3803,28 +3979,31 @@
       tcgLastDy = e.clientY - tcgDownY;
       updateTcgTiltFromPoint(e.clientX, e.clientY);
 
-      // Effet éventail de cartes : au-delà de 36px horizontal, la carte glisse et pivote pendant que la suivante se redresse
-      if (tcgList.length > 1 && Math.abs(tcgLastDx) > 36 && Math.abs(tcgLastDx) > Math.abs(tcgLastDy) * 1.45) {
+      // Effet éventail de cartes : la carte du dessous reste cachée au repos et ne se révèle qu'au grand glissement horizontal
+      if (tcgList.length > 1 && Math.abs(tcgLastDx) > 44 && Math.abs(tcgLastDx) > Math.abs(tcgLastDy) * 1.55) {
         const dirDelta = tcgLastDx < 0 ? 1 : -1;
-        if (tcgFanPreviewDelta !== dirDelta) renderTcgFanUnder(dirDelta);
+        if (tcgFanPreviewDelta !== dirDelta || !tcgCardFanUnder.classList.contains("is-visible")) {
+          renderTcgFanUnder(dirDelta, true);
+        }
 
         tcgCardScene.classList.add("is-dragging-deal");
-        const dragOffset = (tcgLastDx - Math.sign(tcgLastDx) * 36) * 0.78;
+        const dragOffset = (tcgLastDx - Math.sign(tcgLastDx) * 44) * 0.8;
         const rotFan = dragOffset * 0.075;
         const dropY = Math.abs(dragOffset) * 0.08;
         tcgCardScene.style.transform = `translate3d(${dragOffset.toFixed(1)}px, ${dropY.toFixed(1)}px, 0) rotate(${rotFan.toFixed(2)}deg)`;
 
         if (tcgCardFanUnder) {
-          const prog = Math.min(1, Math.abs(dragOffset) / 135);
+          const prog = Math.min(1, Math.abs(dragOffset) / 130);
           const startX = dirDelta > 0 ? 18 : -18;
           const startRot = dirDelta > 0 ? 6.5 : -6.5;
-          tcgCardFanUnder.classList.add("is-dragging");
+          tcgCardFanUnder.classList.add("is-dragging", "is-visible");
           tcgCardFanUnder.style.transform = `translate3d(${(startX * (1 - prog)).toFixed(1)}px, ${(10 * (1 - prog)).toFixed(1)}px, 0) rotate(${(startRot * (1 - prog)).toFixed(2)}deg) scale(${(0.92 + prog * 0.08).toFixed(3)})`;
-          tcgCardFanUnder.style.opacity = `${(0.62 + prog * 0.38).toFixed(2)}`;
+          tcgCardFanUnder.style.opacity = `${Math.min(1, prog * 1.15).toFixed(2)}`;
           tcgCardFanUnder.style.filter = `brightness(${(0.76 + prog * 0.24).toFixed(2)})`;
         }
       } else {
         tcgCardScene.style.transform = "";
+        hideTcgFanUnder();
       }
     } else if (e.pointerType === "mouse") {
       tcgInteracting = true;
@@ -3890,7 +4069,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.1.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.1.2)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4179,7 +4358,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.1.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.1.2", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
