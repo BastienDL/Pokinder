@@ -1,4 +1,4 @@
-name: Pokinder — Actions Mobile (Dos, GIF, Fusion & Édition)
+name: Pokinder — Actions Mobile v2 (Super Like, Import, Suppression & Médias)
 
 on:
   repository_dispatch:
@@ -13,6 +13,8 @@ on:
       - pokinder_replay_all
       - pokinder_import_asset
       - pokinder_import_pokemon
+      - pokinder_superlike
+      - pokinder_delete_pokemon
 
 permissions:
   contents: write
