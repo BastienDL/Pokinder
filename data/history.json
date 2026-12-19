@@ -1,5 +1,168 @@
 [
   {
+    "id": "palmerakon-51048-54",
+    "name": "Palmérakon",
+    "parents": [
+      "Noadkoko",
+      "Léviator"
+    ],
+    "types": [
+      "Plante",
+      "Eau"
+    ],
+    "category": "Pokémon Palme-Dragon",
+    "signature_move": "Hydro-Canon Végétal",
+    "fx_color": "#2ECC71",
+    "lore": "Il vit dans les lagons tropicaux où il camoufle son long cou parmi les arbres côtiers. Ses trois têtes pensent de concert pour générer des tourbillons d'eau infusés d'énergie solaire.",
+    "stats": {
+      "PV": 95,
+      "ATK": 110,
+      "DEF": 82,
+      "ATK S": 105,
+      "DEF S": 87,
+      "VIT": 68
+    },
+    "moves": [
+      {
+        "name": "Hydro-Canon Végétal",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Danse-Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Écrasement",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Lance-Soleil",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Draco-Rage",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Siphon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 35,
+        "accuracy": 85,
+        "pp": 15
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poudre Dodo",
+        "type": "Plante",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 75,
+        "pp": 15
+      },
+      {
+        "name": "Colère",
+        "type": "Dragon",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      }
+    ],
+    "image_front": "./data/assets/palmerakon-51048-54_front.png",
+    "image_back": "./data/assets/palmerakon-51048-54_back.png",
+    "animation_gif": "./data/assets/palmerakon-51048-54_attack.gif",
+    "prompts": {
+      "front": "A high-end 3D CGI studio render of a majestic creature that combines a long, serpentine aquatic body with tropical botanical features. The creature has a thick, textured tan-colored trunk-like body with segmented plates similar to a palm tree's bark. Instead of a single head, it features three distinct, expressive faces with large, glossy 3D glass-sphere eyes and fierce, finned crests on their brows. A lush canopy of giant, vibrant green jungle leaves sprouts from the top of its neck like a crown. Two powerful, fin-like flippers emerge from its sides. The material is a smooth, matte-satin PVC with subtle subsurface scattering, giving it the look of a premium Nintendo Amiibo figurine. The lighting is soft volumetric with gentle ambient occlusion and crisp specular highlights. Isolated full-body three-quarter front view on a pure flat white background, zero shadows.",
+      "back": "A 3D CGI render of the same creature from a true three-quarter back battle perspective. The camera focuses on the creature's thick, segmented tan trunk and the underside of its massive, tiered green leaf canopy. Its long serpentine tail, ending in a broad aquatic fluke, curves toward the right. The three heads are seen in lost profile, facing forward-right away from the camera. The matte-satin texture of the bark-like skin and the translucent quality of the green fins are clearly visible. Rendered in the style of a high-fidelity 3D battle model with soft volumetric shading, isolated on a pure white background.",
+      "gif": "A 3-second continuous 3D animation on a solid black background. The creature lets out a silent roar with its three heads, its leaf canopy glowing with emerald light. It then slams its front fins down, summoning a massive spiraling vortex of glowing blue water and green leaves that erupts from the ground. The lighting from the attack reflects realistically off its matte-satin PVC skin. After the surge, the creature smoothly returns to a bobbing idle battle stance. Fixed camera, high-quality Nintendo Switch-style character motion."
+    },
+    "created_at": "2026-12-19T03:30:59Z",
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Eau",
+            "Normal"
+          ],
+          "dmg": "110",
+          "name": "Hydro-Canon Végétal",
+          "type": "Eau"
+        },
+        {
+          "cost": [
+            "Eau",
+            "Plante",
+            "Normal"
+          ],
+          "dmg": "130",
+          "name": "Hydrocanon",
+          "type": "Eau"
+        }
+      ],
+      "holo": "rainbow",
+      "hp": 250,
+      "living": false,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T03:32:26.064Z",
+      "stage": "NIV. 2 ★"
+    },
+    "status": "approved",
+    "approved_at": "2026-12-19T13:03:37Z",
+    "at": "2026-12-19T13:03:37Z"
+  },
+  {
     "id": "melonflex-50214-13",
     "name": "Mélonflex",
     "parents": [
@@ -2825,168 +2988,6 @@
         "pp": 20
       }
     ],
-    "status": "pending",
-    "at": "2026-12-19T13:03:19Z"
-  },
-  {
-    "id": "palmerakon-51048-54",
-    "name": "Palmérakon",
-    "parents": [
-      "Noadkoko",
-      "Léviator"
-    ],
-    "types": [
-      "Plante",
-      "Eau"
-    ],
-    "category": "Pokémon Palme-Dragon",
-    "signature_move": "Hydro-Canon Végétal",
-    "fx_color": "#2ECC71",
-    "lore": "Il vit dans les lagons tropicaux où il camoufle son long cou parmi les arbres côtiers. Ses trois têtes pensent de concert pour générer des tourbillons d'eau infusés d'énergie solaire.",
-    "stats": {
-      "PV": 95,
-      "ATK": 110,
-      "DEF": 82,
-      "ATK S": 105,
-      "DEF S": 87,
-      "VIT": 68
-    },
-    "moves": [
-      {
-        "name": "Hydro-Canon Végétal",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 95,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Danse-Lames",
-        "type": "Normal",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Écrasement",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Lance-Soleil",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Draco-Rage",
-        "type": "Dragon",
-        "category": "Spécial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Hydrocanon",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Siphon",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 35,
-        "accuracy": 85,
-        "pp": 15
-      },
-      {
-        "name": "Giga-Sangsue",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Séisme",
-        "type": "Sol",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Mâchouille",
-        "type": "Ténèbres",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Poudre Dodo",
-        "type": "Plante",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 75,
-        "pp": 15
-      },
-      {
-        "name": "Colère",
-        "type": "Dragon",
-        "category": "Physique",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 10
-      }
-    ],
-    "image_front": "./data/assets/palmerakon-51048-54_front.png",
-    "image_back": "./data/assets/palmerakon-51048-54_back.png",
-    "animation_gif": "./data/assets/palmerakon-51048-54_attack.gif",
-    "prompts": {
-      "front": "A high-end 3D CGI studio render of a majestic creature that combines a long, serpentine aquatic body with tropical botanical features. The creature has a thick, textured tan-colored trunk-like body with segmented plates similar to a palm tree's bark. Instead of a single head, it features three distinct, expressive faces with large, glossy 3D glass-sphere eyes and fierce, finned crests on their brows. A lush canopy of giant, vibrant green jungle leaves sprouts from the top of its neck like a crown. Two powerful, fin-like flippers emerge from its sides. The material is a smooth, matte-satin PVC with subtle subsurface scattering, giving it the look of a premium Nintendo Amiibo figurine. The lighting is soft volumetric with gentle ambient occlusion and crisp specular highlights. Isolated full-body three-quarter front view on a pure flat white background, zero shadows.",
-      "back": "A 3D CGI render of the same creature from a true three-quarter back battle perspective. The camera focuses on the creature's thick, segmented tan trunk and the underside of its massive, tiered green leaf canopy. Its long serpentine tail, ending in a broad aquatic fluke, curves toward the right. The three heads are seen in lost profile, facing forward-right away from the camera. The matte-satin texture of the bark-like skin and the translucent quality of the green fins are clearly visible. Rendered in the style of a high-fidelity 3D battle model with soft volumetric shading, isolated on a pure white background.",
-      "gif": "A 3-second continuous 3D animation on a solid black background. The creature lets out a silent roar with its three heads, its leaf canopy glowing with emerald light. It then slams its front fins down, summoning a massive spiraling vortex of glowing blue water and green leaves that erupts from the ground. The lighting from the attack reflects realistically off its matte-satin PVC skin. After the surge, the creature smoothly returns to a bobbing idle battle stance. Fixed camera, high-quality Nintendo Switch-style character motion."
-    },
-    "created_at": "2026-12-19T03:30:59Z",
-    "tcg_card": {
-      "attacks": [
-        {
-          "cost": [
-            "Eau",
-            "Normal"
-          ],
-          "dmg": "110",
-          "name": "Hydro-Canon Végétal",
-          "type": "Eau"
-        },
-        {
-          "cost": [
-            "Eau",
-            "Plante",
-            "Normal"
-          ],
-          "dmg": "130",
-          "name": "Hydrocanon",
-          "type": "Eau"
-        }
-      ],
-      "holo": "rainbow",
-      "hp": 250,
-      "living": false,
-      "rarity": "★ HOLO",
-      "saved_at": "2026-12-19T03:32:26.064Z",
-      "stage": "NIV. 2 ★"
-    },
     "status": "pending",
     "at": "2026-12-19T13:03:19Z"
   },
