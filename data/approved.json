@@ -2392,7 +2392,36 @@
         "accuracy": null,
         "pp": 5
       }
-    ]
+    ],
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Feu",
+            "Normal"
+          ],
+          "dmg": "110",
+          "name": "Éruption Florale",
+          "type": "Feu"
+        },
+        {
+          "cost": [
+            "Feu",
+            "Plante",
+            "Normal"
+          ],
+          "dmg": "130",
+          "name": "Déflagration",
+          "type": "Feu"
+        }
+      ],
+      "holo": "rainbow",
+      "hp": 240,
+      "living": true,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T03:32:03.665Z",
+      "stage": "NIV. 2 ★"
+    }
   },
   {
     "id": "braisegan-48793-52",

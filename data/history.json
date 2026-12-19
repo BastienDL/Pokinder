@@ -3343,7 +3343,36 @@
       }
     ],
     "status": "approved",
-    "at": "2026-12-17T23:54:44Z"
+    "at": "2026-12-17T23:54:44Z",
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Feu",
+            "Normal"
+          ],
+          "dmg": "110",
+          "name": "Éruption Florale",
+          "type": "Feu"
+        },
+        {
+          "cost": [
+            "Feu",
+            "Plante",
+            "Normal"
+          ],
+          "dmg": "130",
+          "name": "Déflagration",
+          "type": "Feu"
+        }
+      ],
+      "holo": "rainbow",
+      "hp": 240,
+      "living": true,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T03:32:03.665Z",
+      "stage": "NIV. 2 ★"
+    }
   },
   {
     "id": "molosseque-51117-58",
