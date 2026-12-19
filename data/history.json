@@ -1,5 +1,139 @@
 [
   {
+    "id": "aqualosse-95483-33",
+    "name": "Aqualosse",
+    "parents": [
+      "Aquali",
+      "Dracolosse"
+    ],
+    "types": [
+      "Eau",
+      "Dragon"
+    ],
+    "category": "Pokémon Dragon Marin",
+    "signature_move": "Maelström Draconique",
+    "fx_color": "#00D4FF",
+    "lore": "Ses écailles lisses absorbent les embruns pour le rendre quasi invisible au cœur des tempêtes océaniques. D'un battement de ses ailes nacrées, il fend aussi bien les abysses que les nuages d'orage.",
+    "stats": {
+      "PV": 112,
+      "ATK": 95,
+      "DEF": 78,
+      "ATK S": 108,
+      "DEF S": 98,
+      "VIT": 75
+    },
+    "moves": [
+      {
+        "name": "Maelström Draconique",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Draco-Griffe",
+        "type": "Dragon",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Cru-Ailes",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 35
+      },
+      {
+        "name": "Vol",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Éclair",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Hurlement",
+        "type": "Normal",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Brume",
+        "type": "Glace",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 30
+      }
+    ],
+    "image_front": "./data/assets/aqualosse-95483-33_front.png",
+    "image_back": "./data/assets/aqualosse-95483-33_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original heroic semi-aquatic sea-dragon creature in a dynamic full-body three-quarter front battle stance, isolated on a transparent background. It has a sleek, athletic bipedal drake build with smooth cerulean-aqua skin, pale cream-sand segmented armor plates running down its chest and underbelly, and a graceful layered coral-cream gill-frill collar curving around its shoulders. Its friendly rounded dragon snout features a single pearlescent amber crest-horn on the forehead, large expressive glossy dark-amber anime-inspired eyes, and swept-back translucent amber-tipped webbed ear-fins. Muscular arms end in three cream claws, and sturdy legs end in webbed three-toed feet. On its back sit sleek hydrodynamic draconic wings with glowing warm sunset-amber translucent membranes. A dark cobalt dorsal ridge runs down its spine into a thick sweeping tail tipped with a wide bifurcated crescent caudal fin cradling a small glowing aqua pearl at its fork. Smooth matte-satin physical 3D shading with subtle subsurface scattering on the fins, clean studio key lighting, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the EXACT same semi-aquatic sea-dragon creature from the reference image in a true three-quarter BACK battle view for the player's side, isolated on a transparent background. Preserve identical cerulean-aqua, cream, and sunset-amber colors, smooth matte-satin 3D figurine materials, and proportions. Viewed from behind and slightly to the side, its head is angled in lost profile facing forward-right, NOT looking back at the camera. Clearly display the back of its webbed ear-fins, coral-cream gill collar, sunset-amber draconic wings, dark cobalt dorsal ridge, and sweeping tail with its bifurcated crescent fin and glowing aqua pearl. Lineless, zero 2D outlines, zero ground shadow.",
+      "gif": "Single unbroken continuous 3-second animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact sea-dragon creature from the reference image executing its signature attack: it braces with flaring sunset-amber wings as its tail pearl ignites, then lunges forward to unleash a swirling beam of luminous cyan water and draconic energy from its jaws, illuminated by dynamic 3D Nintendo game motion and reactive cyan rim lighting, before smoothly returning to its idle battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T12:04:58Z",
+    "status": "approved",
+    "approved_at": "2026-12-19T13:04:24Z",
+    "at": "2026-12-19T13:04:24Z"
+  },
+  {
     "id": "celestaza-71005-94",
     "name": "Célestaza",
     "parents": [
@@ -2328,139 +2462,6 @@
       "gif": "Single unbroken continuous 3-second battle animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image in its floating idle stance, then executing its signature aerial comet attack: its silver facial X-crest and chest star flash bright cyan-silver (#64E9FF), its cloud wings flare wide, and it lunges forward in a spinning metallic-mist comet burst with reactive cyan rim lighting, before smoothly gliding back to idle stance. No scene cuts, no text, no UI, no dialogue."
     },
     "created_at": "2026-12-18T08:32:01Z",
-    "status": "pending",
-    "at": "2026-12-19T13:03:19Z"
-  },
-  {
-    "id": "aqualosse-95483-33",
-    "name": "Aqualosse",
-    "parents": [
-      "Aquali",
-      "Dracolosse"
-    ],
-    "types": [
-      "Eau",
-      "Dragon"
-    ],
-    "category": "Pokémon Dragon Marin",
-    "signature_move": "Maelström Draconique",
-    "fx_color": "#00D4FF",
-    "lore": "Ses écailles lisses absorbent les embruns pour le rendre quasi invisible au cœur des tempêtes océaniques. D'un battement de ses ailes nacrées, il fend aussi bien les abysses que les nuages d'orage.",
-    "stats": {
-      "PV": 112,
-      "ATK": 95,
-      "DEF": 78,
-      "ATK S": 108,
-      "DEF S": 98,
-      "VIT": 75
-    },
-    "moves": [
-      {
-        "name": "Maelström Draconique",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 95,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Hydrocanon",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Surf",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Draco-Choc",
-        "type": "Dragon",
-        "category": "Spécial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Draco-Griffe",
-        "type": "Dragon",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Laser Glace",
-        "type": "Glace",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Cru-Ailes",
-        "type": "Vol",
-        "category": "Physique",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 35
-      },
-      {
-        "name": "Vol",
-        "type": "Vol",
-        "category": "Physique",
-        "power": 90,
-        "accuracy": 95,
-        "pp": 15
-      },
-      {
-        "name": "Plaquage",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Poing Éclair",
-        "type": "Électrik",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Hurlement",
-        "type": "Normal",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Brume",
-        "type": "Glace",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 100,
-        "pp": 30
-      }
-    ],
-    "image_front": "./data/assets/aqualosse-95483-33_front.png",
-    "image_back": "./data/assets/aqualosse-95483-33_back.png",
-    "animation_gif": null,
-    "prompts": {
-      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original heroic semi-aquatic sea-dragon creature in a dynamic full-body three-quarter front battle stance, isolated on a transparent background. It has a sleek, athletic bipedal drake build with smooth cerulean-aqua skin, pale cream-sand segmented armor plates running down its chest and underbelly, and a graceful layered coral-cream gill-frill collar curving around its shoulders. Its friendly rounded dragon snout features a single pearlescent amber crest-horn on the forehead, large expressive glossy dark-amber anime-inspired eyes, and swept-back translucent amber-tipped webbed ear-fins. Muscular arms end in three cream claws, and sturdy legs end in webbed three-toed feet. On its back sit sleek hydrodynamic draconic wings with glowing warm sunset-amber translucent membranes. A dark cobalt dorsal ridge runs down its spine into a thick sweeping tail tipped with a wide bifurcated crescent caudal fin cradling a small glowing aqua pearl at its fork. Smooth matte-satin physical 3D shading with subtle subsurface scattering on the fins, clean studio key lighting, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
-      "back": "Render the EXACT same semi-aquatic sea-dragon creature from the reference image in a true three-quarter BACK battle view for the player's side, isolated on a transparent background. Preserve identical cerulean-aqua, cream, and sunset-amber colors, smooth matte-satin 3D figurine materials, and proportions. Viewed from behind and slightly to the side, its head is angled in lost profile facing forward-right, NOT looking back at the camera. Clearly display the back of its webbed ear-fins, coral-cream gill collar, sunset-amber draconic wings, dark cobalt dorsal ridge, and sweeping tail with its bifurcated crescent fin and glowing aqua pearl. Lineless, zero 2D outlines, zero ground shadow.",
-      "gif": "Single unbroken continuous 3-second animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact sea-dragon creature from the reference image executing its signature attack: it braces with flaring sunset-amber wings as its tail pearl ignites, then lunges forward to unleash a swirling beam of luminous cyan water and draconic energy from its jaws, illuminated by dynamic 3D Nintendo game motion and reactive cyan rim lighting, before smoothly returning to its idle battle stance. No scene cuts, no dialogue, no text."
-    },
-    "created_at": "2026-12-18T12:04:58Z",
     "status": "pending",
     "at": "2026-12-19T13:03:19Z"
   },
