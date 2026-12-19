@@ -1,5 +1,139 @@
 [
   {
+    "id": "hokazam-49263-99",
+    "name": "Hokazam",
+    "parents": [
+      "Alakazam",
+      "Ho-Oh"
+    ],
+    "types": [
+      "Feu",
+      "Psy"
+    ],
+    "category": "Pokémon Oracle Solaire",
+    "signature_move": "Braise Prismatique",
+    "fx_color": "#F59E0B",
+    "lore": "Ses deux plumes-sceptres en or amplifient sa télékinésie jusqu'à plier la lumière du soleil en flammes multicolores. Le prisme d'émeraude serti sur son plastron lui permet d'anticiper chaque attaque plusieurs battements d'ailes à l'avance.",
+    "stats": {
+      "PV": 80,
+      "ATK": 85,
+      "DEF": 70,
+      "ATK S": 125,
+      "DEF S": 125,
+      "VIT": 105
+    },
+    "moves": [
+      {
+        "name": "Braise Prismatique",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 105,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Feu Sacré",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Choc Psy",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Déflagration",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 85,
+        "pp": 5
+      },
+      {
+        "name": "Rapace",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Plénitude",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Soin",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Ball'Ombre",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Exploforce",
+        "type": "Combat",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 70,
+        "pp": 5
+      },
+      {
+        "name": "Éclat Magique",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Prescience",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      }
+    ],
+    "image_front": "./data/assets/hokazam-49263-99_front.png",
+    "image_back": "./data/assets/hokazam-49263-99_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front view, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow. Subject: a cohesive original bipedal phoenix-sage creature with compact, balanced stylized proportions and deep rounded clay-like 3D volumes. Its regal body blends smooth sunlit-gold and crimson-scarlet matte-satin plumage with sculpted warm bronze-brown chest and shoulder armor plates, accented by a luminous translucent emerald prism gem embedded cleanly in its sternum. Its expressive avian-sage head features a short golden beak, large glossy 3D glass-sphere ruby-amber eyes framed by sleek emerald markings, a swept-back radiant golden feather-crest crown, and graceful sculpted cream-gold whiskered cheek plumes curving outward. Its agile arms transition organically into layered crimson, gold, and emerald-tipped sculpted wing-sleeves, with neat three-clawed hands holding two sleek burnished-gold sacred feather-shaped psychic wands. A lush fan of sculpted golden, crimson, and emerald tail plumes spreads behind its sturdy golden bird-like legs. Soft volumetric studio lighting and rich ambient occlusion.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted 3D bipedal phoenix-sage figurine in lost profile, facing forward-right with the head NOT looking back at the camera. Prominently display the back of its swept-back radiant golden feather-crest crown, the sculpted warm bronze-brown shoulder and back armor plates, its layered crimson, gold, and emerald-tipped wing-sleeves with the two burnished-gold sacred feather-shaped wands held at its sides, and the lush fanned sculpted tail plumes in gold, crimson, and emerald behind its sturdy golden bird-like legs. Identical matte-satin vinyl figurine materials, rounded 3D volumes, and studio lighting, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero ground shadow.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted bipedal phoenix-sage creature executing its signature attack: its translucent emerald chest prism and twin burnished-gold feather wands blaze brightly as it rises slightly, sweeps its crimson-and-emerald wing-sleeves outward, and crosses the golden wands to unleash a swirling prismatic ring of golden-amber flames and emerald psychic sparks, casting warm glowing reactive light across its bronze armor and matte-satin plumage, then returning smoothly to its idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted bipedal phoenix-sage creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: its emerald sternum prism flares intensely as it draws its crimson-and-emerald wing-sleeves back, twirls its twin burnished-gold sacred feather wands in a synchronized arc, and projects a radiant spiraling burst of golden-orange solar embers and prismatic emerald-violet psychic waves forward before settling smoothly back into its poised battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-19T06:57:52Z",
+    "status": "approved",
+    "approved_at": "2026-12-19T13:04:04Z"
+  },
+  {
     "id": "nimbopapil-50176-72",
     "name": "Nimbopapil",
     "parents": [
