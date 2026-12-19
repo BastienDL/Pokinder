@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=1.0.2" />
+  <link rel="stylesheet" href="./css/style.css?v=1.1.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -271,6 +271,39 @@
     </div>
   </div>
 
+  <!-- MODAL: CARTE POKÉMON ULTRA-HOLOGRAPHIQUE VIVANTE (V1.1.0) -->
+  <div class="tcg-backdrop" id="tcgModal" role="dialog" aria-modal="true" aria-label="Carte Pokémon Holographique">
+    <div class="tcg-topbar">
+      <div class="tcg-topbar-left">
+        <button class="nav-arrow-btn" id="tcgPrevBtn" type="button" title="Carte précédente (←)">‹</button>
+        <div>
+          <span class="tcg-modal-title" id="tcgModalTitle">Carte Pokémon</span>
+          <span class="tcg-modal-sub" id="tcgModalSub">Ultra Holo • Vivante</span>
+        </div>
+        <button class="nav-arrow-btn" id="tcgNextBtn" type="button" title="Carte suivante (→)">›</button>
+      </div>
+      <button class="ghost-btn" id="closeTcgBtn" type="button">✕ Fermer</button>
+    </div>
+
+    <div class="tcg-stage" id="tcgStage">
+      <div class="tcg-card-scene" id="tcgCardScene">
+        <div class="tcg-card-3d" id="tcgCard3d">
+          <!-- FACE AVANT : CARTE POKÉMON ULTRA HOLO -->
+          <div class="tcg-face tcg-face-front" id="tcgCardFront"></div>
+          <!-- FACE ARRIÈRE : DOS COLLECTOR POKINDER -->
+          <div class="tcg-face tcg-face-back" id="tcgCardBack"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tcg-footer-controls">
+      <button class="tcg-ctrl-pill active" id="tcgLivingBtn" type="button">✨ Vivant : ON</button>
+      <button class="tcg-ctrl-pill" id="tcgFlipCardBtn" type="button">↺ Retourner</button>
+      <button class="tcg-ctrl-pill" id="tcgHoloStyleBtn" type="button">✦ Holo : Prisme</button>
+    </div>
+    <p class="tcg-hint" id="tcgHint">Glisse ton doigt sur la carte pour jouer avec les reflets 3D • Touche l'image pour l'animer</p>
+  </div>
+
   <!-- MODAL: PASSERELLE GITHUB ACTIONS + INSTALLATION PWA -->
   <div class="modal-backdrop" id="settingsModal">
     <div class="sheet">
@@ -305,11 +338,11 @@
     </div>
   </div>
 
-  <script src="./js/data-demo.js?v=1.0.2"></script>
-  <script src="./js/github-bridge.js?v=1.0.2"></script>
-  <script src="./js/app.js?v=1.0.2"></script>
+  <script src="./js/data-demo.js?v=1.1.0"></script>
+  <script src="./js/github-bridge.js?v=1.1.0"></script>
+  <script src="./js/app.js?v=1.1.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.0.2</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.0</div>
 </body>
 </html>

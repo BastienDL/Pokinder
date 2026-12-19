@@ -1781,3 +1781,860 @@ html, body {
   border-color: #bbf7d0;
   box-shadow: 0 8px 22px rgba(34, 229, 139, 0.45);
 }
+
+
+/* =========================================================
+   AJOUTS V1.1.0 : CARTE POKÉMON ULTRA-HOLOGRAPHIQUE VIVANTE
+   ========================================================= */
+
+/* Bouton sur la carte de Swipe (symétrique au bouton GIF, bas-gauche) */
+.tcg-swipe-btn {
+  position: absolute;
+  left: 16px;
+  bottom: 168px;
+  z-index: 24;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(251, 191, 36, 0.82);
+  background: linear-gradient(135deg, rgba(35, 22, 6, 0.82), rgba(45, 16, 48, 0.78));
+  backdrop-filter: blur(10px);
+  color: #fde68a;
+  font-size: 0.73rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 16px rgba(251, 191, 36, 0.25);
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+  overflow: hidden;
+}
+
+.tcg-swipe-btn::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: tcgBtnSheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes tcgBtnSheen {
+  0%, 62% { transform: translateX(-120%); }
+  85%, 100% { transform: translateX(130%); }
+}
+
+.tcg-swipe-btn:hover {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.32), rgba(236, 72, 153, 0.32));
+  box-shadow: 0 8px 22px rgba(251, 191, 36, 0.4);
+}
+.tcg-swipe-btn:active { transform: scale(0.92); }
+
+/* Mini-bouton Carte côté gestion des matchs (liste) */
+.mini-vote-btn.tcg {
+  border-color: rgba(251, 191, 36, 0.55);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(236, 72, 153, 0.2));
+  color: #fde68a;
+  font-size: 0.85rem;
+}
+.mini-vote-btn.tcg:hover {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.38), rgba(56, 189, 248, 0.32));
+  color: #fff;
+}
+
+/* Bouton pleine largeur dans la fiche complète (infoModal) */
+.tcg-modal-launch-btn {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 11px 14px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(253, 224, 71, 0.65);
+  background: linear-gradient(115deg, rgba(245, 158, 11, 0.28), rgba(236, 72, 153, 0.28), rgba(56, 189, 248, 0.28));
+  color: #fef3c7;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(253, 224, 71, 0.14);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+.tcg-modal-launch-btn:hover {
+  box-shadow: 0 10px 26px rgba(251, 191, 36, 0.3), inset 0 0 22px rgba(253, 224, 71, 0.24);
+}
+.tcg-modal-launch-btn:active { transform: scale(0.97); }
+
+/* BACKDROP PLEIN ÉCRAN DE LA CARTE POKÉMON */
+.tcg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.14), transparent 55%),
+    radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.12), transparent 50%),
+    rgba(4, 6, 13, 0.96);
+  backdrop-filter: blur(16px);
+  padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tcg-backdrop.open { display: flex; }
+
+.tcg-topbar {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tcg-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tcg-modal-title {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #f8fafc;
+  line-height: 1.15;
+}
+
+.tcg-modal-sub {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fde68a;
+  letter-spacing: 0.03em;
+}
+
+.tcg-stage {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 0;
+  touch-action: none;
+}
+
+.tcg-card-scene {
+  perspective: 1150px;
+  width: min(352px, 88vw, calc(70dvh * 63 / 88));
+  aspect-ratio: 63 / 88;
+  position: relative;
+  touch-action: none;
+  cursor: grab;
+}
+
+.tcg-card-scene:active { cursor: grabbing; }
+
+.tcg-card-3d {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --px: 0px;
+  --py: 0px;
+  --holo-angle: 125deg;
+  --bg-x: 50%;
+  --bg-y: 50%;
+  --holo-opacity: 0.72;
+  --flip-y: 0deg;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--flip-y)));
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.tcg-card-3d.is-interacting {
+  transition: none;
+}
+
+.tcg-card-3d.is-flipping {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcg-card-3d.is-flipped {
+  --flip-y: 180deg;
+}
+
+.tcg-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 17px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.8),
+    0 0 38px var(--tcg-glow, rgba(251, 191, 36, 0.28)),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+}
+
+/* =========================================================
+   FACE AVANT : CARTE POKÉMON AUTHENTIQUE + HOLOGRAPHIE MULTI-COUCHES
+   ========================================================= */
+.tcg-face-front {
+  /* Bordure extérieure métallique holo (style Ex / Ultra Rare) */
+  background:
+    linear-gradient(
+      var(--holo-angle),
+      #d8e2ee 0%,
+      #fff7cc 16%,
+      #93c5fd 32%,
+      #f9a8d4 48%,
+      #fde047 64%,
+      #6ee7b7 80%,
+      #cbd5e1 100%
+    );
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tcg-inner-card {
+  position: relative;
+  flex: 1;
+  border-radius: 11px;
+  background: var(--tcg-bg, linear-gradient(155deg, #2b2d42, #181a28));
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+  padding: 8px 9px 7px;
+  display: flex;
+  flex-direction: column;
+  color: var(--tcg-ink, #111827);
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Texture énergétique subtile de fond de carte */
+.tcg-inner-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.28), transparent 46%),
+    radial-gradient(circle at 82% 78%, rgba(255, 255, 255, 0.16), transparent 48%),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 2px,
+      transparent 2px,
+      transparent 9px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Couche Holo 1 : Arc-en-ciel Prisme + trame diagonale */
+.tcg-holo-foil {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 12;
+  opacity: var(--holo-opacity);
+  mix-blend-mode: color-dodge;
+  background-image:
+    repeating-linear-gradient(
+      var(--holo-angle),
+      rgba(255, 0, 128, 0.42) 0%,
+      rgba(255, 215, 0, 0.42) 14%,
+      rgba(0, 255, 179, 0.42) 28%,
+      rgba(0, 174, 255, 0.42) 42%,
+      rgba(168, 85, 247, 0.42) 56%,
+      rgba(255, 0, 128, 0.42) 70%
+    ),
+    repeating-linear-gradient(
+      calc(var(--holo-angle) + 60deg),
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  background-size: 240% 240%, 100% 100%;
+  background-position: var(--bg-x) var(--bg-y), center;
+  filter: brightness(0.88) contrast(1.25) saturate(1.35);
+}
+
+/* Variante Holo Cosmos Or */
+.tcg-card-3d.holo-cosmos .tcg-holo-foil {
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 240, 140, 0.72) 0 1.4px, transparent 2.8px),
+    radial-gradient(circle at 74% 38%, rgba(125, 211, 252, 0.75) 0 1.6px, transparent 3.2px),
+    radial-gradient(circle at 38% 72%, rgba(244, 114, 182, 0.75) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 86% 80%, rgba(110, 231, 183, 0.7) 0 1.3px, transparent 2.8px),
+    linear-gradient(
+      var(--holo-angle),
+      rgba(255, 215, 70, 0.45) 0%,
+      rgba(56, 189, 248, 0.45) 35%,
+      rgba(244, 114, 182, 0.45) 68%,
+      rgba(255, 235, 130, 0.45) 100%
+    );
+  background-size: 72px 72px, 94px 94px, 84px 84px, 64px 64px, 220% 220%;
+  background-position: var(--bg-x) var(--bg-y), calc(100% - var(--bg-x)) var(--bg-y), var(--bg-x) calc(100% - var(--bg-y)), center, var(--bg-x) var(--bg-y);
+}
+
+/* Couche Holo 2 : Paillettes étoilées autour du point de lumière */
+.tcg-holo-sparkle {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 13;
+  mix-blend-mode: screen;
+  opacity: calc(var(--holo-opacity) * 0.95);
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.95) 0 1.2px, transparent 2.4px),
+    radial-gradient(circle at 34% 42%, rgba(253, 224, 71, 0.9) 0 1.4px, transparent 2.8px),
+    radial-gradient(circle at 67% 22%, rgba(165, 243, 252, 0.95) 0 1.2px, transparent 2.6px),
+    radial-gradient(circle at 82% 58%, rgba(249, 168, 212, 0.9) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 26% 78%, rgba(255, 255, 255, 0.9) 0 1.3px, transparent 2.5px),
+    radial-gradient(circle at 58% 84%, rgba(134, 239, 172, 0.9) 0 1.2px, transparent 2.5px);
+  background-size: 110px 110px;
+  background-position: calc(var(--bg-x) * 0.6) calc(var(--bg-y) * 0.6);
+  -webkit-mask-image: radial-gradient(circle 160px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+  mask-image: radial-gradient(circle 160px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.45) 55%, transparent 100%);
+}
+
+/* Couche Holo 3 : Reflet spéculaire vernis brillant */
+.tcg-holo-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 14;
+  mix-blend-mode: overlay;
+  background: radial-gradient(
+    farthest-corner circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.32) 26%,
+    rgba(0, 0, 0, 0.25) 85%
+  );
+}
+
+/* EN-TÊTE DE LA CARTE POKÉMON */
+.tcg-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 5px;
+}
+
+.tcg-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.tcg-stage-pill {
+  font-size: 0.52rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 2px 5px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(226, 232, 240, 0.72));
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.22);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.tcg-poke-name {
+  font-size: 1.06rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--tcg-ink, #0f172a);
+  text-shadow: var(--tcg-text-shadow, 0 1px 0 rgba(255, 255, 255, 0.5));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tcg-hp-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.tcg-hp-lbl {
+  font-size: 0.56rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+.tcg-hp-val {
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Pastille d'énergie authentique */
+.tcg-energy {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.55);
+  flex-shrink: 0;
+}
+
+.tcg-energy.sm {
+  width: 15px;
+  height: 15px;
+  border-width: 1.2px;
+}
+
+.tcg-energy.xs {
+  width: 13px;
+  height: 13px;
+  border-width: 1px;
+}
+
+.tcg-energy svg {
+  width: 65%;
+  height: 65%;
+  fill: #ffffff;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45));
+}
+
+/* FENÊTRE D'ILLUSTRATION VIVANTE (STYLE JOURNAL HARRY POTTER) */
+.tcg-art-shell {
+  position: relative;
+  z-index: 2;
+  border-radius: 7px;
+  padding: 3px;
+  background: linear-gradient(135deg, #fef08a, #cbd5e1, #f59e0b, #e2e8f0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  margin-bottom: 3px;
+}
+
+.tcg-art-window {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10.6;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--tcg-art-bg, radial-gradient(circle at 50% 45%, #334155, #090d16));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Halo magique derrière la créature (parallaxe inverse) */
+.tcg-art-aura {
+  position: absolute;
+  inset: -14%;
+  background:
+    radial-gradient(circle at 50% 48%, var(--tcg-aura, rgba(56, 189, 248, 0.48)) 0%, transparent 62%),
+    conic-gradient(from var(--holo-angle), transparent 0deg, rgba(255, 255, 255, 0.16) 45deg, transparent 90deg, rgba(255, 255, 255, 0.12) 180deg, transparent 270deg);
+  transform: translate3d(calc(var(--px) * -0.7), calc(var(--py) * -0.7), 0);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tcg-sprite-front,
+.tcg-sprite-gif {
+  position: absolute;
+  max-width: 88%;
+  max-height: 92%;
+  object-fit: contain;
+  pointer-events: none;
+  transition: opacity 0.55s ease, transform 0.25s ease;
+}
+
+.tcg-sprite-front {
+  z-index: 3;
+  opacity: 1;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6));
+  transform: translate3d(var(--px), var(--py), 0) scale(1.02);
+  animation: tcgLivingFloat 3.6s ease-in-out infinite;
+}
+
+@keyframes tcgLivingFloat {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -5px; }
+}
+
+.tcg-sprite-gif {
+  z-index: 4;
+  width: 96%;
+  height: 96%;
+  max-width: 96%;
+  max-height: 96%;
+  opacity: 0;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(circle at center, #000 58%, transparent 80%);
+  mask-image: radial-gradient(circle at center, #000 58%, transparent 80%);
+  transform: translate3d(calc(var(--px) * 0.6), calc(var(--py) * 0.6), 0) scale(1.06);
+}
+
+/* État animé façon journal Harry Potter */
+.tcg-art-window.is-living .tcg-sprite-front {
+  opacity: 0;
+}
+.tcg-art-window.is-living .tcg-sprite-gif {
+  opacity: 1;
+}
+
+/* Petit badge discret "VIVANT" dans le coin de l'illustration */
+.tcg-living-chip {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 0.5rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(5, 10, 20, 0.68);
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  pointer-events: none;
+}
+
+.tcg-living-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.tcg-art-window.is-living .tcg-living-chip {
+  color: #fde68a;
+  border-color: rgba(253, 224, 71, 0.65);
+}
+
+.tcg-art-window.is-living .tcg-living-dot {
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+  animation: pulseDot 0.8s ease-in-out infinite;
+}
+
+/* Bandeau infos Pokédex sous l'artwork (comme les vraies cartes !) */
+.tcg-art-caption {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(254, 240, 138, 0.92), rgba(241, 245, 249, 0.92), rgba(254, 240, 138, 0.92));
+  color: #0f172a;
+  font-size: 0.52rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+
+/* BLOC DES 2 ATTAQUES TCG */
+.tcg-attacks {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 2px 1px;
+}
+
+.tcg-attack-row {
+  padding: 5px 6px;
+  border-radius: 7px;
+  background: var(--tcg-panel-bg, rgba(255, 255, 255, 0.52));
+  border: 1px solid var(--tcg-panel-border, rgba(15, 23, 42, 0.14));
+  backdrop-filter: blur(4px);
+}
+
+.tcg-attack-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tcg-attack-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tcg-energy-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.tcg-attack-name {
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--tcg-ink, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tcg-attack-dmg {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: var(--tcg-ink, #0f172a);
+  flex-shrink: 0;
+}
+
+.tcg-attack-desc {
+  margin-top: 2px;
+  font-size: 0.56rem;
+  line-height: 1.25;
+  color: var(--tcg-ink-soft, rgba(15, 23, 42, 0.8));
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* PIED DE CARTE : FAIBLESSE / RÉSISTANCE / RETRAITE + LORE + COLLECTION */
+.tcg-card-bottom {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.tcg-meta-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 4px;
+  padding: 4px 5px;
+  border-radius: 6px;
+  background: var(--tcg-panel-bg, rgba(255, 255, 255, 0.58));
+  border: 1px solid var(--tcg-panel-border, rgba(15, 23, 42, 0.14));
+  margin-bottom: 4px;
+}
+
+.tcg-meta-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.tcg-meta-lbl {
+  font-size: 0.45rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.78;
+}
+
+.tcg-meta-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.6rem;
+  font-weight: 900;
+}
+
+.tcg-lore-strip {
+  font-size: 0.5rem;
+  font-style: italic;
+  line-height: 1.24;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.12);
+  color: var(--tcg-ink-soft, rgba(15, 23, 42, 0.85));
+  border-left: 2px solid rgba(251, 191, 36, 0.75);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.tcg-collector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.48rem;
+  font-weight: 800;
+  opacity: 0.82;
+  padding: 0 2px;
+}
+
+/* =========================================================
+   FACE ARRIÈRE : DOS COLLECTOR POKINDER TCG
+   ========================================================= */
+.tcg-face-back {
+  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #1d4ed8, #0f172a 48%, #1e1b4b);
+  padding: 10px;
+  display: flex;
+}
+
+.tcg-back-inner {
+  position: relative;
+  flex: 1;
+  border-radius: 11px;
+  border: 2.5px solid #fbbf24;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.34), rgba(15, 23, 42, 0.95) 68%),
+    repeating-conic-gradient(from 0deg, rgba(251, 191, 36, 0.08) 0deg 15deg, transparent 15deg 30deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.75);
+}
+
+.tcg-back-emblem {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  border: 3px solid rgba(253, 224, 71, 0.82);
+  background: radial-gradient(circle at 35% 30%, #ff4d7d, #b91c1c 48%, #0f172a 52%, #e2e8f0 100%);
+  box-shadow: 0 0 32px rgba(56, 189, 248, 0.5), inset 0 0 18px rgba(0, 0, 0, 0.55);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.tcg-back-emblem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #0f172a;
+}
+
+.tcg-back-emblem-core {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fef08a, #f59e0b);
+  border: 4px solid #0f172a;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  color: #0f172a;
+  font-weight: 900;
+}
+
+.tcg-back-watermark {
+  position: absolute;
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+  opacity: 0.18;
+  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.6));
+  pointer-events: none;
+}
+
+.tcg-back-logo {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #fef08a, #f59e0b, #fff7ed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 4px 16px rgba(251, 191, 36, 0.35);
+}
+
+.tcg-back-sub {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #bae6fd;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* CONTRÔLES SOUS LA CARTE */
+.tcg-footer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+  flex-shrink: 0;
+}
+
+.tcg-ctrl-pill {
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.tcg-ctrl-pill:active { transform: scale(0.93); }
+.tcg-ctrl-pill.active {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(56, 189, 248, 0.28));
+  border-color: rgba(253, 224, 71, 0.72);
+  color: #fef08a;
+}
+
+.tcg-hint {
+  font-size: 0.64rem;
+  color: rgba(148, 163, 184, 0.78);
+  text-align: center;
+  margin-top: 4px;
+  flex-shrink: 0;
+}

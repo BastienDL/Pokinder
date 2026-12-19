@@ -903,6 +903,11 @@
         <span class="flip-label">${backBusy ? "EN COURS..." : (hasRealBack ? "DOS" : "+ DOS")}</span>
       </button>
 
+      <button class="tcg-swipe-btn" type="button" title="Générer sa carte Pokémon">
+        <span>✦</span>
+        <span>CARTE</span>
+      </button>
+
       <button class="gif-btn" type="button" ${gifBusy ? "disabled" : ""} title="Animation d'attaque">
         <span class="gif-dot"></span>
         <span class="gif-label">${gifBusy ? "EN COURS..." : (hasRealGif ? "PLAY GIF" : "GIF")}</span>
@@ -1069,6 +1074,11 @@
       toggleFlip(card, item);
     });
 
+    card.querySelector(".tcg-swipe-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      openTcgCardModal(item, deck);
+    });
+
     card.querySelector(".gif-btn").addEventListener("click", (e) => {
       e.stopPropagation();
       toggleGifMode(card, item);
@@ -1204,11 +1214,20 @@
           </div>
         </div>
         <div class="match-actions">
+          <button class="mini-vote-btn tcg" type="button" data-tcg-id="${c.id}" title="Générer sa carte Pokémon">✦</button>
           <button class="mini-vote-btn nope ${c.status === "rejected" ? "active" : ""}" type="button" data-vote="rejected" data-id="${c.id}" title="Rejeter">✖</button>
           <button class="mini-vote-btn like ${c.status === "approved" ? "active" : ""}" type="button" data-vote="approved" data-id="${c.id}" title="Valider">♥</button>
         </div>
       </div>
     `).join("");
+
+    listEl.querySelectorAll("[data-tcg-id]").forEach(btn => {
+      btn.onclick = (e) => {
+        e.stopPropagation();
+        const found = filtered.find(x => x.id === btn.dataset.tcgId);
+        if (found) openTcgCardModal(found, filtered);
+      };
+    });
 
     listEl.querySelectorAll("[data-vote]").forEach(btn => {
       btn.onclick = (e) => {
@@ -1362,6 +1381,12 @@
         <button class="vote-toggle-btn like ${item.status === "approved" ? "active" : ""}" type="button" id="modalVoteLike">♥ Valider (Pokefight)</button>
       </div>
 
+      <button class="tcg-modal-launch-btn" type="button" id="modalOpenTcgBtn">
+        <span>✦</span>
+        <span>Générer sa carte Pokémon</span>
+        <span>✦</span>
+      </button>
+
       <div class="pill-row" style="margin-bottom:10px; align-items:center;">
         ${(item.types || []).map(t => `<span class="type-pill" style="background:${(window.TYPE_COLORS && window.TYPE_COLORS[t]) || "#475569"}">${t}</span>`).join("")}
         <span class="meta-pill">${(item.parents || []).join(" × ")}</span>
@@ -1461,6 +1486,10 @@
         renderInfoModalContent();
       };
     }
+
+    document.getElementById("modalOpenTcgBtn").onclick = () => {
+      openTcgCardModal(item, modalList);
+    };
 
     document.getElementById("modalVoteLike").onclick = () => {
       item.status = "approved";
@@ -1789,8 +1818,519 @@
     m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
   });
 
+
+  /* =========================================================
+     CARTE POKÉMON ULTRA-HOLOGRAPHIQUE VIVANTE (V1.1.0)
+     ========================================================= */
+  const tcgModal = document.getElementById("tcgModal");
+  const tcgCardScene = document.getElementById("tcgCardScene");
+  const tcgCard3d = document.getElementById("tcgCard3d");
+  const tcgCardFront = document.getElementById("tcgCardFront");
+  const tcgCardBack = document.getElementById("tcgCardBack");
+  const tcgModalTitle = document.getElementById("tcgModalTitle");
+  const tcgModalSub = document.getElementById("tcgModalSub");
+  const tcgLivingBtn = document.getElementById("tcgLivingBtn");
+  const tcgFlipCardBtn = document.getElementById("tcgFlipCardBtn");
+  const tcgHoloStyleBtn = document.getElementById("tcgHoloStyleBtn");
+
+  let tcgList = [];
+  let tcgIndex = 0;
+  let tcgLivingEnabled = true;
+  let tcgLivingTimer = null;
+  let tcgIdleRaf = null;
+  let tcgInteracting = false;
+  let tcgHoloMode = "prisme"; // prisme | cosmos
+
+  const TCG_THEMES = {
+    Feu:      { bg: "linear-gradient(155deg, #f97316 0%, #dc2626 52%, #7f1d1d 100%)", art: "radial-gradient(circle at 50% 45%, #7c2d12, #1c0a05 78%)", aura: "rgba(251, 146, 60, 0.58)", glow: "rgba(249, 115, 22, 0.42)", energy: "#ef4444", ink: "#fff7ed", soft: "rgba(255,247,237,0.88)", panel: "rgba(15, 5, 2, 0.34)", border: "rgba(254, 215, 170, 0.28)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Eau:      { bg: "linear-gradient(155deg, #38bdf8 0%, #0284c7 52%, #1e3a8a 100%)", art: "radial-gradient(circle at 50% 45%, #0c4a6e, #051324 78%)", aura: "rgba(56, 189, 248, 0.58)", glow: "rgba(56, 189, 248, 0.42)", energy: "#0ea5e9", ink: "#f0f9ff", soft: "rgba(240,249,255,0.88)", panel: "rgba(3, 18, 36, 0.34)", border: "rgba(186, 230, 253, 0.3)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Plante:   { bg: "linear-gradient(155deg, #4ade80 0%, #16a34a 52%, #14532d 100%)", art: "radial-gradient(circle at 50% 45%, #14532d, #05180d 78%)", aura: "rgba(74, 222, 128, 0.55)", glow: "rgba(34, 197, 94, 0.4)", energy: "#22c55e", ink: "#f0fdf4", soft: "rgba(240,253,244,0.88)", panel: "rgba(4, 24, 12, 0.34)", border: "rgba(187, 247, 208, 0.28)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    "Électrik": { bg: "linear-gradient(155deg, #fef08a 0%, #facc15 50%, #ca8a04 100%)", art: "radial-gradient(circle at 50% 45%, #422006, #130b02 78%)", aura: "rgba(250, 204, 21, 0.6)", glow: "rgba(250, 204, 21, 0.45)", energy: "#eab308", ink: "#1c1917", soft: "rgba(28,25,23,0.84)", panel: "rgba(255, 255, 255, 0.45)", border: "rgba(113, 63, 18, 0.24)", shadow: "0 1px 0 rgba(255,255,255,0.55)" },
+    Psy:      { bg: "linear-gradient(155deg, #c084fc 0%, #9333ea 52%, #4c1d95 100%)", art: "radial-gradient(circle at 50% 45%, #4c1d95, #120624 78%)", aura: "rgba(192, 132, 252, 0.58)", glow: "rgba(168, 85, 247, 0.45)", energy: "#a855f7", ink: "#faf5ff", soft: "rgba(250,245,255,0.88)", panel: "rgba(20, 6, 40, 0.36)", border: "rgba(233, 213, 255, 0.3)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Dragon:   { bg: "linear-gradient(155deg, #fbbf24 0%, #b45309 48%, #0f766e 100%)", art: "radial-gradient(circle at 50% 45%, #134e4a, #090d16 78%)", aura: "rgba(251, 191, 36, 0.58)", glow: "rgba(245, 158, 11, 0.45)", energy: "#d97706", ink: "#fffbeb", soft: "rgba(255,251,235,0.88)", panel: "rgba(15, 12, 5, 0.38)", border: "rgba(253, 230, 138, 0.34)", shadow: "0 1px 2px rgba(0,0,0,0.5)" },
+    Acier:    { bg: "linear-gradient(155deg, #e2e8f0 0%, #94a3b8 50%, #475569 100%)", art: "radial-gradient(circle at 50% 45%, #334155, #0b1120 78%)", aura: "rgba(148, 163, 184, 0.55)", glow: "rgba(148, 163, 184, 0.4)", energy: "#64748b", ink: "#0f172a", soft: "rgba(15,23,42,0.84)", panel: "rgba(255, 255, 255, 0.46)", border: "rgba(15, 23, 42, 0.2)", shadow: "0 1px 0 rgba(255,255,255,0.55)" },
+    "Ténèbres": { bg: "linear-gradient(155deg, #334155 0%, #1e1b4b 52%, #090a12 100%)", art: "radial-gradient(circle at 50% 45%, #312e81, #04050a 78%)", aura: "rgba(129, 140, 248, 0.5)", glow: "rgba(99, 102, 241, 0.42)", energy: "#334155", ink: "#f8fafc", soft: "rgba(226,232,240,0.88)", panel: "rgba(2, 6, 23, 0.5)", border: "rgba(148, 163, 184, 0.3)", shadow: "0 1px 2px rgba(0,0,0,0.65)" },
+    "Fée":    { bg: "linear-gradient(155deg, #f9a8d4 0%, #ec4899 52%, #831843 100%)", art: "radial-gradient(circle at 50% 45%, #701a75, #1b051d 78%)", aura: "rgba(244, 114, 182, 0.58)", glow: "rgba(236, 72, 153, 0.42)", energy: "#ec4899", ink: "#fdf2f8", soft: "rgba(253,242,248,0.9)", panel: "rgba(36, 5, 22, 0.34)", border: "rgba(251, 207, 232, 0.32)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Glace:    { bg: "linear-gradient(155deg, #a5f3fc 0%, #22d3ee 50%, #0e7490 100%)", art: "radial-gradient(circle at 50% 45%, #155e75, #051821 78%)", aura: "rgba(103, 232, 249, 0.58)", glow: "rgba(34, 211, 238, 0.45)", energy: "#06b6d4", ink: "#083344", soft: "rgba(8,51,68,0.86)", panel: "rgba(255, 255, 255, 0.48)", border: "rgba(8, 51, 68, 0.2)", shadow: "0 1px 0 rgba(255,255,255,0.5)" },
+    Spectre:  { bg: "linear-gradient(155deg, #818cf8 0%, #4338ca 52%, #1e1b4b 100%)", art: "radial-gradient(circle at 50% 45%, #3730a3, #09071a 78%)", aura: "rgba(167, 139, 250, 0.56)", glow: "rgba(129, 140, 248, 0.45)", energy: "#6366f1", ink: "#eef2ff", soft: "rgba(238,242,255,0.88)", panel: "rgba(12, 10, 38, 0.42)", border: "rgba(199, 210, 254, 0.28)", shadow: "0 1px 2px rgba(0,0,0,0.5)" },
+    Combat:   { bg: "linear-gradient(155deg, #fb923c 0%, #c2410c 52%, #7c2d12 100%)", art: "radial-gradient(circle at 50% 45%, #7c2d12, #1a0903 78%)", aura: "rgba(251, 146, 60, 0.55)", glow: "rgba(234, 88, 12, 0.42)", energy: "#ea580c", ink: "#fff7ed", soft: "rgba(255,247,237,0.88)", panel: "rgba(28, 10, 4, 0.36)", border: "rgba(254, 215, 170, 0.28)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Roche:    { bg: "linear-gradient(155deg, #d6b685 0%, #a16207 52%, #451a03 100%)", art: "radial-gradient(circle at 50% 45%, #5c3a14, #140c04 78%)", aura: "rgba(217, 119, 6, 0.52)", glow: "rgba(180, 83, 9, 0.4)", energy: "#b45309", ink: "#fef3c7", soft: "rgba(254,243,199,0.88)", panel: "rgba(24, 14, 4, 0.38)", border: "rgba(253, 230, 138, 0.28)", shadow: "0 1px 2px rgba(0,0,0,0.5)" },
+    Sol:      { bg: "linear-gradient(155deg, #fcd34d 0%, #d97706 52%, #78350f 100%)", art: "radial-gradient(circle at 50% 45%, #78350f, #1a0d04 78%)", aura: "rgba(245, 158, 11, 0.55)", glow: "rgba(217, 119, 6, 0.42)", energy: "#d97706", ink: "#fffbeb", soft: "rgba(255,251,235,0.88)", panel: "rgba(26, 13, 3, 0.36)", border: "rgba(253, 230, 138, 0.3)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Poison:   { bg: "linear-gradient(155deg, #d946ef 0%, #86198f 52%, #3b0764 100%)", art: "radial-gradient(circle at 50% 45%, #581c87, #12041c 78%)", aura: "rgba(217, 70, 239, 0.55)", glow: "rgba(192, 38, 211, 0.44)", energy: "#a21caf", ink: "#fdf4ff", soft: "rgba(253,244,255,0.88)", panel: "rgba(24, 4, 34, 0.38)", border: "rgba(245, 208, 254, 0.3)", shadow: "0 1px 2px rgba(0,0,0,0.5)" },
+    Insecte:  { bg: "linear-gradient(155deg, #a3e635 0%, #65a30d 52%, #365314 100%)", art: "radial-gradient(circle at 50% 45%, #3f6212, #0d1704 78%)", aura: "rgba(163, 230, 53, 0.55)", glow: "rgba(132, 204, 22, 0.42)", energy: "#65a30d", ink: "#f7fee7", soft: "rgba(247,254,231,0.88)", panel: "rgba(14, 24, 4, 0.34)", border: "rgba(217, 249, 157, 0.28)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Vol:      { bg: "linear-gradient(155deg, #93c5fd 0%, #6366f1 52%, #312e81 100%)", art: "radial-gradient(circle at 50% 45%, #1e3a8a, #090e24 78%)", aura: "rgba(147, 197, 253, 0.55)", glow: "rgba(99, 102, 241, 0.42)", energy: "#6366f1", ink: "#eff6ff", soft: "rgba(239,246,255,0.88)", panel: "rgba(10, 15, 42, 0.34)", border: "rgba(191, 219, 254, 0.3)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
+    Normal:   { bg: "linear-gradient(155deg, #f8fafc 0%, #cbd5e1 52%, #94a3b8 100%)", art: "radial-gradient(circle at 50% 45%, #475569, #0f172a 78%)", aura: "rgba(226, 232, 240, 0.52)", glow: "rgba(203, 213, 225, 0.38)", energy: "#94a3b8", ink: "#0f172a", soft: "rgba(15,23,42,0.82)", panel: "rgba(255, 255, 255, 0.54)", border: "rgba(15, 23, 42, 0.16)", shadow: "0 1px 0 rgba(255,255,255,0.6)" }
+  };
+
+  function tcgEnergyIconSvg(type) {
+    switch (type) {
+      case "Feu": return '<svg viewBox="0 0 24 24"><path d="M12.5 2c2.5 3.1 5.5 6.1 5.5 10.6a6 6 0 1 1-12 0c0-2.3 1.1-4.3 2.5-6.1.5 1.8 1.5 2.7 2.5 2.7 1 0 1.8-1.9 1.5-7.2z"/></svg>';
+      case "Eau": return '<svg viewBox="0 0 24 24"><path d="M12 2.5C12 2.5 5.5 10 5.5 14.8a6.5 6.5 0 0 0 13 0C18.5 10 12 2.5 12 2.5z"/></svg>';
+      case "Plante":
+      case "Insecte": return '<svg viewBox="0 0 24 24"><path d="M19 4C11 4 5 9 5 17c0 1.2.3 2.3.8 3.2 4.8-.3 13.2-3.4 13.2-16.2z"/></svg>';
+      case "Électrik": return '<svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5h6L9.5 22 19.5 10.5h-6L13 2z"/></svg>';
+      case "Psy":
+      case "Spectre":
+      case "Poison": return '<svg viewBox="0 0 24 24"><path d="M12 5C6.5 5 2.5 12 2.5 12S6.5 19 12 19s9.5-7 9.5-7S17.5 5 12 5zm0 10.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>';
+      case "Ténèbres": return '<svg viewBox="0 0 24 24"><path d="M16.5 15.5A7 7 0 0 1 8.5 4.2a8 8 0 1 0 11.3 11.3c-1 .4-2.1.5-3.3 0z"/></svg>';
+      case "Acier": return '<svg viewBox="0 0 24 24"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2zm0 5.2L7.5 10v4L12 16.8l4.5-2.8v-4L12 7.2z"/></svg>';
+      case "Dragon": return '<svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg>';
+      case "Fée": return '<svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.4L20 9.2l-4.4 3.8 1.4 5.8L12 15.8 7 18.8l1.4-5.8L4 9.2l5.8-.8L12 3z"/></svg>';
+      case "Glace": return '<svg viewBox="0 0 24 24"><path d="M11 2h2v8.3l7.2-4.2 1 1.7L14 12l7.2 4.2-1 1.7-7.2-4.2V22h-2v-8.3l-7.2 4.2-1-1.7L10 12 2.8 7.8l1-1.7L11 10.3V2z"/></svg>';
+      case "Combat":
+      case "Roche":
+      case "Sol": return '<svg viewBox="0 0 24 24"><path d="M7 11V7a2 2 0 1 1 4 0v4h1V6a2 2 0 1 1 4 0v5h1V8a2 2 0 1 1 4 0v7a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3a2 2 0 0 1 2-1z"/></svg>';
+      case "Vol": return '<svg viewBox="0 0 24 24"><path d="M3 16c5-1 8-5 10-12 2 4 4 6 8 7-4 2-6 5-7 9-3-3-6-4-11-4z"/></svg>';
+      default: return '<svg viewBox="0 0 24 24"><path d="M12 3l2.1 6.4L20.5 12l-6.4 2.6L12 21l-2.1-6.4L3.5 12l6.4-2.6L12 3z"/></svg>';
+    }
+  }
+
+  function renderEnergyPip(type, sizeCls = "") {
+    const t = TCG_THEMES[type] || TCG_THEMES.Normal;
+    const bg = (window.TYPE_COLORS && window.TYPE_COLORS[type]) || t.energy || "#94a3b8";
+    return `<span class="tcg-energy ${sizeCls}" style="background:${bg}" title="Énergie ${type}">${tcgEnergyIconSvg(type)}</span>`;
+  }
+
+  function computeTcgHp(item) {
+    const pv = Number((item.stats && item.stats.PV) || 75);
+    const bst = sumStats(item.stats);
+    const tierBonus = bst >= 650 ? 180 : (bst >= 590 ? 150 : (bst >= 500 ? 110 : (bst >= 420 ? 70 : 40)));
+    const raw = pv * 1.45 + tierBonus;
+    return Math.max(60, Math.min(340, Math.round(raw / 10) * 10));
+  }
+
+  function getTcgStageInfo(item) {
+    const bst = sumStats(item.stats);
+    if (bst >= 650) return { badge: "LÉGENDE ✦", rarity: "✦✦✦ ULTRA", tier: "Légendaire" };
+    if (bst >= 590) return { badge: "EX ✦", rarity: "★★ SECRET", tier: "Pseudo-Lég." };
+    if (bst >= 500) return { badge: "NIV. 2 ★", rarity: "★ HOLO", tier: "Élite" };
+    if (bst >= 420) return { badge: "NIV. 1", rarity: "◆ HOLO", tier: "Intermédiaire" };
+    return { badge: "BASE", rarity: "● HOLO", tier: "Base" };
+  }
+
+  function buildTcgAttackEffect(move, isSig) {
+    const statusHints = {
+      Feu: "Le Pokémon Actif de l'adversaire est maintenant Brûlé.",
+      Eau: "Défaussez une Énergie attachée au Pokémon adverse sur un lancer de pièce face.",
+      Plante: "Soignez 30 dégâts de ce Pokémon après l'attaque.",
+      "Électrik": "Lancez une pièce. Si c'est face, le Pokémon adverse est Paralysé.",
+      Psy: "Placez 2 marqueurs de dégâts supplémentaires sur un Pokémon de Banc adverse.",
+      Glace: "Le Pokémon adverse ne peut pas battre en retraite au prochain tour.",
+      Poison: "Le Pokémon Actif de l'adversaire est maintenant Empoisonné.",
+      Dragon: "Cette attaque ignore la Résistance du Pokémon Actif adverse.",
+      Acier: "Lors du prochain tour adverse, ce Pokémon subit 30 dégâts de moins.",
+      "Ténèbres": "Votre adversaire dévoile sa main et défausse une carte au hasard.",
+      Spectre: "Le Pokémon Actif de l'adversaire est maintenant Confus.",
+      "Fée": "Prévenez tous les effets d'attaque infligés à ce Pokémon au tour suivant.",
+      Combat: "Si le Pokémon adverse est un Pokémon EX ou Légende, +40 dégâts.",
+      Roche: "Ce Pokémon subit 20 dégâts de moins lors du prochain tour.",
+      Sol: "Inflige également 20 dégâts à chaque Pokémon de Banc adverse.",
+      Vol: "Vous pouvez échanger ce Pokémon avec l'un de vos Pokémon de Banc.",
+      Insecte: "Piochez 1 carte supplémentaire après avoir infligé ces dégâts.",
+      Normal: "Lancez une pièce. Si c'est face, inflige 20 dégâts supplémentaires."
+    };
+    const base = statusHints[move.type] || statusHints.Normal;
+    if (move.category === "Statut" || !move.power) {
+      return `Capacité tactique (${move.type}) — ${base}`;
+    }
+    return isSig ? `Attaque signature — ${base}` : base;
+  }
+
+  function pickTwoTcgMoves(item) {
+    const primaryType = (item.types && item.types[0]) || "Normal";
+    const secondaryType = (item.types && item.types[1]) || primaryType;
+    const moves = Array.isArray(item.moves) && item.moves.length
+      ? item.moves
+      : [
+          { name: item.signature_move || "Assaut Fusion", type: primaryType, category: "Spécial", power: 90 },
+          { name: "Choc Élémentaire", type: secondaryType, category: "Physique", power: 115 }
+        ];
+
+    const damaging = moves.filter(m => m && Number(m.power) > 0);
+    const pool = damaging.length >= 2 ? damaging : moves;
+
+    const first = pool[0] || moves[0];
+    // Deuxième attaque : privilégier une grosse attaque différente (idéalement du 2e type)
+    let second = pool.slice(1).sort((a, b) => {
+      const bonusA = (a.type === secondaryType && secondaryType !== primaryType) ? 25 : 0;
+      const bonusB = (b.type === secondaryType && secondaryType !== primaryType) ? 25 : 0;
+      return (Number(b.power || 50) + bonusB) - (Number(a.power || 50) + bonusA);
+    })[0];
+
+    if (!second) {
+      second = { name: "Décharge Ultime", type: secondaryType, category: "Spécial", power: 120 };
+    }
+
+    // Ordonner : attaque 1 la plus rapide/légère, attaque 2 la plus puissante
+    let pair = [first, second];
+    if (Number(pair[0].power || 0) > Number(pair[1].power || 0)) {
+      pair = [pair[1], pair[0]];
+    }
+
+    const bst = sumStats(item.stats);
+    const scaleMult = bst >= 650 ? 1.55 : (bst >= 590 ? 1.38 : (bst >= 500 ? 1.2 : 1.0));
+
+    return pair.map((m, idx) => {
+      const pwr = Number(m.power || 0);
+      const dmg = pwr > 0 ? Math.max(20, Math.round((pwr * scaleMult) / 10) * 10) : 0;
+      const mType = m.type || (idx === 0 ? primaryType : secondaryType);
+      const isSig = m.name === item.signature_move;
+      let cost = [];
+      if (idx === 0) {
+        cost = dmg >= 90 ? [mType, "Normal"] : [mType];
+      } else {
+        if (dmg >= 170) cost = [mType, primaryType, secondaryType, "Normal"];
+        else if (dmg >= 120) cost = [mType, primaryType, "Normal"];
+        else cost = [mType, "Normal"];
+      }
+      return {
+        name: m.name || (idx === 0 ? "Frappe Rapide" : "Assaut Ultime"),
+        type: mType,
+        dmg: dmg > 0 ? `${dmg}${idx === 1 && bst >= 590 ? "+" : ""}` : "—",
+        cost,
+        desc: buildTcgAttackEffect(m, isSig)
+      };
+    });
+  }
+
+  function stopTcgTimers() {
+    if (tcgLivingTimer) {
+      clearTimeout(tcgLivingTimer);
+      tcgLivingTimer = null;
+    }
+    if (tcgIdleRaf) {
+      cancelAnimationFrame(tcgIdleRaf);
+      tcgIdleRaf = null;
+    }
+  }
+
+  function setTcgLivingPhase(isLiving) {
+    const win = document.getElementById("tcgArtWindow");
+    const chipTxt = document.getElementById("tcgLivingChipText");
+    if (!win) return;
+    win.classList.toggle("is-living", isLiving);
+    if (chipTxt) chipTxt.textContent = isLiving ? "ANIMÉ" : "PORTRAIT";
+  }
+
+  function scheduleTcgLivingCycle(item, immediate = false) {
+    if (tcgLivingTimer) {
+      clearTimeout(tcgLivingTimer);
+      tcgLivingTimer = null;
+    }
+    if (!item || !item.animation_gif || !tcgLivingEnabled) {
+      setTcgLivingPhase(false);
+      return;
+    }
+
+    const runPlay = () => {
+      if (!tcgModal.classList.contains("open") || !tcgLivingEnabled) return;
+      setTcgLivingPhase(true);
+      // Rejoue le GIF 3,6s puis revient en douceur au portrait Face 2,2s (effet Harry Potter)
+      tcgLivingTimer = setTimeout(() => {
+        if (!tcgModal.classList.contains("open")) return;
+        setTcgLivingPhase(false);
+        tcgLivingTimer = setTimeout(runPlay, 2200);
+      }, 3600);
+    };
+
+    if (immediate) {
+      runPlay();
+    } else {
+      setTcgLivingPhase(false);
+      tcgLivingTimer = setTimeout(runPlay, 1300);
+    }
+  }
+
+  function startTcgIdleShimmer() {
+    if (tcgIdleRaf) cancelAnimationFrame(tcgIdleRaf);
+    const t0 = performance.now();
+    function tick(now) {
+      if (!tcgModal.classList.contains("open")) {
+        tcgIdleRaf = null;
+        return;
+      }
+      if (!tcgInteracting) {
+        const s = (now - t0) / 1000;
+        const rx = Math.sin(s * 0.9) * 4.5;
+        const ry = Math.cos(s * 0.75) * 6.5;
+        const mx = 50 + Math.cos(s * 0.75) * 24;
+        const my = 50 - Math.sin(s * 0.9) * 20;
+        tcgCard3d.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+        tcgCard3d.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+        tcgCard3d.style.setProperty("--mx", `${mx.toFixed(1)}%`);
+        tcgCard3d.style.setProperty("--my", `${my.toFixed(1)}%`);
+        tcgCard3d.style.setProperty("--bg-x", `${(50 + ry * 2.2).toFixed(1)}%`);
+        tcgCard3d.style.setProperty("--bg-y", `${(50 - rx * 2.2).toFixed(1)}%`);
+        tcgCard3d.style.setProperty("--holo-angle", `${(122 + ry * 2.5).toFixed(1)}deg`);
+        tcgCard3d.style.setProperty("--px", `${(ry * 0.45).toFixed(1)}px`);
+        tcgCard3d.style.setProperty("--py", `${(-rx * 0.45).toFixed(1)}px`);
+      }
+      tcgIdleRaf = requestAnimationFrame(tick);
+    }
+    tcgIdleRaf = requestAnimationFrame(tick);
+  }
+
+  function renderTcgCard() {
+    const item = tcgList[tcgIndex];
+    if (!item) return;
+
+    const primaryType = (item.types && item.types[0]) || "Normal";
+    const secondaryType = (item.types && item.types[1]) || null;
+    const theme = TCG_THEMES[primaryType] || TCG_THEMES.Normal;
+    const stageInfo = getTcgStageInfo(item);
+    const hp = computeTcgHp(item);
+    const attacks = pickTwoTcgMoves(item);
+    const matchups = computeTypeMatchups(item.types || []);
+    const weakType = matchups.weak[0] ? matchups.weak[0].type : null;
+    const resType = matchups.resist[0] ? matchups.resist[0].type : (matchups.immune[0] || null);
+    const vit = Number((item.stats && item.stats.VIT) || 75);
+    const retreatCount = vit >= 100 ? 1 : (vit >= 65 ? 2 : 3);
+    const cardNum = String(tcgIndex + 1).padStart(3, "0");
+    const totalNum = String(tcgList.length).padStart(3, "0");
+    const hasGif = Boolean(item.animation_gif);
+
+    tcgModalTitle.textContent = `${item.name} (${tcgIndex + 1}/${tcgList.length})`;
+    tcgModalSub.textContent = `${stageInfo.rarity} • ${hasGif ? "Portrait Vivant (GIF)" : "Portrait 3D Holo"}`;
+
+    document.getElementById("tcgPrevBtn").style.visibility = tcgList.length > 1 ? "visible" : "hidden";
+    document.getElementById("tcgNextBtn").style.visibility = tcgList.length > 1 ? "visible" : "hidden";
+
+    tcgLivingBtn.hidden = !hasGif;
+    tcgLivingBtn.classList.toggle("active", tcgLivingEnabled);
+    tcgLivingBtn.textContent = tcgLivingEnabled ? "✨ Vivant : ON" : "✨ Vivant : OFF";
+    tcgHoloStyleBtn.textContent = tcgHoloMode === "prisme" ? "✦ Holo : Prisme" : "✦ Holo : Cosmos";
+    tcgCard3d.classList.toggle("holo-cosmos", tcgHoloMode === "cosmos");
+
+    tcgCardFront.style.setProperty("--tcg-bg", theme.bg);
+    tcgCardFront.style.setProperty("--tcg-art-bg", theme.art);
+    tcgCardFront.style.setProperty("--tcg-aura", theme.aura);
+    tcgCardFront.style.setProperty("--tcg-glow", theme.glow);
+    tcgCardFront.style.setProperty("--tcg-ink", theme.ink);
+    tcgCardFront.style.setProperty("--tcg-ink-soft", theme.soft);
+    tcgCardFront.style.setProperty("--tcg-panel-bg", theme.panel);
+    tcgCardFront.style.setProperty("--tcg-panel-border", theme.border);
+    tcgCardFront.style.setProperty("--tcg-text-shadow", theme.shadow);
+
+    tcgCardFront.innerHTML = `
+      <div class="tcg-inner-card">
+        <div class="tcg-header">
+          <div class="tcg-title-group">
+            <span class="tcg-stage-pill">${stageInfo.badge}</span>
+            <span class="tcg-poke-name">${item.name}</span>
+          </div>
+          <div class="tcg-hp-group">
+            <span class="tcg-hp-lbl">PV</span>
+            <span class="tcg-hp-val">${hp}</span>
+            ${renderEnergyPip(primaryType)}
+            ${secondaryType ? renderEnergyPip(secondaryType, "sm") : ""}
+          </div>
+        </div>
+
+        <div class="tcg-art-shell">
+          <div class="tcg-art-window" id="tcgArtWindow" title="${hasGif ? "Toucher pour animer le portrait" : "Portrait 3D"}">
+            <div class="tcg-art-aura"></div>
+            ${hasGif ? `<span class="tcg-living-chip"><span class="tcg-living-dot"></span><span id="tcgLivingChipText">PORTRAIT</span></span>` : ""}
+            <img class="tcg-sprite-front" src="${item.image_front || item.image || ""}" alt="${item.name}" draggable="false" />
+            ${hasGif ? `<img class="tcg-sprite-gif" src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />` : ""}
+          </div>
+        </div>
+
+        <div class="tcg-art-caption">
+          N° ${cardNum} • ${item.category || "Pokémon Fusion"} • ${(item.parents || []).join(" × ")} • BST ${sumStats(item.stats)}
+        </div>
+
+        <div class="tcg-attacks">
+          ${attacks.map(atk => `
+            <div class="tcg-attack-row">
+              <div class="tcg-attack-top">
+                <div class="tcg-attack-left">
+                  <span class="tcg-energy-cost">${atk.cost.map(t => renderEnergyPip(t, "sm")).join("")}</span>
+                  <span class="tcg-attack-name">${atk.name}</span>
+                </div>
+                <span class="tcg-attack-dmg">${atk.dmg}</span>
+              </div>
+              <div class="tcg-attack-desc">${atk.desc}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="tcg-card-bottom">
+          <div class="tcg-meta-bar">
+            <div class="tcg-meta-cell">
+              <span class="tcg-meta-lbl">Faiblesse</span>
+              <span class="tcg-meta-val">${weakType ? `${renderEnergyPip(weakType, "xs")} ×2` : "—"}</span>
+            </div>
+            <div class="tcg-meta-cell">
+              <span class="tcg-meta-lbl">Résistance</span>
+              <span class="tcg-meta-val">${resType ? `${renderEnergyPip(resType, "xs")} -30` : "—"}</span>
+            </div>
+            <div class="tcg-meta-cell">
+              <span class="tcg-meta-lbl">Retraite</span>
+              <span class="tcg-meta-val">${Array.from({ length: retreatCount }, () => renderEnergyPip("Normal", "xs")).join("")}</span>
+            </div>
+          </div>
+          ${item.lore ? `<div class="tcg-lore-strip">${item.lore}</div>` : ""}
+          <div class="tcg-collector-bar">
+            <span>Illus. Pokinder 3D</span>
+            <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
+            <span>© Pokinder V1.1.0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcg-holo-foil"></div>
+      <div class="tcg-holo-sparkle"></div>
+      <div class="tcg-holo-glare"></div>
+    `;
+
+    tcgCardBack.innerHTML = `
+      <div class="tcg-back-inner">
+        ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
+        <div class="tcg-back-logo">POKINDER</div>
+        <div class="tcg-back-emblem">
+          <div class="tcg-back-emblem-core">✦</div>
+        </div>
+        <div class="tcg-back-sub">Édition Ultra Holo • V1.1.0</div>
+      </div>
+      <div class="tcg-holo-foil"></div>
+      <div class="tcg-holo-glare"></div>
+    `;
+
+    const artWin = document.getElementById("tcgArtWindow");
+    if (artWin && hasGif) {
+      artWin.onclick = (e) => {
+        e.stopPropagation();
+        const currentlyLiving = artWin.classList.contains("is-living");
+        if (currentlyLiving) {
+          setTcgLivingPhase(false);
+          if (tcgLivingTimer) clearTimeout(tcgLivingTimer);
+          if (tcgLivingEnabled) {
+            tcgLivingTimer = setTimeout(() => scheduleTcgLivingCycle(item, true), 2600);
+          }
+        } else {
+          tcgLivingEnabled = true;
+          tcgLivingBtn.classList.add("active");
+          tcgLivingBtn.textContent = "✨ Vivant : ON";
+          scheduleTcgLivingCycle(item, true);
+        }
+      };
+    }
+
+    scheduleTcgLivingCycle(item, false);
+  }
+
+  function openTcgCardModal(item, sourceList = null) {
+    const list = Array.isArray(sourceList) && sourceList.length ? sourceList : getAllCreatures();
+    tcgList = list;
+    const idx = list.findIndex(x => x && x.id === item.id);
+    tcgIndex = idx >= 0 ? idx : 0;
+    tcgCard3d.classList.remove("is-flipped", "is-flipping");
+    tcgFlipCardBtn.textContent = "↺ Retourner";
+    tcgModal.classList.add("open");
+    renderTcgCard();
+    startTcgIdleShimmer();
+  }
+
+  function closeTcgCardModal() {
+    stopTcgTimers();
+    tcgModal.classList.remove("open");
+  }
+
+  function stepTcgCard(delta) {
+    if (!tcgList.length) return;
+    tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
+    tcgCard3d.classList.remove("is-flipped", "is-flipping");
+    tcgFlipCardBtn.textContent = "↺ Retourner";
+    renderTcgCard();
+  }
+
+  // Manipulation 3D fluide au doigt et à la souris
+  function updateTcgTiltFromPoint(clientX, clientY) {
+    const rect = tcgCardScene.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+    const ry = (nx - 0.5) * 44; // -22° à +22°
+    const rx = (0.5 - ny) * 38; // -19° à +19°
+    const angle = 110 + (nx - 0.5) * 95 + (ny - 0.5) * 45;
+
+    tcgCard3d.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+    tcgCard3d.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+    tcgCard3d.style.setProperty("--mx", `${(nx * 100).toFixed(1)}%`);
+    tcgCard3d.style.setProperty("--my", `${(ny * 100).toFixed(1)}%`);
+    tcgCard3d.style.setProperty("--bg-x", `${(nx * 100).toFixed(1)}%`);
+    tcgCard3d.style.setProperty("--bg-y", `${(ny * 100).toFixed(1)}%`);
+    tcgCard3d.style.setProperty("--holo-angle", `${angle.toFixed(1)}deg`);
+    tcgCard3d.style.setProperty("--holo-opacity", "0.94");
+    tcgCard3d.style.setProperty("--px", `${((nx - 0.5) * 16).toFixed(1)}px`);
+    tcgCard3d.style.setProperty("--py", `${((ny - 0.5) * 14).toFixed(1)}px`);
+  }
+
+  function resetTcgTilt() {
+    tcgInteracting = false;
+    tcgCard3d.classList.remove("is-interacting");
+    tcgCard3d.style.setProperty("--holo-opacity", "0.72");
+  }
+
+  tcgCardScene.addEventListener("pointerdown", (e) => {
+    tcgInteracting = true;
+    tcgCard3d.classList.add("is-interacting");
+    tcgCardScene.setPointerCapture?.(e.pointerId);
+    updateTcgTiltFromPoint(e.clientX, e.clientY);
+  });
+
+  tcgCardScene.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse" || tcgInteracting) {
+      tcgInteracting = true;
+      tcgCard3d.classList.add("is-interacting");
+      updateTcgTiltFromPoint(e.clientX, e.clientY);
+    }
+  });
+
+  tcgCardScene.addEventListener("pointerup", resetTcgTilt);
+  tcgCardScene.addEventListener("pointercancel", resetTcgTilt);
+  tcgCardScene.addEventListener("pointerleave", resetTcgTilt);
+
+  document.getElementById("closeTcgBtn").onclick = closeTcgCardModal;
+  document.getElementById("tcgPrevBtn").onclick = () => stepTcgCard(-1);
+  document.getElementById("tcgNextBtn").onclick = () => stepTcgCard(1);
+  tcgModal.addEventListener("click", (e) => {
+    if (e.target === tcgModal || e.target === document.getElementById("tcgStage")) {
+      closeTcgCardModal();
+    }
+  });
+
+  tcgLivingBtn.onclick = () => {
+    tcgLivingEnabled = !tcgLivingEnabled;
+    tcgLivingBtn.classList.toggle("active", tcgLivingEnabled);
+    tcgLivingBtn.textContent = tcgLivingEnabled ? "✨ Vivant : ON" : "✨ Vivant : OFF";
+    const cur = tcgList[tcgIndex];
+    scheduleTcgLivingCycle(cur, tcgLivingEnabled);
+  };
+
+  tcgFlipCardBtn.onclick = () => {
+    tcgCard3d.classList.remove("is-interacting");
+    tcgCard3d.classList.add("is-flipping");
+    const flipped = tcgCard3d.classList.toggle("is-flipped");
+    tcgFlipCardBtn.textContent = flipped ? "↺ Voir Face" : "↺ Retourner";
+    setTimeout(() => tcgCard3d.classList.remove("is-flipping"), 680);
+  };
+
+  tcgHoloStyleBtn.onclick = () => {
+    tcgHoloMode = tcgHoloMode === "prisme" ? "cosmos" : "prisme";
+    tcgCard3d.classList.toggle("holo-cosmos", tcgHoloMode === "cosmos");
+    tcgHoloStyleBtn.textContent = tcgHoloMode === "prisme" ? "✦ Holo : Prisme" : "✦ Holo : Cosmos";
+  };
+
   document.addEventListener("keydown", (e) => {
     if (!e.key) return;
+    if (tcgModal.classList.contains("open")) {
+      if (e.key === "Escape") closeTcgCardModal();
+      else if (e.key === "ArrowLeft") stepTcgCard(-1);
+      else if (e.key === "ArrowRight") stepTcgCard(1);
+      else if (e.key === " ") { e.preventDefault(); tcgFlipCardBtn.click(); }
+      return;
+    }
     if (lightboxModal.classList.contains("open")) {
       if (e.key === "Escape") closeLightbox();
       else if (e.key === "ArrowLeft") stepModalCreature(-1);
@@ -1812,6 +2352,7 @@
     else if (key === "r") document.getElementById("btnRewind").click();
     else if (key === "f" && topCard && deck[0]) toggleFlip(topCard, deck[0]);
     else if (key === "g" && topCard && deck[0]) toggleGifMode(topCard, deck[0]);
+    else if (key === "c" && topCard && deck[0]) openTcgCardModal(deck[0], deck);
   });
 
   refreshPwaUi();
