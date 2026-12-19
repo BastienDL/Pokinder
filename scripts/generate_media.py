@@ -12,8 +12,10 @@ from __future__ import annotations
 import json
 import os
 import random
+import shutil
 import time
 from pathlib import Path
+from PIL import Image
 
 from pokinder_core import (
     APPROVED_PATH,
@@ -22,6 +24,8 @@ from pokinder_core import (
     PENDING_PATH,
     POPULAR_GEN1_3,
     ROOT,
+    _convert_mp4_to_webp,
+    _normalize_sprite_png,
     design_fusion_spec,
     generate_attack_webp,
     generate_back_png,
@@ -355,6 +359,67 @@ def main() -> None:
         save_json(PENDING_PATH, pending)
         upsert_history(merged, "approved")
         print(f"[OK] {merged['name']} exporté vers approved.json !")
+
+    elif event_type == "pokinder_import_asset":
+        kind = (payload.get("kind") or "").strip().lower()
+        source_rel = (payload.get("source_path") or "").strip()
+        if kind not in ("front", "back", "gif"):
+            raise SystemExit(f"Type d'asset importé invalide : '{kind}' (attendu: front, back ou gif).")
+        if not source_rel:
+            raise SystemExit("Payload sans 'source_path'.")
+
+        src_path = (ROOT / source_rel.lstrip("./")).resolve()
+        if not str(src_path).startswith(str(ASSETS_DIR.resolve())):
+            raise SystemExit(f"Chemin source non autorisé : {source_rel}")
+
+        if kind == "gif":
+            ext = src_path.suffix.lower()
+            is_video = ext in (".mp4", ".webm", ".mov", ".m4v", ".ogv")
+            out_name = f"{card_id}_attack.gif" if ext == ".gif" else f"{card_id}_attack.webp"
+            out_path = ASSETS_DIR / out_name
+
+            if src_path.exists():
+                if is_video:
+                    print(f"[Pokinder] Conversion vidéo importée {src_path.name} -> {out_name} (ffmpeg)...")
+                    _convert_mp4_to_webp(src_path, out_path)
+                elif src_path != out_path:
+                    shutil.copy2(src_path, out_path)
+                if src_path != out_path and src_path.exists():
+                    src_path.unlink()
+            elif not (out_path.exists() and out_path.stat().st_size > 1000):
+                raise FileNotFoundError(f"Fichier importé introuvable : {source_rel}")
+
+            for stale_ext in (".webp", ".gif", ".png", ".mp4"):
+                stale = ASSETS_DIR / f"{card_id}_attack{stale_ext}"
+                if stale != out_path and stale.exists():
+                    stale.unlink()
+
+            final_rel = f"./data/assets/{out_name}"
+            sync_card_fields(card_id, {"animation_gif": final_rel}, pending, approved, history)
+            save_json(PENDING_PATH, pending)
+            save_json(APPROVED_PATH, approved)
+            save_json(HISTORY_PATH, history)
+            print(f"[OK] Animation importée et prête : {final_rel}")
+        else:
+            out_name = f"{card_id}_{kind}.png"
+            out_path = ASSETS_DIR / out_name
+            if src_path.exists():
+                raw_img = Image.open(src_path).convert("RGBA")
+                final_img = _normalize_sprite_png(raw_img)
+                out_path.parent.mkdir(parents=True, exist_ok=True)
+                final_img.save(out_path, format="PNG", optimize=True)
+                if src_path != out_path and src_path.exists():
+                    src_path.unlink()
+            elif not (out_path.exists() and out_path.stat().st_size > 1000):
+                raise FileNotFoundError(f"Image importée introuvable : {source_rel}")
+
+            field = "image_front" if kind == "front" else "image_back"
+            final_rel = f"./data/assets/{out_name}"
+            sync_card_fields(card_id, {field: final_rel}, pending, approved, history)
+            save_json(PENDING_PATH, pending)
+            save_json(APPROVED_PATH, approved)
+            save_json(HISTORY_PATH, history)
+            print(f"[OK] Image {kind.upper()} importée et normalisée : {final_rel}")
 
     elif event_type == "pokinder_delete_asset":
         kind = (payload.get("kind") or "").strip().lower()
