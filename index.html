@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=2.0.0" />
+  <link rel="stylesheet" href="./css/style.css?v=2.1.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -144,13 +144,13 @@
       </div>
 
       <div class="filter-bar" id="matchesFilters">
-        <button class="filter-chip active" data-filter="all" type="button">Tous</button>
-        <button class="filter-chip super-chip" data-filter="superliked" type="button">★ Super Likes</button>
-        <button class="filter-chip" data-filter="ready" type="button">Prêt Pokefight</button>
-        <button class="filter-chip" data-filter="approved" type="button">Validés</button>
+        <button class="filter-chip super-chip active" data-filter="superliked" type="button">★ Super-liké</button>
+        <button class="filter-chip" data-filter="approved" type="button">Liké</button>
         <button class="filter-chip" data-filter="pending" type="button">En attente</button>
-        <button class="filter-chip" data-filter="rejected" type="button">Rejetés</button>
-        <button class="filter-chip" data-filter="incomplete" type="button">Incomplets</button>
+        <button class="filter-chip" data-filter="all" type="button">Tous</button>
+        <button class="filter-chip" data-filter="rejected" type="button">Disliké</button>
+        <button class="filter-chip" data-filter="incomplete" type="button">Incomplet</button>
+        <button class="filter-chip" data-filter="ready" type="button">Prêt Pokefight</button>
       </div>
 
       <div class="matches-list" id="matchesList"></div>
@@ -237,14 +237,27 @@
       </div>
 
       <div id="fusionManualBox" hidden>
-        <div class="field">
-          <label for="fusionParentA">Parent 1</label>
-          <select id="fusionParentA" class="full-select"></select>
+        <div class="fusion-visual-picker">
+          <div class="fusion-parent-card" id="pickParentABtn" role="button" tabindex="0" title="Choisir le Parent 1">
+            <span class="fusion-parent-tag">Parent 1</span>
+            <button class="fusion-dice-btn" id="diceParentABtn" type="button" title="Tirer Parent 1 au hasard">🎲</button>
+            <img id="fusionParentAImg" src="" alt="Parent 1" />
+            <strong id="fusionParentAName">Dracaufeu</strong>
+            <span class="fusion-parent-num" id="fusionParentANum">#006</span>
+          </div>
+
+          <div class="fusion-x-badge" aria-hidden="true">×</div>
+
+          <div class="fusion-parent-card" id="pickParentBBtn" role="button" tabindex="0" title="Choisir le Parent 2">
+            <span class="fusion-parent-tag">Parent 2</span>
+            <button class="fusion-dice-btn" id="diceParentBBtn" type="button" title="Tirer Parent 2 au hasard">🎲</button>
+            <img id="fusionParentBImg" src="" alt="Parent 2" />
+            <strong id="fusionParentBName">Aquali</strong>
+            <span class="fusion-parent-num" id="fusionParentBNum">#134</span>
+          </div>
         </div>
-        <div class="field">
-          <label for="fusionParentB">Parent 2</label>
-          <select id="fusionParentB" class="full-select"></select>
-        </div>
+        <select id="fusionParentA" hidden></select>
+        <select id="fusionParentB" hidden></select>
       </div>
 
       <div class="sheet-footer-actions fusion-actions-col">
@@ -260,6 +273,22 @@
         </div>
         <textarea id="fusionPromptTextarea" readonly rows="4"></textarea>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SÉLECTEUR VISUEL DE POKÉMON (POKÉAPI — V2.1.0) -->
+  <div class="modal-backdrop" id="pokemonPickerModal">
+    <div class="sheet picker-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="pokemonPickerTitle">Choisir un Pokémon</h3>
+        <button class="ghost-btn" type="button" data-close-modal="pokemonPickerModal">Fermer</button>
+      </div>
+      <div class="picker-search-bar">
+        <input id="pokemonPickerSearch" class="search-input" type="search" placeholder="Rechercher par nom ou n° (ex: Dracaufeu, 150)..." autocomplete="off" />
+        <button class="ghost-btn" id="pokemonPickerRandomBtn" type="button" title="Tirer au hasard">🎲</button>
+      </div>
+      <div class="pokemon-picker-grid" id="pokemonPickerGrid"></div>
     </div>
   </div>
 
@@ -416,6 +445,7 @@
     </div>
 
     <div class="tcg-stage" id="tcgStage">
+      <div class="tcg-card-fan-under" id="tcgCardFanUnder" aria-hidden="true"></div>
       <div class="tcg-card-scene" id="tcgCardScene">
         <div class="tcg-card-3d" id="tcgCard3d">
           <!-- FACE AVANT : CARTE POKÉMON ULTRA HOLO -->
@@ -477,7 +507,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v2.0.0)</strong>
+          <strong>Mise à jour &amp; Cache (v2.1.0)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -486,7 +516,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "2.0.0";
+    window.POKINDER_VERSION = "2.1.0";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -498,11 +528,11 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=2.0.0"></script>
-  <script src="./js/github-bridge.js?v=2.0.0"></script>
-  <script src="./js/app.js?v=2.0.0"></script>
+  <script src="./js/data-demo.js?v=2.1.0"></script>
+  <script src="./js/github-bridge.js?v=2.1.0"></script>
+  <script src="./js/app.js?v=2.1.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.0.0</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.1.0</div>
 </body>
 </html>
