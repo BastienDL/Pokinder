@@ -10,6 +10,8 @@ on:
       - pokinder_generate_custom
       - pokinder_update_card
       - pokinder_delete_asset
+      - pokinder_replay_all
+      - pokinder_import_asset
 
 permissions:
   contents: write
@@ -28,7 +30,7 @@ jobs:
           cache: "pip"
 
       - name: Installer ffmpeg (conversion WebP animé)
-        if: github.event.action == 'pokinder_generate_gif' || github.event.action == 'pokinder_approve'
+        if: github.event.action == 'pokinder_generate_gif' || github.event.action == 'pokinder_approve' || github.event.action == 'pokinder_import_asset'
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Installer les dépendances Python
