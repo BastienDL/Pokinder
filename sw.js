@@ -1,13 +1,13 @@
-const APP_VERSION = "1.1.1";
+const APP_VERSION = "1.1.2";
 const CACHE_NAME = `pokinder-shell-v${APP_VERSION}`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/style.css?v=1.1.1",
-  "./js/app.js?v=1.1.1",
-  "./js/data-demo.js?v=1.1.1",
-  "./js/github-bridge.js?v=1.1.1"
+  "./css/style.css?v=1.1.2",
+  "./js/app.js?v=1.1.2",
+  "./js/data-demo.js?v=1.1.2",
+  "./js/github-bridge.js?v=1.1.2"
 ];
 
 self.addEventListener("install", (event) => {

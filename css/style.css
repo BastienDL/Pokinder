@@ -2966,3 +2966,550 @@ html, body {
     radial-gradient(circle at 82% 60%, rgba(254, 240, 138, 0.95) 0 1.5px, transparent 3px),
     radial-gradient(circle at 26% 78%, rgba(255, 251, 235, 0.92) 0 1.3px, transparent 2.6px);
 }
+
+
+/* =========================================================
+   AJOUTS V1.1.2 : 4 ÉDITIONS COLLECTOR SUR-MESURE
+   RAINBOW • SILVER • GOLD • COSMOS (ÉTOILES EN FILIGRANE ULTRA-HOLO)
+   ========================================================= */
+
+/* Sélecteur 4 finitions compact (tient sur 1 ligne dès 350px) */
+.tcg-holo-picker {
+  gap: 3px;
+  padding: 3px;
+  flex-wrap: nowrap;
+  max-width: 96vw;
+}
+
+.tcg-finish-btn {
+  padding: 5px 8px;
+  font-size: 0.66rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 380px) {
+  .tcg-finish-btn {
+    padding: 4px 6px;
+    font-size: 0.61rem;
+  }
+}
+
+.tcg-finish-btn.active[data-holo="cosmos"] {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(217, 70, 239, 0.42), rgba(34, 211, 238, 0.42));
+  border-color: rgba(192, 132, 252, 0.9);
+  color: #f5f3ff;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+}
+
+/* Badge carte Cosmos dans Matchs & Créatures */
+.asset-pill.tcg-saved-cosmos {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(217, 70, 239, 0.28));
+  border-color: rgba(192, 132, 252, 0.65);
+  color: #e9d5ff;
+}
+
+/* Couche filigrane dédiée aux étoiles / constellations (surtout mode Cosmos) */
+.tcg-holo-filigree {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 11;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+/* Halo/décor interne d'artwork réactif à chaque édition */
+.tcg-art-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+/* ---------------------------------------------------------
+   ÉDITION 1 : RAINBOW (HYPER RARE PRISME NACRÉ)
+   Fond opalescent nacré + facettes cristal + arène aurore prismatique
+   --------------------------------------------------------- */
+.tcg-card-3d.holo-rainbow .tcg-face-front {
+  background: linear-gradient(
+    var(--holo-angle),
+    #f9a8d4 0%,
+    #fde68a 18%,
+    #a7f3d0 36%,
+    #93c5fd 54%,
+    #ddd6fe 72%,
+    #fbcfe8 88%,
+    #fef08a 100%
+  );
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.8),
+    0 0 38px rgba(244, 114, 182, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-inner-card {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.72), transparent 44%),
+    radial-gradient(circle at 86% 82%, rgba(244, 114, 182, 0.28), transparent 48%),
+    linear-gradient(
+      148deg,
+      #fce7f3 0%,
+      #fef9c3 24%,
+      #dcfce7 48%,
+      #e0f2fe 72%,
+      #ede9fe 100%
+    );
+  border-color: rgba(255, 255, 255, 0.85);
+  color: #111827;
+  box-shadow: inset 0 0 22px rgba(168, 85, 247, 0.16);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-inner-card::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z' fill='none' stroke='rgba(255,255,255,0.42)' stroke-width='0.9'/%3E%3Cpath d='M24 8L40 24L24 40L8 24Z' fill='none' stroke='rgba(168,85,247,0.14)' stroke-width='0.7'/%3E%3C/svg%3E");
+  background-size: 48px 48px;
+}
+
+.tcg-card-3d.holo-rainbow .tcg-poke-name,
+.tcg-card-3d.holo-rainbow .tcg-hp-val,
+.tcg-card-3d.holo-rainbow .tcg-hp-lbl,
+.tcg-card-3d.holo-rainbow .tcg-attack-name,
+.tcg-card-3d.holo-rainbow .tcg-attack-dmg {
+  color: #0f172a;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-attack-row,
+.tcg-card-3d.holo-rainbow .tcg-meta-bar {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(168, 85, 247, 0.22);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-attack-desc,
+.tcg-card-3d.holo-rainbow .tcg-lore-strip,
+.tcg-card-3d.holo-rainbow .tcg-collector-bar,
+.tcg-card-3d.holo-rainbow .tcg-meta-lbl,
+.tcg-card-3d.holo-rainbow .tcg-meta-val {
+  color: rgba(15, 23, 42, 0.84);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-lore-strip {
+  background: rgba(255, 255, 255, 0.56);
+  border-left-color: #ec4899;
+}
+
+.tcg-card-3d.holo-rainbow .tcg-art-shell {
+  background: linear-gradient(135deg, #f9a8d4, #fde047, #67e8f9, #c084fc);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-art-window {
+  background:
+    radial-gradient(circle at 22% 24%, rgba(244, 114, 182, 0.58), transparent 52%),
+    radial-gradient(circle at 80% 28%, rgba(56, 189, 248, 0.58), transparent 54%),
+    radial-gradient(circle at 50% 82%, rgba(250, 204, 21, 0.42), transparent 55%),
+    linear-gradient(145deg, #2e1065 0%, #0f3564 52%, #500724 100%);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-art-deco {
+  background:
+    linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.16) 36%, transparent 48%),
+    linear-gradient(62deg, transparent 48%, rgba(167, 243, 208, 0.16) 60%, transparent 72%),
+    radial-gradient(circle at 18% 72%, rgba(255, 255, 255, 0.32) 0 3px, transparent 10px),
+    radial-gradient(circle at 82% 26%, rgba(253, 224, 71, 0.34) 0 4px, transparent 12px);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-art-caption {
+  background: linear-gradient(90deg, #fbcfe8, #fef9c3, #bae6fd, #e9d5ff);
+  color: #0f172a;
+}
+
+.tcg-card-3d.holo-rainbow .tcg-holo-foil {
+  opacity: var(--holo-opacity);
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.95) contrast(1.08) saturate(1.22);
+}
+
+/* ---------------------------------------------------------
+   ÉDITION 2 : SILVER (PLATINE & CHROME MIROIR)
+   Métal brossé titane + studio spotlight argent glacé + gravure géométrique
+   --------------------------------------------------------- */
+.tcg-card-3d.holo-silver .tcg-face-front {
+  background: linear-gradient(
+    var(--holo-angle),
+    #475569 0%,
+    #f8fafc 16%,
+    #94a3b8 32%,
+    #e0f2fe 50%,
+    #cbd5e1 68%,
+    #ffffff 84%,
+    #475569 100%
+  );
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.84),
+    0 0 36px rgba(186, 230, 253, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.tcg-card-3d.holo-silver .tcg-inner-card {
+  background:
+    radial-gradient(circle at 24% 12%, rgba(255, 255, 255, 0.55), transparent 46%),
+    linear-gradient(
+      152deg,
+      #f1f5f9 0%,
+      #cbd5e1 28%,
+      #94a3b8 56%,
+      #cbd5e1 80%,
+      #64748b 100%
+    );
+  border-color: rgba(248, 250, 252, 0.82);
+  color: #0f172a;
+  box-shadow: inset 0 0 26px rgba(15, 23, 42, 0.28);
+}
+
+.tcg-card-3d.holo-silver .tcg-inner-card::before {
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.24) 0px,
+      rgba(255, 255, 255, 0.24) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cpolygon points='28,2 54,28 28,54 2,28' fill='none' stroke='rgba(15,23,42,0.08)' stroke-width='1'/%3E%3Ccircle cx='28' cy='28' r='6' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size: auto, 56px 56px;
+}
+
+.tcg-card-3d.holo-silver .tcg-poke-name,
+.tcg-card-3d.holo-silver .tcg-hp-val,
+.tcg-card-3d.holo-silver .tcg-hp-lbl,
+.tcg-card-3d.holo-silver .tcg-attack-name,
+.tcg-card-3d.holo-silver .tcg-attack-dmg {
+  color: #0b1120;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.tcg-card-3d.holo-silver .tcg-stage-pill {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: #f8fafc;
+  border-color: rgba(226, 232, 240, 0.65);
+}
+
+.tcg-card-3d.holo-silver .tcg-attack-row,
+.tcg-card-3d.holo-silver .tcg-meta-bar {
+  background: rgba(248, 250, 252, 0.74);
+  border-color: rgba(51, 65, 85, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 6px rgba(15, 23, 42, 0.1);
+}
+
+.tcg-card-3d.holo-silver .tcg-attack-desc,
+.tcg-card-3d.holo-silver .tcg-lore-strip,
+.tcg-card-3d.holo-silver .tcg-collector-bar,
+.tcg-card-3d.holo-silver .tcg-meta-lbl,
+.tcg-card-3d.holo-silver .tcg-meta-val {
+  color: rgba(15, 23, 42, 0.86);
+}
+
+.tcg-card-3d.holo-silver .tcg-lore-strip {
+  background: rgba(241, 245, 249, 0.62);
+  border-left-color: #38bdf8;
+}
+
+.tcg-card-3d.holo-silver .tcg-art-shell {
+  background: linear-gradient(135deg, #ffffff, #64748b, #e2e8f0, #334155);
+}
+
+.tcg-card-3d.holo-silver .tcg-art-window {
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(224, 242, 254, 0.34), transparent 56%),
+    radial-gradient(circle at 50% 100%, rgba(148, 163, 184, 0.32), transparent 52%),
+    linear-gradient(160deg, #0b1322 0%, #1e293b 48%, #020617 100%);
+}
+
+.tcg-card-3d.holo-silver .tcg-art-deco {
+  background:
+    conic-gradient(from 195deg at 50% -12%, transparent 0deg, rgba(226, 232, 240, 0.24) 16deg, transparent 34deg, rgba(186, 230, 253, 0.2) 52deg, transparent 72deg),
+    radial-gradient(circle at 50% 52%, transparent 44%, rgba(226, 232, 240, 0.18) 45%, transparent 47%),
+    radial-gradient(circle at 50% 52%, transparent 62%, rgba(148, 163, 184, 0.12) 63%, transparent 65%);
+}
+
+.tcg-card-3d.holo-silver .tcg-art-caption {
+  background: linear-gradient(90deg, #cbd5e1, #f8fafc, #cbd5e1);
+  color: #0f172a;
+}
+
+/* ---------------------------------------------------------
+   ÉDITION 3 : GOLD (OR 24K SECRET RARE — SANCTUAIRE IMPÉRIAL)
+   Obsidienne & Or gravé guilloché + rayons solaires dorés derrière le Pokémon
+   --------------------------------------------------------- */
+.tcg-card-3d.holo-gold .tcg-face-front {
+  background: linear-gradient(
+    var(--holo-angle),
+    #78350f 0%,
+    #fde047 16%,
+    #fef9c3 32%,
+    #d97706 48%,
+    #fef08a 66%,
+    #b45309 84%,
+    #fde047 100%
+  );
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.86),
+    0 0 44px rgba(245, 158, 11, 0.48),
+    inset 0 0 0 1px rgba(254, 249, 195, 0.78);
+}
+
+.tcg-card-3d.holo-gold .tcg-inner-card {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(253, 224, 71, 0.34), transparent 46%),
+    radial-gradient(circle at 84% 88%, rgba(245, 158, 11, 0.28), transparent 48%),
+    linear-gradient(
+      152deg,
+      #3b2307 0%,
+      #5e380a 26%,
+      #1f1203 58%,
+      #422506 86%,
+      #1a0f02 100%
+    );
+  border-color: rgba(253, 224, 71, 0.78);
+  color: #fef9c3;
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
+}
+
+.tcg-card-3d.holo-gold .tcg-inner-card::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cpath d='M26 2L50 26L26 50L2 26Z' fill='none' stroke='rgba(253,224,71,0.16)' stroke-width='0.9'/%3E%3Cpath d='M26 11L41 26L26 41L11 26Z' fill='none' stroke='rgba(251,191,36,0.12)' stroke-width='0.7'/%3E%3Ccircle cx='26' cy='26' r='2.2' fill='rgba(254,240,138,0.22)'/%3E%3C/svg%3E");
+  background-size: 52px 52px;
+}
+
+.tcg-card-3d.holo-gold .tcg-poke-name,
+.tcg-card-3d.holo-gold .tcg-hp-val,
+.tcg-card-3d.holo-gold .tcg-hp-lbl,
+.tcg-card-3d.holo-gold .tcg-attack-name,
+.tcg-card-3d.holo-gold .tcg-attack-dmg {
+  color: #fef3c7;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+}
+
+.tcg-card-3d.holo-gold .tcg-stage-pill {
+  background: linear-gradient(135deg, #fde047, #d97706);
+  color: #291502;
+  border-color: #fef9c3;
+}
+
+.tcg-card-3d.holo-gold .tcg-attack-row,
+.tcg-card-3d.holo-gold .tcg-meta-bar {
+  background: rgba(15, 8, 2, 0.62);
+  border-color: rgba(253, 224, 71, 0.36);
+  box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.18);
+}
+
+.tcg-card-3d.holo-gold .tcg-attack-desc,
+.tcg-card-3d.holo-gold .tcg-lore-strip,
+.tcg-card-3d.holo-gold .tcg-collector-bar,
+.tcg-card-3d.holo-gold .tcg-meta-lbl,
+.tcg-card-3d.holo-gold .tcg-meta-val {
+  color: rgba(254, 243, 199, 0.88);
+}
+
+.tcg-card-3d.holo-gold .tcg-lore-strip {
+  background: rgba(12, 7, 2, 0.56);
+  border-left-color: #facc15;
+}
+
+.tcg-card-3d.holo-gold .tcg-art-shell {
+  background: linear-gradient(135deg, #fef9c3, #d97706, #fde047, #78350f);
+}
+
+.tcg-card-3d.holo-gold .tcg-art-window {
+  background:
+    radial-gradient(circle at 50% 46%, rgba(251, 191, 36, 0.52) 0%, rgba(146, 64, 14, 0.42) 42%, #140902 82%),
+    linear-gradient(160deg, #451a03 0%, #1c0c02 100%);
+}
+
+.tcg-card-3d.holo-gold .tcg-art-deco {
+  background:
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(253, 224, 71, 0.14) 0deg 10deg,
+      transparent 10deg 26deg
+    ),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(253, 224, 71, 0.22) 49%, transparent 51%);
+}
+
+.tcg-card-3d.holo-gold .tcg-art-caption {
+  background: linear-gradient(90deg, #f59e0b, #fef08a, #d97706);
+  color: #1f1102;
+}
+
+/* ---------------------------------------------------------
+   ÉDITION 4 : COSMOS (ULTRA-HOLO GALACTIQUE — ÉTOILES EN FILIGRANE)
+   Nébuleuse spatiale profonde + étoiles filigranées SVG + ULTRA-HOLO FULL POWER !
+   --------------------------------------------------------- */
+.tcg-card-3d.holo-cosmos .tcg-face-front {
+  background: linear-gradient(
+    var(--holo-angle),
+    #38bdf8 0%,
+    #a855f7 20%,
+    #ec4899 40%,
+    #fde047 60%,
+    #22d3ee 80%,
+    #818cf8 100%
+  );
+  box-shadow:
+    0 26px 70px rgba(0, 0, 0, 0.88),
+    0 0 50px rgba(168, 85, 247, 0.52),
+    0 0 26px rgba(34, 211, 238, 0.36),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-inner-card {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(168, 85, 247, 0.42), transparent 46%),
+    radial-gradient(circle at 84% 72%, rgba(34, 211, 238, 0.36), transparent 48%),
+    radial-gradient(circle at 50% 45%, rgba(236, 72, 153, 0.22), transparent 56%),
+    linear-gradient(155deg, #070317 0%, #190d3f 42%, #2b0f4e 70%, #091b38 100%);
+  border-color: rgba(192, 132, 252, 0.68);
+  color: #f8fafc;
+  box-shadow: inset 0 0 32px rgba(15, 5, 42, 0.82);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-inner-card::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='0.9'%3E%3Cpath d='M22 10 L24.5 18.5 L33 21 L24.5 23.5 L22 32 L19.5 23.5 L11 21 L19.5 18.5 Z'/%3E%3Cpath d='M68 54 L70 60 L76 62 L70 64 L68 70 L66 64 L60 62 L66 60 Z'/%3E%3Cpolygon points='66,14 68,20 74,20 69,24 71,30 66,26 61,30 63,24 58,20 64,20' stroke='rgba(253,224,71,0.34)'/%3E%3Ccircle cx='24' cy='68' r='5' stroke='rgba(125,211,252,0.28)' stroke-dasharray='2 2'/%3E%3Cline x1='22' y1='21' x2='66' y2='22' stroke='rgba(192,132,252,0.16)' stroke-dasharray='2 4'/%3E%3C/g%3E%3Ccircle cx='46' cy='42' r='1.3' fill='rgba(255,255,255,0.55)'/%3E%3Ccircle cx='12' cy='48' r='1' fill='rgba(165,243,252,0.6)'/%3E%3Ccircle cx='80' cy='80' r='1.2' fill='rgba(253,224,71,0.55)'/%3E%3C/svg%3E");
+  background-size: 90px 90px;
+}
+
+.tcg-card-3d.holo-cosmos .tcg-poke-name,
+.tcg-card-3d.holo-cosmos .tcg-hp-val,
+.tcg-card-3d.holo-cosmos .tcg-hp-lbl,
+.tcg-card-3d.holo-cosmos .tcg-attack-name,
+.tcg-card-3d.holo-cosmos .tcg-attack-dmg {
+  color: #f8fafc;
+  text-shadow: 0 1px 6px rgba(168, 85, 247, 0.7);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-stage-pill {
+  background: linear-gradient(135deg, #c084fc, #38bdf8);
+  color: #09041d;
+  border-color: #f5d0fe;
+}
+
+.tcg-card-3d.holo-cosmos .tcg-attack-row,
+.tcg-card-3d.holo-cosmos .tcg-meta-bar {
+  background: rgba(7, 4, 24, 0.62);
+  border-color: rgba(168, 85, 247, 0.42);
+  box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.22);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-attack-desc,
+.tcg-card-3d.holo-cosmos .tcg-lore-strip,
+.tcg-card-3d.holo-cosmos .tcg-collector-bar,
+.tcg-card-3d.holo-cosmos .tcg-meta-lbl,
+.tcg-card-3d.holo-cosmos .tcg-meta-val {
+  color: rgba(233, 213, 255, 0.9);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-lore-strip {
+  background: rgba(8, 5, 28, 0.58);
+  border-left-color: #38bdf8;
+}
+
+.tcg-card-3d.holo-cosmos .tcg-art-shell {
+  background: linear-gradient(135deg, #38bdf8, #c084fc, #fde047, #ec4899);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-art-window {
+  background:
+    radial-gradient(circle at 26% 28%, rgba(192, 132, 252, 0.62), transparent 50%),
+    radial-gradient(circle at 76% 68%, rgba(34, 211, 238, 0.56), transparent 52%),
+    radial-gradient(circle at 50% 48%, rgba(236, 72, 153, 0.34), transparent 58%),
+    radial-gradient(circle at 50% 50%, #140836 0%, #03010c 100%);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-art-deco {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 38%, rgba(165, 243, 252, 0.24) 39%, transparent 41%),
+    radial-gradient(circle at 50% 50%, transparent 58%, rgba(192, 132, 252, 0.22) 59%, transparent 61%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M25 18L27.5 26L35.5 28.5L27.5 31L25 39L22.5 31L14.5 28.5L22.5 26Z' fill='rgba(255,255,255,0.68)'/%3E%3Cpath d='M94 76L96 82L102 84L96 86L94 92L92 86L86 84L92 82Z' fill='rgba(253,224,71,0.72)'/%3E%3Ccircle cx='88' cy='26' r='2' fill='rgba(125,211,252,0.8)'/%3E%3Ccircle cx='30' cy='92' r='1.6' fill='rgba(244,114,182,0.8)'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 120px 120px;
+}
+
+.tcg-card-3d.holo-cosmos .tcg-art-caption {
+  background: linear-gradient(90deg, #c084fc, #7dd3fc, #fde047, #f472b6);
+  color: #09041d;
+}
+
+/* Couche étoiles filigranées interactives en parallaxe — FULL POWER sur Cosmos ! */
+.tcg-card-3d.holo-cosmos .tcg-holo-filigree {
+  opacity: calc(var(--holo-opacity) * 0.95);
+  mix-blend-mode: screen;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110' viewBox='0 0 110 110'%3E%3Cg fill='none' stroke-width='1.1'%3E%3Cpath d='M28 12L31 23L42 26L31 29L28 40L25 29L14 26L25 23Z' stroke='rgba(255,255,255,0.88)'/%3E%3Cpath d='M82 56L84.5 64.5L93 67L84.5 69.5L82 78L79.5 69.5L71 67L79.5 64.5Z' stroke='rgba(125,211,252,0.92)'/%3E%3Cpolygon points='78,16 80.5,23.5 88.5,23.5 82,28 84.5,35.5 78,31 71.5,35.5 74,28 67.5,23.5 75.5,23.5' stroke='rgba(253,224,71,0.9)'/%3E%3Cpolygon points='28,74 30,80 36,80 31,83.5 33,89.5 28,86 23,89.5 25,83.5 20,80 26,80' stroke='rgba(244,114,182,0.88)'/%3E%3Ccircle cx='56' cy='50' r='8' stroke='rgba(192,132,252,0.48)' stroke-dasharray='2 3'/%3E%3C/g%3E%3Ccircle cx='56' cy='50' r='1.8' fill='rgba(255,255,255,0.95)'/%3E%3C/svg%3E");
+  background-size: 110px 110px;
+  background-position: calc(var(--bg-x) * 0.85) calc(var(--bg-y) * 0.85);
+  -webkit-mask-image: radial-gradient(circle 220px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: radial-gradient(circle 220px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+/* Film holographique ULTRA-INTENSE sur Cosmos */
+.tcg-card-3d.holo-cosmos .tcg-holo-foil {
+  opacity: var(--holo-opacity);
+  mix-blend-mode: color-dodge;
+  background-image:
+    repeating-linear-gradient(
+      var(--holo-angle),
+      rgba(255, 0, 128, 0.56) 0%,
+      rgba(255, 215, 0, 0.54) 14%,
+      rgba(0, 255, 195, 0.56) 28%,
+      rgba(0, 174, 255, 0.58) 42%,
+      rgba(168, 85, 247, 0.58) 56%,
+      rgba(255, 0, 128, 0.56) 70%
+    ),
+    conic-gradient(
+      from var(--holo-angle) at var(--mx) var(--my),
+      rgba(56, 189, 248, 0.32),
+      rgba(236, 72, 153, 0.32),
+      rgba(253, 224, 71, 0.32),
+      rgba(168, 85, 247, 0.32),
+      rgba(56, 189, 248, 0.32)
+    ),
+    repeating-linear-gradient(
+      calc(var(--holo-angle) + 60deg),
+      rgba(255, 255, 255, 0.16) 0px,
+      rgba(255, 255, 255, 0.16) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+  background-size: 240% 240%, 160% 160%, 100% 100%;
+  background-position: var(--bg-x) var(--bg-y), center, center;
+  filter: brightness(0.95) contrast(1.28) saturate(1.48);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.tcg-card-3d.holo-cosmos .tcg-holo-sparkle {
+  opacity: calc(var(--holo-opacity) * 1.0);
+  background-image:
+    radial-gradient(circle at 10% 16%, rgba(255, 255, 255, 1) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 30% 38%, rgba(253, 224, 71, 0.98) 0 1.8px, transparent 3.4px),
+    radial-gradient(circle at 64% 20%, rgba(125, 211, 252, 1) 0 1.6px, transparent 3.2px),
+    radial-gradient(circle at 84% 52%, rgba(244, 114, 182, 0.98) 0 1.8px, transparent 3.5px),
+    radial-gradient(circle at 22% 76%, rgba(192, 132, 252, 0.98) 0 1.6px, transparent 3.2px),
+    radial-gradient(circle at 54% 84%, rgba(110, 231, 183, 0.98) 0 1.5px, transparent 3px),
+    radial-gradient(circle at 76% 86%, rgba(255, 255, 255, 1) 0 1.4px, transparent 2.8px);
+  background-size: 92px 92px;
+  -webkit-mask-image: radial-gradient(circle 210px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.18) 100%);
+  mask-image: radial-gradient(circle 210px at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.65) 55%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+.tcg-card-3d.holo-cosmos .tcg-holo-glare {
+  background: radial-gradient(
+    farthest-corner circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(192, 132, 252, 0.34) 28%,
+    rgba(0, 0, 0, 0.22) 85%
+  );
+}
