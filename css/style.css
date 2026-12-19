@@ -4231,12 +4231,17 @@ video.tcg-sprite-gif {
   pointer-events: none;
   z-index: 1;
   transform: translate3d(18px, 10px, 0) rotate(6.5deg) scale(0.92);
-  opacity: 0.62;
+  opacity: 0;
+  visibility: hidden;
   filter: brightness(0.76);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, filter 0.28s ease;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, filter 0.26s ease, visibility 0.2s ease;
   will-change: transform, opacity;
   overflow: hidden;
   box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+}
+
+.tcg-card-fan-under.is-visible {
+  visibility: visible;
 }
 
 .tcg-card-fan-under.is-dragging {
@@ -4261,7 +4266,9 @@ video.tcg-sprite-gif {
 }
 
 .tcg-card-scene {
+  position: relative;
   z-index: 2;
+  isolation: isolate;
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
 }
 
@@ -4645,4 +4652,40 @@ video.tcg-sprite-gif {
   font-size: 0.58rem;
   color: var(--muted);
   font-weight: 700;
+}
+
+
+/* =========================================================
+   AJOUTS V2.1.2 : CYCLE VIVANT COMPLET (FACE 2,5s -> VIDÉO/GIF -> DOS 1,5s)
+   ========================================================= */
+.tcg-sprite-back {
+  position: absolute;
+  max-width: 88%;
+  max-height: 92%;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.6));
+  transform: translate3d(var(--px), var(--py), 0) scale(1.02);
+  transition: opacity 0.45s ease, transform 0.25s ease;
+  animation: tcgLivingFloat 3.6s ease-in-out infinite;
+}
+
+.tcg-art-window.is-back .tcg-sprite-front,
+.tcg-art-window.is-back .tcg-sprite-gif {
+  opacity: 0;
+}
+
+.tcg-art-window.is-back .tcg-sprite-back {
+  opacity: 1;
+}
+
+.tcg-art-window.is-living .tcg-sprite-back {
+  opacity: 0;
+}
+
+.tcg-art-window.is-back .tcg-living-dot {
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
 }
