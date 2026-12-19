@@ -115,11 +115,75 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
+  const APP_VERSION = window.POKINDER_VERSION || "1.1.1";
+  let swReloadTriggered = false;
+
+  async function purgeAllCachesAndReload(targetVersion = null) {
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map(r => r.unregister()));
+      }
+    } catch { /* ignore */ }
+    const vTag = targetVersion || String(Date.now());
+    const u = new URL(window.location.href);
+    u.searchParams.set("_v", vTag);
+    u.searchParams.set("_t", String(Date.now()));
+    window.location.replace(u.toString());
+  }
+
+  async function checkForAppUpdate(silent = true) {
+    try {
+      const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const meta = await res.json();
+      const remoteVersion = meta && String(meta.version || "").trim();
+      if (remoteVersion && remoteVersion !== APP_VERSION) {
+        if (sessionStorage.getItem("pokinder_reloaded_for") === remoteVersion) return;
+        sessionStorage.setItem("pokinder_reloaded_for", remoteVersion);
+        if (!silent) showToast(`🚀 Nouvelle version v${remoteVersion} — mise à jour...`);
+        await purgeAllCachesAndReload(remoteVersion);
+      }
+    } catch { /* hors-ligne */ }
+  }
+
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
+      navigator.serviceWorker.register(`./sw.js?v=${APP_VERSION}`, { updateViaCache: "none" })
+        .then((reg) => {
+          reg.update().catch(() => {});
+          if (reg.waiting) reg.waiting.postMessage("SKIP_WAITING");
+          reg.addEventListener("updatefound", () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener("statechange", () => {
+              if (nw.state === "installed" && navigator.serviceWorker.controller) {
+                nw.postMessage("SKIP_WAITING");
+              }
+            });
+          });
+        })
+        .catch(() => {});
+    });
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (swReloadTriggered) return;
+      if (sessionStorage.getItem("pokinder_sw_reloaded") === APP_VERSION) return;
+      swReloadTriggered = true;
+      sessionStorage.setItem("pokinder_sw_reloaded", APP_VERSION);
+      window.location.reload();
     });
   }
+
+  // Vérification automatique de nouvelle version au démarrage et au retour premier plan
+  checkForAppUpdate(true);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkForAppUpdate(true);
+  });
 
   function refreshPwaUi() {
     if (isStandalone) {
@@ -587,6 +651,20 @@
         }));
       }
     } catch { /* optionnel */ }
+
+    // Appliquer les cartes holo sauvegardées en local si pas encore synchronisées sur GitHub
+    try {
+      const localTcg = JSON.parse(localStorage.getItem("pokinder_tcg_cards") || "{}");
+      if (localTcg && typeof localTcg === "object") {
+        [deck, approved, remoteHistory].forEach(col => {
+          col.forEach(x => {
+            if (x && x.id && !x.tcg_card && localTcg[x.id]) {
+              x.tcg_card = localTcg[x.id];
+            }
+          });
+        });
+      }
+    } catch { /* ignore */ }
   }
 
   async function loadDeck(notify = false) {
@@ -1211,10 +1289,11 @@
             <span class="asset-pill ${c.image_back ? "ok" : ""}">Dos ${isJobRunning(c.id, "back") ? "⏳" : (c.image_back ? "✓" : "—")}</span>
             <span class="asset-pill ${c.animation_gif ? "ok" : ""}">GIF ${isJobRunning(c.id, "gif") ? "⏳" : (c.animation_gif ? "✓" : "—")}</span>
             <span class="asset-pill ${(c.moves && c.moves.length >= 12) ? "ok" : ""}">${(c.moves || []).length} att.</span>
+            ${c.tcg_card ? `<span class="asset-pill tcg-saved-${c.tcg_card.holo || "rainbow"}">Carte ${c.tcg_card.holo === "gold" ? "Gold ✦" : (c.tcg_card.holo === "silver" ? "Silver ✦" : "Holo ✦")}</span>` : ""}
           </div>
         </div>
         <div class="match-actions">
-          <button class="mini-vote-btn tcg" type="button" data-tcg-id="${c.id}" title="Générer sa carte Pokémon">✦</button>
+          <button class="mini-vote-btn tcg ${c.tcg_card ? "is-saved" : ""}" type="button" data-tcg-id="${c.id}" title="${c.tcg_card ? "Voir la carte Pokémon sauvegardée" : "Générer sa carte Pokémon"}">✦</button>
           <button class="mini-vote-btn nope ${c.status === "rejected" ? "active" : ""}" type="button" data-vote="rejected" data-id="${c.id}" title="Rejeter">✖</button>
           <button class="mini-vote-btn like ${c.status === "approved" ? "active" : ""}" type="button" data-vote="approved" data-id="${c.id}" title="Valider">♥</button>
         </div>
@@ -1831,7 +1910,8 @@
   const tcgModalSub = document.getElementById("tcgModalSub");
   const tcgLivingBtn = document.getElementById("tcgLivingBtn");
   const tcgFlipCardBtn = document.getElementById("tcgFlipCardBtn");
-  const tcgHoloStyleBtn = document.getElementById("tcgHoloStyleBtn");
+  const tcgSaveBtn = document.getElementById("tcgSaveBtn");
+  const tcgHoloPicker = document.getElementById("tcgHoloPicker");
 
   let tcgList = [];
   let tcgIndex = 0;
@@ -1839,7 +1919,34 @@
   let tcgLivingTimer = null;
   let tcgIdleRaf = null;
   let tcgInteracting = false;
-  let tcgHoloMode = "prisme"; // prisme | cosmos
+  let tcgHoloMode = "rainbow"; // rainbow | silver | gold
+
+  const TCG_HOLO_LABELS = {
+    rainbow: "Arc-en-ciel",
+    silver: "Silver",
+    gold: "Gold"
+  };
+
+  function applyTcgHoloVisuals() {
+    tcgCard3d.classList.remove("holo-rainbow", "holo-silver", "holo-gold", "holo-cosmos");
+    tcgCard3d.classList.add(`holo-${tcgHoloMode}`);
+    if (tcgHoloPicker) {
+      tcgHoloPicker.querySelectorAll(".tcg-finish-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.holo === tcgHoloMode);
+      });
+    }
+    const item = tcgList[tcgIndex];
+    if (tcgSaveBtn && item) {
+      const savedHolo = item.tcg_card && item.tcg_card.holo;
+      const isSameSaved = Boolean(savedHolo && savedHolo === tcgHoloMode);
+      tcgSaveBtn.classList.toggle("is-saved", isSameSaved);
+      tcgSaveBtn.textContent = isSameSaved ? "✓ En base" : "💾 Sauvegarder";
+    }
+    const collectorSub = document.getElementById("tcgBackSub");
+    if (collectorSub) {
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.1`;
+    }
+  }
 
   const TCG_THEMES = {
     Feu:      { bg: "linear-gradient(155deg, #f97316 0%, #dc2626 52%, #7f1d1d 100%)", art: "radial-gradient(circle at 50% 45%, #7c2d12, #1c0a05 78%)", aura: "rgba(251, 146, 60, 0.58)", glow: "rgba(249, 115, 22, 0.42)", energy: "#ef4444", ink: "#fff7ed", soft: "rgba(255,247,237,0.88)", panel: "rgba(15, 5, 2, 0.34)", border: "rgba(254, 215, 170, 0.28)", shadow: "0 1px 2px rgba(0,0,0,0.45)" },
@@ -2089,8 +2196,9 @@
     const totalNum = String(tcgList.length).padStart(3, "0");
     const hasGif = Boolean(item.animation_gif);
 
+    const savedTag = item.tcg_card ? ` • ✓ Sauvegardée (${TCG_HOLO_LABELS[item.tcg_card.holo] || "Holo"})` : "";
     tcgModalTitle.textContent = `${item.name} (${tcgIndex + 1}/${tcgList.length})`;
-    tcgModalSub.textContent = `${stageInfo.rarity} • ${hasGif ? "Portrait Vivant (GIF)" : "Portrait 3D Holo"}`;
+    tcgModalSub.textContent = `${stageInfo.rarity} • ${hasGif ? "Portrait Vivant" : "Portrait 3D"}${savedTag}`;
 
     document.getElementById("tcgPrevBtn").style.visibility = tcgList.length > 1 ? "visible" : "hidden";
     document.getElementById("tcgNextBtn").style.visibility = tcgList.length > 1 ? "visible" : "hidden";
@@ -2098,8 +2206,7 @@
     tcgLivingBtn.hidden = !hasGif;
     tcgLivingBtn.classList.toggle("active", tcgLivingEnabled);
     tcgLivingBtn.textContent = tcgLivingEnabled ? "✨ Vivant : ON" : "✨ Vivant : OFF";
-    tcgHoloStyleBtn.textContent = tcgHoloMode === "prisme" ? "✦ Holo : Prisme" : "✦ Holo : Cosmos";
-    tcgCard3d.classList.toggle("holo-cosmos", tcgHoloMode === "cosmos");
+    applyTcgHoloVisuals();
 
     tcgCardFront.style.setProperty("--tcg-bg", theme.bg);
     tcgCardFront.style.setProperty("--tcg-art-bg", theme.art);
@@ -2173,7 +2280,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V1.1.0</span>
+            <span>© Pokinder V1.1.1</span>
           </div>
         </div>
       </div>
@@ -2190,7 +2297,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub">Édition Ultra Holo • V1.1.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.1</div>
       </div>
       <div class="tcg-holo-foil"></div>
       <div class="tcg-holo-glare"></div>
@@ -2219,11 +2326,22 @@
     scheduleTcgLivingCycle(item, false);
   }
 
+  function syncHoloModeFromCurrentCard() {
+    const cur = tcgList[tcgIndex];
+    const saved = cur && cur.tcg_card && cur.tcg_card.holo;
+    if (saved && TCG_HOLO_LABELS[saved]) {
+      tcgHoloMode = saved;
+    } else {
+      tcgHoloMode = "rainbow";
+    }
+  }
+
   function openTcgCardModal(item, sourceList = null) {
     const list = Array.isArray(sourceList) && sourceList.length ? sourceList : getAllCreatures();
     tcgList = list;
     const idx = list.findIndex(x => x && x.id === item.id);
     tcgIndex = idx >= 0 ? idx : 0;
+    syncHoloModeFromCurrentCard();
     tcgCard3d.classList.remove("is-flipped", "is-flipping");
     tcgFlipCardBtn.textContent = "↺ Retourner";
     tcgModal.classList.add("open");
@@ -2239,6 +2357,7 @@
   function stepTcgCard(delta) {
     if (!tcgList.length) return;
     tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
+    syncHoloModeFromCurrentCard();
     tcgCard3d.classList.remove("is-flipped", "is-flipping");
     tcgFlipCardBtn.textContent = "↺ Retourner";
     renderTcgCard();
@@ -2261,7 +2380,7 @@
     tcgCard3d.style.setProperty("--bg-x", `${(nx * 100).toFixed(1)}%`);
     tcgCard3d.style.setProperty("--bg-y", `${(ny * 100).toFixed(1)}%`);
     tcgCard3d.style.setProperty("--holo-angle", `${angle.toFixed(1)}deg`);
-    tcgCard3d.style.setProperty("--holo-opacity", "0.94");
+    tcgCard3d.style.setProperty("--holo-opacity", "0.56");
     tcgCard3d.style.setProperty("--px", `${((nx - 0.5) * 16).toFixed(1)}px`);
     tcgCard3d.style.setProperty("--py", `${((ny - 0.5) * 14).toFixed(1)}px`);
   }
@@ -2269,7 +2388,7 @@
   function resetTcgTilt() {
     tcgInteracting = false;
     tcgCard3d.classList.remove("is-interacting");
-    tcgCard3d.style.setProperty("--holo-opacity", "0.72");
+    tcgCard3d.style.setProperty("--holo-opacity", "0.30");
   }
 
   tcgCardScene.addEventListener("pointerdown", (e) => {
@@ -2316,11 +2435,73 @@
     setTimeout(() => tcgCard3d.classList.remove("is-flipping"), 680);
   };
 
-  tcgHoloStyleBtn.onclick = () => {
-    tcgHoloMode = tcgHoloMode === "prisme" ? "cosmos" : "prisme";
-    tcgCard3d.classList.toggle("holo-cosmos", tcgHoloMode === "cosmos");
-    tcgHoloStyleBtn.textContent = tcgHoloMode === "prisme" ? "✦ Holo : Prisme" : "✦ Holo : Cosmos";
-  };
+  if (tcgHoloPicker) {
+    tcgHoloPicker.querySelectorAll(".tcg-finish-btn").forEach(btn => {
+      btn.onclick = () => {
+        const nextMode = btn.dataset.holo;
+        if (!TCG_HOLO_LABELS[nextMode]) return;
+        tcgHoloMode = nextMode;
+        applyTcgHoloVisuals();
+      };
+    });
+  }
+
+  function saveCurrentTcgCard() {
+    const item = tcgList[tcgIndex];
+    if (!item || !item.id) return;
+    const stageInfo = getTcgStageInfo(item);
+    const attacks = pickTwoTcgMoves(item);
+    const tcgData = {
+      holo: tcgHoloMode,
+      living: Boolean(item.animation_gif && tcgLivingEnabled),
+      hp: computeTcgHp(item),
+      stage: stageInfo.badge,
+      rarity: stageInfo.rarity,
+      attacks: attacks.map(a => ({ name: a.name, type: a.type, dmg: a.dmg, cost: a.cost })),
+      saved_at: new Date().toISOString()
+    };
+
+    item.tcg_card = tcgData;
+    [deck, approved, remoteHistory, replayBackup, modalList, tcgList].forEach(col => {
+      if (!Array.isArray(col)) return;
+      col.forEach(x => {
+        if (x && x.id === item.id) x.tcg_card = tcgData;
+      });
+    });
+
+    try {
+      const localTcg = JSON.parse(localStorage.getItem("pokinder_tcg_cards") || "{}");
+      localTcg[item.id] = tcgData;
+      localStorage.setItem("pokinder_tcg_cards", JSON.stringify(localTcg));
+      if (replaySessionMode !== "demo") {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      }
+    } catch { /* ignore */ }
+
+    applyTcgHoloVisuals();
+    const hasGif = Boolean(item.animation_gif);
+    tcgModalSub.textContent = `${stageInfo.rarity} • ${hasGif ? "Portrait Vivant" : "Portrait 3D"} • ✓ Sauvegardée (${TCG_HOLO_LABELS[tcgHoloMode]})`;
+    if (currentPage === "matches") renderMatches();
+
+    if (replaySessionMode !== "demo" && window.GitHubBridge.isConfigured()) {
+      window.GitHubBridge.dispatch("pokinder_update_card", { id: item.id, tcg_card: tcgData });
+      showToast(`💾 Carte ${TCG_HOLO_LABELS[tcgHoloMode]} de ${item.name} sauvegardée en base !`);
+    } else {
+      showToast(`💾 Carte ${TCG_HOLO_LABELS[tcgHoloMode]} de ${item.name} enregistrée en local`);
+    }
+  }
+
+  if (tcgSaveBtn) {
+    tcgSaveBtn.onclick = () => saveCurrentTcgCard();
+  }
+
+  const forceClearCacheBtn = document.getElementById("forceClearCacheBtn");
+  if (forceClearCacheBtn) {
+    forceClearCacheBtn.onclick = async () => {
+      showToast("🧹 Vidage complet du cache...");
+      await purgeAllCachesAndReload(String(Date.now()));
+    };
+  }
 
   document.addEventListener("keydown", (e) => {
     if (!e.key) return;

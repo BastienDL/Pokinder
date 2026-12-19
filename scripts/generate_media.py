@@ -224,7 +224,7 @@ def main() -> None:
         return
 
     if event_type == "pokinder_update_card":
-        allowed_fields = ("name", "category", "lore", "signature_move", "stats")
+        allowed_fields = ("name", "category", "lore", "signature_move", "stats", "tcg_card")
         updates = {k: payload[k] for k in allowed_fields if k in payload and payload[k] is not None}
         if updates:
             sync_card_fields(card_id, updates, pending, approved, history)
