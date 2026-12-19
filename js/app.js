@@ -880,6 +880,7 @@
     const viewLabels = { studio: "Studio 3D", arena: "Arène Pokefight", stats: "Fiche Stats" };
     const frontSrc = item.image_front || item.image || "";
     const backSrc = item.image_back || frontSrc;
+    const hasRealBack = Boolean(item.image_back);
     const hasRealGif = Boolean(item.animation_gif);
     const backBusy = isJobRunning(item.id, "back");
     const gifBusy = isJobRunning(item.id, "gif");
@@ -893,13 +894,13 @@
 
       <div class="view-chip">${viewLabels[el.dataset.view]}</div>
 
-      <button class="flip-btn" type="button" ${backBusy ? "disabled" : ""} title="Vue de dos">
+      <button class="flip-btn ${hasRealBack ? "has-back" : "no-back"}" type="button" ${backBusy ? "disabled" : ""} title="${hasRealBack ? "Afficher la vue de dos" : "Générer la vue de dos (IA)"}">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
           <path d="M3 3v5h5"/>
           <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
         </svg>
-        <span class="flip-label">${backBusy ? "EN COURS..." : "DOS"}</span>
+        <span class="flip-label">${backBusy ? "EN COURS..." : (hasRealBack ? "DOS" : "+ DOS")}</span>
       </button>
 
       <button class="gif-btn" type="button" ${gifBusy ? "disabled" : ""} title="Animation d'attaque">
