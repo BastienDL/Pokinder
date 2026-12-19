@@ -263,7 +263,37 @@
       "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted cosmic-bovine creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: its translucent nebula-violet chest core pulses brightly as it bounces into a rhythmic twist, spinning its braided coral-and-cream helix arms and ringed pearlescent tail orb to project a dazzling swirling wave of milky-white and magenta-violet stardust energy forward, then landing softly and returning smoothly to idle battle stance. No scene cuts, no text, no UI."
     },
     "created_at": "2026-12-19T04:16:35Z",
-    "status": "pending"
+    "status": "pending",
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Psy",
+            "Normal"
+          ],
+          "dmg": "120",
+          "name": "Voie Lactée",
+          "type": "Psy"
+        },
+        {
+          "cost": [
+            "Psy",
+            "Psy",
+            "Normal",
+            "Normal"
+          ],
+          "dmg": "170",
+          "name": "Psycho-Boost",
+          "type": "Psy"
+        }
+      ],
+      "holo": "rainbow",
+      "hp": 230,
+      "living": false,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T06:25:00.174Z",
+      "stage": "NIV. 2 ★"
+    }
   },
   {
     "id": "ecreoxys-84217-99",
