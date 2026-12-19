@@ -1,5 +1,139 @@
 [
   {
+    "id": "mewlosse-58392-99",
+    "name": "Mewlosse",
+    "parents": [
+      "Démolosse",
+      "Mew"
+    ],
+    "types": [
+      "Ténèbres",
+      "Psy"
+    ],
+    "category": "Pokémon Lutin Braise",
+    "signature_move": "Flamme Astrale",
+    "fx_color": "#F43F5E",
+    "lore": "Il lévite silencieusement dans la nuit en guidant des flammes psychiques d'un rose incandescent du bout de sa queue. Le joyau serti dans son collier d'os absorbe les ténèbres pour les convertir en énergie mentale pure.",
+    "stats": {
+      "PV": 88,
+      "ATK": 95,
+      "DEF": 75,
+      "ATK S": 105,
+      "DEF S": 90,
+      "VIT": 97
+    },
+    "moves": [
+      {
+        "name": "Flamme Astrale",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Vibrobscur",
+        "type": "Ténèbres",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Machination",
+        "type": "Ténèbres",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Feu Follet",
+        "type": "Feu",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 85,
+        "pp": 15
+      },
+      {
+        "name": "Déflagration",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 85,
+        "pp": 5
+      },
+      {
+        "name": "Coup Bas",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Aurasphère",
+        "type": "Combat",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Ball'Ombre",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Soin",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/mewlosse-58392-99_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front view, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow. Subject: a cohesive original agile bipedal feline-canid mythic imp creature with compact, sleek stylized proportions and deep rounded clay-like 3D volumes, poised lightly in a playful floating battle stance. Its slender body blends smooth velvety obsidian-charcoal matte-satin skin with soft pastel rose-pink belly, muzzle, brow dots, and inner-ear accents, plus sleek sculpted ivory-bone bands curving organically around its ribcage and ankles. Its expressive rounded head features a confident smile, large glossy 3D glass-sphere azure-blue eyes, compact triangular ears, and smooth swept-back curved ivory horns tipped in coral-rose. Nestled flush against its chest is a sculpted pale-bone crescent collar holding a luminous translucent rose-magenta crystal orb. Its long slender charcoal-to-rose tail loops gracefully behind it, ending in a bioluminescent rose-coral flame-shaped bulb. Soft volumetric studio lighting and rich ambient occlusion.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted 3D feline-canid mythic imp figurine in lost profile, facing forward-right with the head NOT looking back at the camera. Prominently display the back of its swept-back curved ivory horns tipped in coral-rose, compact charcoal triangular ears, smooth velvety obsidian-charcoal upper back with the sculpted pale-bone collar rim and curved ivory rib bands wrapping neatly toward the sides, ivory ankle cuffs on its hovering hind legs, and its long slender charcoal-to-rose tail looping gracefully toward the camera with its glowing rose-coral flame-shaped bulb tip. Identical matte-satin vinyl figurine materials, rounded 3D volumes, and studio lighting, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero ground shadow.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted feline-canid mythic imp creature executing its signature attack: its translucent rose-magenta chest orb and glowing rose-coral tail flame flare brightly as it hovers upward in a playful spin, extends its charcoal forepaws forward, and unleashes a spiraling ring of luminous magenta-rose psychic flames and dark-violet ember sparks, casting vivid reactive pink-crimson light across its obsidian matte-satin body and ivory bone bands, then drifting smoothly back to its floating idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted feline-canid mythic imp creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: its rose-magenta crystal chest pendant and glowing flame-shaped tail bulb pulse intensely as it floats higher, twirls gracefully in midair, and sweeps both forepaws forward to launch a surging twin spiral of luminous rose-coral psychic fire and shadowy violet starlight forward before settling smoothly back into its hovering battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-19T07:05:55Z",
+    "status": "pending",
+    "at": "2026-12-19T07:09:07Z"
+  },
+  {
     "id": "hokazam-49263-99",
     "name": "Hokazam",
     "parents": [
