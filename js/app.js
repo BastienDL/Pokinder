@@ -115,7 +115,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "1.1.2";
+  const APP_VERSION = window.POKINDER_VERSION || "1.1.3";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -1289,7 +1289,7 @@
             <span class="asset-pill ${c.image_back ? "ok" : ""}">Dos ${isJobRunning(c.id, "back") ? "⏳" : (c.image_back ? "✓" : "—")}</span>
             <span class="asset-pill ${c.animation_gif ? "ok" : ""}">GIF ${isJobRunning(c.id, "gif") ? "⏳" : (c.animation_gif ? "✓" : "—")}</span>
             <span class="asset-pill ${(c.moves && c.moves.length >= 12) ? "ok" : ""}">${(c.moves || []).length} att.</span>
-            ${c.tcg_card ? `<span class="asset-pill tcg-saved-${c.tcg_card.holo || "rainbow"}">Carte ${c.tcg_card.holo === "gold" ? "Gold ✦" : (c.tcg_card.holo === "silver" ? "Silver ✦" : (c.tcg_card.holo === "cosmos" ? "Cosmos ✦" : "Rainbow ✦"))}</span>` : ""}
+            ${c.tcg_card ? `<span class="asset-pill tcg-saved-${c.tcg_card.holo || "rainbow"}">Carte ${c.tcg_card.holo === "light" ? "Light" : (c.tcg_card.holo === "gold" ? "Gold ✦" : (c.tcg_card.holo === "silver" ? "Silver ✦" : (c.tcg_card.holo === "cosmos" ? "Cosmos ✦" : "Rainbow ✦")))}</span>` : ""}
           </div>
         </div>
         <div class="match-actions">
@@ -1919,9 +1919,10 @@
   let tcgLivingTimer = null;
   let tcgIdleRaf = null;
   let tcgInteracting = false;
-  let tcgHoloMode = "rainbow"; // rainbow | silver | gold | cosmos
+  let tcgHoloMode = "rainbow"; // light | rainbow | silver | gold | cosmos
 
   const TCG_HOLO_LABELS = {
+    light: "Light",
     rainbow: "Rainbow",
     silver: "Silver",
     gold: "Gold",
@@ -1929,14 +1930,17 @@
   };
 
   function getTcgHoloOpacity(interacting = false) {
+    if (tcgHoloMode === "light") {
+      return "0";
+    }
     if (tcgHoloMode === "cosmos") {
-      return interacting ? "0.96" : "0.68";
+      return interacting ? "0.82" : "0.58";
     }
     return interacting ? "0.58" : "0.32";
   }
 
   function applyTcgHoloVisuals() {
-    tcgCard3d.classList.remove("holo-rainbow", "holo-silver", "holo-gold", "holo-cosmos");
+    tcgCard3d.classList.remove("holo-light", "holo-rainbow", "holo-silver", "holo-gold", "holo-cosmos");
     tcgCard3d.classList.add(`holo-${tcgHoloMode}`);
     tcgCard3d.style.setProperty("--holo-opacity", getTcgHoloOpacity(tcgInteracting));
     if (tcgHoloPicker) {
@@ -1953,7 +1957,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.2`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.3`;
     }
   }
 
@@ -2290,7 +2294,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V1.1.2</span>
+            <span>© Pokinder V1.1.3</span>
           </div>
         </div>
       </div>
@@ -2308,7 +2312,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.2</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.3</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>

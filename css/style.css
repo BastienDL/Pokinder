@@ -3029,8 +3029,62 @@ html, body {
 }
 
 /* ---------------------------------------------------------
-   ÉDITION 1 : RAINBOW (HYPER RARE PRISME NACRÉ)
-   Fond opalescent nacré + facettes cristal + arène aurore prismatique
+   ÉDITION 0 : LIGHT (CARTE POKÉMON CLASSIQUE SANS HOLO)
+   Fond authentique selon le type du Pokémon + bordure classique TCG jaune doré mat
+   --------------------------------------------------------- */
+.tcg-card-3d.holo-light .tcg-face-front {
+  background: linear-gradient(
+    145deg,
+    #f6d55c 0%,
+    #ecc23b 48%,
+    #dfa926 100%
+  );
+  box-shadow:
+    0 24px 58px rgba(0, 0, 0, 0.78),
+    0 0 22px var(--tcg-glow, rgba(234, 179, 8, 0.24)),
+    inset 0 0 0 1px rgba(255, 248, 200, 0.6);
+}
+
+.tcg-card-3d.holo-light .tcg-inner-card {
+  background: var(--tcg-bg, linear-gradient(155deg, #2b2d42, #181a28));
+  border-color: rgba(255, 255, 255, 0.42);
+  color: var(--tcg-ink, #111827);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.28);
+}
+
+.tcg-card-3d.holo-light .tcg-art-shell {
+  background: linear-gradient(135deg, #f3d263, #d1a329, #f9e38c, #b9891d);
+}
+
+.tcg-card-3d.holo-light .tcg-art-window {
+  background: var(--tcg-art-bg, radial-gradient(circle at 50% 45%, #334155, #090d16));
+}
+
+.tcg-card-3d.holo-light .tcg-art-deco {
+  opacity: 0;
+}
+
+.tcg-card-3d.holo-light .tcg-holo-filigree,
+.tcg-card-3d.holo-light .tcg-holo-foil,
+.tcg-card-3d.holo-light .tcg-holo-sparkle {
+  opacity: 0 !important;
+  display: none;
+}
+
+/* Très léger reflet papier satiné naturel pour garder le toucher 3D sans effet holo */
+.tcg-card-3d.holo-light .tcg-holo-glare {
+  mix-blend-mode: soft-light;
+  background: radial-gradient(
+    farthest-corner circle at var(--mx) var(--my),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.06) 36%,
+    rgba(0, 0, 0, 0.08) 88%
+  );
+}
+
+/* ---------------------------------------------------------
+   ÉDITION 1 : RAINBOW (HOLO SUR FOND DU TYPE DU POKÉMON)
+   Conserve la vraie couleur du type du Pokémon + bordure prismatique + reflets Rainbow
    --------------------------------------------------------- */
 .tcg-card-3d.holo-rainbow .tcg-face-front {
   background: linear-gradient(
@@ -3045,60 +3099,14 @@ html, body {
   );
   box-shadow:
     0 26px 65px rgba(0, 0, 0, 0.8),
-    0 0 38px rgba(244, 114, 182, 0.34),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    0 0 38px var(--tcg-glow, rgba(244, 114, 182, 0.34)),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.65);
 }
 
 .tcg-card-3d.holo-rainbow .tcg-inner-card {
-  background:
-    radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.72), transparent 44%),
-    radial-gradient(circle at 86% 82%, rgba(244, 114, 182, 0.28), transparent 48%),
-    linear-gradient(
-      148deg,
-      #fce7f3 0%,
-      #fef9c3 24%,
-      #dcfce7 48%,
-      #e0f2fe 72%,
-      #ede9fe 100%
-    );
-  border-color: rgba(255, 255, 255, 0.85);
-  color: #111827;
-  box-shadow: inset 0 0 22px rgba(168, 85, 247, 0.16);
-}
-
-.tcg-card-3d.holo-rainbow .tcg-inner-card::before {
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M24 0L48 24L24 48L0 24Z' fill='none' stroke='rgba(255,255,255,0.42)' stroke-width='0.9'/%3E%3Cpath d='M24 8L40 24L24 40L8 24Z' fill='none' stroke='rgba(168,85,247,0.14)' stroke-width='0.7'/%3E%3C/svg%3E");
-  background-size: 48px 48px;
-}
-
-.tcg-card-3d.holo-rainbow .tcg-poke-name,
-.tcg-card-3d.holo-rainbow .tcg-hp-val,
-.tcg-card-3d.holo-rainbow .tcg-hp-lbl,
-.tcg-card-3d.holo-rainbow .tcg-attack-name,
-.tcg-card-3d.holo-rainbow .tcg-attack-dmg {
-  color: #0f172a;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
-}
-
-.tcg-card-3d.holo-rainbow .tcg-attack-row,
-.tcg-card-3d.holo-rainbow .tcg-meta-bar {
-  background: rgba(255, 255, 255, 0.72);
-  border-color: rgba(168, 85, 247, 0.22);
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-}
-
-.tcg-card-3d.holo-rainbow .tcg-attack-desc,
-.tcg-card-3d.holo-rainbow .tcg-lore-strip,
-.tcg-card-3d.holo-rainbow .tcg-collector-bar,
-.tcg-card-3d.holo-rainbow .tcg-meta-lbl,
-.tcg-card-3d.holo-rainbow .tcg-meta-val {
-  color: rgba(15, 23, 42, 0.84);
-}
-
-.tcg-card-3d.holo-rainbow .tcg-lore-strip {
-  background: rgba(255, 255, 255, 0.56);
-  border-left-color: #ec4899;
+  background: var(--tcg-bg, linear-gradient(155deg, #2b2d42, #181a28));
+  border-color: rgba(255, 255, 255, 0.55);
+  color: var(--tcg-ink, #111827);
 }
 
 .tcg-card-3d.holo-rainbow .tcg-art-shell {
@@ -3106,30 +3114,19 @@ html, body {
 }
 
 .tcg-card-3d.holo-rainbow .tcg-art-window {
-  background:
-    radial-gradient(circle at 22% 24%, rgba(244, 114, 182, 0.58), transparent 52%),
-    radial-gradient(circle at 80% 28%, rgba(56, 189, 248, 0.58), transparent 54%),
-    radial-gradient(circle at 50% 82%, rgba(250, 204, 21, 0.42), transparent 55%),
-    linear-gradient(145deg, #2e1065 0%, #0f3564 52%, #500724 100%);
+  background: var(--tcg-art-bg, radial-gradient(circle at 50% 45%, #334155, #090d16));
 }
 
 .tcg-card-3d.holo-rainbow .tcg-art-deco {
   background:
-    linear-gradient(120deg, transparent 22%, rgba(255, 255, 255, 0.16) 36%, transparent 48%),
-    linear-gradient(62deg, transparent 48%, rgba(167, 243, 208, 0.16) 60%, transparent 72%),
-    radial-gradient(circle at 18% 72%, rgba(255, 255, 255, 0.32) 0 3px, transparent 10px),
-    radial-gradient(circle at 82% 26%, rgba(253, 224, 71, 0.34) 0 4px, transparent 12px);
-}
-
-.tcg-card-3d.holo-rainbow .tcg-art-caption {
-  background: linear-gradient(90deg, #fbcfe8, #fef9c3, #bae6fd, #e9d5ff);
-  color: #0f172a;
+    linear-gradient(120deg, transparent 26%, rgba(255, 255, 255, 0.1) 38%, transparent 50%),
+    radial-gradient(circle at 82% 24%, rgba(255, 255, 255, 0.16) 0 3px, transparent 12px);
 }
 
 .tcg-card-3d.holo-rainbow .tcg-holo-foil {
   opacity: var(--holo-opacity);
   mix-blend-mode: color-dodge;
-  filter: brightness(0.95) contrast(1.08) saturate(1.22);
+  filter: brightness(0.94) contrast(1.1) saturate(1.22);
 }
 
 /* ---------------------------------------------------------
@@ -3512,4 +3509,40 @@ html, body {
     rgba(192, 132, 252, 0.34) 28%,
     rgba(0, 0, 0, 0.22) 85%
   );
+}
+
+
+/* =========================================================
+   AJOUTS V1.1.3 : SÉLECTEUR 5 STYLES (LIGHT + 4 HOLO) & BADGE LIGHT
+   ========================================================= */
+.tcg-holo-picker {
+  flex-wrap: wrap;
+  justify-content: center;
+  border-radius: 18px;
+  gap: 3px;
+  padding: 4px;
+}
+
+.tcg-finish-btn {
+  padding: 5px 8px;
+  font-size: 0.64rem;
+}
+
+@media (max-width: 390px) {
+  .tcg-finish-btn {
+    padding: 4px 6px;
+    font-size: 0.6rem;
+  }
+}
+
+.tcg-finish-btn.active[data-holo="light"] {
+  background: linear-gradient(135deg, rgba(246, 213, 92, 0.34), rgba(223, 169, 38, 0.3));
+  border-color: rgba(253, 224, 71, 0.78);
+  color: #fef9c3;
+}
+
+.asset-pill.tcg-saved-light {
+  background: rgba(246, 213, 92, 0.16);
+  border-color: rgba(246, 213, 92, 0.45);
+  color: #fef08a;
 }
