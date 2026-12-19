@@ -1,5 +1,139 @@
 [
   {
+    "id": "astreclat-82642-54",
+    "name": "Astréclat",
+    "parents": [
+      "Électhor",
+      "Jirachi"
+    ],
+    "types": [
+      "Électrik",
+      "Psy"
+    ],
+    "category": "Pokémon Astre Foudre",
+    "signature_move": "Orage Astral",
+    "fx_color": "#FFD83B",
+    "lore": "Né au cœur des tempêtes d'étoiles filantes, il canalise l'énergie des comètes dans ses ailes acérées. Quand le troisième œil sur son torse s'ouvre, un seul battement d'ailes suffit à exaucer les vœux par la foudre.",
+    "stats": {
+      "PV": 95,
+      "ATK": 90,
+      "DEF": 90,
+      "ATK S": 120,
+      "DEF S": 100,
+      "VIT": 100
+    },
+    "moves": [
+      {
+        "name": "Orage Astral",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Fatal-Foudre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Rafale Psy",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Vol",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Bec Vrillé",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Mur Lumière",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Hâte",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Ultralaser",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 150,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Météores",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/astreclat-82642-54_front.png",
+    "image_back": "./data/assets/astreclat-82642-54_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an imposing, regal celestial storm-raptor creature in a dynamic three-quarter front battle pose. Its sleek avian body features a smooth pearl-white feathered torso adorned with a sculpted brushed-gold crescent collar and an ornate almond-shaped third-eye emblem nestled in the center of its chest. Sweeping back from its head is a three-pointed star-shaped crown of satin ivory-gold that transitions seamlessly into jagged, canary-yellow lightning plumage. It has a sharp, polished golden beak and expressive, glossy sapphire-teal anime-inspired eyes. Its broad, powerful wings consist of layered, sharp-edged bright yellow and deep charcoal-slate feathers, while two long, flowing seafoam-teal wish-ribbon plumes tipped with small golden star-charms trail gracefully from its tail base. Slender metallic-gold avian legs end in crisp ivory talons. Rendered with clean, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body view on a completely transparent background.",
+      "back": "Render the EXACT same celestial storm-raptor creature from the reference image in a true three-quarter back battle view for the player side, with its head turned in lost profile facing forward-right and NOT looking back at the camera. Show the back of the three-pointed ivory-gold star crown, the sweeping jagged canary-yellow and dark charcoal-slate wing feathers spread powerfully, the smooth pearl-white back plumage, and the two long seafoam-teal wish-ribbon tail plumes tipped with golden stars facing the camera. Preserve identical colors, matte-satin 3D sculpted figurine materials, and proportions, zero ground shadow, isolated on a transparent background.",
+      "gif": "Single unbroken continuous 3-second animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact celestial storm-raptor creature from the reference image executing its signature attack: it spreads its jagged yellow wings wide, the chest eye emblem flashes bright gold, and a crackling burst of golden lightning bolts and orbiting star-sparks erupts forward with dynamic 3D game motion and reactive lighting on its feathers, before smoothly tucking its wings back into its idle hovering battle stance. No scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-18T08:30:56Z",
+    "status": "approved",
+    "approved_at": "2026-12-19T13:02:36Z",
+    "at": "2026-12-19T13:02:36Z"
+  },
+  {
     "id": "pharaltis-51169-12",
     "name": "Pharaltis",
     "parents": [
@@ -1490,139 +1624,6 @@
       "gif": "Single unbroken continuous 3-second battle-attack animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image executing its glowing fire-melody attack: it inhales deeply as its pearlescent throat pouch and dorsal flames flare brightly in warm rose-amber, then opens its mouth to sing a sweeping wave of shimmering peach-gold musical embers forward with dynamic, bouncy 3D Nintendo game motion and reactive warm lighting across its pink body before smoothly settling back into its idle battle stance. No scene cuts, no text, no UI, no dialogue."
     },
     "created_at": "2026-12-18T08:28:54Z",
-    "status": "pending",
-    "at": "2026-12-19T13:02:22Z"
-  },
-  {
-    "id": "astreclat-82642-54",
-    "name": "Astréclat",
-    "parents": [
-      "Électhor",
-      "Jirachi"
-    ],
-    "types": [
-      "Électrik",
-      "Psy"
-    ],
-    "category": "Pokémon Astre Foudre",
-    "signature_move": "Orage Astral",
-    "fx_color": "#FFD83B",
-    "lore": "Né au cœur des tempêtes d'étoiles filantes, il canalise l'énergie des comètes dans ses ailes acérées. Quand le troisième œil sur son torse s'ouvre, un seul battement d'ailes suffit à exaucer les vœux par la foudre.",
-    "stats": {
-      "PV": 95,
-      "ATK": 90,
-      "DEF": 90,
-      "ATK S": 120,
-      "DEF S": 100,
-      "VIT": 100
-    },
-    "moves": [
-      {
-        "name": "Orage Astral",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 100,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Tonnerre",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Fatal-Foudre",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10
-      },
-      {
-        "name": "Psyko",
-        "type": "Psy",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Rafale Psy",
-        "type": "Psy",
-        "category": "Spécial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Vol",
-        "type": "Vol",
-        "category": "Physique",
-        "power": 90,
-        "accuracy": 95,
-        "pp": 15
-      },
-      {
-        "name": "Bec Vrillé",
-        "type": "Vol",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Cage Éclair",
-        "type": "Électrik",
-        "category": "Statut",
-        "power": null,
-        "accuracy": 90,
-        "pp": 20
-      },
-      {
-        "name": "Mur Lumière",
-        "type": "Psy",
-        "category": "Statut",
-        "power": null,
-        "accuracy": 100,
-        "pp": 30
-      },
-      {
-        "name": "Hâte",
-        "type": "Psy",
-        "category": "Statut",
-        "power": null,
-        "accuracy": 100,
-        "pp": 30
-      },
-      {
-        "name": "Ultralaser",
-        "type": "Normal",
-        "category": "Spécial",
-        "power": 150,
-        "accuracy": 90,
-        "pp": 5
-      },
-      {
-        "name": "Météores",
-        "type": "Normal",
-        "category": "Spécial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 20
-      }
-    ],
-    "image_front": "./data/assets/astreclat-82642-54_front.png",
-    "image_back": "./data/assets/astreclat-82642-54_back.png",
-    "animation_gif": null,
-    "prompts": {
-      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an imposing, regal celestial storm-raptor creature in a dynamic three-quarter front battle pose. Its sleek avian body features a smooth pearl-white feathered torso adorned with a sculpted brushed-gold crescent collar and an ornate almond-shaped third-eye emblem nestled in the center of its chest. Sweeping back from its head is a three-pointed star-shaped crown of satin ivory-gold that transitions seamlessly into jagged, canary-yellow lightning plumage. It has a sharp, polished golden beak and expressive, glossy sapphire-teal anime-inspired eyes. Its broad, powerful wings consist of layered, sharp-edged bright yellow and deep charcoal-slate feathers, while two long, flowing seafoam-teal wish-ribbon plumes tipped with small golden star-charms trail gracefully from its tail base. Slender metallic-gold avian legs end in crisp ivory talons. Rendered with clean, smooth matte-satin physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated full-body view on a completely transparent background.",
-      "back": "Render the EXACT same celestial storm-raptor creature from the reference image in a true three-quarter back battle view for the player side, with its head turned in lost profile facing forward-right and NOT looking back at the camera. Show the back of the three-pointed ivory-gold star crown, the sweeping jagged canary-yellow and dark charcoal-slate wing feathers spread powerfully, the smooth pearl-white back plumage, and the two long seafoam-teal wish-ribbon tail plumes tipped with golden stars facing the camera. Preserve identical colors, matte-satin 3D sculpted figurine materials, and proportions, zero ground shadow, isolated on a transparent background.",
-      "gif": "Single unbroken continuous 3-second animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact celestial storm-raptor creature from the reference image executing its signature attack: it spreads its jagged yellow wings wide, the chest eye emblem flashes bright gold, and a crackling burst of golden lightning bolts and orbiting star-sparks erupts forward with dynamic 3D game motion and reactive lighting on its feathers, before smoothly tucking its wings back into its idle hovering battle stance. No scene cuts, no dialogue, no text."
-    },
-    "created_at": "2026-12-18T08:30:56Z",
     "status": "pending",
     "at": "2026-12-19T13:02:22Z"
   },
