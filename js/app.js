@@ -68,6 +68,7 @@
   let deck = [];
   let historyStack = [];
   let approved = JSON.parse(localStorage.getItem("pokinder_approved") || "[]");
+  let superlikes = JSON.parse(localStorage.getItem("pokinder_superlikes") || "[]");
   let remoteHistory = [];
   let currentView = "studio"; // studio | arena | stats
   let currentPage = "swipe"; // swipe | matches
@@ -102,6 +103,7 @@
   const deckStage = document.getElementById("deckStage");
   const batchPill = document.getElementById("batchPill");
   const replayAllBtn = document.getElementById("replayAllBtn");
+  const guestModeBanner = document.getElementById("guestModeBanner");
   const dexCount = document.getElementById("dexCount");
   const ghStatusDot = document.getElementById("ghStatusDot");
   const swipePage = document.getElementById("swipePage");
@@ -115,7 +117,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "1.1.7";
+  const APP_VERSION = window.POKINDER_VERSION || "2.0.0";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -821,6 +823,24 @@
     }
   }
 
+  function refreshGatewayUi() {
+    const hasGw = window.GitHubBridge.isConfigured();
+    if (guestModeBanner) guestModeBanner.hidden = hasGw;
+    const launchBtn = document.getElementById("launchFusionBtn");
+    const copyFusionBtn = document.getElementById("copyFusionPromptBtn");
+    const fusionDesc = document.getElementById("fusionModalDesc");
+    if (launchBtn) launchBtn.hidden = !hasGw;
+    if (copyFusionBtn) {
+      copyFusionBtn.classList.toggle("primary-btn", !hasGw);
+      copyFusionBtn.classList.toggle("ghost-btn", hasGw);
+    }
+    if (fusionDesc) {
+      fusionDesc.textContent = hasGw
+        ? "Déclenche GitHub Actions ou copie le Master Prompt pour créer tes propres fusions dans Gemini / ton IA préférée, puis importe-les ici."
+        : "Mode Prompt-First : copie le Master Prompt (série aléatoire ou 2 parents) dans Gemini / ton IA préférée, puis importe directement la fiche et l'image ici !";
+    }
+  }
+
   function updateCounters() {
     const total = deck.length + historyStack.length;
     batchPill.textContent = `${deck.length}/${total} ↻`;
@@ -829,6 +849,7 @@
     if (replayAllBtn) {
       replayAllBtn.classList.toggle("is-demo", replaySessionMode === "demo");
     }
+    refreshGatewayUi();
   }
 
   async function fetchAllRemoteData(silent = false) {
@@ -885,6 +906,35 @@
       }
     } catch { /* optionnel */ }
 
+    try {
+      const remoteSuper = await fetchJsonDirect("./data/superlikes.json");
+      if (Array.isArray(remoteSuper)) {
+        const sMap = new Map();
+        remoteSuper.forEach(x => {
+          if (x && x.id) {
+            sMap.set(x.id, {
+              ...x,
+              status: "approved",
+              super_liked: true,
+              image_front: withCacheBust(x.image_front),
+              image_back: x.image_back ? withCacheBust(x.image_back) : null,
+              animation_gif: x.animation_gif ? withCacheBust(x.animation_gif) : null
+            });
+          }
+        });
+        superlikes = Array.from(sMap.values());
+        localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
+      }
+    } catch { /* optionnel */ }
+
+    const superIdSet = new Set(superlikes.map(x => x && x.id).filter(Boolean));
+    approved.forEach(x => { if (x && superIdSet.has(x.id)) x.super_liked = true; });
+    superlikes.forEach(x => {
+      if (x && x.id && !approved.some(a => a.id === x.id)) {
+        approved.unshift({ ...x, status: "approved", super_liked: true });
+      }
+    });
+
     // Appliquer les cartes holo sauvegardées en local si pas encore synchronisées sur GitHub
     try {
       const localTcg = JSON.parse(localStorage.getItem("pokinder_tcg_cards") || "{}");
@@ -912,8 +962,12 @@
   }
 
   function getAllCreatures() {
+    const superIdSet = new Set(superlikes.map(x => x && x.id).filter(Boolean));
     const map = new Map();
-    approved.forEach(x => map.set(x.id, { ...x, status: "approved" }));
+    approved.forEach(x => map.set(x.id, { ...x, status: "approved", super_liked: Boolean(x.super_liked || superIdSet.has(x.id)) }));
+    superlikes.forEach(x => {
+      if (x && x.id && !map.has(x.id)) map.set(x.id, { ...x, status: "approved", super_liked: true });
+    });
     deck.forEach(x => {
       if (x && x.id && !map.has(x.id)) map.set(x.id, { ...x, status: "pending" });
     });
@@ -957,6 +1011,7 @@
     });
     deck = shuffled;
     approved = [];
+    superlikes = [];
 
     if (mode === "demo") {
       // Partie toute fraîche en local (sans toucher GitHub ni localStorage)
@@ -971,6 +1026,7 @@
     // Mode "sync" : Reset complet local + GitHub (pending.json rempli de tous les Pokémon, approved.json vidé)
     remoteHistory = shuffled.map(x => ({ ...x, status: "pending" }));
     localStorage.setItem("pokinder_approved", "[]");
+    localStorage.setItem("pokinder_superlikes", "[]");
     switchPage("swipe");
     updateCounters();
     renderDeck();
@@ -1014,6 +1070,7 @@
     const q = currentSearch.trim().toLowerCase();
 
     const filtered = all.filter(c => {
+      if (currentFilter === "superliked" && !c.super_liked) return false;
       if (currentFilter === "ready" && !isPokefightReady(c)) return false;
       if (currentFilter === "approved" && c.status !== "approved") return false;
       if (currentFilter === "pending" && c.status !== "pending") return false;
@@ -1028,6 +1085,11 @@
     });
 
     filtered.sort((a, b) => {
+      if (currentSort === "superlike") {
+        const diff = (b.super_liked ? 1 : 0) - (a.super_liked ? 1 : 0);
+        if (diff !== 0) return diff;
+        return sumStats(b.stats) - sumStats(a.stats);
+      }
       if (currentSort === "bst") return sumStats(b.stats) - sumStats(a.stats);
       if (currentSort === "complete") return completenessScore(b) - completenessScore(a);
       if (currentSort === "name") return (a.name || "").localeCompare(b.name || "", "fr");
@@ -1042,9 +1104,30 @@
     deck = deck.filter(x => x.id !== item.id);
 
     const isDemoReplay = replaySessionMode === "demo";
+    const nowIso = new Date().toISOString();
 
-    if (newStatus === "approved") {
-      const entry = { ...item, status: "approved", approved_at: new Date().toISOString() };
+    if (newStatus === "superliked") {
+      const entry = {
+        ...item,
+        status: "approved",
+        super_liked: true,
+        super_liked_at: nowIso,
+        approved_at: item.approved_at || nowIso
+      };
+      approved = [entry, ...approved.filter(x => x.id !== item.id)];
+      superlikes = [entry, ...superlikes.filter(x => x.id !== item.id)];
+      remoteHistory = remoteHistory.filter(x => x.id !== item.id);
+      if (!isDemoReplay) {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+        localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
+      }
+      showToast(isDemoReplay ? `⭐ Super Like sur ${item.name} !` : `⭐ ${item.name} ajouté aux Super Likes + Matchs !`);
+      if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
+        window.GitHubBridge.dispatch("pokinder_superlike", { id: item.id, name: item.name });
+      }
+    } else if (newStatus === "approved") {
+      const wasSuper = Boolean(item.super_liked || superlikes.some(x => x.id === item.id));
+      const entry = { ...item, status: "approved", super_liked: wasSuper, approved_at: nowIso };
       approved = [entry, ...approved.filter(x => x.id !== item.id)];
       remoteHistory = remoteHistory.filter(x => x.id !== item.id);
       if (!isDemoReplay) {
@@ -1055,11 +1138,14 @@
         window.GitHubBridge.dispatch("pokinder_approve", { id: item.id, name: item.name });
       }
     } else {
-      const entry = { ...item, status: "rejected" };
+      const entry = { ...item, status: "rejected", super_liked: false };
+      delete entry.super_liked_at;
       approved = approved.filter(x => x.id !== item.id);
+      superlikes = superlikes.filter(x => x.id !== item.id);
       remoteHistory = [entry, ...remoteHistory.filter(x => x.id !== item.id)];
       if (!isDemoReplay) {
         localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+        localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
       }
       showToast(isDemoReplay ? `✖ ${item.name} passé` : `✖ ${item.name} passé en Rejeté`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
@@ -1070,6 +1156,49 @@
     updateCounters();
     renderDeck();
     if (currentPage === "matches") renderMatches();
+  }
+
+  function requestPermanentDelete(item) {
+    if (!item || !item.id) return;
+    const title = `Supprimer définitivement ${item.name} ?`;
+    const msg = `${item.name} disparaîtra totalement de Pokinder (Deck, Matchs, Super Likes et Historique) et sera archivé dans delete.json (inaccessible depuis l'appli).`;
+    const cost = "⚠ Action irréversible dans l'application (sauvegarde de secours dans delete.json)";
+
+    openConfirm(title, msg, cost, async () => {
+      const okSecond = window.confirm(`Dernière confirmation : supprimer définitivement "${item.name}" de Pokinder ?`);
+      if (!okSecond) return;
+
+      const cid = item.id;
+      deck = deck.filter(x => x && x.id !== cid);
+      approved = approved.filter(x => x && x.id !== cid);
+      superlikes = superlikes.filter(x => x && x.id !== cid);
+      remoteHistory = remoteHistory.filter(x => x && x.id !== cid);
+      replayBackup = replayBackup.filter(x => x && x.id !== cid);
+      historyStack = historyStack.filter(h => h && h.item && h.item.id !== cid);
+      modalList = modalList.filter(x => x && x.id !== cid);
+
+      if (replaySessionMode !== "demo") {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+        localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
+      }
+
+      closeModal("infoModal");
+      closeLightbox();
+      updateCounters();
+      renderDeck();
+      if (currentPage === "matches") renderMatches();
+
+      if (replaySessionMode !== "demo" && window.GitHubBridge.isConfigured()) {
+        const res = await window.GitHubBridge.dispatch("pokinder_delete_pokemon", { id: cid, name: item.name });
+        if (res.ok) {
+          showToast(`🗑 ${item.name} supprimé définitivement (archivé dans delete.json)`);
+        } else {
+          showToast(`⚠ Retiré en local, mais erreur GitHub (${res.reason || "échec"})`);
+        }
+      } else {
+        showToast(`🗑 ${item.name} retiré de la session locale`);
+      }
+    });
   }
 
   function saveCardEdits(item, updates) {
@@ -1105,13 +1234,89 @@
     openModal("confirmModal");
   }
 
+  function openPromptHelperModal(item, kind) {
+    if (!item) return;
+    const isBack = kind === "back";
+    const titleEl = document.getElementById("promptHelperTitle");
+    const descEl = document.getElementById("promptHelperDesc");
+    const copyPrimaryBtn = document.getElementById("promptHelperCopyPrimary");
+    const copySecondaryBtn = document.getElementById("promptHelperCopySecondary");
+    const previewLabel = document.getElementById("promptHelperPreviewLabel");
+    const ta = document.getElementById("promptHelperTextarea");
+    const fileLabel = document.getElementById("promptHelperFileLabel");
+    const fileInput = document.getElementById("promptHelperFile");
+
+    const backPrompt = (item.prompts && item.prompts.back)
+      || `Render the EXACT same 3D sculpted figurine creature from the reference image in a true three-quarter BACK battle view (head in lost profile, NOT looking back at the camera), isolated on a pure white background (#FFFFFF), zero ground shadow.`;
+    const gifPrompt = buildSpecialGifPrompt(item);
+    const vidPrompt = buildVideoPrompt(item);
+
+    if (isBack) {
+      titleEl.textContent = `Vue de DOS • ${item.name}`;
+      descEl.textContent = "Copie le prompt de dos dans Gemini (en joignant la photo de face), puis importe directement ton image ici.";
+      copyPrimaryBtn.textContent = "📋 Copier le prompt DOS";
+      copySecondaryBtn.hidden = true;
+      previewLabel.textContent = "Prompt DOS prêt à coller";
+      ta.value = backPrompt;
+      fileLabel.textContent = "📥 Importer l'image de DOS générée (PNG / JPG / WebP)";
+      fileInput.accept = "image/*";
+      copyPrimaryBtn.onclick = () => copyPrompt(backPrompt, "Dos");
+    } else {
+      titleEl.textContent = `Animation GIF / Vidéo • ${item.name}`;
+      descEl.textContent = "Copie le prompt GIF (ou Vidéo) dans Gemini / ton IA préférée, puis importe directement ton animation ici.";
+      copyPrimaryBtn.textContent = "📋 Copier le prompt GIF";
+      copySecondaryBtn.hidden = false;
+      copySecondaryBtn.textContent = "🎬 Copier le prompt Vidéo";
+      previewLabel.textContent = "Prompt GIF prêt à coller";
+      ta.value = gifPrompt;
+      fileLabel.textContent = "📥 Importer l'animation générée (GIF / WebP / MP4 / WebM)";
+      fileInput.accept = "image/gif,image/webp,video/mp4,video/webm,video/quicktime,video/*,image/*";
+      copyPrimaryBtn.onclick = () => {
+        ta.value = gifPrompt;
+        previewLabel.textContent = "Prompt GIF prêt à coller";
+        copyPrompt(gifPrompt, "GIF spécial");
+      };
+      copySecondaryBtn.onclick = () => {
+        ta.value = vidPrompt;
+        previewLabel.textContent = "Prompt Vidéo prêt à coller";
+        copyPrompt(vidPrompt, "Vidéo");
+      };
+    }
+
+    fileInput.value = "";
+    fileInput.onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const field = isBack ? "image_back" : "animation_gif";
+      const blobUrl = URL.createObjectURL(f);
+      const isVid = !isBack && isVideoFile(f);
+      if (isVid) localVideoBlobUrls.add(blobUrl);
+
+      [deck, approved, superlikes, remoteHistory, replayBackup, modalList].forEach(col => {
+        if (!Array.isArray(col)) return;
+        col.forEach(x => { if (x && x.id === item.id) x[field] = blobUrl; });
+      });
+      item[field] = blobUrl;
+      closeModal("promptHelperModal");
+      renderDeck();
+      if (currentPage === "matches") renderMatches();
+      if (document.getElementById("infoModal").classList.contains("open")) {
+        modalAssetSide = isBack ? "back" : "gif";
+        renderInfoModalContent();
+      }
+      showToast(`✅ ${isBack ? "Vue de DOS" : (isVid ? "Vidéo" : "Animation")} importée pour ${item.name} !`);
+    };
+
+    openModal("promptHelperModal");
+  }
+
   async function requestAssetGeneration(item, kind) {
     if (isJobRunning(item.id, kind)) {
       return showToast("⏳ Génération déjà en cours pour cette créature");
     }
     if (!window.GitHubBridge.isConfigured()) {
-      openModal("settingsModal");
-      return showToast("⚙ Renseigne d'abord ton token GitHub");
+      openPromptHelperModal(item, kind);
+      return;
     }
 
     const isBack = kind === "back";
@@ -1254,6 +1459,7 @@
 
       <div class="stamp like">POKEFIGHT</div>
       <div class="stamp nope">NOPE</div>
+      <div class="stamp superlike">★ SUPER LIKE</div>
 
       <div class="card-visual" style="background:${cardGradient(item.types || [])}">
         <div class="arena-bg"></div>
@@ -1425,6 +1631,7 @@
     let startX = 0, startY = 0, dx = 0, dy = 0, dragging = false, moved = false;
     const likeStamp = card.querySelector(".stamp.like");
     const nopeStamp = card.querySelector(".stamp.nope");
+    const superStamp = card.querySelector(".stamp.superlike");
 
     card.querySelector(".flip-btn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1472,8 +1679,10 @@
 
       const rot = dx * 0.055;
       card.style.transform = `translate3d(${dx}px, ${dy * 0.4}px, 0) rotate(${rot}deg)`;
-      likeStamp.style.opacity = Math.max(0, Math.min(1, (dx - 25) / 90));
-      nopeStamp.style.opacity = Math.max(0, Math.min(1, (-dx - 25) / 90));
+      const isUpSwipe = dy < -25 && Math.abs(dy) > Math.abs(dx) * 1.15;
+      likeStamp.style.opacity = isUpSwipe ? 0 : Math.max(0, Math.min(1, (dx - 25) / 90));
+      nopeStamp.style.opacity = isUpSwipe ? 0 : Math.max(0, Math.min(1, (-dx - 25) / 90));
+      if (superStamp) superStamp.style.opacity = isUpSwipe ? Math.max(0, Math.min(1, (-dy - 35) / 85)) : 0;
 
       const next = deckStage.querySelector(".card.is-next");
       if (next) {
@@ -1497,13 +1706,15 @@
         return;
       }
 
-      if (dx > 105) commitSwipe("like");
+      if (dy < -110 && Math.abs(dy) > Math.abs(dx) * 1.3) commitSwipe("superlike");
+      else if (dx > 105) commitSwipe("like");
       else if (dx < -105) commitSwipe("nope");
       else {
         card.classList.add("snap-back");
         card.style.transform = "";
         likeStamp.style.opacity = 0;
         nopeStamp.style.opacity = 0;
+        if (superStamp) superStamp.style.opacity = 0;
         const next = deckStage.querySelector(".card.is-next");
         if (next) { next.style.transform = ""; next.style.opacity = ""; }
       }
@@ -1517,7 +1728,11 @@
 
     if (topCard) {
       topCard.classList.add("animate-out");
-      if (action === "like") {
+      if (action === "superlike") {
+        const sEl = topCard.querySelector(".stamp.superlike");
+        if (sEl) sEl.style.opacity = 1;
+        topCard.style.transform = "translate3d(0, -135%, 0) scale(1.04)";
+      } else if (action === "like") {
         topCard.querySelector(".stamp.like").style.opacity = 1;
         topCard.style.transform = "translate3d(135%, 20px, 0) rotate(22deg)";
       } else {
@@ -1529,7 +1744,7 @@
 
     historyStack.push({ item, action });
     currentView = "studio";
-    setCreatureStatus(item, action === "like" ? "approved" : "rejected");
+    setCreatureStatus(item, action === "superlike" ? "superliked" : (action === "like" ? "approved" : "rejected"));
     setTimeout(renderDeck, 260);
   }
 
@@ -1560,7 +1775,8 @@
           <div class="match-top">
             <span class="match-name">${c.name}</span>
             <span class="status-badge ${c.status}">${statusLabels[c.status] || c.status}</span>
-            ${isPokefightReady(c) ? `<span class="ready-badge">★ PRÊT</span>` : ""}
+            ${c.super_liked ? `<span class="super-badge">★ SUPER</span>` : ""}
+            ${isPokefightReady(c) ? `<span class="ready-badge">PRÊT</span>` : ""}
           </div>
           <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""} • BST ${sumStats(c.stats)} <span class="tier-badge ${getBstTier(c.stats).cls}">${getBstTier(c.stats).label}</span></div>
           <div class="asset-badges">
@@ -1572,9 +1788,10 @@
           </div>
         </div>
         <div class="match-actions">
-          <button class="mini-vote-btn tcg ${c.tcg_card ? "is-saved" : ""}" type="button" data-tcg-id="${c.id}" title="${c.tcg_card ? "Voir la carte Pokémon sauvegardée" : "Générer sa carte Pokémon"}">✦</button>
+          <button class="mini-vote-btn like ${c.status === "approved" && !c.super_liked ? "active" : ""}" type="button" data-vote="approved" data-id="${c.id}" title="Valider">♥</button>
+          <button class="mini-vote-btn super ${c.super_liked ? "active" : ""}" type="button" data-vote="superliked" data-id="${c.id}" title="Super Like">★</button>
+          <button class="mini-vote-btn tcg" type="button" data-tcg-id="${c.id}" title="Carte Pokémon Holographique">✦</button>
           <button class="mini-vote-btn nope ${c.status === "rejected" ? "active" : ""}" type="button" data-vote="rejected" data-id="${c.id}" title="Rejeter">✖</button>
-          <button class="mini-vote-btn like ${c.status === "approved" ? "active" : ""}" type="button" data-vote="approved" data-id="${c.id}" title="Valider">♥</button>
         </div>
       </div>
     `).join("");
@@ -1794,16 +2011,17 @@
       <div class="asset-tabs">
         <button class="asset-tab-btn ${modalAssetSide === "front" ? "active" : ""}" type="button" id="tabFront">Face ✓</button>
         <button class="asset-tab-btn ${modalAssetSide === "back" ? "active" : ""} ${item.image_back ? "" : "missing"}" type="button" id="tabBack" ${backBusy ? "disabled" : ""}>
-          ${backBusy ? "Dos ⏳" : (item.image_back ? "Dos ✓" : "+ Générer Dos")}
+          ${backBusy ? "Dos ⏳" : (item.image_back ? "Dos ✓" : (window.GitHubBridge.isConfigured() ? "+ Générer Dos" : "+ Prompt Dos"))}
         </button>
         <button class="asset-tab-btn ${modalAssetSide === "gif" ? "active" : ""} ${item.animation_gif ? "" : "missing"}" type="button" id="tabGif" ${gifBusy ? "disabled" : ""}>
-          ${gifBusy ? "GIF ⏳" : (item.animation_gif ? "GIF ✓" : "+ Générer GIF")}
+          ${gifBusy ? "GIF ⏳" : (item.animation_gif ? "GIF ✓" : (window.GitHubBridge.isConfigured() ? "+ Générer GIF" : "+ Prompt GIF"))}
         </button>
       </div>
 
-      <div class="modal-vote-bar">
+      <div class="modal-vote-bar vote-bar-3">
         <button class="vote-toggle-btn nope ${item.status === "rejected" ? "active" : ""}" type="button" id="modalVoteNope">✖ Rejeter</button>
-        <button class="vote-toggle-btn like ${item.status === "approved" ? "active" : ""}" type="button" id="modalVoteLike">♥ Valider (Pokefight)</button>
+        <button class="vote-toggle-btn super ${item.super_liked ? "active" : ""}" type="button" id="modalVoteSuper">★ Super Like</button>
+        <button class="vote-toggle-btn like ${item.status === "approved" && !item.super_liked ? "active" : ""}" type="button" id="modalVoteLike">♥ Valider</button>
       </div>
 
       <button class="tcg-modal-launch-btn" type="button" id="modalOpenTcgBtn">
@@ -1874,6 +2092,10 @@
           <input type="file" accept="image/gif,image/webp,video/mp4,video/webm,video/quicktime,video/*,image/*" id="upGif" />
         </div>
       </div>
+
+      <div class="danger-zone-box">
+        <button class="danger-zone-btn" type="button" id="modalDeletePokemonBtn">🗑 Supprimer définitivement ce Pokémon</button>
+      </div>
     `;
 
     document.getElementById("modalPreviewStage").onclick = () => openLightbox();
@@ -1916,6 +2138,13 @@
       openTcgCardModal(item, modalList);
     };
 
+    document.getElementById("modalVoteSuper").onclick = () => {
+      item.status = "approved";
+      item.super_liked = true;
+      setCreatureStatus(item, "superliked");
+      renderInfoModalContent();
+    };
+
     document.getElementById("modalVoteLike").onclick = () => {
       item.status = "approved";
       setCreatureStatus(item, "approved");
@@ -1924,8 +2153,13 @@
 
     document.getElementById("modalVoteNope").onclick = () => {
       item.status = "rejected";
+      item.super_liked = false;
       setCreatureStatus(item, "rejected");
       renderInfoModalContent();
+    };
+
+    document.getElementById("modalDeletePokemonBtn").onclick = () => {
+      requestPermanentDelete(item);
     };
 
     document.getElementById("tabFront").onclick = () => {
@@ -2256,7 +2490,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V1.1.7
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.0.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -2680,15 +2914,23 @@
   document.getElementById("syncMatchesBtn").onclick = () => loadDeck(true);
 
   document.getElementById("btnNope").onclick = () => commitSwipe("nope");
+  const btnSuperLikeEl = document.getElementById("btnSuperLike");
+  if (btnSuperLikeEl) btnSuperLikeEl.onclick = () => commitSwipe("superlike");
   document.getElementById("btnLike").onclick = () => commitSwipe("like");
+  const guestCfgBtn = document.getElementById("guestOpenSettingsBtn");
+  if (guestCfgBtn) guestCfgBtn.onclick = () => openModal("settingsModal");
   document.getElementById("btnRewind").onclick = () => {
     if (!historyStack.length) return showToast("Rien à annuler");
     const last = historyStack.pop();
     deck.unshift({ ...last.item, status: "pending" });
-    if (last.action === "like") {
+    if (last.action === "like" || last.action === "superlike") {
       approved = approved.filter(x => x.id !== last.item.id);
+      if (last.action === "superlike") {
+        superlikes = superlikes.filter(x => x.id !== last.item.id);
+      }
       if (replaySessionMode !== "demo") {
         localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+        localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
       }
     }
     updateCounters();
@@ -2766,7 +3008,8 @@
   const tcgModalSub = document.getElementById("tcgModalSub");
   const tcgLivingBtn = document.getElementById("tcgLivingBtn");
   const tcgFlipCardBtn = document.getElementById("tcgFlipCardBtn");
-  const tcgSaveBtn = document.getElementById("tcgSaveBtn");
+  const tcgDownloadBtn = document.getElementById("tcgDownloadBtn");
+  const tcgShareBtn = document.getElementById("tcgShareBtn");
   const tcgHoloPicker = document.getElementById("tcgHoloPicker");
 
   let tcgList = [];
@@ -2775,7 +3018,10 @@
   let tcgLivingTimer = null;
   let tcgIdleRaf = null;
   let tcgInteracting = false;
-  let tcgHoloMode = "rainbow"; // light | rainbow | silver | gold | cosmos
+  let tcgIsFlipping = false;
+  let tcgIsExporting = false;
+  let tcgHoloMode = localStorage.getItem("pokinder_last_holo") || "rainbow";
+  if (!["light", "rainbow", "silver", "gold", "cosmos"].includes(tcgHoloMode)) tcgHoloMode = "rainbow";
 
   const TCG_HOLO_LABELS = {
     light: "Light",
@@ -2799,21 +3045,15 @@
     tcgCard3d.classList.remove("holo-light", "holo-rainbow", "holo-silver", "holo-gold", "holo-cosmos");
     tcgCard3d.classList.add(`holo-${tcgHoloMode}`);
     tcgCard3d.style.setProperty("--holo-opacity", getTcgHoloOpacity(tcgInteracting));
+    try { localStorage.setItem("pokinder_last_holo", tcgHoloMode); } catch { /* ignore */ }
     if (tcgHoloPicker) {
       tcgHoloPicker.querySelectorAll(".tcg-finish-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.holo === tcgHoloMode);
       });
     }
-    const item = tcgList[tcgIndex];
-    if (tcgSaveBtn && item) {
-      const savedHolo = item.tcg_card && item.tcg_card.holo;
-      const isSameSaved = Boolean(savedHolo && savedHolo === tcgHoloMode);
-      tcgSaveBtn.classList.toggle("is-saved", isSameSaved);
-      tcgSaveBtn.textContent = isSameSaved ? "✓ En base" : "💾 Sauvegarder";
-    }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.7`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.0.0`;
     }
   }
 
@@ -2918,55 +3158,79 @@
     const moves = Array.isArray(item.moves) && item.moves.length
       ? item.moves
       : [
-          { name: item.signature_move || "Assaut Fusion", type: primaryType, category: "Spécial", power: 90 },
-          { name: "Choc Élémentaire", type: secondaryType, category: "Physique", power: 115 }
+          { name: "Frappe Rapide", type: primaryType, category: "Physique", power: 50 },
+          { name: item.signature_move || "Assaut Fusion", type: secondaryType, category: "Spécial", power: 110 }
         ];
 
     const damaging = moves.filter(m => m && Number(m.power) > 0);
     const pool = damaging.length >= 2 ? damaging : moves;
 
-    const first = pool[0] || moves[0];
-    // Deuxième attaque : privilégier une grosse attaque différente (idéalement du 2e type)
-    let second = pool.slice(1).sort((a, b) => {
-      const bonusA = (a.type === secondaryType && secondaryType !== primaryType) ? 25 : 0;
-      const bonusB = (b.type === secondaryType && secondaryType !== primaryType) ? 25 : 0;
-      return (Number(b.power || 50) + bonusB) - (Number(a.power || 50) + bonusA);
-    })[0];
-
+    // 1) Attaque 2 (lourde / signature) : privilégier la signature ou l'attaque offensive la plus puissante
+    const sigMove = pool.find(m => m.name === item.signature_move && Number(m.power) > 0);
+    const sortedHeavy = pool.slice().sort((a, b) => Number(b.power || 0) - Number(a.power || 0));
+    let second = (sigMove && Number(sigMove.power || 0) >= Number((sortedHeavy[0] && sortedHeavy[0].power) || 0) * 0.78)
+      ? sigMove
+      : sortedHeavy[0];
     if (!second) {
-      second = { name: "Décharge Ultime", type: secondaryType, category: "Spécial", power: 120 };
+      second = { name: item.signature_move || "Décharge Ultime", type: primaryType, category: "Spécial", power: 110 };
     }
 
-    // Ordonner : attaque 1 la plus rapide/légère, attaque 2 la plus puissante
-    let pair = [first, second];
-    if (Number(pair[0].power || 0) > Number(pair[1].power || 0)) {
-      pair = [pair[1], pair[0]];
+    // 2) Attaque 1 (rapide / légère) : choisir une attaque distincte plus modérée (idéalement 35-75 de puissance)
+    const others = pool.filter(m => m && m.name !== second.name);
+    let first = others
+      .filter(m => Number(m.power || 0) >= 30 && Number(m.power || 0) <= 80)
+      .sort((a, b) => {
+        const typeBonusA = (a.type === primaryType || a.type === secondaryType) ? 15 : 0;
+        const typeBonusB = (b.type === primaryType || b.type === secondaryType) ? 15 : 0;
+        return (Math.abs(55 - Number(a.power || 55)) - typeBonusA) - (Math.abs(55 - Number(b.power || 55)) - typeBonusB);
+      })[0];
+
+    if (!first && others.length) {
+      // Sinon prendre la plus légère disponible
+      first = others.slice().sort((a, b) => Number(a.power || 999) - Number(b.power || 999))[0];
+    }
+    if (!first) {
+      first = { name: "Charge Vive", type: primaryType, category: "Physique", power: 45 };
     }
 
     const bst = sumStats(item.stats);
     const scaleMult = bst >= 650 ? 1.55 : (bst >= 590 ? 1.38 : (bst >= 500 ? 1.2 : 1.0));
 
-    return pair.map((m, idx) => {
-      const pwr = Number(m.power || 0);
-      const dmg = pwr > 0 ? Math.max(20, Math.round((pwr * scaleMult) / 10) * 10) : 0;
-      const mType = m.type || (idx === 0 ? primaryType : secondaryType);
-      const isSig = m.name === item.signature_move;
-      let cost = [];
-      if (idx === 0) {
-        cost = dmg >= 90 ? [mType, "Normal"] : [mType];
-      } else {
-        if (dmg >= 170) cost = [mType, primaryType, secondaryType, "Normal"];
-        else if (dmg >= 120) cost = [mType, primaryType, "Normal"];
-        else cost = [mType, "Normal"];
+    const rawPwr2 = Number(second.power || 95);
+    const dmg2 = Math.max(60, Math.round((rawPwr2 * scaleMult) / 10) * 10);
+
+    // Calibrage net de l'Attaque 1 : max ~60% de l'Attaque 2 pour marquer la différence !
+    const rawPwr1 = Number(first.power || 45);
+    let dmg1 = rawPwr1 > 0 ? Math.max(20, Math.round((rawPwr1 * scaleMult * 0.72) / 10) * 10) : 0;
+    const maxDmg1 = Math.max(20, Math.floor((dmg2 * 0.62) / 10) * 10);
+    if (dmg1 > maxDmg1) dmg1 = maxDmg1;
+    if (dmg1 >= dmg2 - 20) dmg1 = Math.max(20, dmg2 - 40);
+
+    const m1Type = first.type || primaryType;
+    const m2Type = second.type || secondaryType;
+
+    const cost1 = dmg1 >= 70 ? [m1Type, "Normal"] : [m1Type];
+    let cost2;
+    if (dmg2 >= 170) cost2 = [m2Type, primaryType, secondaryType, "Normal"];
+    else if (dmg2 >= 110) cost2 = [m2Type, primaryType, "Normal"];
+    else cost2 = [m2Type, "Normal"];
+
+    return [
+      {
+        name: first.name || "Frappe Rapide",
+        type: m1Type,
+        dmg: dmg1 > 0 ? `${dmg1}` : "—",
+        cost: cost1,
+        desc: buildTcgAttackEffect(first, first.name === item.signature_move)
+      },
+      {
+        name: second.name || "Assaut Ultime",
+        type: m2Type,
+        dmg: `${dmg2}${bst >= 590 ? "+" : ""}`,
+        cost: cost2,
+        desc: buildTcgAttackEffect(second, second.name === item.signature_move)
       }
-      return {
-        name: m.name || (idx === 0 ? "Frappe Rapide" : "Assaut Ultime"),
-        type: mType,
-        dmg: dmg > 0 ? `${dmg}${idx === 1 && bst >= 590 ? "+" : ""}` : "—",
-        cost,
-        desc: buildTcgAttackEffect(m, isSig)
-      };
-    });
+    ];
   }
 
   function stopTcgTimers() {
@@ -2983,6 +3247,7 @@
   function setTcgLivingPhase(isLiving) {
     const win = document.getElementById("tcgArtWindow");
     const chipTxt = document.getElementById("tcgLivingChipText");
+    if (tcgCard3d) tcgCard3d.classList.toggle("is-card-living", isLiving);
     if (!win) return;
     win.classList.toggle("is-living", isLiving);
     if (chipTxt) chipTxt.textContent = isLiving ? "ANIMÉ" : "PORTRAIT";
@@ -3025,7 +3290,7 @@
         tcgIdleRaf = null;
         return;
       }
-      if (!tcgInteracting) {
+      if (!tcgInteracting && !tcgIsFlipping) {
         const s = (now - t0) / 1000;
         const rx = Math.sin(s * 0.9) * 4.5;
         const ry = Math.cos(s * 0.75) * 6.5;
@@ -3150,7 +3415,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V1.1.7</span>
+            <span>© Pokinder V2.0.0</span>
           </div>
         </div>
       </div>
@@ -3168,7 +3433,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V1.1.7</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.0.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -3199,11 +3464,10 @@
   }
 
   function syncHoloModeFromCurrentCard() {
-    const cur = tcgList[tcgIndex];
-    const saved = cur && cur.tcg_card && cur.tcg_card.holo;
-    if (saved && TCG_HOLO_LABELS[saved]) {
-      tcgHoloMode = saved;
-    } else {
+    const pref = localStorage.getItem("pokinder_last_holo");
+    if (pref && TCG_HOLO_LABELS[pref]) {
+      tcgHoloMode = pref;
+    } else if (!TCG_HOLO_LABELS[tcgHoloMode]) {
       tcgHoloMode = "rainbow";
     }
   }
@@ -3226,24 +3490,54 @@
     tcgModal.classList.remove("open");
   }
 
-  function stepTcgCard(delta) {
+  function stepTcgCard(delta, animateDeal = true) {
     if (!tcgList.length) return;
-    tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
-    syncHoloModeFromCurrentCard();
-    tcgCard3d.classList.remove("is-flipped", "is-flipping");
-    tcgFlipCardBtn.textContent = "↺ Retourner";
-    renderTcgCard();
+    if (tcgList.length === 1) return;
+
+    const applyNext = () => {
+      tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
+      syncHoloModeFromCurrentCard();
+      tcgCard3d.classList.remove("is-flipped", "is-flipping");
+      tcgIsFlipping = false;
+      tcgFlipCardBtn.textContent = "↺ Retourner";
+      renderTcgCard();
+    };
+
+    if (!animateDeal) {
+      applyNext();
+      return;
+    }
+
+    const outCls = delta > 0 ? "deal-out-left" : "deal-out-right";
+    const inCls = delta > 0 ? "deal-in-from-right" : "deal-in-from-left";
+    tcgCardScene.classList.remove("deal-out-left", "deal-out-right", "deal-in-from-right", "deal-in-from-left");
+    tcgCardScene.classList.add(outCls);
+
+    setTimeout(() => {
+      applyNext();
+      tcgCardScene.classList.remove(outCls);
+      tcgCardScene.classList.add(inCls);
+      setTimeout(() => {
+        tcgCardScene.classList.remove(inCls);
+      }, 310);
+    }, 220);
   }
 
-  // Manipulation 3D fluide au doigt et à la souris
+  // Manipulation 3D fluide au doigt/souris + grand glissement horizontal pour changer de carte
+  let tcgDownX = 0;
+  let tcgDownY = 0;
+  let tcgLastDx = 0;
+  let tcgLastDy = 0;
+  let tcgPointerActive = false;
+
   function updateTcgTiltFromPoint(clientX, clientY) {
     const rect = tcgCardScene.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const nx = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
     const ny = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
-    const ry = (nx - 0.5) * 44; // -22° à +22°
-    const rx = (0.5 - ny) * 38; // -19° à +19°
-    const angle = 110 + (nx - 0.5) * 95 + (ny - 0.5) * 45;
+    const ry = (nx - 0.5) * 40;
+    const rx = (0.5 - ny) * 34;
+    const angle = 110 + (nx - 0.5) * 90 + (ny - 0.5) * 40;
 
     tcgCard3d.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
     tcgCard3d.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
@@ -3253,38 +3547,71 @@
     tcgCard3d.style.setProperty("--bg-y", `${(ny * 100).toFixed(1)}%`);
     tcgCard3d.style.setProperty("--holo-angle", `${angle.toFixed(1)}deg`);
     tcgCard3d.style.setProperty("--holo-opacity", getTcgHoloOpacity(true));
-    tcgCard3d.style.setProperty("--px", `${((nx - 0.5) * 16).toFixed(1)}px`);
-    tcgCard3d.style.setProperty("--py", `${((ny - 0.5) * 14).toFixed(1)}px`);
+    tcgCard3d.style.setProperty("--px", `${((nx - 0.5) * 14).toFixed(1)}px`);
+    tcgCard3d.style.setProperty("--py", `${((ny - 0.5) * 12).toFixed(1)}px`);
   }
 
   function resetTcgTilt() {
     tcgInteracting = false;
+    tcgPointerActive = false;
     tcgCard3d.classList.remove("is-interacting");
+    tcgCardScene.classList.remove("is-dragging-deal");
+    tcgCardScene.style.transform = "";
     tcgCard3d.style.setProperty("--holo-opacity", getTcgHoloOpacity(false));
   }
 
   tcgCardScene.addEventListener("pointerdown", (e) => {
+    tcgPointerActive = true;
     tcgInteracting = true;
+    tcgDownX = e.clientX;
+    tcgDownY = e.clientY;
+    tcgLastDx = 0;
+    tcgLastDy = 0;
     tcgCard3d.classList.add("is-interacting");
     tcgCardScene.setPointerCapture?.(e.pointerId);
     updateTcgTiltFromPoint(e.clientX, e.clientY);
   });
 
   tcgCardScene.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "mouse" || tcgInteracting) {
+    if (tcgPointerActive) {
+      tcgLastDx = e.clientX - tcgDownX;
+      tcgLastDy = e.clientY - tcgDownY;
+      updateTcgTiltFromPoint(e.clientX, e.clientY);
+
+      // Si le geste devient un grand glissement horizontal, accompagner visuellement la glissade
+      if (tcgList.length > 1 && Math.abs(tcgLastDx) > 48 && Math.abs(tcgLastDx) > Math.abs(tcgLastDy) * 1.5) {
+        tcgCardScene.classList.add("is-dragging-deal");
+        const dragOffset = (tcgLastDx - Math.sign(tcgLastDx) * 48) * 0.55;
+        tcgCardScene.style.transform = `translate3d(${dragOffset.toFixed(1)}px, 0, 0) rotate(${(dragOffset * 0.04).toFixed(2)}deg)`;
+      } else {
+        tcgCardScene.style.transform = "";
+      }
+    } else if (e.pointerType === "mouse") {
       tcgInteracting = true;
       tcgCard3d.classList.add("is-interacting");
       updateTcgTiltFromPoint(e.clientX, e.clientY);
     }
   });
 
-  tcgCardScene.addEventListener("pointerup", resetTcgTilt);
+  function finishTcgPointer() {
+    const dx = tcgLastDx;
+    const dy = tcgLastDy;
+    const wasPointer = tcgPointerActive;
+    resetTcgTilt();
+    if (wasPointer && tcgList.length > 1 && Math.abs(dx) > 115 && Math.abs(dx) > Math.abs(dy) * 1.8) {
+      stepTcgCard(dx < 0 ? 1 : -1, true);
+    }
+  }
+
+  tcgCardScene.addEventListener("pointerup", finishTcgPointer);
   tcgCardScene.addEventListener("pointercancel", resetTcgTilt);
-  tcgCardScene.addEventListener("pointerleave", resetTcgTilt);
+  tcgCardScene.addEventListener("pointerleave", (e) => {
+    if (!tcgPointerActive) resetTcgTilt();
+  });
 
   document.getElementById("closeTcgBtn").onclick = closeTcgCardModal;
-  document.getElementById("tcgPrevBtn").onclick = () => stepTcgCard(-1);
-  document.getElementById("tcgNextBtn").onclick = () => stepTcgCard(1);
+  document.getElementById("tcgPrevBtn").onclick = () => stepTcgCard(-1, true);
+  document.getElementById("tcgNextBtn").onclick = () => stepTcgCard(1, true);
   tcgModal.addEventListener("click", (e) => {
     if (e.target === tcgModal || e.target === document.getElementById("tcgStage")) {
       closeTcgCardModal();
@@ -3300,11 +3627,15 @@
   };
 
   tcgFlipCardBtn.onclick = () => {
+    tcgIsFlipping = true;
     tcgCard3d.classList.remove("is-interacting");
     tcgCard3d.classList.add("is-flipping");
     const flipped = tcgCard3d.classList.toggle("is-flipped");
     tcgFlipCardBtn.textContent = flipped ? "↺ Voir Face" : "↺ Retourner";
-    setTimeout(() => tcgCard3d.classList.remove("is-flipping"), 680);
+    setTimeout(() => {
+      tcgCard3d.classList.remove("is-flipping");
+      tcgIsFlipping = false;
+    }, 680);
   };
 
   if (tcgHoloPicker) {
@@ -3318,54 +3649,454 @@
     });
   }
 
-  function saveCurrentTcgCard() {
-    const item = tcgList[tcgIndex];
-    if (!item || !item.id) return;
-    const stageInfo = getTcgStageInfo(item);
-    const attacks = pickTwoTcgMoves(item);
-    const tcgData = {
-      holo: tcgHoloMode,
-      living: Boolean(item.animation_gif && tcgLivingEnabled),
-      hp: computeTcgHp(item),
-      stage: stageInfo.badge,
-      rarity: stageInfo.rarity,
-      attacks: attacks.map(a => ({ name: a.name, type: a.type, dmg: a.dmg, cost: a.cost })),
-      saved_at: new Date().toISOString()
-    };
+  /* =========================================================
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.0.0)
+     Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
+     ========================================================= */
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
 
-    item.tcg_card = tcgData;
-    [deck, approved, remoteHistory, replayBackup, modalList, tcgList].forEach(col => {
-      if (!Array.isArray(col)) return;
-      col.forEach(x => {
-        if (x && x.id === item.id) x.tcg_card = tcgData;
+  function wrapCanvasText(ctx, text, x, y, maxW, lineH, maxLines = 2) {
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    let line = "";
+    let lines = [];
+    for (const w of words) {
+      const test = line ? `${line} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        lines.push(line);
+        line = w;
+        if (lines.length >= maxLines) break;
+      } else {
+        line = test;
+      }
+    }
+    if (line && lines.length < maxLines) lines.push(line);
+    lines.forEach((ln, idx) => {
+      const txt = idx === maxLines - 1 && words.join(" ").length > lines.join(" ").length ? `${ln.slice(0, -1)}…` : ln;
+      ctx.fillText(txt, x, y + idx * lineH);
+    });
+  }
+
+  function loadImageForCanvas(url) {
+    return new Promise((resolve) => {
+      if (!url) return resolve(null);
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = url;
+    });
+  }
+
+  function drawTcgCardFrame(ctx, W, H, item, spriteMedia, isAnimatedMedia, phase = 0) {
+    const primaryType = (item.types && item.types[0]) || "Normal";
+    const secondaryType = (item.types && item.types[1]) || null;
+    const typeColor = (window.TYPE_COLORS && window.TYPE_COLORS[primaryType]) || "#0ea5e9";
+    const typeColor2 = (secondaryType && window.TYPE_COLORS && window.TYPE_COLORS[secondaryType]) || "#1e293b";
+    const stageInfo = getTcgStageInfo(item);
+    const hp = computeTcgHp(item);
+    const attacks = pickTwoTcgMoves(item);
+    const matchups = computeTypeMatchups(item.types || []);
+    const weakType = matchups.weak[0] ? matchups.weak[0].type : null;
+    const resType = matchups.resist[0] ? matchups.resist[0].type : (matchups.immune[0] || null);
+    const vit = Number((item.stats && item.stats.VIT) || 75);
+    const retreatCount = vit >= 100 ? 1 : (vit >= 65 ? 2 : 3);
+    const cardNum = String(tcgIndex + 1).padStart(3, "0");
+    const totalNum = String(tcgList.length).padStart(3, "0");
+
+    ctx.clearRect(0, 0, W, H);
+
+    // 1. Bordure extérieure selon la finition
+    const borderGrad = ctx.createLinearGradient(0, 0, W, H);
+    if (tcgHoloMode === "light") {
+      borderGrad.addColorStop(0, "#f6d55c");
+      borderGrad.addColorStop(0.5, "#ecc23b");
+      borderGrad.addColorStop(1, "#dfa926");
+    } else if (tcgHoloMode === "silver") {
+      borderGrad.addColorStop(0, "#64748b");
+      borderGrad.addColorStop(0.35, "#f8fafc");
+      borderGrad.addColorStop(0.7, "#cbd5e1");
+      borderGrad.addColorStop(1, "#475569");
+    } else if (tcgHoloMode === "gold") {
+      borderGrad.addColorStop(0, "#78350f");
+      borderGrad.addColorStop(0.3, "#fde047");
+      borderGrad.addColorStop(0.65, "#f59e0b");
+      borderGrad.addColorStop(1, "#92400e");
+    } else if (tcgHoloMode === "cosmos") {
+      borderGrad.addColorStop(0, "#38bdf8");
+      borderGrad.addColorStop(0.33, "#a855f7");
+      borderGrad.addColorStop(0.66, "#ec4899");
+      borderGrad.addColorStop(1, "#fde047");
+    } else {
+      borderGrad.addColorStop(0, "#f9a8d4");
+      borderGrad.addColorStop(0.25, "#fde68a");
+      borderGrad.addColorStop(0.5, "#a7f3d0");
+      borderGrad.addColorStop(0.75, "#93c5fd");
+      borderGrad.addColorStop(1, "#ddd6fe");
+    }
+    roundRectPath(ctx, 0, 0, W, H, 36);
+    ctx.fillStyle = borderGrad;
+    ctx.fill();
+
+    // 2. Fond intérieur de la carte
+    const pad = 22;
+    const inW = W - pad * 2;
+    const inH = H - pad * 2;
+    const bgGrad = ctx.createLinearGradient(pad, pad, W - pad, H - pad);
+    let ink = "#f8fafc";
+    let softInk = "rgba(248,250,252,0.86)";
+    let panelBg = "rgba(10, 14, 28, 0.44)";
+
+    if (tcgHoloMode === "silver") {
+      bgGrad.addColorStop(0, "#f1f5f9");
+      bgGrad.addColorStop(0.5, "#cbd5e1");
+      bgGrad.addColorStop(1, "#64748b");
+      ink = "#0f172a";
+      softInk = "rgba(15,23,42,0.85)";
+      panelBg = "rgba(255,255,255,0.72)";
+    } else if (tcgHoloMode === "gold") {
+      bgGrad.addColorStop(0, "#422506");
+      bgGrad.addColorStop(0.5, "#5e380a");
+      bgGrad.addColorStop(1, "#1c0e02");
+      ink = "#fef3c7";
+      softInk = "rgba(254,243,199,0.88)";
+      panelBg = "rgba(15,8,2,0.62)";
+    } else if (tcgHoloMode === "cosmos") {
+      bgGrad.addColorStop(0, "#090420");
+      bgGrad.addColorStop(0.5, "#2b0f4e");
+      bgGrad.addColorStop(1, "#091b38");
+      ink = "#f8fafc";
+      softInk = "rgba(233,213,255,0.9)";
+      panelBg = "rgba(7,4,24,0.62)";
+    } else {
+      bgGrad.addColorStop(0, typeColor);
+      bgGrad.addColorStop(1, typeColor2);
+      if (["Électrik", "Normal", "Acier", "Glace"].includes(primaryType)) {
+        ink = "#0f172a";
+        softInk = "rgba(15,23,42,0.84)";
+        panelBg = "rgba(255,255,255,0.58)";
+      }
+    }
+    roundRectPath(ctx, pad, pad, inW, inH, 24);
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // 3. En-tête (Badge + Nom + PV + Énergies)
+    const innerPad = pad + 20;
+    roundRectPath(ctx, innerPad, pad + 18, 128, 32, 12);
+    ctx.fillStyle = "rgba(255,255,255,0.88)";
+    ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "900 16px 'Trebuchet MS', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(stageInfo.badge, innerPad + 64, pad + 40);
+
+    ctx.textAlign = "left";
+    ctx.fillStyle = ink;
+    ctx.font = "900 34px 'Trebuchet MS', sans-serif";
+    ctx.fillText(item.name || "Pokémon", innerPad + 140, pad + 45);
+
+    ctx.textAlign = "right";
+    ctx.font = "900 34px 'Trebuchet MS', sans-serif";
+    ctx.fillText(`PV ${hp}`, W - innerPad - (secondaryType ? 78 : 44), pad + 45);
+
+    const drawPip = (cx, cy, r, t) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = (window.TYPE_COLORS && window.TYPE_COLORS[t]) || "#94a3b8";
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "rgba(255,255,255,0.85)";
+      ctx.stroke();
+    };
+    drawPip(W - innerPad - 18, pad + 34, 16, primaryType);
+    if (secondaryType) drawPip(W - innerPad - 52, pad + 34, 14, secondaryType);
+
+    // 4. Fenêtre d'illustration
+    const artX = innerPad;
+    const artY = pad + 64;
+    const artW = W - innerPad * 2;
+    const artH = 420;
+    roundRectPath(ctx, artX - 5, artY - 5, artW + 10, artH + 10, 14);
+    ctx.fillStyle = borderGrad;
+    ctx.fill();
+
+    ctx.save();
+    roundRectPath(ctx, artX, artY, artW, artH, 10);
+    ctx.clip();
+    if (isAnimatedMedia) {
+      ctx.fillStyle = "#04060b";
+      ctx.fillRect(artX, artY, artW, artH);
+    } else {
+      const artBg = ctx.createRadialGradient(artX + artW / 2, artY + artH / 2, 20, artX + artW / 2, artY + artH / 2, artW * 0.7);
+      artBg.addColorStop(0, tcgHoloMode === "gold" ? "#78350f" : (tcgHoloMode === "cosmos" ? "#3b0764" : "#1e293b"));
+      artBg.addColorStop(1, "#050812");
+      ctx.fillStyle = artBg;
+      ctx.fillRect(artX, artY, artW, artH);
+    }
+
+    if (spriteMedia) {
+      const mw = spriteMedia.videoWidth || spriteMedia.naturalWidth || spriteMedia.width || 512;
+      const mh = spriteMedia.videoHeight || spriteMedia.naturalHeight || spriteMedia.height || 512;
+      const scale = Math.min((artW * 0.88) / mw, (artH * 0.92) / mh);
+      const dw = mw * scale;
+      const dh = mh * scale;
+      const floatY = isAnimatedMedia ? 0 : Math.sin(phase * Math.PI * 2) * 8;
+      ctx.drawImage(spriteMedia, artX + (artW - dw) / 2, artY + (artH - dh) / 2 + floatY, dw, dh);
+    }
+    ctx.restore();
+
+    // Bandeau Pokédex
+    const capY = artY + artH + 14;
+    roundRectPath(ctx, artX, capY, artW, 28, 7);
+    ctx.fillStyle = "rgba(254, 240, 138, 0.94)";
+    ctx.fill();
+    ctx.fillStyle = "#0f172a";
+    ctx.textAlign = "center";
+    ctx.font = "800 15px 'Trebuchet MS', sans-serif";
+    ctx.fillText(
+      `N° ${cardNum} • ${item.category || "Pokémon Fusion"} • ${(item.parents || []).join(" × ")} • BST ${sumStats(item.stats)}`,
+      W / 2,
+      capY + 19
+    );
+
+    // 5. Les 2 Attaques
+    let curY = capY + 42;
+    attacks.forEach(atk => {
+      roundRectPath(ctx, artX, curY, artW, 114, 14);
+      ctx.fillStyle = panelBg;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,0.18)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      let px = artX + 24;
+      atk.cost.forEach(t => {
+        drawPip(px, curY + 32, 12, t);
+        px += 28;
       });
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = ink;
+      ctx.font = "900 24px 'Trebuchet MS', sans-serif";
+      ctx.fillText(atk.name, px + 6, curY + 40);
+
+      ctx.textAlign = "right";
+      ctx.font = "900 28px 'Trebuchet MS', sans-serif";
+      ctx.fillText(atk.dmg, artX + artW - 18, curY + 40);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = softInk;
+      ctx.font = "600 16px 'Trebuchet MS', sans-serif";
+      wrapCanvasText(ctx, atk.desc, artX + 18, curY + 70, artW - 36, 21, 2);
+      curY += 128;
     });
 
-    try {
-      const localTcg = JSON.parse(localStorage.getItem("pokinder_tcg_cards") || "{}");
-      localTcg[item.id] = tcgData;
-      localStorage.setItem("pokinder_tcg_cards", JSON.stringify(localTcg));
-      if (replaySessionMode !== "demo") {
-        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+    // 6. Barre Faiblesse / Résistance / Retraite
+    const metaY = curY + 6;
+    roundRectPath(ctx, artX, metaY, artW, 66, 12);
+    ctx.fillStyle = panelBg;
+    ctx.fill();
+    ctx.fillStyle = softInk;
+    ctx.textAlign = "center";
+    ctx.font = "800 13px 'Trebuchet MS', sans-serif";
+    ctx.fillText("FAIBLESSE", artX + artW * 0.17, metaY + 22);
+    ctx.fillText("RÉSISTANCE", artX + artW * 0.5, metaY + 22);
+    ctx.fillText("RETRAITE", artX + artW * 0.83, metaY + 22);
+
+    ctx.fillStyle = ink;
+    ctx.font = "900 18px 'Trebuchet MS', sans-serif";
+    ctx.fillText(weakType ? `${weakType} ×2` : "—", artX + artW * 0.17, metaY + 48);
+    ctx.fillText(resType ? `${resType} -30` : "—", artX + artW * 0.5, metaY + 48);
+    ctx.fillText("●".repeat(retreatCount), artX + artW * 0.83, metaY + 48);
+
+    // 7. Lore & Pied collectionneur
+    if (item.lore) {
+      const loreY = metaY + 78;
+      roundRectPath(ctx, artX, loreY, artW, 56, 10);
+      ctx.fillStyle = "rgba(0,0,0,0.22)";
+      ctx.fill();
+      ctx.fillStyle = softInk;
+      ctx.textAlign = "left";
+      ctx.font = "italic 600 14px 'Trebuchet MS', sans-serif";
+      wrapCanvasText(ctx, item.lore, artX + 14, loreY + 22, artW - 28, 19, 2);
+    }
+
+    ctx.fillStyle = softInk;
+    ctx.font = "800 13px 'Trebuchet MS', sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("Illus. Pokinder 3D", artX + 4, H - pad - 12);
+    ctx.textAlign = "center";
+    ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
+    ctx.textAlign = "right";
+    ctx.fillText("© Pokinder V2.0.0", artX + artW - 4, H - pad - 12);
+
+    // 8. Reflet Holo balayant (sauf mode Light)
+    if (tcgHoloMode !== "light") {
+      ctx.save();
+      roundRectPath(ctx, 0, 0, W, H, 36);
+      ctx.clip();
+      const shift = (phase - 0.5) * W * 1.4;
+      const holoGrad = ctx.createLinearGradient(shift, 0, shift + W * 0.9, H);
+      const alpha = tcgHoloMode === "cosmos" ? 0.28 : 0.16;
+      if (tcgHoloMode === "gold") {
+        holoGrad.addColorStop(0, "rgba(255,255,255,0)");
+        holoGrad.addColorStop(0.5, `rgba(254,240,138,${alpha + 0.1})`);
+        holoGrad.addColorStop(1, "rgba(255,255,255,0)");
+      } else if (tcgHoloMode === "silver") {
+        holoGrad.addColorStop(0, "rgba(255,255,255,0)");
+        holoGrad.addColorStop(0.5, `rgba(241,245,249,${alpha + 0.12})`);
+        holoGrad.addColorStop(1, "rgba(255,255,255,0)");
+      } else {
+        holoGrad.addColorStop(0, "rgba(255,255,255,0)");
+        holoGrad.addColorStop(0.28, `rgba(244,114,182,${alpha})`);
+        holoGrad.addColorStop(0.5, `rgba(56,189,248,${alpha})`);
+        holoGrad.addColorStop(0.72, `rgba(253,224,71,${alpha})`);
+        holoGrad.addColorStop(1, "rgba(255,255,255,0)");
       }
-    } catch { /* ignore */ }
-
-    applyTcgHoloVisuals();
-    const hasGif = Boolean(item.animation_gif);
-    tcgModalSub.textContent = `${stageInfo.rarity} • ${hasGif ? "Portrait Vivant" : "Portrait 3D"} • ✓ Sauvegardée (${TCG_HOLO_LABELS[tcgHoloMode]})`;
-    if (currentPage === "matches") renderMatches();
-
-    if (replaySessionMode !== "demo" && window.GitHubBridge.isConfigured()) {
-      window.GitHubBridge.dispatch("pokinder_update_card", { id: item.id, tcg_card: tcgData });
-      showToast(`💾 Carte ${TCG_HOLO_LABELS[tcgHoloMode]} de ${item.name} sauvegardée en base !`);
-    } else {
-      showToast(`💾 Carte ${TCG_HOLO_LABELS[tcgHoloMode]} de ${item.name} enregistrée en local`);
+      ctx.globalCompositeOperation = "screen";
+      ctx.fillStyle = holoGrad;
+      ctx.fillRect(0, 0, W, H);
+      ctx.restore();
     }
   }
 
-  if (tcgSaveBtn) {
-    tcgSaveBtn.onclick = () => saveCurrentTcgCard();
+  async function buildTcgExportBlob(item, preferAnimated = true) {
+    const W = 756;
+    const H = 1056;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+
+    const wantAnimated = preferAnimated && Boolean(item.animation_gif) && tcgLivingEnabled && typeof MediaRecorder !== "undefined" && typeof canvas.captureStream === "function";
+
+    // Tentative d'export animé (WebM / MP4) si carte vivante & support navigateur
+    if (wantAnimated) {
+      const mimeTypes = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
+      const supportedMime = mimeTypes.find(m => MediaRecorder.isTypeSupported(m));
+      if (supportedMime) {
+        try {
+          let mediaEl = null;
+          if (isVideoAsset(item.animation_gif)) {
+            mediaEl = document.createElement("video");
+            mediaEl.crossOrigin = "anonymous";
+            mediaEl.src = item.animation_gif;
+            mediaEl.muted = true;
+            mediaEl.loop = true;
+            mediaEl.playsInline = true;
+            await new Promise((res, rej) => {
+              mediaEl.onloadeddata = res;
+              mediaEl.onerror = rej;
+              setTimeout(rej, 4000);
+            });
+            await mediaEl.play().catch(() => {});
+          } else {
+            mediaEl = await loadImageForCanvas(item.animation_gif);
+          }
+
+          if (mediaEl) {
+            const stream = canvas.captureStream(24);
+            const recorder = new MediaRecorder(stream, { mimeType: supportedMime, videoBitsPerSecond: 3200000 });
+            const chunks = [];
+            recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+            const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+
+            recorder.start();
+            const durationMs = 2800;
+            const tStart = performance.now();
+            await new Promise(resolve => {
+              function step(now) {
+                const p = Math.min(1, (now - tStart) / durationMs);
+                drawTcgCardFrame(ctx, W, H, item, mediaEl, true, p);
+                if (p < 1) requestAnimationFrame(step);
+                else resolve();
+              }
+              requestAnimationFrame(step);
+            });
+            recorder.stop();
+            await donePromise;
+            if (mediaEl.pause) mediaEl.pause();
+
+            const ext = supportedMime.includes("mp4") ? "mp4" : "webm";
+            const blob = new Blob(chunks, { type: supportedMime.split(";")[0] });
+            if (blob.size > 4000) {
+              return { blob, ext, mime: blob.type, animated: true };
+            }
+          }
+        } catch { /* fallback PNG HD */ }
+      }
+    }
+
+    // Fallback fiable et ultra net : PNG Haute Définition (756×1056)
+    const frontImg = await loadImageForCanvas(item.image_front || item.image || "");
+    drawTcgCardFrame(ctx, W, H, item, frontImg, false, 0.45);
+    const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png", 0.96));
+    return { blob: pngBlob, ext: "png", mime: "image/png", animated: false };
   }
+
+  async function handleTcgExport(mode = "download") {
+    const item = tcgList[tcgIndex];
+    if (!item || tcgIsExporting) return;
+    tcgIsExporting = true;
+    const activeBtn = mode === "share" ? tcgShareBtn : tcgDownloadBtn;
+    const prevTxt = activeBtn ? activeBtn.textContent : "";
+    if (activeBtn) {
+      activeBtn.disabled = true;
+      activeBtn.textContent = "⏳ Rendu...";
+    }
+
+    try {
+      const { blob, ext, mime, animated } = await buildTcgExportBlob(item, true);
+      const filename = `pokinder-carte-${slugifyName(item.name)}-${tcgHoloMode}.${ext}`;
+
+      if (mode === "share" && navigator.share) {
+        const file = new File([blob], filename, { type: mime });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: `Carte Pokémon ${item.name} (${TCG_HOLO_LABELS[tcgHoloMode]})`,
+            text: `Découvre ma carte ${item.name} créée sur Pokinder !`,
+            files: [file]
+          });
+          showToast(animated ? "📤 Carte animée partagée !" : "📤 Carte Pokémon partagée !");
+          return;
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast(animated ? `⬇ Carte animée (${ext.toUpperCase()}) téléchargée !` : `⬇ Carte PNG HD téléchargée !`);
+    } catch (err) {
+      if (err && err.name !== "AbortError") {
+        showToast("⚠ Impossible d'exporter la carte sur ce navigateur");
+      }
+    } finally {
+      tcgIsExporting = false;
+      if (activeBtn) {
+        activeBtn.disabled = false;
+        activeBtn.textContent = prevTxt;
+      }
+    }
+  }
+
+  if (tcgDownloadBtn) tcgDownloadBtn.onclick = () => handleTcgExport("download");
+  if (tcgShareBtn) tcgShareBtn.onclick = () => handleTcgExport("share");
 
   const forceClearCacheBtn = document.getElementById("forceClearCacheBtn");
   if (forceClearCacheBtn) {
@@ -3402,6 +4133,7 @@
     const topCard = deckStage.querySelector(".card:not(.is-next)");
     if (e.key === "ArrowLeft") commitSwipe("nope");
     else if (e.key === "ArrowRight") commitSwipe("like");
+    else if (e.key === "ArrowUp" || key === "s") commitSwipe("superlike");
     else if (key === "r") document.getElementById("btnRewind").click();
     else if (key === "f" && topCard && deck[0]) toggleFlip(topCard, deck[0]);
     else if (key === "g" && topCard && deck[0]) toggleGifMode(topCard, deck[0]);
