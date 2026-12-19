@@ -1617,3 +1617,146 @@ html, body {
   border: 1px solid rgba(251, 191, 36, 0.6);
   box-shadow: 0 0 10px rgba(251, 191, 36, 0.22);
 }
+
+
+/* =========================================================
+   AJOUTS V1.0.1 : TOPBAR COMPACTE, REJOUER ALL & SUPPRESSION DOS/GIF
+   ========================================================= */
+.topbar {
+  gap: 6px;
+  padding: 2px 0 10px;
+}
+
+.brand {
+  gap: 6px;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.topbar-center {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.batch-pill {
+  padding: 5px 9px;
+  font-size: 0.72rem;
+}
+
+.replay-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(168, 85, 247, 0.24));
+  color: #e0f2fe;
+  font-size: 0.69rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.replay-all-btn:hover {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.36), rgba(168, 85, 247, 0.38));
+  border-color: rgba(125, 211, 252, 0.7);
+}
+
+.replay-all-btn:active {
+  transform: scale(0.94);
+}
+
+.replay-all-btn.is-demo {
+  border-color: rgba(34, 229, 139, 0.65);
+  background: linear-gradient(135deg, rgba(34, 229, 139, 0.24), rgba(14, 165, 233, 0.24));
+  color: #bbf7d0;
+}
+
+.top-actions {
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+}
+
+@media (max-width: 395px) {
+  .brand {
+    font-size: 0.84rem;
+    gap: 5px;
+  }
+  .brand-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .batch-pill {
+    padding: 4px 7px;
+    font-size: 0.68rem;
+  }
+  .replay-all-btn {
+    padding: 4px 7px;
+    font-size: 0.65rem;
+  }
+  .icon-btn {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+.replay-choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Bouton poubelle en haut à droite sur les aperçus DOS / GIF */
+.delete-asset-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 8;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+  background: rgba(127, 29, 29, 0.72);
+  backdrop-filter: blur(8px);
+  color: #fecaca;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.delete-asset-btn:hover {
+  background: rgba(220, 38, 38, 0.92);
+  border-color: #fca5a5;
+  color: #ffffff;
+}
+
+.delete-asset-btn:active {
+  transform: scale(0.9);
+}
+
+.delete-asset-btn[hidden] {
+  display: none !important;
+}
+
+.lb-delete-btn {
+  top: 10px;
+  right: 10px;
+  width: 38px;
+  height: 38px;
+}

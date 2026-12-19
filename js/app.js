@@ -85,6 +85,10 @@
   // Fusion modal mode
   let fusionMode = "random"; // random | manual
 
+  // Mode Rejouer All (null | "demo" | "sync")
+  let replaySessionMode = null;
+  let replayBackup = [];
+
   // PWA
   let deferredPwaPrompt = null;
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -97,6 +101,7 @@
 
   const deckStage = document.getElementById("deckStage");
   const batchPill = document.getElementById("batchPill");
+  const replayAllBtn = document.getElementById("replayAllBtn");
   const dexCount = document.getElementById("dexCount");
   const ghStatusDot = document.getElementById("ghStatusDot");
   const swipePage = document.getElementById("swipePage");
@@ -521,9 +526,12 @@
 
   function updateCounters() {
     const total = deck.length + historyStack.length;
-    batchPill.textContent = `Batch • ${deck.length}/${total} ↻`;
+    batchPill.textContent = `${deck.length}/${total} ↻`;
     dexCount.textContent = approved.length;
     ghStatusDot.classList.toggle("connected", window.GitHubBridge.isConfigured());
+    if (replayAllBtn) {
+      replayAllBtn.classList.toggle("is-demo", replaySessionMode === "demo");
+    }
   }
 
   async function fetchAllRemoteData(silent = false) {
@@ -582,6 +590,8 @@
   }
 
   async function loadDeck(notify = false) {
+    replaySessionMode = null;
+    replayBackup = [];
     await fetchAllRemoteData(false);
     historyStack = [];
     renderDeck();
@@ -594,14 +604,72 @@
     const map = new Map();
     approved.forEach(x => map.set(x.id, { ...x, status: "approved" }));
     deck.forEach(x => {
-      if (!map.has(x.id)) map.set(x.id, { ...x, status: "pending" });
+      if (x && x.id && !map.has(x.id)) map.set(x.id, { ...x, status: "pending" });
     });
     remoteHistory.forEach(x => {
       if (x && x.id && !map.has(x.id)) {
         map.set(x.id, { ...x, status: x.status || "rejected" });
       }
     });
+    replayBackup.forEach(x => {
+      if (x && x.id && !map.has(x.id)) {
+        map.set(x.id, { ...x });
+      }
+    });
     return Array.from(map.values());
+  }
+
+  function shuffleCreatures(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function startReplayAll(mode = "demo") {
+    const all = getAllCreatures();
+    if (!all.length) {
+      return showToast("Aucune créature en base à rejouer");
+    }
+
+    replayBackup = all.map(x => ({ ...x }));
+    replaySessionMode = mode;
+    historyStack = [];
+    currentView = "studio";
+
+    const shuffled = shuffleCreatures(all).map(x => ({ ...x, status: "pending" }));
+    deck = shuffled;
+
+    if (mode === "demo") {
+      // Partie toute fraîche comme si c'était la 1re fois (sans toucher GitHub ni localStorage)
+      approved = [];
+      remoteHistory = [];
+      showToast(`🎮 Rejouer All (Démo) : ${deck.length} Pokémon prêts à être choisis !`);
+    } else {
+      showToast(`🔄 Ré-évaluation lancée : ${deck.length} Pokémon de retour dans le deck !`);
+    }
+
+    switchPage("swipe");
+    updateCounters();
+    renderDeck();
+  }
+
+  function handleReplayAllClick() {
+    const all = getAllCreatures();
+    if (!all.length) {
+      return showToast("Aucune créature en base à rejouer");
+    }
+    if (!window.GitHubBridge.isConfigured()) {
+      startReplayAll("demo");
+      return;
+    }
+    const descEl = document.getElementById("replayModalDesc");
+    if (descEl) {
+      descEl.textContent = `Remet les ${all.length} Pokémon existants en base dans la partie Swipe (ordre mélangé), comme si c'était la première fois !`;
+    }
+    openModal("replayModal");
   }
 
   function getFilteredMatches() {
@@ -636,22 +704,28 @@
     if (!item || !item.id) return;
     deck = deck.filter(x => x.id !== item.id);
 
+    const isDemoReplay = replaySessionMode === "demo";
+
     if (newStatus === "approved") {
       const entry = { ...item, status: "approved", approved_at: new Date().toISOString() };
       approved = [entry, ...approved.filter(x => x.id !== item.id)];
       remoteHistory = remoteHistory.filter(x => x.id !== item.id);
-      localStorage.setItem("pokinder_approved", JSON.stringify(approved));
-      showToast(`💚 ${item.name} passé en Validé !`);
-      if (window.GitHubBridge.isConfigured()) {
+      if (!isDemoReplay) {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      }
+      showToast(isDemoReplay ? `💚 Match avec ${item.name} !` : `💚 ${item.name} passé en Validé !`);
+      if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
         window.GitHubBridge.dispatch("pokinder_approve", { id: item.id, name: item.name });
       }
     } else {
       const entry = { ...item, status: "rejected" };
       approved = approved.filter(x => x.id !== item.id);
       remoteHistory = [entry, ...remoteHistory.filter(x => x.id !== item.id)];
-      localStorage.setItem("pokinder_approved", JSON.stringify(approved));
-      showToast(`✖ ${item.name} passé en Rejeté`);
-      if (window.GitHubBridge.isConfigured()) {
+      if (!isDemoReplay) {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      }
+      showToast(isDemoReplay ? `✖ ${item.name} passé` : `✖ ${item.name} passé en Rejeté`);
+      if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
         window.GitHubBridge.dispatch("pokinder_reject", { id: item.id, name: item.name });
       }
     }
@@ -732,6 +806,61 @@
         showToast(`⚠ Erreur GitHub (${res.reason})`);
       } else {
         showToast(`🚀 Workflow ${isBack ? "DOS" : "GIF"} lancé ! Vérification auto en cours...`);
+      }
+    });
+  }
+
+  function requestAssetDeletion(item, kind) {
+    if (!item || (kind !== "back" && kind !== "gif")) return;
+    if (isJobRunning(item.id, kind)) {
+      return showToast("⏳ Génération en cours pour cet asset — patiente un instant");
+    }
+    const isBack = kind === "back";
+    const field = isBack ? "image_back" : "animation_gif";
+    if (!item[field]) return;
+
+    const label = isBack ? "vue de DOS" : "GIF d'attaque";
+    const shortLbl = isBack ? "DOS" : "GIF";
+    const title = `Supprimer ${isBack ? "la vue de DOS" : "le GIF d'attaque"} ?`;
+    const msg = `Supprimer l'image ${shortLbl} actuelle de ${item.name} pour pouvoir en générer une nouvelle ?`;
+    const cost = `🗑 Suppression gratuite (0 €) — le bouton redeviendra "+ Générer ${shortLbl}"`;
+
+    openConfirm(title, msg, cost, async () => {
+      const oldClean = String(item[field]).split("?")[0];
+      rawAssetOverrides.delete(oldClean);
+
+      [deck, approved, remoteHistory, replayBackup, modalList].forEach(col => {
+        if (!Array.isArray(col)) return;
+        col.forEach(x => {
+          if (x && x.id === item.id) x[field] = null;
+        });
+      });
+      item[field] = null;
+      if (replaySessionMode !== "demo") {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      }
+
+      modalAssetSide = "front";
+      if (lightboxModal.classList.contains("open")) {
+        renderLightbox();
+      }
+      renderInfoModalContent();
+      renderDeck();
+      if (currentPage === "matches") renderMatches();
+
+      if (window.GitHubBridge.isConfigured()) {
+        const res = await window.GitHubBridge.dispatch("pokinder_delete_asset", {
+          id: item.id,
+          name: item.name,
+          kind
+        });
+        if (res.ok) {
+          showToast(`🗑 ${shortLbl} de ${item.name} supprimé — prêt pour une nouvelle génération !`);
+        } else {
+          showToast(`⚠ Suppression locale OK, mais erreur GitHub (${res.reason || "échec"})`);
+        }
+      } else {
+        showToast(`🗑 ${label} retiré en local (configure GitHub pour supprimer du dépôt)`);
       }
     });
   }
@@ -901,17 +1030,24 @@
   function renderDeck() {
     deckStage.innerHTML = "";
     if (deck.length === 0) {
+      const isDemoDone = replaySessionMode === "demo" && historyStack.length > 0;
+      const demoLiked = historyStack.filter(h => h.action === "like").length;
+      const demoNoped = historyStack.filter(h => h.action === "nope").length;
       deckStage.innerHTML = `
         <div class="empty-state">
-          <div style="font-size:2.6rem">✨</div>
-          <h2>Deck terminé !</h2>
-          <p>Lance une nouvelle série de 3 fusions IA ou explore tes créatures dans Matchs.</p>
+          <div style="font-size:2.6rem">${isDemoDone ? "🏆" : "✨"}</div>
+          <h2>${isDemoDone ? "Partie terminée !" : "Deck terminé !"}</h2>
+          <p>${isDemoDone
+            ? `Tu as matché <strong>${demoLiked}</strong> Pokémon et passé <strong>${demoNoped}</strong> créatures.`
+            : "Rejoue tous les Pokémon de la base, lance une nouvelle série de 3 ou explore tes Matchs."}</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-            <button class="primary-btn" type="button" id="emptyNewFusion">+ Nouvelle série (×3)</button>
+            <button class="primary-btn" type="button" id="emptyReplayAll">🎮 Rejouer All</button>
+            <button class="ghost-btn" type="button" id="emptyNewFusion">+ Série (×3)</button>
             <button class="ghost-btn" type="button" id="emptyOpenMatches">Matchs (${approved.length})</button>
-            <button class="ghost-btn" type="button" id="emptySync">↻</button>
+            <button class="ghost-btn" type="button" id="emptySync" title="Resynchroniser la base">↻</button>
           </div>
         </div>`;
+      document.getElementById("emptyReplayAll").onclick = () => handleReplayAllClick();
       document.getElementById("emptyNewFusion").onclick = () => openModal("fusionModal");
       document.getElementById("emptyOpenMatches").onclick = () => switchPage("matches");
       document.getElementById("emptySync").onclick = () => loadDeck(true);
@@ -1116,6 +1252,18 @@
       if (side === "back") btn.disabled = !item.image_back;
       if (side === "gif") btn.disabled = !item.animation_gif;
     });
+
+    const lbDelBtn = document.getElementById("lightboxDeleteBtn");
+    if (lbDelBtn) {
+      const canDeleteLb = (modalAssetSide === "back" && Boolean(item.image_back))
+        || (modalAssetSide === "gif" && Boolean(item.animation_gif));
+      lbDelBtn.hidden = !canDeleteLb;
+      lbDelBtn.title = modalAssetSide === "back" ? "Supprimer la vue de DOS" : "Supprimer le GIF d'attaque";
+      lbDelBtn.onclick = (e) => {
+        e.stopPropagation();
+        requestAssetDeletion(item, modalAssetSide);
+      };
+    }
   }
 
   function openLightbox() {
@@ -1185,6 +1333,15 @@
 
     document.getElementById("infoBody").innerHTML = `
       <div class="modal-preview-stage" id="modalPreviewStage" title="Cliquer pour agrandir en plein écran">
+        ${(modalAssetSide === "back" && item.image_back) || (modalAssetSide === "gif" && item.animation_gif) ? `
+        <button class="delete-asset-btn" id="deleteAssetBtn" type="button" title="${modalAssetSide === "back" ? "Supprimer la vue de DOS" : "Supprimer le GIF d'attaque"}" aria-label="Supprimer cette image">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>` : ""}
         <img id="modalPreviewImg" class="${modalAssetSide === "gif" ? "is-real-gif" : ""}" src="${activeSrc}" alt="${item.name}" />
         <span class="zoom-hint">🔍 Agrandir</span>
       </div>
@@ -1269,6 +1426,13 @@
     `;
 
     document.getElementById("modalPreviewStage").onclick = () => openLightbox();
+    const deleteAssetBtn = document.getElementById("deleteAssetBtn");
+    if (deleteAssetBtn) {
+      deleteAssetBtn.onclick = (e) => {
+        e.stopPropagation();
+        requestAssetDeletion(item, modalAssetSide);
+      };
+    }
 
     document.getElementById("toggleEditCardBtn").onclick = () => {
       modalEditMode = !modalEditMode;
@@ -1491,6 +1655,15 @@
     showToast("🔄 Vérification en cours sur GitHub...");
     checkJobsCompletion();
   };
+  if (replayAllBtn) replayAllBtn.onclick = () => handleReplayAllClick();
+  document.getElementById("replayDemoBtn").onclick = () => {
+    closeModal("replayModal");
+    startReplayAll("demo");
+  };
+  document.getElementById("replaySyncBtn").onclick = () => {
+    closeModal("replayModal");
+    startReplayAll("sync");
+  };
   document.getElementById("openFusionBtn").onclick = () => openModal("fusionModal");
   installPwaBtn.onclick = triggerPwaInstall;
   settingsInstallPwaBtn.onclick = triggerPwaInstall;
@@ -1549,7 +1722,9 @@
     deck.unshift({ ...last.item, status: "pending" });
     if (last.action === "like") {
       approved = approved.filter(x => x.id !== last.item.id);
-      localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      if (replaySessionMode !== "demo") {
+        localStorage.setItem("pokinder_approved", JSON.stringify(approved));
+      }
     }
     updateCounters();
     renderDeck();

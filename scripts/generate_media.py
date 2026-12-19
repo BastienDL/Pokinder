@@ -269,6 +269,42 @@ def main() -> None:
         upsert_history(merged, "approved")
         print(f"[OK] {merged['name']} exporté vers approved.json !")
 
+    elif event_type == "pokinder_delete_asset":
+        kind = (payload.get("kind") or "").strip().lower()
+        if kind not in ("back", "gif"):
+            raise SystemExit(f"Type d'asset à supprimer invalide : '{kind}' (attendu: back ou gif).")
+
+        field = "image_back" if kind == "back" else "animation_gif"
+        candidates: list[Path] = []
+        existing = resolve_local_asset(card.get(field))
+        if existing:
+            candidates.append(existing)
+        if kind == "back":
+            candidates.append(ASSETS_DIR / f"{card_id}_back.png")
+        else:
+            candidates.extend([
+                ASSETS_DIR / f"{card_id}_attack.webp",
+                ASSETS_DIR / f"{card_id}_attack.gif",
+                ASSETS_DIR / f"{card_id}_attack.png",
+            ])
+
+        deleted_files: list[str] = []
+        seen_paths: set[str] = set()
+        for p in candidates:
+            key = str(p.resolve())
+            if key in seen_paths:
+                continue
+            seen_paths.add(key)
+            if p.exists() and p.is_file():
+                p.unlink()
+                deleted_files.append(p.name)
+
+        sync_card_fields(card_id, {field: None}, pending, approved, history)
+        save_json(PENDING_PATH, pending)
+        save_json(APPROVED_PATH, approved)
+        save_json(HISTORY_PATH, history)
+        print(f"[OK] Asset {kind.upper()} supprimé pour '{card_id}' (fichiers retirés : {deleted_files or 'aucun'}).")
+
     elif event_type == "pokinder_reject":
         pending = [x for x in pending if x.get("id") != card_id]
         approved = [x for x in approved if x.get("id") != card_id]

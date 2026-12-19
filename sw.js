@@ -1,4 +1,4 @@
-const CACHE_NAME = "pokinder-shell-v5.9";
+const CACHE_NAME = "pokinder-shell-v1.0.1";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
