@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=1.1.4" />
+  <link rel="stylesheet" href="./css/style.css?v=1.1.6" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -185,6 +185,7 @@
       </button>
       <button class="lb-arrow left" id="lbPrevBtn" type="button" aria-label="Précédent">‹</button>
       <img id="lightboxImg" src="" alt="" />
+      <video id="lightboxVideo" class="is-real-gif" autoplay loop muted playsinline hidden></video>
       <button class="lb-arrow right" id="lbNextBtn" type="button" aria-label="Suivant">›</button>
     </div>
     <div class="lightbox-controls" id="lightboxControls">
@@ -233,8 +234,17 @@
         </div>
       </div>
 
-      <div class="sheet-footer-actions">
-        <button class="primary-btn" style="flex:1" id="launchFusionBtn" type="button">Lancer la génération</button>
+      <div class="sheet-footer-actions fusion-actions-col">
+        <button class="primary-btn" style="width:100%" id="launchFusionBtn" type="button">Lancer la génération</button>
+        <button class="ghost-btn fusion-prompt-btn" style="width:100%" id="copyFusionPromptBtn" type="button">📋 Copier le prompt (Gemini / Chat IA)</button>
+      </div>
+
+      <div class="fusion-prompt-preview" id="fusionPromptPreviewBox" hidden>
+        <div class="fusion-prompt-preview-head">
+          <span id="fusionPromptSummary">Prompt prêt à coller</span>
+          <button class="ghost-btn mini-reroll-btn" id="rerollFusionPromptBtn" type="button" hidden>↻ Autre tirage</button>
+        </div>
+        <textarea id="fusionPromptTextarea" readonly rows="4"></textarea>
       </div>
     </div>
   </div>
@@ -352,7 +362,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v1.1.4)</strong>
+          <strong>Mise à jour &amp; Cache (v1.1.6)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -361,7 +371,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "1.1.4";
+    window.POKINDER_VERSION = "1.1.6";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -373,11 +383,11 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=1.1.4"></script>
-  <script src="./js/github-bridge.js?v=1.1.4"></script>
-  <script src="./js/app.js?v=1.1.4"></script>
+  <script src="./js/data-demo.js?v=1.1.6"></script>
+  <script src="./js/github-bridge.js?v=1.1.6"></script>
+  <script src="./js/app.js?v=1.1.6"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.4</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.6</div>
 </body>
 </html>
