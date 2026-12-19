@@ -657,7 +657,7 @@
     ],
     "image_front": "./data/assets/palmerakon-51048-54_front.png",
     "image_back": null,
-    "animation_gif": null,
+    "animation_gif": "./data/assets/palmerakon-51048-54_attack.gif",
     "prompts": {
       "front": "A high-end 3D CGI studio render of a majestic creature that combines a long, serpentine aquatic body with tropical botanical features. The creature has a thick, textured tan-colored trunk-like body with segmented plates similar to a palm tree's bark. Instead of a single head, it features three distinct, expressive faces with large, glossy 3D glass-sphere eyes and fierce, finned crests on their brows. A lush canopy of giant, vibrant green jungle leaves sprouts from the top of its neck like a crown. Two powerful, fin-like flippers emerge from its sides. The material is a smooth, matte-satin PVC with subtle subsurface scattering, giving it the look of a premium Nintendo Amiibo figurine. The lighting is soft volumetric with gentle ambient occlusion and crisp specular highlights. Isolated full-body three-quarter front view on a pure flat white background, zero shadows.",
       "back": "A 3D CGI render of the same creature from a true three-quarter back battle perspective. The camera focuses on the creature's thick, segmented tan trunk and the underside of its massive, tiered green leaf canopy. Its long serpentine tail, ending in a broad aquatic fluke, curves toward the right. The three heads are seen in lost profile, facing forward-right away from the camera. The matte-satin texture of the bark-like skin and the translucent quality of the green fins are clearly visible. Rendered in the style of a high-fidelity 3D battle model with soft volumetric shading, isolated on a pure white background.",
