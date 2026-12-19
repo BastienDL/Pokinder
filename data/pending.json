@@ -281,7 +281,7 @@
       }
     ],
     "image_front": "./data/assets/psychonix-50922-63_front.png",
-    "image_back": null,
+    "image_back": "./data/assets/psychonix-50922-63_back.png",
     "animation_gif": "./data/assets/psychonix-50922-63_attack.webp",
     "prompts": {
       "front": "A high-end 3D CGI studio render of Psychonix, a pseudo-legendary bipedal creature. It has a powerful, athletic lavender-grey body with smooth matte-satin PVC textures. Its head features two sleek backward-curving horns and glowing violet glass-sphere eyes. A thick, biological tube connects the back of its skull to its upper spine. It possesses large, draconic wings with a vibrant orange inner membrane and purple outer scales. Its long, thick tail ends in a burning violet psychic flame. The creature stands in a confident three-quarter pose, one hand outstretched with glowing energy. Rendered in Blender Cycles with soft volumetric ambient occlusion, clean rounded sculpted volumes, and subtle subsurface scattering. No outlines, no 2D brushstrokes, isolated on a pure white background.",
