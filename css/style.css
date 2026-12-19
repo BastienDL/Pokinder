@@ -3677,3 +3677,134 @@ video.tcg-sprite-gif {
   line-height: 1.38;
   resize: vertical;
 }
+
+
+/* =========================================================
+   AJOUTS V1.1.7 : IMPORTER UN POKÉMON (JSON + IMAGE)
+   ========================================================= */
+.fusion-import-btn {
+  border-color: rgba(34, 229, 139, 0.55);
+  background: rgba(34, 229, 139, 0.14);
+  color: #bbf7d0;
+}
+
+.fusion-import-btn:hover {
+  background: rgba(34, 229, 139, 0.24);
+}
+
+.import-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.import-field-head label {
+  margin-bottom: 0;
+}
+
+.import-mini-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.import-file-pill {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.import-json-textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #070a12;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.import-json-status {
+  margin-bottom: 12px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.import-json-status.ok {
+  background: rgba(34, 229, 139, 0.14);
+  border: 1px solid rgba(34, 229, 139, 0.45);
+  color: #bbf7d0;
+}
+
+.import-json-status.err {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.45);
+  color: #fecdd3;
+}
+
+.import-front-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.import-thumb-box {
+  width: 62px;
+  height: 62px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 50% 45%, #1e293b, #0b0e17);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.import-thumb-box img {
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+}
+
+.import-optional-details {
+  margin-bottom: 12px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.import-optional-details summary {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #93c5fd;
+  cursor: pointer;
+  list-style: none;
+}
+
+.import-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+  cursor: pointer;
+}
+
+.import-checkbox-row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--green);
+}
