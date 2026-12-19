@@ -3953,7 +3953,7 @@
     ],
     "image_front": "./data/assets/magnecier-51448-77_front.png",
     "image_back": "./data/assets/magnecier-51448-77_back.png",
-    "animation_gif": null,
+    "animation_gif": "./data/assets/magnecier-51448-77_attack.gif",
     "prompts": {
       "front": "A high-quality 3D CGI render of a serpentine creature composed of polished, chrome-steel metallic spheres that decrease in size toward the tail. Its head is a large, rounded silver dome with a single, glowing cyan glass-sphere eye in the center and two horseshoe-shaped magnetic horns on the sides. The body segments are connected by visible blue electrical arcs. The texture is a smooth, matte-satin PVC with soft specular highlights and subtle subsurface scattering, resembling a premium Nintendo Amiibo figurine. The lighting is soft studio volumetric lighting with gentle ambient occlusion. No black outlines, no painterly textures. The creature is floating slightly in a three-quarter front view on a pure white background.",
       "back": "A true three-quarter back view of the same serpentine metallic creature from the player's perspective. The view focuses on the sequence of chrome-steel spheres forming the spine, with the blue electrical arcs glowing between each segment. The back of the large domed head is visible, showing the base of the horseshoe magnetic horns. The tail tapers off towards the bottom left. The head is in lost profile, facing forward-right away from the camera. Same smooth 3D sculpted vinyl materials and soft volumetric shading as the front view, isolated on a transparent background.",
