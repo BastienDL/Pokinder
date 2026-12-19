@@ -128,7 +128,36 @@
       "back": "A 3D CGI render of the same creature from a true three-quarter back battle perspective. The camera focuses on the creature's thick, segmented tan trunk and the underside of its massive, tiered green leaf canopy. Its long serpentine tail, ending in a broad aquatic fluke, curves toward the right. The three heads are seen in lost profile, facing forward-right away from the camera. The matte-satin texture of the bark-like skin and the translucent quality of the green fins are clearly visible. Rendered in the style of a high-fidelity 3D battle model with soft volumetric shading, isolated on a pure white background.",
       "gif": "A 3-second continuous 3D animation on a solid black background. The creature lets out a silent roar with its three heads, its leaf canopy glowing with emerald light. It then slams its front fins down, summoning a massive spiraling vortex of glowing blue water and green leaves that erupts from the ground. The lighting from the attack reflects realistically off its matte-satin PVC skin. After the surge, the creature smoothly returns to a bobbing idle battle stance. Fixed camera, high-quality Nintendo Switch-style character motion."
     },
-    "created_at": "2026-12-19T03:30:59Z"
+    "created_at": "2026-12-19T03:30:59Z",
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Eau",
+            "Normal"
+          ],
+          "dmg": "110",
+          "name": "Hydro-Canon Végétal",
+          "type": "Eau"
+        },
+        {
+          "cost": [
+            "Eau",
+            "Plante",
+            "Normal"
+          ],
+          "dmg": "130",
+          "name": "Hydrocanon",
+          "type": "Eau"
+        }
+      ],
+      "holo": "rainbow",
+      "hp": 250,
+      "living": false,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T03:32:26.064Z",
+      "stage": "NIV. 2 ★"
+    }
   },
   {
     "id": "psychonix-50922-63",
