@@ -1013,7 +1013,7 @@
       }
     ],
     "image_front": "./data/assets/palmidon-51220-35_front.png",
-    "image_back": null,
+    "image_back": "./data/assets/palmidon-51220-35_back.png",
     "animation_gif": null,
     "prompts": {
       "front": "A high-end 3D CGI studio render of a majestic serpentine sea-dragon with tropical plant biology. The creature has a long, segmented body featuring a blend of teal aquatic scales on the underbelly and a brown, textured bark-like dorsal ridge. Instead of a single head, it features a thick neck splitting into three distinct, rounded, palm-fruit-shaped heads with wide, joyful expressions and glossy black 3D glass-sphere eyes. Large, vibrant emerald-green palm fronds sprout from behind the heads like a regal crest. The fins along its body are translucent leafy membranes. Rendered as a tangible vinyl collectible figurine with smooth matte-satin PVC surfaces, soft volumetric ambient occlusion, and subtle subsurface scattering. The lighting is soft and professional, highlighting the rounded 3D volumes. Isolated on a pure flat white background, three-quarter front view, no ground shadows, Super Smash Bros Ultimate style.",
