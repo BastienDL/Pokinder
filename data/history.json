@@ -129,7 +129,7 @@
       "gif": "The Psychonix figurine performs Nova Cérébrale on a solid black background. It hovers slightly, its wings flapping once, as it gathers a sphere of swirling violet and orange energy between its claws. With a sharp motion, it thrusts its hands forward, causing the energy to erupt in a shockwave of purple flames that illuminate its body. The creature then smoothly lands back into its idle breathing stance. 3-second continuous loop, fixed camera, high-quality Nintendo-style 3D animation."
     },
     "created_at": "2026-12-19T03:28:56Z",
-    "status": "pending",
+    "status": "approved",
     "tcg_card": {
       "attacks": [
         {
@@ -160,7 +160,8 @@
       "saved_at": "2026-12-19T05:39:04.213Z",
       "stage": "EX ✦"
     },
-    "at": "2026-12-19T07:13:20Z"
+    "approved_at": "2026-12-19T12:56:40Z",
+    "at": "2026-12-19T12:56:40Z"
   },
   {
     "id": "altalosse-82706-26",
