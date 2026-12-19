@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=1.1.6" />
+  <link rel="stylesheet" href="./css/style.css?v=1.1.7" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -237,6 +237,7 @@
       <div class="sheet-footer-actions fusion-actions-col">
         <button class="primary-btn" style="width:100%" id="launchFusionBtn" type="button">Lancer la génération</button>
         <button class="ghost-btn fusion-prompt-btn" style="width:100%" id="copyFusionPromptBtn" type="button">📋 Copier le prompt (Gemini / Chat IA)</button>
+        <button class="ghost-btn fusion-import-btn" style="width:100%" id="openImportPokemonBtn" type="button">📥 Importer un Pokémon (JSON + Image)</button>
       </div>
 
       <div class="fusion-prompt-preview" id="fusionPromptPreviewBox" hidden>
@@ -245,6 +246,75 @@
           <button class="ghost-btn mini-reroll-btn" id="rerollFusionPromptBtn" type="button" hidden>↻ Autre tirage</button>
         </div>
         <textarea id="fusionPromptTextarea" readonly rows="4"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORTER UN POKÉMON (JSON + IMAGE DEPUIS GEMINI / CHAT IA) -->
+  <div class="modal-backdrop" id="importPokemonModal">
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Importer un Pokémon</h3>
+        <button class="ghost-btn" type="button" data-close-modal="importPokemonModal">Fermer</button>
+      </div>
+      <p class="sheet-desc">
+        Colle le JSON (ou charge ton fichier <code>.json</code>) et ajoute l'image générée depuis Gemini : Pokinder la détoure automatiquement et l'ajoute à ton deck !
+      </p>
+
+      <div class="field">
+        <div class="import-field-head">
+          <label for="importJsonText">1. Fiche JSON</label>
+          <div class="import-mini-actions">
+            <button class="ghost-btn mini-reroll-btn" id="pasteImportJsonBtn" type="button">📋 Coller</button>
+            <label class="ghost-btn mini-reroll-btn import-file-pill" for="importJsonFile">📁 .json</label>
+            <input type="file" id="importJsonFile" accept=".json,application/json,text/plain" hidden />
+          </div>
+        </div>
+        <textarea id="importJsonText" class="import-json-textarea" rows="5" placeholder='Colle ici le bloc JSON généré par Gemini (avec ou sans ```json)...'></textarea>
+      </div>
+
+      <div class="field" id="importArrayPickerBox" hidden>
+        <label for="importArraySelect">Série détectée — quelle fiche importer ?</label>
+        <select id="importArraySelect" class="full-select"></select>
+      </div>
+
+      <div class="import-json-status" id="importJsonStatus" hidden></div>
+
+      <div class="field">
+        <label for="importFrontFile">2. Image de FACE (obligatoire — PNG / JPG / WebP)</label>
+        <div class="import-front-row">
+          <div class="import-thumb-box" id="importFrontThumbBox">
+            <img id="importFrontPreview" src="" alt="Aperçu face" hidden />
+            <span id="importFrontPlaceholder">3D</span>
+          </div>
+          <div class="upload-box" style="flex:1; margin:0;">
+            <input type="file" id="importFrontFile" accept="image/*" />
+          </div>
+        </div>
+      </div>
+
+      <details class="import-optional-details">
+        <summary>+ Ajouter aussi un DOS ou une Animation (optionnel)</summary>
+        <div class="upload-grid" style="margin-top:8px;">
+          <div class="upload-box">
+            <label for="importBackFile">Image de DOS (PNG / JPG / WebP)</label>
+            <input type="file" id="importBackFile" accept="image/*" />
+          </div>
+          <div class="upload-box">
+            <label for="importGifFile">Animation d'attaque (MP4 / WebM / GIF / WebP)</label>
+            <input type="file" id="importGifFile" accept="image/gif,image/webp,video/mp4,video/webm,video/quicktime,video/*,image/*" />
+          </div>
+        </div>
+      </details>
+
+      <label class="import-checkbox-row">
+        <input type="checkbox" id="importDirectApprove" />
+        <span>Valider directement dans <strong>Matchs (approved)</strong> au lieu du deck Swipe</span>
+      </label>
+
+      <div class="sheet-footer-actions">
+        <button class="primary-btn" style="flex:1" id="confirmImportPokemonBtn" type="button">📥 Importer dans Pokinder</button>
       </div>
     </div>
   </div>
@@ -362,7 +432,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v1.1.6)</strong>
+          <strong>Mise à jour &amp; Cache (v1.1.7)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -371,7 +441,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "1.1.6";
+    window.POKINDER_VERSION = "1.1.7";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -383,11 +453,11 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=1.1.6"></script>
-  <script src="./js/github-bridge.js?v=1.1.6"></script>
-  <script src="./js/app.js?v=1.1.6"></script>
+  <script src="./js/data-demo.js?v=1.1.7"></script>
+  <script src="./js/github-bridge.js?v=1.1.7"></script>
+  <script src="./js/app.js?v=1.1.7"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.6</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v1.1.7</div>
 </body>
 </html>
