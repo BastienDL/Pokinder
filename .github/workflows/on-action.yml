@@ -9,6 +9,7 @@ on:
       - pokinder_generate_gif
       - pokinder_generate_custom
       - pokinder_update_card
+      - pokinder_delete_asset
 
 permissions:
   contents: write
@@ -58,7 +59,7 @@ jobs:
           python scripts/generate_media.py
 
           for attempt in 1 2 3 4 5 6; do
-            git add data/
+            git add -A data/
             if git diff --staged --quiet; then
               echo "[Git] Aucun changement à publier."
               exit 0
