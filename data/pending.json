@@ -1,5 +1,138 @@
 [
   {
+    "id": "entegatr-72841-99",
+    "name": "Entégatr",
+    "parents": [
+      "Aligatueur",
+      "Entei"
+    ],
+    "types": [
+      "Eau",
+      "Feu"
+    ],
+    "category": "Pokémon Geyser Royal",
+    "signature_move": "Geyser Magmatique",
+    "fx_color": "#F97316",
+    "lore": "Sa crinière de vapeur volcanique bouillonne en permanence sous la pression de ses mâchoires brûlantes. Les anneaux thermiques qui cerclent ses membres régulent la chaleur de ses geysers avant qu'il ne charge à toute vitesse.",
+    "stats": {
+      "PV": 100,
+      "ATK": 112,
+      "DEF": 93,
+      "ATK S": 85,
+      "DEF S": 79,
+      "VIT": 86
+    },
+    "moves": [
+      {
+        "name": "Geyser Magmatique",
+        "type": "Eau",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Feu Sacré",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Aqua-Brèche",
+        "type": "Eau",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Boutefeu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Danse Draco",
+        "type": "Dragon",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Vitesse Extrême",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ébullition",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lame de Roc",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Surpuissance",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/entegatr-72841-99_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front view, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow. Subject: a cohesive original bipedal crocodilian-leonine volcanic guardian creature with compact, sturdy stylized proportions and deep rounded clay-like 3D volumes. Its powerful muscular body blends smooth deep ocean-cerulean matte-satin skin with warm cream-ochre segmented belly scales and volcanic russet-brown cracked-scale shoulder pads. Sweeping organically from its neck and shoulders down its spine is a sculpted billowing pale ash-cloud steam mane fused with sleek dark obsidian-slate and ember-crimson dorsal crest blades. Its heavy crocodilian head features a sculpted metallic bronze-gold tri-pointed forehead crown and cheek-jaw guard plates, large glossy 3D glass-sphere crimson-amber eyes, and neat ivory fangs in a confident heroic expression. Thick dark-slate volcanic ring cuffs with glowing turquoise-and-ember thermal vents encircle its wrists and ankles, and its heavy cerulean tail is lined with crimson ridge plates ending in a curved bronze-edged dark-slate fin. Soft volumetric studio lighting and rich ambient occlusion.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted 3D bipedal crocodilian-leonine volcanic guardian figurine in lost profile, facing forward-right with the head NOT looking back at the camera. Prominently display its billowing pale ash-cloud sculpted steam mane cascading down its back, the jagged row of dark obsidian-slate and ember-crimson dorsal crest blades emerging through the mane, its volcanic russet-brown cracked-scale shoulder pads, dark-slate volcanic ring cuffs with glowing turquoise-and-ember vents around its wrists and ankles, and its heavy cerulean tail lined with crimson ridge plates ending in the curved bronze-edged dark-slate fin. Identical matte-satin vinyl figurine materials, rounded 3D volumes, and studio lighting, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero ground shadow.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted bipedal crocodilian-leonine volcanic guardian creature executing its signature attack: the glowing turquoise-and-ember vents on its dark-slate wrist and ankle cuffs flare intensely as it stomps forward, roars with jaws wide, and slams both clawed fists downward to erupt a surging pillar of glowing boiling azure geyser water intertwined with bright volcanic orange-crimson magma flames and swirling steam clouds, casting dramatic reactive orange-cyan light across its matte-satin cerulean scales and ash-cloud mane, then returning smoothly to its idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted bipedal crocodilian-leonine volcanic guardian creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: its bronze forehead crown glints and the turquoise-and-ember thermal vents on its dark-slate wrist and ankle cuffs blaze brightly as it coils back, lets out a powerful heroic roar, and lunges forward with a double clawed slam that unleashes a pressurized spiraling torrent of boiling luminous cerulean water, molten orange-red embers, and billowing steam forward before stomping firmly back into its poised battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-19T13:31:18Z",
+    "status": "pending"
+  },
+  {
     "id": "ecreoxys-84217-99",
     "name": "Écréoxys",
     "parents": [
