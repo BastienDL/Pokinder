@@ -3808,3 +3808,344 @@ video.tcg-sprite-gif {
   height: 16px;
   accent-color: var(--green);
 }
+
+
+/* =========================================================
+   AJOUTS V2.0.0 : PROMPT-FIRST, SUPER LIKE, GRILLE 2x2,
+   SUPPRESSION DÉFINITIVE & CARTE HOLO V2 (ANTI-VOILE + ANTI-SCINTILLEMENT + PIOCHE)
+   ========================================================= */
+
+/* Bandeau Mode Invité / Prompt-First */
+.guest-mode-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 10px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.14));
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  font-size: 0.67rem;
+  color: #bae6fd;
+  flex-shrink: 0;
+}
+
+.guest-mode-banner[hidden] { display: none !important; }
+
+.guest-config-btn {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  background: rgba(15, 23, 42, 0.65);
+  color: #e0f2fe;
+  font-size: 0.64rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Contrôles Swipe 4 boutons + Super Like */
+.controls.controls-4 {
+  gap: 14px;
+}
+
+.ctrl-btn.md {
+  width: 52px;
+  height: 52px;
+}
+
+.ctrl-btn.superlike {
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.55);
+  background: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.25), rgba(14, 165, 233, 0.08));
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.24);
+}
+
+.ctrl-btn.superlike:hover {
+  background: rgba(56, 189, 248, 0.28);
+  color: #e0f2fe;
+}
+
+/* Tampon SUPER LIKE sur la carte de swipe */
+.stamp.superlike {
+  top: auto;
+  bottom: 210px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+  border-color: #38bdf8;
+  color: #7dd3fc;
+  background: rgba(6, 28, 48, 0.8);
+  box-shadow: 0 0 26px rgba(56, 189, 248, 0.45);
+}
+
+/* Badges & Filtres Super Like dans Matchs & Créatures */
+.filter-chip.super-chip {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+}
+
+.filter-chip.super-chip.active {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #031521;
+  border-color: transparent;
+}
+
+.super-badge {
+  font-size: 0.62rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #031521;
+  letter-spacing: 0.02em;
+}
+
+/* Grille 2x2 pour les 4 actions dans Matchs & Créatures (plus de place visuelle !) */
+.match-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 32px);
+  gap: 5px;
+  flex-shrink: 0;
+  align-content: center;
+}
+
+.mini-vote-btn.super {
+  border-color: rgba(56, 189, 248, 0.42);
+  color: #7dd3fc;
+  font-size: 0.85rem;
+}
+
+.mini-vote-btn.super.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.42), rgba(56, 189, 248, 0.36));
+  border-color: #38bdf8;
+  color: #e0f2fe;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.38);
+}
+
+/* Barre de vote 3 colonnes dans la fiche (Rejeter / Super Like / Valider) */
+.modal-vote-bar.vote-bar-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+
+.vote-toggle-btn.super.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+/* Zone Danger : Suppression définitive vers delete.json */
+.danger-zone-box {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(244, 63, 94, 0.28);
+}
+
+.danger-zone-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(244, 63, 94, 0.48);
+  background: rgba(127, 29, 29, 0.26);
+  color: #fda4af;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.danger-zone-btn:hover {
+  background: rgba(220, 38, 38, 0.42);
+  color: #ffffff;
+}
+.danger-zone-btn:active { transform: scale(0.97); }
+
+/* Modale Prompt-First & Import rapide */
+.prompt-helper-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prompt-helper-upload {
+  border-color: rgba(34, 229, 139, 0.45);
+  background: rgba(34, 229, 139, 0.08);
+}
+
+.prompt-helper-upload label {
+  color: #bbf7d0 !important;
+  font-weight: 800 !important;
+}
+
+/* =========================================================
+   CARTE POKÉMON V2.0.0 :
+   1) BARRE DU HAUT ALIGNÉE
+   2) ANTI-VOILE ("PETIT FOU") EN MODE ANIMÉ
+   3) ANTI-SCINTILLEMENT GPU (SANS BACKDROP-FILTER + PARALLAXE GPU)
+   4) EFFET PIOCHE / CARTE QUI GLISSE AU GRAND SWIPE
+   5) BOUTONS TÉLÉCHARGER & PARTAGER
+   ========================================================= */
+.tcg-topbar-left {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.tcg-topbar-left > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.tcg-modal-title,
+.tcg-modal-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Suppression backdrop-filter interne sur les encarts de la carte 3D (cause n°1 de scintillement GPU mobile) */
+.tcg-attack-row,
+.tcg-meta-bar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Parallaxe GPU stable sur le filigrane d'étoiles et les paillettes (zéro re-rasterisation de motif) */
+.tcg-holo-filigree {
+  transform: translate3d(calc(var(--px) * 0.45), calc(var(--py) * 0.45), 0);
+  will-change: transform, opacity;
+  background-position: center !important;
+}
+
+.tcg-holo-sparkle {
+  transform: translate3d(calc(var(--px) * -0.35), calc(var(--py) * -0.35), 0);
+  will-change: transform, opacity;
+  background-position: center !important;
+}
+
+/* Mode Cosmos : suppression de la double couche conic-gradient qui flashait sur certains GPU, tout en gardant 0.82 ! */
+.tcg-card-3d.holo-cosmos .tcg-holo-foil {
+  background-image:
+    repeating-linear-gradient(
+      var(--holo-angle),
+      rgba(255, 0, 128, 0.52) 0%,
+      rgba(255, 215, 0, 0.50) 14%,
+      rgba(0, 255, 195, 0.52) 28%,
+      rgba(0, 174, 255, 0.54) 42%,
+      rgba(168, 85, 247, 0.54) 56%,
+      rgba(255, 0, 128, 0.52) 70%
+    ),
+    repeating-linear-gradient(
+      calc(var(--holo-angle) + 60deg),
+      rgba(255, 255, 255, 0.12) 0px,
+      rgba(255, 255, 255, 0.12) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  background-size: 220% 220%, 100% 100%;
+  background-position: var(--bg-x) var(--bg-y), center;
+}
+
+/* CORRECTION DU "PETIT FOU" / VOILE LAITEUX EN MODE ANIMÉ */
+.tcg-art-window.is-living {
+  background: #04060b !important;
+}
+
+.tcg-art-window.is-living .tcg-art-aura {
+  opacity: 0.16;
+  transition: opacity 0.35s ease;
+}
+
+.tcg-art-window.is-living .tcg-art-deco {
+  opacity: 0.12;
+  transition: opacity 0.35s ease;
+}
+
+.tcg-art-window.is-living .tcg-sprite-gif {
+  mix-blend-mode: normal !important;
+  filter: contrast(1.1) saturate(1.12);
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at center, #000 68%, transparent 98%);
+  mask-image: radial-gradient(ellipse 84% 84% at center, #000 68%, transparent 98%);
+}
+
+/* Quand la carte est en mode animé, on adoucit le voile holo au centre pour une netteté maximale */
+.tcg-card-3d.is-card-living .tcg-holo-glare {
+  opacity: 0.35;
+}
+
+/* Effet pioche / carte qui glisse au grand swipe horizontal */
+.tcg-card-scene.is-dragging-deal .tcg-card-3d {
+  transition: none;
+}
+
+.tcg-card-scene.deal-out-left {
+  animation: tcgDealOutLeft 0.24s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.tcg-card-scene.deal-out-right {
+  animation: tcgDealOutRight 0.24s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.tcg-card-scene.deal-in-from-right {
+  animation: tcgDealInFromRight 0.30s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tcg-card-scene.deal-in-from-left {
+  animation: tcgDealInFromLeft 0.30s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes tcgDealOutLeft {
+  to {
+    transform: translate3d(-115%, 16px, 0) rotate(-14deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes tcgDealOutRight {
+  to {
+    transform: translate3d(115%, 16px, 0) rotate(14deg) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes tcgDealInFromRight {
+  from {
+    transform: translate3d(42%, 18px, 0) scale(0.88) rotate(5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes tcgDealInFromLeft {
+  from {
+    transform: translate3d(-42%, 18px, 0) scale(0.88) rotate(-5deg);
+    opacity: 0;
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* Boutons Télécharger & Partager sous la carte */
+.tcg-ctrl-pill.tcg-download-pill {
+  background: linear-gradient(135deg, rgba(34, 229, 139, 0.22), rgba(14, 165, 233, 0.24));
+  border-color: rgba(74, 222, 128, 0.65);
+  color: #bbf7d0;
+}
+
+.tcg-ctrl-pill.tcg-share-pill {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(244, 63, 94, 0.24));
+  border-color: rgba(253, 224, 71, 0.65);
+  color: #fef3c7;
+}
+
+.tcg-ctrl-pill:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
