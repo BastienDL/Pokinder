@@ -4149,3 +4149,500 @@ video.tcg-sprite-gif {
   opacity: 0.55;
   cursor: wait;
 }
+
+
+/* =========================================================
+   AJOUTS V2.1.0 : DOS THÉMATISÉS, ÉVENTAIL DE CARTES,
+   SÉLECTEUR VISUEL POKÉAPI, GRILLE 2x2 FOOTER, TOAST MULTI-LIGNES & LOADER
+   ========================================================= */
+
+/* Toasts multi-lignes qui ne débordent plus sur smartphone */
+.toast {
+  max-width: 92vw;
+  white-space: normal;
+  text-align: center;
+  border-radius: 16px;
+  line-height: 1.35;
+  padding: 10px 14px;
+}
+
+/* Écran de chargement doux au démarrage */
+.deck-loading-state {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, #151929, #0e111b);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.deck-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3.5px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--pink);
+  border-right-color: var(--cyan);
+  animation: pokinderSpin 0.85s linear infinite;
+}
+
+@keyframes pokinderSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* 4 boutons sous la carte Pokémon en grille 2x2 propre (zéro bouton orphelin) */
+.tcg-footer-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: min(346px, 88vw);
+  padding-top: 6px;
+}
+
+.tcg-footer-controls .tcg-ctrl-pill {
+  width: 100%;
+  text-align: center;
+  padding: 7px 10px;
+}
+
+.tcg-footer-controls .tcg-ctrl-pill[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   EFFET ÉVENTAIL DE CARTES À JOUER (2 CARTES SUPERPOSÉES, ZÉRO FLASH NOIR)
+   ========================================================= */
+.tcg-stage {
+  position: relative;
+}
+
+.tcg-card-fan-under {
+  position: absolute;
+  width: min(346px, 86vw, calc(66dvh * 63 / 88));
+  aspect-ratio: 63 / 88;
+  border-radius: 17px;
+  pointer-events: none;
+  z-index: 1;
+  transform: translate3d(18px, 10px, 0) rotate(6.5deg) scale(0.92);
+  opacity: 0.62;
+  filter: brightness(0.76);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, filter 0.28s ease;
+  will-change: transform, opacity;
+  overflow: hidden;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+}
+
+.tcg-card-fan-under.is-dragging {
+  transition: none;
+}
+
+.tcg-card-fan-under.is-rising {
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  opacity: 1;
+  filter: brightness(1);
+}
+
+.tcg-card-fan-under[hidden] {
+  display: none !important;
+}
+
+.tcg-card-fan-under .tcg-face-front {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 17px;
+}
+
+.tcg-card-scene {
+  z-index: 2;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+}
+
+.tcg-card-scene.is-dragging-deal {
+  transition: none;
+}
+
+.tcg-card-scene.deal-out-left {
+  animation: tcgFanOutLeft 0.26s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+
+.tcg-card-scene.deal-out-right {
+  animation: tcgFanOutRight 0.26s cubic-bezier(0.32, 0, 0.2, 1) forwards;
+}
+
+@keyframes tcgFanOutLeft {
+  to {
+    transform: translate3d(-128%, 26px, 0) rotate(-20deg) scale(0.94);
+    opacity: 0;
+  }
+}
+
+@keyframes tcgFanOutRight {
+  to {
+    transform: translate3d(128%, 26px, 0) rotate(20deg) scale(0.94);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   DOS DE CARTE THÉMATISÉS SELON L'ÉDITION (LIGHT / RAINBOW / SILVER / GOLD / COSMOS)
+   ========================================================= */
+
+/* 1) LIGHT : Classique bleu roi & or mat, zéro holo */
+.tcg-card-3d.holo-light .tcg-face-back {
+  background: linear-gradient(145deg, #f6d55c 0%, #ecc23b 50%, #dfa926 100%);
+  padding: 9px;
+}
+
+.tcg-card-3d.holo-light .tcg-back-inner {
+  border: 2px solid rgba(254, 240, 138, 0.72);
+  background:
+    radial-gradient(circle at 50% 45%, #2563eb 0%, #1e3a8a 48%, #0f172a 100%);
+}
+
+.tcg-card-3d.holo-light .tcg-face-back .tcg-holo-filigree,
+.tcg-card-3d.holo-light .tcg-face-back .tcg-holo-foil {
+  display: none !important;
+}
+
+/* 2) RAINBOW : Bordure prismatique nacrée + fond irisé arc-en-ciel + emblème prisme */
+.tcg-card-3d.holo-rainbow .tcg-face-back {
+  background: linear-gradient(
+    var(--holo-angle),
+    #f9a8d4 0%,
+    #fde68a 18%,
+    #a7f3d0 36%,
+    #93c5fd 54%,
+    #ddd6fe 72%,
+    #fbcfe8 88%,
+    #fef08a 100%
+  );
+  padding: 9px;
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.8),
+    0 0 38px rgba(244, 114, 182, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-back-inner {
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(circle at 22% 24%, rgba(244, 114, 182, 0.55), transparent 52%),
+    radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.55), transparent 54%),
+    radial-gradient(circle at 50% 82%, rgba(250, 204, 21, 0.45), transparent 56%),
+    linear-gradient(148deg, #3b0764 0%, #0f3564 50%, #500724 100%);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-back-emblem {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: radial-gradient(circle at 35% 30%, #f472b6, #38bdf8 48%, #0f172a 52%, #fef08a 100%);
+  box-shadow: 0 0 32px rgba(244, 114, 182, 0.55), inset 0 0 16px rgba(0, 0, 0, 0.45);
+}
+
+.tcg-card-3d.holo-rainbow .tcg-back-logo {
+  background: linear-gradient(135deg, #fbcfe8, #fef08a, #bae6fd, #e9d5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3) SILVER : Chrome / Platine brossé + micro-stries diagonales + emblème acier poli */
+.tcg-card-3d.holo-silver .tcg-face-back {
+  background: linear-gradient(
+    var(--holo-angle),
+    #475569 0%,
+    #f8fafc 16%,
+    #94a3b8 32%,
+    #e0f2fe 50%,
+    #cbd5e1 68%,
+    #ffffff 84%,
+    #475569 100%
+  );
+  padding: 9px;
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.84),
+    0 0 36px rgba(186, 230, 253, 0.34),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+
+.tcg-card-3d.holo-silver .tcg-back-inner {
+  border: 2px solid rgba(248, 250, 252, 0.85);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    radial-gradient(circle at 50% 45%, rgba(226, 232, 240, 0.32), rgba(15, 23, 42, 0.94) 68%),
+    linear-gradient(155deg, #334155 0%, #0f172a 55%, #1e293b 100%);
+}
+
+.tcg-card-3d.holo-silver .tcg-back-emblem {
+  border-color: #f8fafc;
+  background: radial-gradient(circle at 35% 30%, #f8fafc, #94a3b8 48%, #0f172a 52%, #e2e8f0 100%);
+  box-shadow: 0 0 30px rgba(226, 232, 240, 0.45), inset 0 0 16px rgba(0, 0, 0, 0.55);
+}
+
+.tcg-card-3d.holo-silver .tcg-back-emblem-core {
+  background: linear-gradient(135deg, #ffffff, #cbd5e1);
+}
+
+.tcg-card-3d.holo-silver .tcg-back-logo {
+  background: linear-gradient(135deg, #ffffff, #cbd5e1, #e0f2fe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tcg-card-3d.holo-silver .tcg-back-sub {
+  color: #e2e8f0;
+}
+
+/* 4) GOLD : Or 24K + Obsidienne impériale guillochée + emblème tout Or gravé */
+.tcg-card-3d.holo-gold .tcg-face-back {
+  background: linear-gradient(
+    var(--holo-angle),
+    #78350f 0%,
+    #fde047 16%,
+    #fef9c3 32%,
+    #d97706 48%,
+    #fef08a 66%,
+    #b45309 84%,
+    #fde047 100%
+  );
+  padding: 9px;
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.86),
+    0 0 44px rgba(245, 158, 11, 0.48),
+    inset 0 0 0 1px rgba(254, 249, 195, 0.78);
+}
+
+.tcg-card-3d.holo-gold .tcg-back-inner {
+  border: 2px solid #fde047;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 52 52'%3E%3Cpath d='M26 2L50 26L26 50L2 26Z' fill='none' stroke='rgba(253,224,71,0.18)' stroke-width='0.9'/%3E%3Ccircle cx='26' cy='26' r='2.2' fill='rgba(254,240,138,0.22)'/%3E%3C/svg%3E"),
+    radial-gradient(circle at 50% 45%, rgba(251, 191, 36, 0.34), rgba(20, 10, 2, 0.96) 68%),
+    linear-gradient(155deg, #451a03 0%, #1c0c02 60%, #291403 100%);
+  background-size: 52px 52px, auto, auto;
+}
+
+.tcg-card-3d.holo-gold .tcg-back-emblem {
+  border-color: #fef9c3;
+  background: radial-gradient(circle at 35% 30%, #fef08a, #d97706 48%, #291403 52%, #fde047 100%);
+  box-shadow: 0 0 36px rgba(250, 204, 21, 0.55), inset 0 0 16px rgba(0, 0, 0, 0.5);
+}
+
+.tcg-card-3d.holo-gold .tcg-back-emblem::before {
+  background: #291403;
+}
+
+.tcg-card-3d.holo-gold .tcg-back-emblem-core {
+  background: linear-gradient(135deg, #fef9c3, #f59e0b);
+  border-color: #291403;
+}
+
+.tcg-card-3d.holo-gold .tcg-back-sub {
+  color: #fde68a;
+}
+
+/* 5) COSMOS : Nébuleuse galactique + étoiles en filigrane (conservé & renforcé) */
+.tcg-card-3d.holo-cosmos .tcg-face-back {
+  background: linear-gradient(
+    var(--holo-angle),
+    #38bdf8 0%,
+    #a855f7 25%,
+    #ec4899 50%,
+    #fde047 75%,
+    #22d3ee 100%
+  );
+  padding: 9px;
+}
+
+.tcg-card-3d.holo-cosmos .tcg-back-inner {
+  border: 2px solid rgba(192, 132, 252, 0.8);
+  background:
+    radial-gradient(circle at 22% 24%, rgba(168, 85, 247, 0.45), transparent 50%),
+    radial-gradient(circle at 78% 72%, rgba(34, 211, 238, 0.42), transparent 52%),
+    linear-gradient(155deg, #070317 0%, #190d3f 45%, #2b0f4e 75%, #091b38 100%);
+}
+
+/* =========================================================
+   SÉLECTEUR VISUEL DE FUSION (IMAGES POKÉAPI EN DIRECT)
+   ========================================================= */
+.fusion-visual-picker {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.fusion-parent-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px 10px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.12), rgba(11, 14, 23, 0.92));
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.fusion-parent-card:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: radial-gradient(circle at 50% 40%, rgba(56, 189, 248, 0.22), rgba(15, 23, 42, 0.95));
+}
+
+.fusion-parent-card:active {
+  transform: scale(0.96);
+}
+
+.fusion-parent-tag {
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.fusion-dice-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.8);
+  color: #fff;
+  font-size: 0.78rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.fusion-dice-btn:active {
+  transform: scale(0.88);
+}
+
+.fusion-parent-card img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+}
+
+.fusion-parent-card strong {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #f8fafc;
+  text-align: center;
+}
+
+.fusion-parent-num {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+.fusion-x-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), #ff7a3d);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(255, 59, 107, 0.4);
+}
+
+/* Modale grille de sélection PokéAPI */
+.picker-sheet {
+  max-height: 84dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.picker-search-bar {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.picker-search-bar .search-input {
+  flex: 1;
+}
+
+.pokemon-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  min-height: 0;
+  flex: 1;
+}
+
+.poke-pick-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.poke-pick-tile:active {
+  transform: scale(0.94);
+}
+
+.poke-pick-tile.is-selected {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.2);
+}
+
+.poke-pick-tile.is-other-parent {
+  opacity: 0.4;
+}
+
+.poke-pick-tile img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.poke-pick-tile span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.poke-pick-tile small {
+  font-size: 0.58rem;
+  color: var(--muted);
+  font-weight: 700;
+}
