@@ -135,7 +135,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.1.2";
+  const APP_VERSION = window.POKINDER_VERSION || "2.2.0";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -261,6 +261,50 @@
     if (bst >= 500) return { label: "Élite", cls: "tier-elite" };
     if (bst >= 420) return { label: "Intermédiaire", cls: "tier-mid" };
     return { label: "Base", cls: "tier-base" };
+  }
+
+  function computeRating100(stats) {
+    const bst = sumStats(stats);
+    if (!bst) return 50;
+    const norm = Math.max(0, Math.min(1, (bst - 250) / (650 - 250)));
+    const curved = Math.pow(norm, 0.78) * 100;
+    return Math.max(1, Math.min(99, Math.round(curved)));
+  }
+
+  function triggerSuperLikeWahou() {
+    try { navigator.vibrate?.([18, 28, 42]); } catch { /* ignore */ }
+    const layer = document.createElement("div");
+    layer.className = "superlike-wahou-layer";
+    layer.innerHTML = `<div class="wahou-shockwave"></div>`;
+
+    const glyphs = ["🌟", "✨", "⭐", "✦", "💫"];
+    const count = 20;
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement("span");
+      star.className = "wahou-star";
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const dist = 110 + Math.random() * 165;
+      const tx = Math.cos(angle) * dist;
+      const ty = Math.sin(angle) * dist - 40;
+      const sx = 46 + (Math.random() - 0.5) * 16;
+      const sy = 44 + (Math.random() - 0.5) * 14;
+      const sz = 16 + Math.round(Math.random() * 16);
+      const dur = 760 + Math.round(Math.random() * 440);
+      const rot = (Math.random() > 0.5 ? 1 : -1) * (140 + Math.round(Math.random() * 220));
+
+      star.textContent = glyphs[i % glyphs.length];
+      star.style.setProperty("--sx", `${sx}%`);
+      star.style.setProperty("--sy", `${sy}%`);
+      star.style.setProperty("--tx", `${tx.toFixed(0)}px`);
+      star.style.setProperty("--ty", `${ty.toFixed(0)}px`);
+      star.style.setProperty("--sz", `${sz}px`);
+      star.style.setProperty("--dur", `${dur}ms`);
+      star.style.setProperty("--rot", `${rot}deg`);
+      layer.appendChild(star);
+    }
+
+    document.body.appendChild(layer);
+    setTimeout(() => layer.remove(), 1350);
   }
 
 
@@ -1101,6 +1145,7 @@
       if (currentFilter === "pending" && c.status !== "pending") return false;
       if (currentFilter === "rejected" && c.status !== "rejected") return false;
       if (currentFilter === "incomplete" && (c.image_back && c.animation_gif)) return false;
+      if (currentFilter === "missing_media" && (c.image_back && c.animation_gif)) return false;
       if (currentTypeFilter && !(c.types || []).includes(currentTypeFilter)) return false;
       if (q) {
         const hay = `${c.name || ""} ${(c.parents || []).join(" ")} ${(c.types || []).join(" ")}`.toLowerCase();
@@ -1110,6 +1155,11 @@
     });
 
     filtered.sort((a, b) => {
+      if (currentSort === "note") {
+        const diff = computeRating100(b.stats) - computeRating100(a.stats);
+        if (diff !== 0) return diff;
+        return sumStats(b.stats) - sumStats(a.stats);
+      }
       if (currentSort === "superlike") {
         const diff = (b.super_liked ? 1 : 0) - (a.super_liked ? 1 : 0);
         if (diff !== 0) return diff;
@@ -1146,7 +1196,8 @@
         localStorage.setItem("pokinder_approved", JSON.stringify(approved));
         localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
       }
-      showToast(isDemoReplay ? `⭐ Super Like sur ${item.name} !` : `⭐ ${item.name} ajouté aux Super Likes + Matchs !`);
+      triggerSuperLikeWahou();
+      showToast(isDemoReplay ? `🌟 Super Like sur ${item.name} !` : `🌟 ${item.name} — Super Like + Matchs !`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
         enqueueGitHubDispatch("pokinder_superlike", { id: item.id, name: item.name });
       }
@@ -1488,6 +1539,7 @@
 
       <div class="card-visual" style="background:${cardGradient(item.types || [])}">
         <div class="arena-bg"></div>
+        <div class="swipe-score-badge" title="Note">${computeRating100(item.stats)}</div>
         <div class="arena-hud">
           <div class="hud-top"><span>${item.name}</span><span>Nv. 50</span></div>
           <div class="hp-track"><div class="hp-fill"></div></div>
@@ -1806,8 +1858,8 @@
           <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""} • BST ${sumStats(c.stats)} <span class="tier-badge ${getBstTier(c.stats).cls}">${getBstTier(c.stats).label}</span></div>
           <div class="asset-badges">
             <span class="asset-pill ${c.image_front ? "ok" : ""}">Face ${c.image_front ? "✓" : "—"}</span>
-            <span class="asset-pill ${c.image_back ? "ok" : ""}">Dos ${isJobRunning(c.id, "back") ? "⏳" : (c.image_back ? "✓" : "—")}</span>
-            <span class="asset-pill ${c.animation_gif ? "ok" : ""}">GIF ${isJobRunning(c.id, "gif") ? "⏳" : (c.animation_gif ? "✓" : "—")}</span>
+            <span class="asset-pill clickable-pill ${c.image_back ? "ok" : ""}" data-quick-asset="back" data-id="${c.id}" title="${c.image_back ? "Voir la fiche" : "Prompt / Importer le Dos"}">Dos ${isJobRunning(c.id, "back") ? "⏳" : (c.image_back ? "✓" : "—")}</span>
+            <span class="asset-pill clickable-pill ${c.animation_gif ? "ok" : ""}" data-quick-asset="gif" data-id="${c.id}" title="${c.animation_gif ? "Voir la fiche" : "Prompt / Importer le GIF"}">GIF ${isJobRunning(c.id, "gif") ? "⏳" : (c.animation_gif ? "✓" : "—")}</span>
             <span class="asset-pill ${(c.moves && c.moves.length >= 12) ? "ok" : ""}">${(c.moves || []).length} att.</span>
             ${c.tcg_card ? `<span class="asset-pill tcg-saved-${c.tcg_card.holo || "rainbow"}">Carte ${c.tcg_card.holo === "light" ? "Light" : (c.tcg_card.holo === "gold" ? "Gold ✦" : (c.tcg_card.holo === "silver" ? "Silver ✦" : (c.tcg_card.holo === "cosmos" ? "Cosmos ✦" : "Rainbow ✦")))}</span>` : ""}
           </div>
@@ -1820,6 +1872,21 @@
         </div>
       </div>
     `).join("");
+
+    listEl.querySelectorAll("[data-quick-asset]").forEach(pill => {
+      pill.onclick = (e) => {
+        e.stopPropagation();
+        const c = filtered.find(x => x.id === pill.dataset.id);
+        if (!c) return;
+        const kind = pill.dataset.quickAsset;
+        if ((kind === "back" && !c.image_back) || (kind === "gif" && !c.animation_gif)) {
+          openPromptHelperModal(c, kind);
+        } else {
+          modalAssetSide = kind;
+          openInfoModal(c, filtered);
+        }
+      };
+    });
 
     listEl.querySelectorAll("[data-tcg-id]").forEach(btn => {
       btn.onclick = (e) => {
@@ -2008,7 +2075,7 @@
     else if (modalAssetSide === "gif" && item.animation_gif) activeSrc = item.animation_gif;
     else modalAssetSide = "front";
 
-    document.getElementById("infoTitle").textContent = `${item.name} • BST ${sumStats(item.stats)}`;
+    document.getElementById("infoTitle").textContent = `${item.name} • ${computeRating100(item.stats)}`;
     document.getElementById("infoCounter").textContent = modalList.length > 1
       ? `${modalIndex + 1} / ${modalList.length} • Glisser ← →`
       : "1 / 1";
@@ -2101,6 +2168,7 @@
         ${item.prompts && item.prompts.back ? `<button class="ghost-btn" type="button" id="copyBackPrompt">📋 Prompt Dos</button>` : ""}
         <button class="ghost-btn prompt-gif-btn" type="button" id="copyGifPrompt">📋 Prompt GIF</button>
         <button class="ghost-btn prompt-video-btn" type="button" id="copyVideoPrompt">🎬 Prompt Vidéo</button>
+        <button class="ghost-btn prompt-pack-btn" type="button" id="copyAllPromptsPack">📦 Copier tout le pack prompts</button>
       </div>
 
       <div class="upload-grid">
@@ -2227,6 +2295,29 @@
     const btnCopyVideo = document.getElementById("copyVideoPrompt");
     if (btnCopyVideo) {
       btnCopyVideo.onclick = () => copyPrompt(buildVideoPrompt(item), "Vidéo");
+    }
+    const btnCopyPack = document.getElementById("copyAllPromptsPack");
+    if (btnCopyPack) {
+      btnCopyPack.onclick = () => {
+        const frontP = (item.prompts && item.prompts.front) || "";
+        const backP = (item.prompts && item.prompts.back) || "";
+        const gifP = buildSpecialGifPrompt(item);
+        const vidP = buildVideoPrompt(item);
+        const pack = [
+          `=== ${item.name.toUpperCase()} — PACK PROMPTS POKINDER ===`,
+          frontP ? `[FACE]
+${frontP}` : "",
+          backP ? `[DOS]
+${backP}` : "",
+          `[GIF SPÉCIAL]
+${gifP}`,
+          `[VIDÉO]
+${vidP}`
+        ].filter(Boolean).join("
+
+");
+        copyPrompt(pack, "Pack complet");
+      };
     }
 
     function handleLocalAssetImport(kind, file) {
@@ -2631,7 +2722,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.1.2
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.2.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3195,7 +3286,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.2`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.2.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -3803,7 +3894,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.1.2</span>
+            <span>© Pokinder V2.2.0</span>
           </div>
         </div>
       </div>
@@ -3821,7 +3912,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.1.2</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.2.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4069,7 +4160,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.1.2)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.2.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4358,7 +4449,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.1.2", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.2.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
