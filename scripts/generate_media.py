@@ -160,37 +160,43 @@ def handle_custom_fusion(payload: dict, pending: list[dict], approved: list[dict
             pairs.append((a, b))
 
     generated: list[dict] = []
-    for p1, p2 in pairs:
-        print(f"[Pokinder] Nouvelle fusion à la demande : {p1[0]} x {p2[0]}")
-        spec = design_fusion_spec(p1, p2)
-        uid = f"{slugify(spec['name'])}-{int(time.time()) % 100000}-{random.randint(10, 99)}"
-        front_filename = f"{uid}_front.png"
-        front_path = ASSETS_DIR / front_filename
-        generate_front_png(spec["prompts"]["front"], front_path)
+    for idx, (p1, p2) in enumerate(pairs, start=1):
+        print(f"\n=== [{idx}/{len(pairs)}] Fusion à la demande : {p1[0]} x {p2[0]} ===")
+        try:
+            spec = design_fusion_spec(p1, p2)
+            uid = f"{slugify(spec['name'])}-{int(time.time()) % 100000}-{random.randint(10, 99)}"
+            front_filename = f"{uid}_front.png"
+            front_path = ASSETS_DIR / front_filename
+            generate_front_png(spec["prompts"]["front"], front_path)
 
-        card = {
-            "id": uid,
-            "name": spec["name"],
-            "parents": spec["parents"],
-            "types": spec["types"],
-            "category": spec["category"],
-            "signature_move": spec["signature_move"],
-            "fx_color": spec.get("fx_color", "#38bdf8"),
-            "lore": spec.get("lore", ""),
-            "stats": spec["stats"],
-            "moves": spec.get("moves", []),
-            "image_front": f"./data/assets/{front_filename}",
-            "image_back": None,
-            "animation_gif": None,
-            "prompts": spec["prompts"],
-            "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        }
-        generated.append(card)
-        print(f"[OK] {card['name']} généré !")
+            card = {
+                "id": uid,
+                "name": spec["name"],
+                "parents": spec["parents"],
+                "types": spec["types"],
+                "category": spec["category"],
+                "signature_move": spec["signature_move"],
+                "fx_color": spec.get("fx_color", "#38bdf8"),
+                "lore": spec.get("lore", ""),
+                "stats": spec["stats"],
+                "moves": spec.get("moves", []),
+                "image_front": f"./data/assets/{front_filename}",
+                "image_back": None,
+                "animation_gif": None,
+                "prompts": spec["prompts"],
+                "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            }
+            generated.append(card)
+            print(f"  [OK] {card['name']} généré !")
+        except Exception as exc:
+            print(f"  [ERREUR] Échec pour {p1[0]} x {p2[0]} : {exc}")
 
-    if generated:
-        save_json(CUSTOM_CACHE_PATH, generated)
-        save_json(PENDING_PATH, generated + pending)
+    if not generated:
+        raise SystemExit("Aucune fusion n'a pu être générée — vérifie FAL_KEY, les variables modèles et les logs.")
+
+    save_json(CUSTOM_CACHE_PATH, generated)
+    save_json(PENDING_PATH, generated + pending)
+    print(f"\n[OK] {len(generated)} fusion(s) ajoutée(s) à pending.json.")
 
 
 def main() -> None:

@@ -758,9 +758,23 @@ def _convert_mp4_to_webp(mp4_path: Path, out_webp_path: Path) -> Path:
 
 
 # =========================================================
-# ADAPTEUR 100% FAL.AI (Texte OpenRouter + FLUX + Kontext + Kling)
-# Utilise des Data URI base64 (zéro appel l'ancien endpoint storage -> plus d'erreur 403)
+# ADAPTEUR 100% FAL.AI (Texte OpenRouter auto-résilient + Nano Banana / FLUX + BiRefNet + Kling)
+# Utilise des Data URI base64 (aucun appel à l'ancien endpoint storage -> zéro erreur 403)
 # =========================================================
+
+class _FalHttpError(RuntimeError):
+    def __init__(self, status_code: int, endpoint: str, detail: str):
+        super().__init__(f"Erreur fal.ai HTTP {status_code} sur {endpoint} : {detail}")
+        self.status_code = status_code
+        self.endpoint = endpoint
+        self.detail = detail
+
+
+_OPENROUTER_LIVE_MODELS_CACHE: list[str] | None = None
+_WORKING_FAL_TEXT_MODEL: str | None = None
+_WORKING_FAL_IMAGE_MODEL: str | None = None
+_WORKING_FAL_EDIT_MODEL: str | None = None
+
 
 def _fal_headers() -> dict[str, str]:
     key = (os.getenv("FAL_KEY") or os.getenv("FAL_API_KEY") or "").strip()
@@ -777,8 +791,112 @@ def _fal_post(endpoint: str, payload: dict[str, Any], timeout: int = 180) -> dic
     r = requests.post(url, headers=_fal_headers(), json=payload, timeout=timeout)
     if not r.ok:
         detail = (r.text or "").strip()[:600]
-        raise RuntimeError(f"Erreur fal.ai HTTP {r.status_code} sur {endpoint} : {detail}")
+        raise _FalHttpError(r.status_code, endpoint, detail)
     return r.json()
+
+
+def _fal_call_transient_retry(fn, retries: int = 2, base_delay: float = 4.0):
+    """Réessaie uniquement sur erreurs transitoires (429/5xx/réseau), jamais sur 400/401/403/404/422."""
+    last_err = None
+    for attempt in range(retries):
+        try:
+            return fn()
+        except _FalHttpError as exc:
+            last_err = exc
+            if exc.status_code in (400, 401, 403, 404, 422):
+                raise
+            if attempt == retries - 1:
+                raise
+            wait = base_delay * (2 ** attempt)
+            print(f"[Retry {attempt + 1}/{retries - 1}] {exc} — nouvelle tentative dans {wait:.0f}s...")
+            time.sleep(wait)
+        except Exception as exc:
+            last_err = exc
+            if attempt == retries - 1:
+                raise
+            wait = base_delay * (2 ** attempt)
+            print(f"[Retry {attempt + 1}/{retries - 1}] Erreur réseau: {exc} — nouvelle tentative dans {wait:.0f}s...")
+            time.sleep(wait)
+    raise last_err
+
+
+def _dedupe_keep_order(items: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for it in items:
+        clean = (it or "").strip()
+        if clean and clean not in seen:
+            seen.add(clean)
+            out.append(clean)
+    return out
+
+
+def _fetch_openrouter_live_models() -> list[str]:
+    """Interroge le catalogue public OpenRouter (sans clé) pour trouver des modèles actifs à coup sûr."""
+    global _OPENROUTER_LIVE_MODELS_CACHE
+    if _OPENROUTER_LIVE_MODELS_CACHE is not None:
+        return _OPENROUTER_LIVE_MODELS_CACHE
+    try:
+        r = requests.get("https://openrouter.ai/api/v1/models", timeout=8)
+        if r.ok:
+            data = r.json().get("data") or []
+            ids = [str(m.get("id") or "").strip() for m in data if isinstance(m, dict) and m.get("id")]
+            _OPENROUTER_LIVE_MODELS_CACHE = ids
+            return ids
+    except Exception as exc:
+        print(f"[Info] Catalogue OpenRouter non joignable ({exc}) — utilisation de la liste de secours.")
+    _OPENROUTER_LIVE_MODELS_CACHE = []
+    return []
+
+
+def _get_fal_text_candidates() -> list[str]:
+    """Construit une liste ordonnée de modèles texte actifs pour fal.ai openrouter/router."""
+    candidates: list[str] = []
+    if _WORKING_FAL_TEXT_MODEL:
+        candidates.append(_WORKING_FAL_TEXT_MODEL)
+
+    env_model = (os.getenv("FAL_TEXT_MODEL") or "").strip()
+    if env_model:
+        candidates.append(env_model)
+
+    live_ids = _fetch_openrouter_live_models()
+    if live_ids:
+        live_set = set(live_ids)
+        preferred_exact = [
+            "google/gemini-3-flash",
+            "google/gemini-3-flash-preview",
+            "google/gemini-2.5-flash-lite",
+            "openai/gpt-4.1-mini",
+            "openai/gpt-5-mini",
+            "openai/gpt-4o-mini",
+            "anthropic/claude-haiku-4.5",
+            "anthropic/claude-3.5-haiku",
+            "google/gemini-2.5-pro",
+            "deepseek/deepseek-chat-v3-0324",
+            "meta-llama/llama-3.3-70b-instruct",
+        ]
+        for m in preferred_exact:
+            if m in live_set:
+                candidates.append(m)
+
+        # Découverte dynamique de tout modèle flash/mini récent actif (hors variantes :free)
+        for m in sorted(live_ids, reverse=True):
+            if ":free" in m or ":extended" in m:
+                continue
+            if (m.startswith("google/gemini-") and "flash" in m) or (m.startswith("openai/gpt-") and "mini" in m):
+                candidates.append(m)
+
+    candidates.extend([
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4o-mini",
+        "google/gemini-3-flash-preview",
+        "google/gemini-2.5-flash-lite",
+        "anthropic/claude-haiku-4.5",
+        "anthropic/claude-3.5-haiku",
+        "meta-llama/llama-3.3-70b-instruct",
+        "openrouter/auto",
+    ])
+    return _dedupe_keep_order(candidates)
 
 
 def _fal_image_to_data_uri(path: Path, bg_rgb: tuple[int, int, int] = (255, 255, 255), max_side: int = 1024) -> str:
@@ -805,32 +923,52 @@ def _download_bytes(url: str, timeout: int = 120) -> bytes:
 
 
 def design_fusion_spec_fal(parent_a: tuple[str, str, int], parent_b: tuple[str, str, int]) -> dict[str, Any]:
-    """Génère la fiche JSON complète (nom, lore, stats, 12 attaques, prompts) via fal.ai openrouter/router."""
-    text_model = (os.getenv("FAL_TEXT_MODEL") or "google/gemini-2.5-flash").strip()
+    """Génère la fiche JSON complète via fal.ai openrouter/router avec bascule automatique si un modèle est retiré."""
+    global _WORKING_FAL_TEXT_MODEL
     user_msg = _build_fusion_user_msg(parent_a, parent_b)
-    print(f"[Pokinder/fal.ai] Conception JSON via openrouter/router ({text_model})...")
+    candidates = _get_fal_text_candidates()
+    last_err: Exception | None = None
 
-    def _call():
-        return _fal_post(
-            "openrouter/router",
-            {
-                "model": text_model,
-                "system_prompt": (
-                    MASTER_SYSTEM_PROMPT
-                    + "\n\nCRITICAL: Return ONLY a single valid raw JSON object matching the schema. "
-                    "Do NOT include markdown fences, comments, or any explanatory text."
+    for text_model in candidates[:8]:
+        print(f"[Pokinder/fal.ai] Conception JSON via openrouter/router ({text_model})...")
+        try:
+            data = _fal_call_transient_retry(
+                lambda m=text_model: _fal_post(
+                    "openrouter/router",
+                    {
+                        "model": m,
+                        "system_prompt": (
+                            MASTER_SYSTEM_PROMPT
+                            + "\n\nCRITICAL: Return ONLY a single valid raw JSON object matching the schema. "
+                            "Do NOT include markdown fences, comments, or any explanatory text."
+                        ),
+                        "prompt": user_msg,
+                        "temperature": 0.7,
+                    },
+                    timeout=120,
                 ),
-                "prompt": user_msg,
-                "temperature": 0.7,
-            },
-            timeout=120,
-        )
+                retries=2,
+                base_delay=4.0,
+            )
+            raw_output = data.get("output") or ""
+            if not raw_output:
+                raise RuntimeError(f"fal.ai openrouter/router ({text_model}) n'a retourné aucun texte.")
+            spec = _parse_json_spec(raw_output, parent_a[0], parent_b[0])
+            _WORKING_FAL_TEXT_MODEL = text_model
+            return spec
+        except _FalHttpError as exc:
+            last_err = exc
+            if exc.status_code in (401, 403):
+                raise
+            print(f"[WARN] Modèle texte {text_model} indisponible (HTTP {exc.status_code}) — essai du modèle suivant...")
+        except (json.JSONDecodeError, ValueError) as exc:
+            last_err = exc
+            print(f"[WARN] JSON invalide retourné par {text_model} ({exc}) — essai du modèle suivant...")
+        except Exception as exc:
+            last_err = exc
+            print(f"[WARN] Échec avec {text_model} ({exc}) — essai du modèle suivant...")
 
-    data = with_retry(_call, retries=2, base_delay=4.0)
-    raw_output = data.get("output") or ""
-    if not raw_output:
-        raise RuntimeError(f"fal.ai openrouter/router n'a retourné aucun texte : {data}")
-    return _parse_json_spec(raw_output, parent_a[0], parent_b[0])
+    raise RuntimeError(f"Aucun modèle texte OpenRouter n'a répondu correctement. Dernière erreur : {last_err}")
 
 
 def _fal_remove_background(image_url: str) -> bytes | None:
@@ -848,7 +986,7 @@ def _fal_remove_background(image_url: str) -> bytes | None:
             payload["model"] = "General Use (Heavy)"
             payload["operating_resolution"] = "1024x1024"
             payload["refine_foreground"] = True
-        res = with_retry(lambda: _fal_post(bg_model, payload, timeout=120), retries=2, base_delay=3.0)
+        res = _fal_call_transient_retry(lambda: _fal_post(bg_model, payload, timeout=120), retries=2, base_delay=3.0)
         out_url = (res.get("image") or {}).get("url") or ((res.get("images") or [{}])[0].get("url"))
         if out_url:
             return _download_bytes(out_url, timeout=120)
@@ -868,9 +1006,39 @@ def _sanitize_prompt_for_3d(prompt: str) -> str:
     return cleaned
 
 
+def _build_fal_front_payload(model: str, full_prompt: str) -> dict[str, Any]:
+    if _is_nano_banana_model(model):
+        payload: dict[str, Any] = {
+            "prompt": full_prompt,
+            "aspect_ratio": "1:1",
+            "num_images": 1,
+            "output_format": "png",
+        }
+        if "nano-banana-2" in model.lower() or "nano-banana-pro" in model.lower():
+            payload["resolution"] = "1K"
+        return payload
+    return {
+        "prompt": full_prompt,
+        "image_size": "square_hd",
+        "num_inference_steps": 28,
+        "guidance_scale": 3.5,
+        "num_images": 1,
+        "output_format": "png",
+    }
+
+
 def generate_front_png_fal(prompt: str, out_path: Path) -> Path:
-    model = (os.getenv("FAL_IMAGE_MODEL") or "google/nano-banana-2.1").strip()
-    print(f"[Pokinder/fal.ai] Génération FACE via {model}...")
+    global _WORKING_FAL_IMAGE_MODEL
+    candidates = _dedupe_keep_order([
+        _WORKING_FAL_IMAGE_MODEL or "",
+        os.getenv("FAL_IMAGE_MODEL") or "",
+        "fal-ai/nano-banana-2",
+        "fal-ai/nano-banana-pro",
+        "fal-ai/nano-banana",
+        "google/nano-banana-2.1",
+        "fal-ai/flux-pro/v1.1",
+        "fal-ai/flux/dev",
+    ])
 
     clean_prompt = _sanitize_prompt_for_3d(prompt)
     full_prompt = (
@@ -884,29 +1052,30 @@ def generate_front_png_fal(prompt: str, out_path: Path) -> Path:
         "zero floor, zero ground shadow, zero contact shadow under the feet."
     )
 
-    if _is_nano_banana_model(model):
-        payload: dict[str, Any] = {
-            "prompt": full_prompt,
-            "aspect_ratio": "1:1",
-            "num_images": 1,
-            "output_format": "png",
-        }
-        if "nano-banana-2" in model.lower() or "nano-banana-pro" in model.lower():
-            payload["resolution"] = "1K"
-    else:
-        payload = {
-            "prompt": full_prompt,
-            "image_size": "square_hd",
-            "num_inference_steps": 28,
-            "guidance_scale": 3.5,
-            "num_images": 1,
-            "output_format": "png",
-        }
+    last_err: Exception | None = None
+    data: dict[str, Any] | None = None
+    chosen_model = candidates[0]
 
-    data = with_retry(lambda: _fal_post(model, payload, timeout=180), retries=2, base_delay=5.0)
+    for model in candidates:
+        print(f"[Pokinder/fal.ai] Génération FACE via {model}...")
+        payload = _build_fal_front_payload(model, full_prompt)
+        try:
+            data = _fal_call_transient_retry(lambda m=model, p=payload: _fal_post(m, p, timeout=180), retries=2, base_delay=5.0)
+            chosen_model = model
+            _WORKING_FAL_IMAGE_MODEL = model
+            break
+        except _FalHttpError as exc:
+            last_err = exc
+            if exc.status_code in (401, 403):
+                raise
+            print(f"[WARN] Modèle FACE {model} indisponible (HTTP {exc.status_code}) — essai du modèle suivant...")
+
+    if not data:
+        raise RuntimeError(f"Échec génération FACE fal.ai sur tous les modèles. Dernière erreur : {last_err}")
+
     images = data.get("images") or []
     if not images or not images[0].get("url"):
-        raise RuntimeError(f"fal.ai n'a retourné aucune image FACE pour {model}")
+        raise RuntimeError(f"fal.ai n'a retourné aucune image FACE pour {chosen_model}")
 
     gen_url = images[0]["url"]
     cutout_bytes = _fal_remove_background(gen_url)
@@ -918,11 +1087,38 @@ def generate_front_png_fal(prompt: str, out_path: Path) -> Path:
     return out_path
 
 
-def generate_back_png_fal(front_path: Path, back_prompt: str, out_path: Path) -> Path:
-    edit_model = (os.getenv("FAL_EDIT_MODEL") or "google/nano-banana-2.1/edit").strip()
-    print(f"[Pokinder/fal.ai] Génération DOS via {edit_model} (référence base64)...")
-    img_data_uri = _fal_image_to_data_uri(front_path, bg_rgb=(255, 255, 255), max_side=1024)
+def _build_fal_edit_payload(edit_model: str, full_prompt: str, img_data_uri: str) -> dict[str, Any]:
+    if _is_nano_banana_model(edit_model):
+        payload: dict[str, Any] = {
+            "prompt": full_prompt,
+            "image_urls": [img_data_uri],
+            "aspect_ratio": "1:1",
+            "num_images": 1,
+            "output_format": "png",
+        }
+        if "nano-banana-2" in edit_model.lower() or "nano-banana-pro" in edit_model.lower():
+            payload["resolution"] = "1K"
+        return payload
+    return {
+        "prompt": full_prompt,
+        "image_url": img_data_uri,
+        "output_format": "png",
+    }
 
+
+def generate_back_png_fal(front_path: Path, back_prompt: str, out_path: Path) -> Path:
+    global _WORKING_FAL_EDIT_MODEL
+    candidates = _dedupe_keep_order([
+        _WORKING_FAL_EDIT_MODEL or "",
+        os.getenv("FAL_EDIT_MODEL") or "",
+        "fal-ai/nano-banana-2/edit",
+        "fal-ai/nano-banana-pro/edit",
+        "fal-ai/nano-banana/edit",
+        "google/nano-banana-2.1/edit",
+        "fal-ai/flux-pro/kontext",
+    ])
+
+    img_data_uri = _fal_image_to_data_uri(front_path, bg_rgb=(255, 255, 255), max_side=1024)
     clean_back = _sanitize_prompt_for_3d(back_prompt)
     full_prompt = (
         "Using the provided reference image of this exact 3D sculpted figurine, render its TRUE THREE-QUARTER BACK VIEW "
@@ -934,27 +1130,30 @@ def generate_back_png_fal(front_path: Path, back_prompt: str, out_path: Path) ->
         "NO contact shadow puddle under the feet, NO drop shadow, zero 2D outlines."
     )
 
-    if _is_nano_banana_model(edit_model):
-        payload: dict[str, Any] = {
-            "prompt": full_prompt,
-            "image_urls": [img_data_uri],
-            "aspect_ratio": "1:1",
-            "num_images": 1,
-            "output_format": "png",
-        }
-        if "nano-banana-2" in edit_model.lower() or "nano-banana-pro" in edit_model.lower():
-            payload["resolution"] = "1K"
-    else:
-        payload = {
-            "prompt": full_prompt,
-            "image_url": img_data_uri,
-            "output_format": "png",
-        }
+    last_err: Exception | None = None
+    data: dict[str, Any] | None = None
+    chosen_model = candidates[0]
 
-    data = with_retry(lambda: _fal_post(edit_model, payload, timeout=180), retries=2, base_delay=5.0)
+    for edit_model in candidates:
+        print(f"[Pokinder/fal.ai] Génération DOS via {edit_model} (référence base64)...")
+        payload = _build_fal_edit_payload(edit_model, full_prompt, img_data_uri)
+        try:
+            data = _fal_call_transient_retry(lambda m=edit_model, p=payload: _fal_post(m, p, timeout=180), retries=2, base_delay=5.0)
+            chosen_model = edit_model
+            _WORKING_FAL_EDIT_MODEL = edit_model
+            break
+        except _FalHttpError as exc:
+            last_err = exc
+            if exc.status_code in (401, 403):
+                raise
+            print(f"[WARN] Modèle DOS {edit_model} indisponible (HTTP {exc.status_code}) — essai du modèle suivant...")
+
+    if not data:
+        raise RuntimeError(f"Échec génération DOS fal.ai sur tous les modèles. Dernière erreur : {last_err}")
+
     images = data.get("images") or []
     if not images or not images[0].get("url"):
-        raise RuntimeError(f"fal.ai n'a retourné aucune image DOS pour {edit_model}")
+        raise RuntimeError(f"fal.ai n'a retourné aucune image DOS pour {chosen_model}")
 
     gen_url = images[0]["url"]
     cutout_bytes = _fal_remove_background(gen_url)
@@ -989,7 +1188,7 @@ def generate_attack_webp_fal(front_path: Path, gif_prompt: str, out_webp_path: P
             timeout=300,
         )
 
-    data = with_retry(_call, retries=2, base_delay=8.0)
+    data = _fal_call_transient_retry(_call, retries=2, base_delay=8.0)
     video_url = (data.get("video") or {}).get("url") or data.get("url")
     if not video_url:
         raise RuntimeError(f"fal.ai n'a retourné aucune vidéo pour {video_model}")

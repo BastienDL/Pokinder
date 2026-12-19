@@ -452,9 +452,11 @@
 
       for (const [key, job] of Array.from(activeJobs.entries())) {
         if (job.kind === "fusion") {
-          if (all.length > (job.initialCount || prevCount)) {
-            // S'assurer que toutes les nouvelles images face de la série sont affichables immédiatement
-            const addedCount = Math.max(1, all.length - (job.initialCount || prevCount));
+          const initialIds = job.initialIds instanceof Set ? job.initialIds : null;
+          const newCards = initialIds ? all.filter(x => x && x.id && !initialIds.has(x.id)) : [];
+          const hasNew = initialIds ? newCards.length > 0 : (all.length > (job.initialCount || prevCount));
+          if (hasNew) {
+            const addedCount = initialIds ? newCards.length : Math.max(1, all.length - (job.initialCount || prevCount));
             for (let i = 0; i < Math.min(deck.length, addedCount); i++) {
               if (deck[i] && deck[i].image_front) {
                 deck[i].image_front = await ensureLiveAssetUrl(deck[i].image_front);
@@ -1461,16 +1463,23 @@
 
     closeModal("fusionModal");
     openConfirm("Lancer la fusion IA ?", msg, cost, async () => {
-      const initialCount = getAllCreatures().length;
+      const curAll = getAllCreatures();
+      const initialCount = curAll.length;
+      const initialIds = new Set(curAll.map(x => x && x.id).filter(Boolean));
       const jobId = `fusion-${Date.now()}`;
-      startTrackedJob(jobId, fusionMode === "manual" ? `Fusion ${payload.parent_a} × ${payload.parent_b}...` : `Génération de la série (${payload.count} fusions)...`, "fusion", { initialCount, count: payload.count || 1 });
+      startTrackedJob(
+        jobId,
+        fusionMode === "manual" ? `Fusion ${payload.parent_a} × ${payload.parent_b}...` : `Génération de la série (${payload.count} fusions)...`,
+        "fusion",
+        { initialCount, initialIds, count: payload.count || 1 }
+      );
       const res = await window.GitHubBridge.dispatch("pokinder_generate_custom", payload);
       if (!res.ok) {
         activeJobs.delete(`${jobId}:fusion`);
         updateProgressBanner();
-        showToast(`⚠ Erreur GitHub (${res.reason})`);
+        showToast(`⚠ Erreur GitHub (${res.reason || res.status || "échec dispatch"})`);
       } else {
-        showToast("🚀 Fusion lancée sur GitHub Actions ! Arrivée auto dans ~45s...");
+        showToast("🚀 Lancé dans Actions Mobile (pokinder_generate_custom) ! Arrivée auto...");
       }
     });
   };
