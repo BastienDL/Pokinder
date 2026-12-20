@@ -1,5 +1,139 @@
 [
   {
+    "id": "arckillon-49162-99",
+    "name": "Arckillon",
+    "parents": [
+      "Arcko",
+      "Charmillon"
+    ],
+    "types": [
+      "Plante",
+      "Insecte"
+    ],
+    "category": "Pokémon Gecko Papillon",
+    "signature_move": "Rafale Nectar",
+    "fx_color": "#FACC15",
+    "lore": "Ce gecko agile escalade la canopée grâce à ses coussinets azur avant de planer d'arbre en arbre sur ses ailes chatoyantes. Ses antennes dorées captent le parfum des fleurs lointaines et libèrent une brume de pollen étincelant.",
+    "stats": {
+      "PV": 52,
+      "ATK": 58,
+      "DEF": 44,
+      "ATK S": 85,
+      "DEF S": 53,
+      "VIT": 68
+    },
+    "moves": [
+      {
+        "name": "Rafale Nectar",
+        "type": "Insecte",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Bourdon",
+        "type": "Insecte",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Éco-Sphère",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lame d'Air",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Vent Argenté",
+        "type": "Insecte",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Lame-Feuille",
+        "type": "Plante",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Acrobatie",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 55,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Demi-Tour",
+        "type": "Insecte",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Papillodanse",
+        "type": "Insecte",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Aurore",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/arckillon-49162-99_front.png",
+    "image_back": "./data/assets/arckillon-49162-99_back.png",
+    "animation_gif": "./data/assets/arckillon-49162-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front agile battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original charming nimble bipedal butterfly-gecko creature with stylized Nintendo proportions and smooth rounded tactile PVC volumes. Slender sunlit-yellow and pale cream-gold matte-satin gecko body dotted with velvety obsidian-charcoal spots along its shoulders, forearms, and thighs, paired with a smooth vivid crimson-coral ventral belly stripe. Expressive sleek gecko head with a playful smirk, large glossy 3D luminous cerulean-blue glass-sphere eyes, dark charcoal brow markings, and twin graceful swept-back curled obsidian-charcoal branched antennae crests tipped with golden pollen beads. Original organic traits: a pair of sculpted swallowtail butterfly glider-wings unfurling cleanly from its back in velvety charcoal-black framing vibrant pale-yellow, sky-blue, and crimson-coral oval eyespot patterns with elongated lower wing-tails; a forked charcoal-and-gold ribbon tail curving behind its legs; and agile gecko hands and feet with smooth cerulean-blue adhesive toe-pads. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted 3D matte-satin vinyl bipedal butterfly-gecko figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its sculpted swallowtail butterfly glider-wings in velvety charcoal-black framing vibrant pale-yellow, sky-blue, and crimson-coral oval eyespot patterns with elongated lower wing-tails, the rear of its sunlit-yellow gecko head and curled obsidian-charcoal branched antennae crests tipped with golden pollen beads, its charcoal-spotted yellow back and limbs, its cerulean-blue adhesive toe-pads, and its forked charcoal-and-gold ribbon tail curving cleanly behind its legs. Identical Nintendo 3D figurine materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted sunlit-yellow butterfly-gecko crouching nimbly as its golden-tipped antennae and ornate swallowtail wings shimmer brightly; it hops into a graceful midair hover and sweeps both charcoal-and-rainbow wings forward, unleashing a swirling spiral of luminous golden nectar pollen and sparkling cerulean-coral wing scales before landing smoothly back into its agile idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted sunlit-yellow butterfly-gecko springing lightly onto its cerulean-blue toe-pads as its golden-tipped curled antennae and ornate swallowtail wings glow with warm floral energy; it leaps into a nimble hover and fans both expansive patterned wings forward to unleash a radiant whirlwind of golden nectar pollen, emerald leaf sparks, and shimmering blue-coral scales with reactive light across its matte-satin vinyl body, then lands smoothly back into its poised idle battle stance. Dynamic Nintendo 3D motion, no scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T03:07:32Z",
+    "status": "approved",
+    "approved_at": "2026-12-20T23:50:19Z"
+  },
+  {
     "id": "ecreoxys-84217-99",
     "name": "Écréoxys",
     "parents": [
