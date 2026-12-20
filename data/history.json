@@ -1,5 +1,140 @@
 [
   {
+    "id": "mega-electhor-65634-99",
+    "name": "Méga-Électhor",
+    "parents": [
+      "Électhor",
+      "Électhor"
+    ],
+    "types": [
+      "Électrik",
+      "Vol"
+    ],
+    "category": "Pokémon Foudre Souveraine",
+    "signature_move": "Foudre Souveraine",
+    "fx_color": "#FACC15",
+    "lore": "La Méga-Évolution a ceint son poitrail d'une cuirasse d'obsidienne et d'or abritant un noyau d'orage qui surcharge chacune de ses plumes. D'un seul battement de ses ailes bordées d'éclairs cristallisés, il fend les nuées et déclenche une tempête électromagnétique.",
+    "stats": {
+      "PV": 90,
+      "ATK": 100,
+      "DEF": 100,
+      "ATK S": 160,
+      "DEF S": 105,
+      "VIT": 125
+    },
+    "moves": [
+      {
+        "name": "Foudre Souveraine",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 115,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vent Violent",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Fatal-Foudre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Canicule",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Change Éclair",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Coup d'Jus",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lame d'Air",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Bec Vrille",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Pouvoir Antique",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Atterrissage",
+        "type": "Vol",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Vent Arrière",
+        "type": "Vol",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/mega-electhor-65634-99_front.png",
+    "image_back": "./data/assets/mega-electhor-65634-99_back.png",
+    "animation_gif": "./data/assets/mega-electhor-65634-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front hovering battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original majestic transcendent thunderbird raptor creature with powerful stylized Nintendo proportions and smooth rounded tactile PVC volumes. Spiky vibrant sunlit-gold and warm saffron-yellow matte-satin plumage contrasted with sharp sculpted obsidian-charcoal inner wing layers and jagged chest-ruff feathers. Fierce streamlined avian raptor head with a sharp sculpted pale-ochre beak, dark charcoal brow mask framing glossy 3D glowing electric-amber glass-sphere eyes, and a regal swept-back spiky golden-yellow crown flanked by twin translucent glowing electric-gold lightning plumes. Original transcendent traits: a sculpted obsidian-charcoal and brushed pale-gold storm-armor chest gorget holding a faceted glowing electric-cyan and amber diamond thunder-core gem at the sternum; expansive layered golden-yellow and obsidian-black thunder-wings with translucent glowing electric-cyan and neon-gold lightning-plasma blades extending from the wingtips; and a dramatic fan of spiky golden-and-charcoal tail feathers crackled with translucent glowing cyan and yellow lightning arcs. Sturdy amber-gold raptor legs and sharp dark-clawed talons tucked in mid-flight. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted 3D matte-satin vinyl transcendent thunderbird raptor figurine from the front reference in a true three-quarter BACK hovering battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its expansive jagged layered golden-yellow and obsidian-black thunder-wings with translucent glowing electric-cyan and neon-gold lightning-plasma wingtips, the rear of its spiky golden-yellow crown and twin glowing electric-gold lightning plumes, the obsidian-charcoal and brushed pale-gold storm-armor collar wrapping over its shoulders, its sturdy amber-gold talons tucked beneath its body, and its dramatic fan of spiky golden-and-charcoal tail feathers crackled with translucent glowing cyan and yellow lightning arcs. Identical Nintendo 3D figurine materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted golden-and-obsidian thunderbird raptor hovering in midair as its faceted cyan-amber chest gem, twin glowing lightning brow plumes, plasma wingtips, and crackled tail arcs flare intensely; it sweeps both expansive wings forward to unleash a blinding converging tempest of jagged electric-gold and cyan lightning bolts, then glides smoothly back into its regal hovering idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted golden-and-obsidian thunderbird raptor beating its expansive layered wings powerfully as its faceted cyan-and-amber chest core, translucent electric-gold brow plumes, and cyan-gold plasma wingtips ignite with roaring storm brilliance; it arches its fierce crested head and drives both wings forward to unleash a towering surge of crackling cyan and golden lightning bolts with reactive electric reflections across its matte-satin vinyl plumage, then settles smoothly back into its commanding hovering idle battle stance. Dynamic Nintendo 3D motion, no scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T02:56:34Z",
+    "status": "approved",
+    "approved_at": "2026-12-20T23:44:55Z",
+    "at": "2026-12-20T23:44:55Z"
+  },
+  {
     "id": "pharaltis-51169-12",
     "name": "Pharaltis",
     "parents": [
@@ -2606,140 +2741,6 @@
     "status": "approved",
     "approved_at": "2026-12-20T18:30:55Z",
     "at": "2026-12-20T18:30:55Z"
-  },
-  {
-    "id": "mega-electhor-65634-99",
-    "name": "Méga-Électhor",
-    "parents": [
-      "Électhor",
-      "Électhor"
-    ],
-    "types": [
-      "Électrik",
-      "Vol"
-    ],
-    "category": "Pokémon Foudre Souveraine",
-    "signature_move": "Foudre Souveraine",
-    "fx_color": "#FACC15",
-    "lore": "La Méga-Évolution a ceint son poitrail d'une cuirasse d'obsidienne et d'or abritant un noyau d'orage qui surcharge chacune de ses plumes. D'un seul battement de ses ailes bordées d'éclairs cristallisés, il fend les nuées et déclenche une tempête électromagnétique.",
-    "stats": {
-      "PV": 90,
-      "ATK": 100,
-      "DEF": 100,
-      "ATK S": 160,
-      "DEF S": 105,
-      "VIT": 125
-    },
-    "moves": [
-      {
-        "name": "Foudre Souveraine",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 115,
-        "accuracy": 95,
-        "pp": 5
-      },
-      {
-        "name": "Tonnerre",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Vent Violent",
-        "type": "Vol",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10
-      },
-      {
-        "name": "Fatal-Foudre",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 70,
-        "pp": 10
-      },
-      {
-        "name": "Canicule",
-        "type": "Feu",
-        "category": "Spécial",
-        "power": 95,
-        "accuracy": 90,
-        "pp": 10
-      },
-      {
-        "name": "Change Éclair",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Coup d'Jus",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Lame d'Air",
-        "type": "Vol",
-        "category": "Spécial",
-        "power": 75,
-        "accuracy": 95,
-        "pp": 15
-      },
-      {
-        "name": "Bec Vrille",
-        "type": "Vol",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Pouvoir Antique",
-        "type": "Roche",
-        "category": "Spécial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 5
-      },
-      {
-        "name": "Atterrissage",
-        "type": "Vol",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 10
-      },
-      {
-        "name": "Vent Arrière",
-        "type": "Vol",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 15
-      }
-    ],
-    "image_front": "./data/assets/mega-electhor-65634-99_front.png",
-    "image_back": "./data/assets/mega-electhor-65634-99_back.png",
-    "animation_gif": "./data/assets/mega-electhor-65634-99_attack.webp",
-    "prompts": {
-      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front hovering battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original majestic transcendent thunderbird raptor creature with powerful stylized Nintendo proportions and smooth rounded tactile PVC volumes. Spiky vibrant sunlit-gold and warm saffron-yellow matte-satin plumage contrasted with sharp sculpted obsidian-charcoal inner wing layers and jagged chest-ruff feathers. Fierce streamlined avian raptor head with a sharp sculpted pale-ochre beak, dark charcoal brow mask framing glossy 3D glowing electric-amber glass-sphere eyes, and a regal swept-back spiky golden-yellow crown flanked by twin translucent glowing electric-gold lightning plumes. Original transcendent traits: a sculpted obsidian-charcoal and brushed pale-gold storm-armor chest gorget holding a faceted glowing electric-cyan and amber diamond thunder-core gem at the sternum; expansive layered golden-yellow and obsidian-black thunder-wings with translucent glowing electric-cyan and neon-gold lightning-plasma blades extending from the wingtips; and a dramatic fan of spiky golden-and-charcoal tail feathers crackled with translucent glowing cyan and yellow lightning arcs. Sturdy amber-gold raptor legs and sharp dark-clawed talons tucked in mid-flight. Soft volumetric studio lighting.",
-      "back": "Render the EXACT same sculpted 3D matte-satin vinyl transcendent thunderbird raptor figurine from the front reference in a true three-quarter BACK hovering battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its expansive jagged layered golden-yellow and obsidian-black thunder-wings with translucent glowing electric-cyan and neon-gold lightning-plasma wingtips, the rear of its spiky golden-yellow crown and twin glowing electric-gold lightning plumes, the obsidian-charcoal and brushed pale-gold storm-armor collar wrapping over its shoulders, its sturdy amber-gold talons tucked beneath its body, and its dramatic fan of spiky golden-and-charcoal tail feathers crackled with translucent glowing cyan and yellow lightning arcs. Identical Nintendo 3D figurine materials, colors, and proportions.",
-      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted golden-and-obsidian thunderbird raptor hovering in midair as its faceted cyan-amber chest gem, twin glowing lightning brow plumes, plasma wingtips, and crackled tail arcs flare intensely; it sweeps both expansive wings forward to unleash a blinding converging tempest of jagged electric-gold and cyan lightning bolts, then glides smoothly back into its regal hovering idle stance. No text, no UI.",
-      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted golden-and-obsidian thunderbird raptor beating its expansive layered wings powerfully as its faceted cyan-and-amber chest core, translucent electric-gold brow plumes, and cyan-gold plasma wingtips ignite with roaring storm brilliance; it arches its fierce crested head and drives both wings forward to unleash a towering surge of crackling cyan and golden lightning bolts with reactive electric reflections across its matte-satin vinyl plumage, then settles smoothly back into its commanding hovering idle battle stance. Dynamic Nintendo 3D motion, no scene cuts, no text, no UI."
-    },
-    "created_at": "2026-12-20T02:56:34Z",
-    "status": "pending",
-    "at": "2026-12-20T17:53:52Z"
   },
   {
     "id": "braisegan-48793-52",
