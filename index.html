@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=2.3.1" />
+  <link rel="stylesheet" href="./css/style.css?v=2.4.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -248,7 +248,10 @@
             <span class="fusion-parent-num" id="fusionParentANum">#006</span>
           </div>
 
-          <div class="fusion-x-badge" aria-hidden="true">×</div>
+          <div class="fusion-center-col">
+            <div class="fusion-x-badge" aria-hidden="true">×</div>
+            <button class="fusion-swap-btn" id="swapParentsBtn" type="button" title="Inverser Parent 1 et Parent 2" aria-label="Inverser Parent 1 et Parent 2">↔️</button>
+          </div>
 
           <div class="fusion-parent-card" id="pickParentBBtn" role="button" tabindex="0" title="Choisir le Parent 2">
             <span class="fusion-parent-tag">Parent 2</span>
@@ -265,6 +268,7 @@
       <div class="sheet-footer-actions fusion-actions-col">
         <button class="primary-btn" style="width:100%" id="launchFusionBtn" type="button">Lancer la génération</button>
         <button class="ghost-btn fusion-prompt-btn" style="width:100%" id="copyFusionPromptBtn" type="button">📋 Copier le prompt (Gemini / Chat IA)</button>
+        <button class="ghost-btn fusion-guided-btn" style="width:100%" id="copyGuidedStepPromptBtn" type="button">🧭 Prompt guidé (3 étapes : Face → Dos → Vidéo)</button>
         <button class="ghost-btn fusion-import-btn" style="width:100%" id="openImportPokemonBtn" type="button">📥 Importer un Pokémon (JSON + Image)</button>
       </div>
 
@@ -510,7 +514,7 @@
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
           <strong>Cycle vivant sur Swipe</strong>
-          <p>Zoom avant Face (3,5 s), vidéo/GIF complet (+0,7 s), dézoom Dos (2,5 s).</p>
+          <p>Zoom avant Face (4 s), vidéo/GIF complet (+0,7 s), dézoom Dos (3 s).</p>
         </div>
         <button class="switch-toggle-btn is-on" id="swipeCycleToggleBtn" type="button" role="switch" aria-checked="true">
           <span class="switch-track"><span class="switch-thumb"></span></span>
@@ -520,7 +524,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v2.3.1)</strong>
+          <strong>Mise à jour &amp; Cache (v2.4.0)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -529,7 +533,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "2.3.1";
+    window.POKINDER_VERSION = "2.4.0";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -541,11 +545,11 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=2.3.1"></script>
-  <script src="./js/github-bridge.js?v=2.3.1"></script>
-  <script src="./js/app.js?v=2.3.1"></script>
+  <script src="./js/data-demo.js?v=2.4.0"></script>
+  <script src="./js/github-bridge.js?v=2.4.0"></script>
+  <script src="./js/app.js?v=2.4.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.3.1</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.4.0</div>
 </body>
 </html>
