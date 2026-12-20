@@ -1,5 +1,139 @@
 [
   {
+    "id": "nebulocrapaud-45246-34",
+    "name": "Nébulocrapaud",
+    "parents": [
+      "Tarpaud",
+      "Spectrum"
+    ],
+    "types": [
+      "Eau",
+      "Spectre"
+    ],
+    "category": "Pokémon Brumeux",
+    "signature_move": "Éclaboussure Spectrale",
+    "fx_color": "#8A2BE2",
+    "lore": "Il lévite au-dessus des étangs sombres, entouré d'une brume violette qui sent la pluie et le soufre. Ses mains désincarnées peuvent manipuler l'eau pour piéger les intrus dans des bulles éthérées.",
+    "stats": {
+      "PV": 68,
+      "ATK": 62,
+      "DEF": 60,
+      "ATK S": 102,
+      "DEF S": 78,
+      "VIT": 82
+    },
+    "moves": [
+      {
+        "name": "Éclaboussure Spectrale",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ball'Ombre",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Onde Folie",
+        "type": "Spectre",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Châtiment",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Hypnose",
+        "type": "Psy",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 60,
+        "pp": 20
+      },
+      {
+        "name": "Dévorêve",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Bomb-Beurk",
+        "type": "Poison",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Toxic",
+        "type": "Poison",
+        "category": "Statut",
+        "power": 0,
+        "accuracy": 90,
+        "pp": 10
+      }
+    ],
+    "image_front": "./data/assets/nebulocrapaud-45246-34_front.png",
+    "image_back": "./data/assets/nebulocrapaud-45246-34_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "A high-quality 3D CGI studio render of an original creature, designed as a tangible vinyl collectible figurine. The creature is a plump, bipedal amphibian with a smooth lime-green matte-satin skin and a pale yellow belly featuring a subtle swirl pattern. Its head features a single, elegant purple curled antenna. Crucially, its two three-fingered hands are detached from its body, floating freely in the air with a ghostly violet vapor trailing from the wrists. It has large, glossy 3D glass-sphere eyes with slit pupils. The creature is hovering slightly off the ground, surrounded by a faint, semi-transparent purple mist. Rendered in Blender Cycles with soft volumetric ambient occlusion, rich depth, and smooth rounded PVC surfaces. Isolated full-body three-quarter front view on a pure flat white background, no shadows.",
+      "back": "A 3D CGI render from a true three-quarter back battle perspective of the same amphibian creature. View focuses on the smooth lime-green back and the elegant purple curl on its head. The two detached floating hands are visible positioned in front of it, with their violet vapor trails leading back toward the camera. The head is in a lost profile, facing forward-right away from the viewer. Identical matte-satin PVC textures and soft volumetric lighting. Isolated on a transparent background, no ground shadows, preserving the hovering stance and ghostly mist.",
+      "gif": "A 3-second continuous 3D animation on a solid black background. The creature hovers in its idle stance, then its detached hands clap together, generating a swirling vortex of glowing violet water and spectral energy. The blast illuminates the creature's smooth green skin with reactive purple light before it settles back into a rhythmic hovering idle. Smooth Nintendo-style character motion, high-end VFX, fixed camera."
+    },
+    "created_at": "2026-12-19T01:54:16Z",
+    "status": "rejected",
+    "super_liked": false,
+    "at": "2026-12-20T23:43:47Z"
+  },
+  {
     "id": "dracali-82581-81",
     "name": "Dracali",
     "parents": [
@@ -1898,139 +2032,6 @@
       "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000). Animate this exact icy blue, silver and cobalt armored duck-like cryogenic creature executing Éruption Cryogénique with dynamic Nintendo-style 3D motion: it gathers glowing cyan energy, thrusts its head forward, fires a powerful concentrated freezing blast, and releases a crystalline frost shockwave before returning smoothly to its idle battle stance. Preserve the exact established model, colors, anatomy and proportions. No scene cuts, no text, no UI."
     },
     "created_at": "2026-12-20T16:38:31Z",
-    "status": "pending",
-    "at": "2026-12-20T17:53:52Z"
-  },
-  {
-    "id": "nebulocrapaud-45246-34",
-    "name": "Nébulocrapaud",
-    "parents": [
-      "Tarpaud",
-      "Spectrum"
-    ],
-    "types": [
-      "Eau",
-      "Spectre"
-    ],
-    "category": "Pokémon Brumeux",
-    "signature_move": "Éclaboussure Spectrale",
-    "fx_color": "#8A2BE2",
-    "lore": "Il lévite au-dessus des étangs sombres, entouré d'une brume violette qui sent la pluie et le soufre. Ses mains désincarnées peuvent manipuler l'eau pour piéger les intrus dans des bulles éthérées.",
-    "stats": {
-      "PV": 68,
-      "ATK": 62,
-      "DEF": 60,
-      "ATK S": 102,
-      "DEF S": 78,
-      "VIT": 82
-    },
-    "moves": [
-      {
-        "name": "Éclaboussure Spectrale",
-        "type": "Spectre",
-        "category": "Spécial",
-        "power": 95,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Poing Glace",
-        "type": "Glace",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Ball'Ombre",
-        "type": "Spectre",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Hydrocanon",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Onde Folie",
-        "type": "Spectre",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Laser Glace",
-        "type": "Glace",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Surf",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Châtiment",
-        "type": "Spectre",
-        "category": "Spécial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Hypnose",
-        "type": "Psy",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 60,
-        "pp": 20
-      },
-      {
-        "name": "Dévorêve",
-        "type": "Psy",
-        "category": "Spécial",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Bomb-Beurk",
-        "type": "Poison",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Toxic",
-        "type": "Poison",
-        "category": "Statut",
-        "power": 0,
-        "accuracy": 90,
-        "pp": 10
-      }
-    ],
-    "image_front": "./data/assets/nebulocrapaud-45246-34_front.png",
-    "image_back": "./data/assets/nebulocrapaud-45246-34_back.png",
-    "animation_gif": null,
-    "prompts": {
-      "front": "A high-quality 3D CGI studio render of an original creature, designed as a tangible vinyl collectible figurine. The creature is a plump, bipedal amphibian with a smooth lime-green matte-satin skin and a pale yellow belly featuring a subtle swirl pattern. Its head features a single, elegant purple curled antenna. Crucially, its two three-fingered hands are detached from its body, floating freely in the air with a ghostly violet vapor trailing from the wrists. It has large, glossy 3D glass-sphere eyes with slit pupils. The creature is hovering slightly off the ground, surrounded by a faint, semi-transparent purple mist. Rendered in Blender Cycles with soft volumetric ambient occlusion, rich depth, and smooth rounded PVC surfaces. Isolated full-body three-quarter front view on a pure flat white background, no shadows.",
-      "back": "A 3D CGI render from a true three-quarter back battle perspective of the same amphibian creature. View focuses on the smooth lime-green back and the elegant purple curl on its head. The two detached floating hands are visible positioned in front of it, with their violet vapor trails leading back toward the camera. The head is in a lost profile, facing forward-right away from the viewer. Identical matte-satin PVC textures and soft volumetric lighting. Isolated on a transparent background, no ground shadows, preserving the hovering stance and ghostly mist.",
-      "gif": "A 3-second continuous 3D animation on a solid black background. The creature hovers in its idle stance, then its detached hands clap together, generating a swirling vortex of glowing violet water and spectral energy. The blast illuminates the creature's smooth green skin with reactive purple light before it settles back into a rhythmic hovering idle. Smooth Nintendo-style character motion, high-end VFX, fixed camera."
-    },
-    "created_at": "2026-12-19T01:54:16Z",
     "status": "pending",
     "at": "2026-12-20T17:53:52Z"
   },
