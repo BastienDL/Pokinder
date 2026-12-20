@@ -1,5 +1,170 @@
 [
   {
+    "id": "cizavolt-51220-87",
+    "name": "Cizavolt",
+    "parents": [
+      "Cizayox",
+      "Pikachu"
+    ],
+    "types": [
+      "Électrik",
+      "Acier"
+    ],
+    "category": "Pokémon Pince-Éclair",
+    "signature_move": "Pince Dynamo",
+    "fx_color": "#FFD600",
+    "lore": "En claquant ses lourdes pinces cramoisies à haute vitesse, il génère un puissant champ magnétique qui électrise tout son exosquelette. Ses joues rouges accumulent la foudre tandis que sa queue en lame éclate les blindages ennemis.",
+    "stats": {
+      "PV": 75,
+      "ATK": 115,
+      "DEF": 90,
+      "ATK S": 80,
+      "DEF S": 80,
+      "VIT": 105
+    },
+    "image_front": "./data/assets/cizavolt-51220-87_front.png",
+    "image_back": "./data/assets/cizavolt-51220-87_back.png",
+    "animation_gif": "./data/assets/cizavolt-51220-87_attack.webp",
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original agile humanoid-insectoid bipedal creature in a dynamic three-quarter front battle stance, isolated full-body on a transparent background. It features a sleek, smooth matte-satin golden-yellow metallic carapace with clean charcoal-black articulated joints and two dark horizontal stripes across its upper back. Its rounded, streamlined head has large expressive glossy dark anime-inspired eyes with crisp white highlights, smooth golden cheeks housing bright crimson-red circular energy pouches, and a single pair of long swept-back pointed golden ear-antennae tipped in charcoal black. Its slender arms end in oversized, rounded crimson-red armored pincer claws decorated with dark oval eye-spot markings and subtle golden seam rings. Behind its shoulders sit two compact, translucent amber dragonfly-like wing-fins. Its tapered metallic abdomen ends in a sharp, jagged golden lightning-bolt tail blade. Balanced proportions, appealing stylized Nintendo kawaii-cool charm, smooth physical 3D shading, lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow.",
+      "back": "Render the EXACT same golden-yellow and crimson armored creature from the reference image in a true three-quarter back battle view designed for a player-side battle screen, isolated full-body on a transparent background. Its head is in lost profile facing forward-right and NOT looking back at the camera, clearly displaying the rear of its swept-back black-tipped golden ear-antennae, the two charcoal stripes on its upper back, its folded translucent amber wing-fins, the back of its crimson armored pincers, and its jagged golden lightning-bolt tail prominently angled toward the viewer. Preserve identical colors, matte-satin 3D materials, and proportions, lineless, zero ground shadow.",
+      "gif": "Single unbroken continuous 3-second battle animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact creature from the reference image crouching slightly as its crimson cheek pouches and jagged golden tail crackle with bright yellow electric sparks, then lunging forward in a rapid 3D dash to snap both crimson armored pincers together in a glowing golden-yellow electric slash arc before smoothly springing back into its agile idle battle stance. Dynamic Nintendo-style motion and reactive lighting, no scene cuts, no dialogue, no text."
+    },
+    "created_at": "2026-12-17T23:47:17Z",
+    "star": false,
+    "moves": [
+      {
+        "name": "Pince Dynamo",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Pisto-Poing",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Éclair Fou",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Tête de Fer",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Plaie Croix",
+        "type": "Insecte",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Demi-Tour",
+        "type": "Insecte",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Queue de Fer",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 75,
+        "pp": 15
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Change Éclair",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Vive-Attaque",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Danse Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      }
+    ],
+    "status": "approved",
+    "tcg_card": {
+      "attacks": [
+        {
+          "cost": [
+            "Électrik",
+            "Normal"
+          ],
+          "dmg": "110",
+          "name": "Pince Dynamo",
+          "type": "Électrik"
+        },
+        {
+          "cost": [
+            "Acier",
+            "Électrik",
+            "Normal"
+          ],
+          "dmg": "120",
+          "name": "Queue de Fer",
+          "type": "Acier"
+        }
+      ],
+      "holo": "gold",
+      "hp": 220,
+      "living": false,
+      "rarity": "★ HOLO",
+      "saved_at": "2026-12-19T05:43:45.443Z",
+      "stage": "NIV. 2 ★"
+    },
+    "super_liked": true,
+    "super_liked_at": "2026-12-20T23:44:37Z",
+    "approved_at": "2026-12-20T23:44:37Z"
+  },
+  {
     "id": "magmar-alola-cryogel-20481-99",
     "name": "Magmaglace",
     "parents": [
