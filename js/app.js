@@ -136,7 +136,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.7.3";
+  const APP_VERSION = window.POKINDER_VERSION || "2.8.1";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -213,6 +213,7 @@
   function refreshPwaUi() {
     if (isStandalone) {
       installPwaBtn.classList.add("is-installed");
+      installPwaBtn.hidden = true;
       installPwaBtn.title = "Pokinder est déjà installé en PWA ✓";
       if (pwaStatusText) pwaStatusText.textContent = "Pokinder tourne déjà en mode application (PWA) ✓";
       if (settingsInstallPwaBtn) settingsInstallPwaBtn.textContent = "Installée ✓";
@@ -222,12 +223,18 @@
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPwaPrompt = e;
-    installPwaBtn.style.display = "grid";
+    if (!isStandalone) {
+      installPwaBtn.hidden = false;
+      installPwaBtn.style.display = "grid";
+    }
   });
 
   window.addEventListener("appinstalled", () => {
     deferredPwaPrompt = null;
     installPwaBtn.classList.add("is-installed");
+    installPwaBtn.hidden = true;
+    if (pwaStatusText) pwaStatusText.textContent = "Pokinder tourne déjà en mode application (PWA) ✓";
+    if (settingsInstallPwaBtn) settingsInstallPwaBtn.textContent = "Installée ✓";
     showToast("📲 Pokinder installé sur ton écran d'accueil !");
   });
 
@@ -557,10 +564,14 @@
     return `${clean}?v=${Date.now()}`;
   }
 
-  async function ensureLiveAssetUrl(url) {
+  async function ensureLiveAssetUrl(url, forceRaw = false) {
     if (!url || url.startsWith("data:") || url.startsWith("blob:")) return url;
     const clean = url.split("?")[0];
     if (!clean.startsWith("./")) return withCacheBust(clean);
+    if (forceRaw) {
+      rawAssetOverrides.delete(clean);
+      return withCacheBust(clean, true);
+    }
     try {
       const probe = await fetch(`${clean}?t=${Date.now()}`, { method: "HEAD", cache: "no-store" });
       if (probe.ok) {
@@ -840,18 +851,32 @@
         } else if (job.kind === "import") {
           const found = all.find(x => x.id === job.cardId);
           const targetField = job.targetKind === "front" ? "image_front" : (job.targetKind === "back" ? "image_back" : "animation_gif");
-          const curVal = found && found[targetField] ? String(found[targetField]).split("?")[0] : "";
-          const ready = Boolean(found && curVal && !curVal.startsWith("blob:") && (job.prevVal !== curVal || (Date.now() - job.startedAt > 18000 && !curVal.includes("_import_"))));
+          const curRawVal = found ? String(found[`_raw_${targetField}`] || "") : "";
+          const ready = Boolean(found && curRawVal && !curRawVal.startsWith("blob:") && curRawVal !== job.prevVal);
           if (ready) {
-            const liveUrl = await ensureLiveAssetUrl(curVal);
+            const liveUrl = await ensureLiveAssetUrl(curRawVal, true);
             [deck, approved, remoteHistory, replayBackup, modalList].forEach(col => {
               if (!Array.isArray(col)) return;
-              col.forEach(x => { if (x && x.id === found.id) x[targetField] = liveUrl; });
+              col.forEach(x => {
+                if (x && x.id === found.id) {
+                  x[`_raw_${targetField}`] = curRawVal;
+                  x[targetField] = liveUrl;
+                }
+              });
             });
             activeJobs.delete(key);
             changedAny = true;
             showToast(`✅ Import ${job.targetKind.toUpperCase()} enregistré sur GitHub pour ${found.name} !`);
             continue;
+          }
+          if (Date.now() - job.startedAt > 15000) {
+            const failureReason = await checkWorkflowRunFailure(job);
+            if (failureReason) {
+              activeJobs.delete(key);
+              changedAny = true;
+              showToast(`❌ Échec de l'import ${job.targetKind.toUpperCase()} (${failureReason})`);
+              continue;
+            }
           }
         } else {
           const found = all.find(x => x.id === job.cardId);
@@ -936,6 +961,15 @@
     refreshGatewayUi();
   }
 
+  function preserveActiveImportPreview(cardId, field, remoteUrl) {
+    const job = activeJobs.get(`${cardId}:import`);
+    if (job && job.localBlobUrl) {
+      const targetField = job.targetKind === "front" ? "image_front" : (job.targetKind === "back" ? "image_back" : "animation_gif");
+      if (targetField === field) return job.localBlobUrl;
+    }
+    return remoteUrl;
+  }
+
   async function fetchAllRemoteData(silent = false) {
     const locallySwipedIds = silent
       ? new Set(historyStack.map(h => h && h.item && h.item.id).filter(Boolean))
@@ -949,9 +983,12 @@
           .map(item => ({
             ...item,
             status: "pending",
-            image_front: withCacheBust(item.image_front),
-            image_back: item.image_back ? withCacheBust(item.image_back) : null,
-            animation_gif: item.animation_gif ? withCacheBust(item.animation_gif) : null
+            _raw_image_front: item.image_front || "",
+            _raw_image_back: item.image_back || "",
+            _raw_animation_gif: item.animation_gif || "",
+            image_front: preserveActiveImportPreview(item.id, "image_front", withCacheBust(item.image_front)),
+            image_back: preserveActiveImportPreview(item.id, "image_back", item.image_back ? withCacheBust(item.image_back) : null),
+            animation_gif: preserveActiveImportPreview(item.id, "animation_gif", item.animation_gif ? withCacheBust(item.animation_gif) : null)
           }));
       }
     } catch {
@@ -967,9 +1004,12 @@
             map.set(x.id, {
               ...x,
               status: "approved",
-              image_front: withCacheBust(x.image_front),
-              image_back: x.image_back ? withCacheBust(x.image_back) : null,
-              animation_gif: x.animation_gif ? withCacheBust(x.animation_gif) : null
+              _raw_image_front: x.image_front || "",
+              _raw_image_back: x.image_back || "",
+              _raw_animation_gif: x.animation_gif || "",
+              image_front: preserveActiveImportPreview(x.id, "image_front", withCacheBust(x.image_front)),
+              image_back: preserveActiveImportPreview(x.id, "image_back", x.image_back ? withCacheBust(x.image_back) : null),
+              animation_gif: preserveActiveImportPreview(x.id, "animation_gif", x.animation_gif ? withCacheBust(x.animation_gif) : null)
             });
           }
         });
@@ -1000,9 +1040,12 @@
               ...x,
               status: "approved",
               super_liked: true,
-              image_front: withCacheBust(x.image_front),
-              image_back: x.image_back ? withCacheBust(x.image_back) : null,
-              animation_gif: x.animation_gif ? withCacheBust(x.animation_gif) : null
+              _raw_image_front: x.image_front || "",
+              _raw_image_back: x.image_back || "",
+              _raw_animation_gif: x.animation_gif || "",
+              image_front: preserveActiveImportPreview(x.id, "image_front", withCacheBust(x.image_front)),
+              image_back: preserveActiveImportPreview(x.id, "image_back", x.image_back ? withCacheBust(x.image_back) : null),
+              animation_gif: preserveActiveImportPreview(x.id, "animation_gif", x.animation_gif ? withCacheBust(x.animation_gif) : null)
             });
           }
         });
@@ -2350,7 +2393,7 @@
     function handleLocalAssetImport(kind, file) {
       if (!file) return;
       const field = kind === "front" ? "image_front" : (kind === "back" ? "image_back" : "animation_gif");
-      const prevVal = item[field] ? String(item[field]).split("?")[0] : "";
+      const prevVal = item[`_raw_${field}`] || (item[field] ? String(item[field]).split("?")[0] : "");
       const blobUrl = URL.createObjectURL(file);
       const isVid = kind === "gif" && isVideoFile(file);
       if (isVid) localVideoBlobUrls.add(blobUrl);
@@ -2406,7 +2449,7 @@
             item.id,
             isVid ? `Conversion vidéo -> WebP pour ${item.name}...` : `Enregistrement ${kind.toUpperCase()} pour ${item.name}...`,
             "import",
-            { targetKind: kind, prevVal }
+            { targetKind: kind, prevVal, localBlobUrl: blobUrl }
           );
           const dispRes = await window.GitHubBridge.dispatch("pokinder_import_asset", {
             id: item.id,
@@ -2916,7 +2959,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.3
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.8.1
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3364,7 +3407,43 @@
     showToast("🔄 Vérification en cours sur GitHub...");
     checkJobsCompletion();
   };
-  if (replayAllBtn) replayAllBtn.onclick = () => handleReplayAllClick();
+  if (replayAllBtn) replayAllBtn.onclick = () => { closeModal("quickActionsModal"); handleReplayAllClick(); };
+  const openQuickActionsBtn = document.getElementById("openQuickActionsBtn");
+  if (openQuickActionsBtn) {
+    openQuickActionsBtn.onclick = (e) => {
+      if (e) e.stopPropagation();
+      openModal("quickActionsModal");
+    };
+  }
+  document.addEventListener("click", (e) => {
+    const trigger = e.target && e.target.closest ? e.target.closest("[data-open-modal]") : null;
+    if (trigger && trigger.dataset.openModal) {
+      openModal(trigger.dataset.openModal);
+    }
+  });
+  const quickImportPokemonBtn = document.getElementById("quickImportPokemonBtn");
+  if (quickImportPokemonBtn) {
+    quickImportPokemonBtn.onclick = () => {
+      closeModal("quickActionsModal");
+      resetImportPokemonModal();
+      openModal("importPokemonModal");
+    };
+  }
+  const quickSyncBtn = document.getElementById("quickSyncBtn");
+  if (quickSyncBtn) {
+    quickSyncBtn.onclick = () => {
+      closeModal("quickActionsModal");
+      fetchAllRemoteData(false);
+      showToast("🔄 Synchronisation GitHub en cours...");
+    };
+  }
+  const quickSettingsBtn = document.getElementById("quickSettingsBtn");
+  if (quickSettingsBtn) {
+    quickSettingsBtn.onclick = () => {
+      closeModal("quickActionsModal");
+      openModal("settingsModal");
+    };
+  }
   document.getElementById("replayDemoBtn").onclick = () => {
     closeModal("replayModal");
     startReplayAll("demo");
@@ -3718,7 +3797,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.3`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.8.1`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4327,7 +4406,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.7.3</span>
+            <span>© Pokinder V2.8.1</span>
           </div>
         </div>
       </div>
@@ -4345,7 +4424,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.3</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.8.1</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4600,7 +4679,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.3)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.8.1)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4890,7 +4969,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.7.3", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.8.1", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5163,7 +5242,7 @@
   });
 
 
-  // === V2.7.3 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V2.8.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
