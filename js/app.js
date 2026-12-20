@@ -136,7 +136,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.7.1";
+  const APP_VERSION = window.POKINDER_VERSION || "2.7.2";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -1184,11 +1184,6 @@
         if (diff !== 0) return diff;
         return sumStats(b.stats) - sumStats(a.stats);
       }
-      if (currentSort === "superlike") {
-        const diff = (b.super_liked ? 1 : 0) - (a.super_liked ? 1 : 0);
-        if (diff !== 0) return diff;
-        return sumStats(b.stats) - sumStats(a.stats);
-      }
       if (currentSort === "bst") return sumStats(b.stats) - sumStats(a.stats);
       if (currentSort === "complete") return completenessScore(b) - completenessScore(a);
       if (currentSort === "name") return (a.name || "").localeCompare(b.name || "", "fr");
@@ -1346,8 +1341,10 @@
     const fileLabel = document.getElementById("promptHelperFileLabel");
     const fileInput = document.getElementById("promptHelperFile");
 
-    const backPrompt = (item.prompts && item.prompts.back)
+    const rawBackPrompt = (item.prompts && item.prompts.back)
       || `Render the EXACT same 3D sculpted figurine creature from the reference image in a true three-quarter BACK battle view (head in lost profile, NOT looking back at the camera), isolated on a pure white background (#FFFFFF), zero ground shadow.`;
+    const backOrientRule = "CRITICAL ORIENTATION: the creature's body and head/snout MUST be oriented toward the RIGHT side of the frame (facing forward-right in lost profile, STRICTLY NEVER facing left).";
+    const backPrompt = /never facing left/i.test(rawBackPrompt) ? rawBackPrompt : `${rawBackPrompt} ${backOrientRule}`;
     const gifPrompt = buildSpecialGifPrompt(item);
     const vidPrompt = buildVideoPrompt(item);
 
@@ -2767,7 +2764,7 @@
       '  "animation_gif": null,',
       '  "prompts": {',
       '    "front": "Prompt anglais détaillé (130-180 mots) : 3D CGI studio render of a physical sculpted matte-satin vinyl figurine (Blender Cycles / Smash Bros. Ultimate), three-quarter front view, isolated on pure flat white background (#FFFFFF), zero outlines, zero ground shadow.",',
-      '    "back": "Prompt anglais d\'édition (80-120 mots) : true three-quarter BACK battle view in lost profile (head NOT looking back at camera), identical sculpted 3D figurine materials & colors, isolated on pure white (#FFFFFF), zero ground shadow.",',
+      '    "back": "Prompt anglais d\'édition (80-120 mots) : true three-quarter BACK battle view in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at camera), identical sculpted 3D figurine materials & colors, isolated on pure white (#FFFFFF), zero ground shadow.",',
       '    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D creature executing its signature attack with glowing energy effects, then returning smoothly to idle stance. No text, no UI.",',
       '    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no text, no UI."',
       '  },',
@@ -2860,7 +2857,7 @@
       "- À la fin de l'Étape 1, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 2 (vue de Dos). »",
       "",
       "▶ ÉTAPE 2 (UNIQUEMENT QUAND JE DIRAI « Go ») : IMAGE DE DOS",
-      "- Génère la vue de DOS (trois-quarts dos / dos complet) strictement cohérente avec la figurine de Face (mêmes couleurs, proportions, accessoires, style 3D studio sur fond blanc pur #FFFFFF).",
+      "- Génère la vue de DOS (trois-quarts dos) strictement cohérente avec la figurine de Face (mêmes couleurs, proportions, accessoires, style 3D studio sur fond blanc pur #FFFFFF). ORIENTATION OBLIGATOIRE : le corps et le visage/museau du Pokémon doivent IMPÉRATIVEMENT être orientés vers la DROITE (profil perdu vers la droite, JAMAIS vers la gauche).",
       "- À la fin de l'Étape 2, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 3 (vidéo d'animation). »",
       "",
       "▶ ÉTAPE 3 (UNIQUEMENT QUAND JE DIRAI « Go » À NOUVEAU) : VIDÉO D'ANIMATION",
@@ -2919,7 +2916,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.1
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.2
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3425,10 +3422,46 @@
     updateTypePickerTriggerUi();
     renderMatches();
   };
+  const SORT_LABELS = {
+    recent: "🕒 Récents",
+    note: "🏆 Note ↓",
+    bst: "⚡ BST ↓",
+    complete: "✅ Complétude",
+    name: "🔤 Nom A-Z"
+  };
+
+  function updateSortPickerUi() {
+    if (!SORT_LABELS[currentSort]) currentSort = "recent";
+    const lbl = document.getElementById("matchSortPickerLabel");
+    if (lbl) lbl.textContent = SORT_LABELS[currentSort] || "🕒 Récents";
+    const sel = document.getElementById("matchSortSelect");
+    if (sel) sel.value = currentSort;
+    document.querySelectorAll("#sortPickerList .sort-option-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.sortVal === currentSort);
+    });
+  }
+
+  const matchSortPickerBtn = document.getElementById("matchSortPickerBtn");
+  if (matchSortPickerBtn) {
+    matchSortPickerBtn.onclick = () => {
+      updateSortPickerUi();
+      openModal("sortPickerModal");
+    };
+  }
+  document.querySelectorAll("#sortPickerList .sort-option-btn").forEach(btn => {
+    btn.onclick = () => {
+      currentSort = btn.dataset.sortVal || "recent";
+      updateSortPickerUi();
+      closeModal("sortPickerModal");
+      renderMatches();
+    };
+  });
   document.getElementById("matchSortSelect").onchange = (e) => {
     currentSort = e.target.value;
+    updateSortPickerUi();
     renderMatches();
   };
+  updateSortPickerUi();
 
   document.querySelectorAll("#matchesFilters .filter-chip").forEach(chip => {
     chip.onclick = () => {
@@ -3522,6 +3555,29 @@
 
   document.querySelectorAll(".modal-backdrop").forEach(m => {
     m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
+    const sheet = m.querySelector(".sheet");
+    if (sheet) {
+      let sy = 0, dy = 0, draggingSheet = false;
+      sheet.addEventListener("touchstart", (e) => {
+        if (sheet.scrollTop > 2) return;
+        sy = e.touches[0].clientY;
+        dy = 0;
+        draggingSheet = true;
+      }, { passive: true });
+      sheet.addEventListener("touchmove", (e) => {
+        if (!draggingSheet) return;
+        dy = e.touches[0].clientY - sy;
+        if (dy > 0 && sheet.scrollTop <= 2) {
+          sheet.style.transform = `translateY(${Math.min(dy, 180)}px)`;
+        }
+      }, { passive: true });
+      sheet.addEventListener("touchend", () => {
+        if (!draggingSheet) return;
+        draggingSheet = false;
+        sheet.style.transform = "";
+        if (dy > 70) m.classList.remove("open");
+      });
+    }
   });
 
 
@@ -3586,7 +3642,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.1`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.2`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4195,7 +4251,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.7.1</span>
+            <span>© Pokinder V2.7.2</span>
           </div>
         </div>
       </div>
@@ -4213,7 +4269,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.1</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.2</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4468,7 +4524,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.1)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.2)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4758,7 +4814,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.7.1", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.7.2", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5031,7 +5087,7 @@
   });
 
 
-  // === V2.7.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V2.7.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
