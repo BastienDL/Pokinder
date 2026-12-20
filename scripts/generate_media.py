@@ -83,7 +83,7 @@ def ensure_back_asset(card: dict) -> str:
         raise FileNotFoundError(f"Asset face introuvable pour {card['id']}")
     back_prompt = (card.get("prompts") or {}).get(
         "back",
-        "True three-quarter back battle view in lost profile, preserving exact design and colors.",
+        "True three-quarter back battle view in lost profile, body and head/snout MUST face toward the RIGHT (STRICTLY NEVER facing left), preserving exact design and colors.",
     )
     print(f"[Pokinder] Génération vue de DOS -> {back_name}")
     generate_back_png(front_path, back_prompt, back_path)

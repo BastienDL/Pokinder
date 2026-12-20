@@ -272,7 +272,7 @@ DESIGN RULES (STRICT):
    - Keep readable compact sculpted proportions, smooth clean surfaces (2 to 3 harmonious color zones), and rich 3D depth on every limb, ear, ruff, and tail.
    - STRICTLY FORBIDDEN: flat 2D digital painting, 2D fantasy RPG concept art, painted brushstrokes, painterly fur lines, anime illustration, manga shading, 2D black ink outlines, cel-shading, cartoon stickers, gritty realism, skin pores, veins, or ground/cast shadows.
 4. COPYRIGHT-SAFE PROMPTS: NEVER write any official Pokémon names (in French, English, or Japanese) inside `prompts.front`, `prompts.back`, or `prompts.gif`. Describe purely physical, biological, and color details.
-5. BACK VIEW CALIBRATION (POKEFIGHT PLAYER SIDE): `prompts.back` MUST explicitly describe a true three-quarter BACK view designed for the player's side of a battle screen — back of head/crests, back/wings/shell/tail facing camera, head in lost profile facing forward-right (NOT looking back at the camera).
+5. BACK VIEW CALIBRATION (POKEFIGHT PLAYER SIDE): `prompts.back` MUST explicitly describe a true three-quarter BACK view designed for the player's side of a battle screen — back of head/crests, back/wings/shell/tail facing camera, body and head/snout STRICTLY oriented toward the RIGHT side of the frame (facing forward-right in lost profile, NEVER facing left, NOT looking back at the camera).
 6. ATTACK ANIMATION CALIBRATION: `prompts.gif` MUST describe a single continuous 3-second unbroken battle-attack animation on a solid pure black (#000000) background, fixed camera, no scene cuts, no text, no UI, no dialogue.
 
 OUTPUT FORMAT:
@@ -298,7 +298,7 @@ Return ONLY valid JSON with these exact keys:
   ],
   "prompts": {
     "front": "Detailed English 3D CGI studio render prompt (130-200 words) specifying a tangible 3D sculpted vinyl collectible figurine (Super Smash Bros. Ultimate / Nintendo Amiibo / Pixar 3D character render, Blender Cycles, smooth matte-satin PVC/clay surfaces, soft volumetric 3D shading, ambient occlusion, glossy 3D glass eyes — NEVER 2D illustration, NEVER digital painting, NEVER painterly brushstrokes, NEVER outlines), zero ground shadow, zero drop shadow, isolated full-body three-quarter front view on a pure flat white background.",
-    "back": "Detailed English 3D CGI edit prompt (80-120 words) instructing to render the EXACT same creature from the reference image in a true three-quarter back battle view (head in lost profile, NOT looking at the camera), preserving identical colors, materials, and proportions, zero ground shadow, isolated on a transparent background.",
+    "back": "Detailed English 3D CGI edit prompt (80-120 words) instructing to render the EXACT same creature from the reference image in a true three-quarter back battle view (body and head/snout MUST face toward the RIGHT side of the frame in lost profile, STRICTLY NEVER facing left, NOT looking at the camera), preserving identical colors, materials, and proportions, zero ground shadow, isolated on a transparent background.",
     "gif": "Detailed English 3-second animation prompt (60-90 words): single unbroken continuous shot, fixed camera, solid pure pitch-black background (#000000), animate the exact creature from the reference image executing its signature attack with dynamic 3D Nintendo game motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no dialogue, no text."
   }
 }
@@ -615,7 +615,7 @@ def generate_back_png_gemini(front_path: Path, back_prompt: str, out_path: Path)
     full_prompt = (
         "Using the attached image as the exact character reference, render the TRUE THREE-QUARTER BACK VIEW "
         "of this EXACT same creature, framed for the player's side of a monster-battler arena. "
-        "The creature faces away toward the upper-right in lost profile (DO NOT turn the head to look at the camera). "
+        "CRITICAL ORIENTATION: the creature's body and head/snout MUST be oriented toward the RIGHT side of the frame (facing away toward the upper-right in lost profile, STRICTLY NEVER facing left, DO NOT turn the head to look at the camera). "
         f"{back_prompt}\n\n"
         "Keep 100% identical colors, proportions, markings, smooth lineless 3D CGI Nintendo Switch rendering, "
         "zero 2D black outlines, zero ground shadow, zero outer glow, transparent background."
@@ -1124,8 +1124,9 @@ def generate_back_png_fal(front_path: Path, back_prompt: str, out_path: Path) ->
     clean_back = _sanitize_prompt_for_3d(back_prompt)
     full_prompt = (
         "Using the provided reference image of this exact 3D sculpted figurine, render its TRUE THREE-QUARTER BACK VIEW "
-        "for the player's side of a battle arena: the creature faces away toward the upper-right in lost profile "
-        "(DO NOT turn the head back to look at the camera). "
+        "for the player's side of a battle arena: CRITICAL ORIENTATION — the creature's body and head/snout MUST be oriented "
+        "toward the RIGHT side of the frame (facing away toward the upper-right in lost profile, STRICTLY NEVER facing left, "
+        "DO NOT turn the head back to look at the camera). "
         f"{clean_back} "
         "Keep 100% identical sculpted 3D matte-satin vinyl figurine style, colors, proportions, and materials from the reference. "
         "Floating isolated on a 100% flat pure white background (#FFFFFF), strictly NO floor, NO ground shadow, "
