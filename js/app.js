@@ -135,8 +135,12 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.3.0";
+  const APP_VERSION = window.POKINDER_VERSION || "2.3.1";
   let swReloadTriggered = false;
+  let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
+  let swipeCycleTimer = null;
+  let swipeCycleRunId = 0;
+  let tcgManualFlipPaused = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
     try {
@@ -1599,7 +1603,7 @@
     currentView = nextView;
     cardEl.dataset.view = nextView;
     cardEl.querySelector(".view-chip").textContent = labels[nextView];
-    // Barres story désormais pilotées par les assets réels (Face / GIF / Dos)
+    // Barres story pilotées par les assets réels (Face / GIF / Dos)
   }
 
   function toggleFlip(cardEl, item) {
@@ -2715,7 +2719,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.3.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.3.1
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3279,7 +3283,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.1`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -3888,7 +3892,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.3.0</span>
+            <span>© Pokinder V2.3.1</span>
           </div>
         </div>
       </div>
@@ -3906,7 +3910,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.1</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4161,7 +4165,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.3.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.3.1)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4450,7 +4454,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.3.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.3.1", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -4652,12 +4656,7 @@
   });
 
 
-  // === V2.3.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
-  let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
-  let swipeCycleTimer = null;
-  let swipeCycleRunId = 0;
-  let tcgManualFlipPaused = false;
-
+  // === V2.3.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
