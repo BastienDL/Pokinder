@@ -4804,3 +4804,172 @@ video.tcg-sprite-gif {
     opacity: 0;
   }
 }
+
+
+/* =========================================================
+   AJOUTS V2.3.0 : CYCLE VIVANT (ZOOM/DÉZOOM), BARRES ADAPTATIVES,
+   NOTE REPOSITIONNÉE, SWITCH ON/OFF PARAMÈTRES & LISTE ALLÉGÉE
+   ========================================================= */
+
+/* Switch ON/OFF élégant dans Paramètres */
+.switch-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.switch-toggle-btn .switch-track {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.35);
+  transition: background 0.2s ease;
+}
+
+.switch-toggle-btn .switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+.switch-toggle-btn.is-on {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.14);
+  color: #bbf7d0;
+}
+
+.switch-toggle-btn.is-on .switch-track {
+  background: #22c55e;
+}
+
+.switch-toggle-btn.is-on .switch-thumb {
+  transform: translateX(16px);
+}
+
+/* Barres story adaptatives (0, 2 ou 3 barres selon les assets présents) */
+.story-bars.is-hidden-bars {
+  display: none !important;
+}
+
+.story-bar {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.story-bar > i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 999px;
+  transition: none;
+}
+
+.story-bar.is-done > i {
+  width: 100%;
+}
+
+.story-bar.is-active > i {
+  width: 100%;
+  transition: width var(--bar-dur, 3500ms) linear;
+}
+
+.story-bar.is-instant > i {
+  width: 100%;
+  transition: none;
+}
+
+/* Badge Note repositionné hors du bouton DOS (en haut à gauche, à côté de STUDIO 3D) */
+.swipe-score-badge {
+  top: 22px;
+  left: 112px;
+  right: auto;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  transition: opacity 0.14s ease;
+}
+
+.card.is-dragging .swipe-score-badge {
+  opacity: 0;
+}
+
+/* Animations Face (zoom avant progressif 3,5 s) et Dos (dézoom + oscillation de marche 2,5 s) */
+@keyframes pokinderFaceZoomIn {
+  0% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1); }
+  100% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.1); }
+}
+
+@keyframes pokinderBackWalkOut {
+  0% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.08) rotate(0deg); }
+  25% { transform: translate3d(calc(var(--px, 0px) - 5px), calc(var(--py, 0px) + 2px), 0) scale(1.03) rotate(-1.6deg); }
+  50% { transform: translate3d(calc(var(--px, 0px) + 5px), calc(var(--py, 0px) + 4px), 0) scale(0.98) rotate(1.6deg); }
+  75% { transform: translate3d(calc(var(--px, 0px) - 3px), calc(var(--py, 0px) + 6px), 0) scale(0.93) rotate(-1.1deg); }
+  100% { transform: translate3d(calc(var(--px, 0px) + 2px), calc(var(--py, 0px) + 8px), 0) scale(0.88) rotate(0.6deg); }
+}
+
+/* Carte Pokémon (TCG) */
+.tcg-art-window.is-face-zoom .tcg-sprite-front {
+  animation: pokinderFaceZoomIn 3.5s ease-out forwards;
+}
+
+.tcg-art-window.is-back .tcg-sprite-back {
+  animation: pokinderBackWalkOut 2.5s ease-in-out forwards;
+}
+
+/* Carte Swipe (.card) */
+.card.is-swipe-face-zoom .front-img {
+  animation: pokinderFaceZoomIn 3.5s ease-out forwards;
+}
+
+.card.is-swipe-back-walk .back-img {
+  animation: pokinderBackWalkOut 2.5s ease-in-out forwards;
+}
+
+/* Matchs & Créatures : sticker ★ SUPER sur une seule ligne + Note alignée avec palier */
+.match-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.match-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.super-badge,
+.status-badge,
+.ready-badge {
+  white-space: nowrap !important;
+  flex-shrink: 0;
+}
+
+.match-score-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
