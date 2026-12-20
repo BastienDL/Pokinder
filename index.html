@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=2.7.1" />
+  <link rel="stylesheet" href="./css/style.css?v=2.7.2" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -141,14 +141,17 @@
           <span id="matchTypePickerLabel">Tous types</span>
           <span class="type-picker-caret">▾</span>
         </button>
-        <select id="matchSortSelect" class="mini-select" aria-label="Trier par">
+        <select id="matchSortSelect" class="mini-select" aria-label="Trier par" hidden>
           <option value="recent">Récents</option>
           <option value="note">Note ↓</option>
-          <option value="superlike">★ Super Likes</option>
           <option value="bst">BST ↓</option>
           <option value="complete">Complétude</option>
           <option value="name">Nom A-Z</option>
         </select>
+        <button id="matchSortPickerBtn" class="mini-select sort-picker-trigger" type="button" aria-haspopup="dialog">
+          <span id="matchSortPickerLabel">🕒 Récents</span>
+          <span class="type-picker-caret">▾</span>
+        </button>
       </div>
 
       <div class="filter-bar" id="matchesFilters">
@@ -535,7 +538,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v2.7.1)</strong>
+          <strong>Mise à jour &amp; Cache (v2.7.2)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -543,27 +546,7 @@
     </div>
   </div>
 
-  <script>
-    window.POKINDER_VERSION = "2.7.1";
-    (function () {
-      try {
-        var u = new URL(window.location.href);
-        if (u.searchParams.has("_v")) {
-          u.searchParams.delete("_v");
-          u.searchParams.delete("_t");
-          window.history.replaceState({}, "", u.pathname + u.search + u.hash);
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <script src="./js/data-demo.js?v=2.7.1"></script>
-  <script src="./js/github-bridge.js?v=2.7.1"></script>
-  <script src="./js/app.js?v=2.7.1"></script>
-
-  <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.7.1</div>
-
-  <!-- MODALE SÉLECTEUR DE TYPE VISUEL (POKEAPI) — V2.7.0 -->
+  <!-- MODALE SÉLECTEUR DE TYPE VISUEL (POKEAPI) — V2.7.2 -->
   <div class="modal-backdrop" id="typePickerModal">
     <div class="sheet type-picker-sheet">
       <div class="sheet-handle"></div>
@@ -575,5 +558,64 @@
       <div class="type-picker-grid" id="typePickerGrid"></div>
     </div>
   </div>
+
+  <!-- MODALE TRI VISUEL — V2.7.2 -->
+  <div class="modal-backdrop" id="sortPickerModal">
+    <div class="sheet sort-picker-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Trier les créatures</h3>
+        <button class="ghost-btn" type="button" data-close-modal="sortPickerModal">Fermer</button>
+      </div>
+      <div class="sort-picker-list" id="sortPickerList">
+        <button class="sort-option-btn active" type="button" data-sort-val="recent">
+          <span class="sort-opt-ico">🕒</span>
+          <span class="sort-opt-meta"><strong>Récents</strong><small>Dernières créatures générées en premier</small></span>
+          <span class="sort-opt-check">✓</span>
+        </button>
+        <button class="sort-option-btn" type="button" data-sort-val="note">
+          <span class="sort-opt-ico">🏆</span>
+          <span class="sort-opt-meta"><strong>Note ↓</strong><small>Meilleures notes globales (/100)</small></span>
+          <span class="sort-opt-check">✓</span>
+        </button>
+        <button class="sort-option-btn" type="button" data-sort-val="bst">
+          <span class="sort-opt-ico">⚡</span>
+          <span class="sort-opt-meta"><strong>BST ↓</strong><small>Total des statistiques de combat</small></span>
+          <span class="sort-opt-check">✓</span>
+        </button>
+        <button class="sort-option-btn" type="button" data-sort-val="complete">
+          <span class="sort-opt-ico">✅</span>
+          <span class="sort-opt-meta"><strong>Complétude</strong><small>Créatures prêtes (Face + Dos + GIF)</small></span>
+          <span class="sort-opt-check">✓</span>
+        </button>
+        <button class="sort-option-btn" type="button" data-sort-val="name">
+          <span class="sort-opt-ico">🔤</span>
+          <span class="sort-opt-meta"><strong>Nom A-Z</strong><small>Ordre alphabétique</small></span>
+          <span class="sort-opt-check">✓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.POKINDER_VERSION = "2.7.2";
+    (function () {
+      try {
+        var u = new URL(window.location.href);
+        if (u.searchParams.has("_v")) {
+          u.searchParams.delete("_v");
+          u.searchParams.delete("_t");
+          window.history.replaceState({}, "", u.pathname + u.search + u.hash);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="./js/data-demo.js?v=2.7.2"></script>
+  <script src="./js/github-bridge.js?v=2.7.2"></script>
+  <script src="./js/app.js?v=2.7.2"></script>
+
+  <!-- VERSION DISCRÈTE -->
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.7.2</div>
+
 </body>
 </html>
