@@ -4966,3 +4966,78 @@ video.tcg-sprite-gif {
   margin-left: 6px;
   vertical-align: middle;
 }
+
+
+/* =========================================================
+   AJOUTS V2.4.0 : ZOOMS AFFINÉS (TCG 1.15 / SWIPE 1.25 & 0.80),
+   BOUTON INVERSION PARENTS ↔️ & PROMPT GUIDÉ 3 ÉTAPES
+   ========================================================= */
+
+@keyframes pokinderTcgFaceZoomIn {
+  0% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1); }
+  100% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.15); }
+}
+
+@keyframes pokinderSwipeFaceZoomIn {
+  0% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1); }
+  100% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.25); }
+}
+
+@keyframes pokinderSwipeBackWalkOut {
+  0% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.10) rotate(0deg); }
+  25% { transform: translate3d(calc(var(--px, 0px) - 6px), calc(var(--py, 0px) + 3px), 0) scale(1.03) rotate(-1.7deg); }
+  50% { transform: translate3d(calc(var(--px, 0px) + 6px), calc(var(--py, 0px) + 6px), 0) scale(0.95) rotate(1.7deg); }
+  75% { transform: translate3d(calc(var(--px, 0px) - 4px), calc(var(--py, 0px) + 9px), 0) scale(0.87) rotate(-1.2deg); }
+  100% { transform: translate3d(calc(var(--px, 0px) + 2px), calc(var(--py, 0px) + 12px), 0) scale(0.80) rotate(0.6deg); }
+}
+
+.tcg-art-window.is-face-zoom .tcg-sprite-front {
+  animation: pokinderTcgFaceZoomIn 3.5s ease-out forwards;
+}
+
+.card.is-swipe-face-zoom .front-img {
+  animation: pokinderSwipeFaceZoomIn 4s ease-out forwards;
+}
+
+.card.is-swipe-back-walk .back-img {
+  animation: pokinderSwipeBackWalkOut 3s ease-in-out forwards;
+}
+
+/* Colonne centrale Fusion IA : badge × + bouton d'inversion ↔️ */
+.fusion-center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fusion-swap-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(15, 23, 42, 0.9);
+  color: #e0f2fe;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.fusion-swap-btn:active {
+  transform: scale(0.9) rotate(180deg);
+  border-color: rgba(250, 204, 21, 0.75);
+  background: rgba(56, 189, 248, 0.22);
+}
+
+/* Bouton Prompt guidé 3 étapes */
+.fusion-guided-btn {
+  border-color: rgba(168, 85, 247, 0.5) !important;
+  background: rgba(168, 85, 247, 0.14) !important;
+  color: #e9d5ff !important;
+}
