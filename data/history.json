@@ -1,5 +1,139 @@
 [
   {
+    "id": "kaimigou-82422-16",
+    "name": "Kaimigou",
+    "parents": [
+      "Kangourex",
+      "Kaiminus"
+    ],
+    "types": [
+      "Eau",
+      "Normal"
+    ],
+    "category": "Pokémon Crocodile-Poche",
+    "signature_move": "Croque-Ressac",
+    "fx_color": "#1FD4FF",
+    "lore": "Ce jeune amphibien stocke l'eau de rivière et des galets lisses dans sa poche ventrale élastique. Lorsqu'il charge un adversaire, il libère un jet sous pression tout en refermant ses mâchoires avec fougue.",
+    "stats": {
+      "PV": 78,
+      "ATK": 80,
+      "DEF": 72,
+      "ATK S": 42,
+      "DEF S": 64,
+      "VIT": 66
+    },
+    "moves": [
+      {
+        "name": "Croque-Ressac",
+        "type": "Eau",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Poing-Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Morsure",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Pistolet à O",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ultimapoing",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 85,
+        "pp": 20
+      },
+      {
+        "name": "Damoclès",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Coup d'Boule",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Danse-Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Groz'Yeux",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/kaimigou-82422-16_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate style 3D sculpted figurine render of an original compact, cute, nimble first-stage amphibious marsupial-crocodilian creature in an energetic full-body three-quarter front battle stance. It has a rounded cyan-blue crocodilian head with a sturdy blunt snout, two small white lower fangs peeking out, expressive glossy crimson-amber anime eyes beneath warm sandy-tan natural brow plates, and a tiny cream droplet-shaped forehead crest. Smooth sandy-tan protective shoulder pads and forearm cuffs blend seamlessly onto its cyan-blue body. Across its chest and rounded belly sits a cream-beige marsupial pouch bordered by a smooth tan curved rim and a soft aqua-tinted center patch. Three smooth coral-red triangular dorsal fin-scales run down its back onto a thick, tapering cyan-blue tail. Short nimble arms end in three cream claws, and stout legs stand on broad padded feet. Clean Nintendo CGI quality with smooth matte-satin physical 3D shading, soft rim highlights, lineless geometry, zero 2D black outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated cleanly on a pure transparent background.",
+      "back": "Render the exact same compact amphibious marsupial-crocodilian creature from the reference image in a true three-quarter back battle view designed for the player's side of the screen. The creature is turned away with its head in lost profile facing forward-right, NOT looking back at the camera. Its cyan-blue back, sandy-tan brow ridges and shoulder pads, three smooth coral-red dorsal fin-scales, and thick tapering tail face the viewer clearly, while the cream-beige belly pouch rim curves slightly into side profile. Preserve identical colors, smooth matte-satin 3D figurine shading, compact proportions, lineless geometry, zero 2D outlines, zero ground shadow, and zero outer glow, isolated on a pure transparent background.",
+      "gif": "Single unbroken continuous 3-second 3D CGI battle animation on a solid pure pitch-black background (#000000) with a fixed camera. Animate the exact compact cyan-blue and sandy-tan creature from the reference image executing a dynamic watery bite-and-surge attack: it crouches briefly, puffs its cream belly pouch glowing bright cyan-blue, lunges forward with reactive aqua water splashes bursting around its snapping jaws, and lands cleanly before hopping back smoothly into its idle battle stance. Expressive Nintendo 3D motion, reactive blue rim lighting, no scene cuts, no text, no UI, no dialogue."
+    },
+    "created_at": "2026-12-18T08:27:24Z",
+    "status": "rejected",
+    "super_liked": false,
+    "at": "2026-12-20T23:46:37Z"
+  },
+  {
     "id": "ectopi-82675-44",
     "name": "Éctopi",
     "parents": [
@@ -4355,139 +4489,6 @@
       "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted bipedal draconic-psychic guardian creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: its translucent teal-amethyst chest core and glowing faceted amethyst tail crystal pulse intensely as it rises in midair, spreads its amber wings with glowing sea-teal membranes wide, and thrusts both three-clawed hands forward to launch a surging spiraling nova of luminous royal-violet psychic shockwaves and shimmering cyan-amber draconic energy forward before drifting smoothly back into its poised floating battle stance. No scene cuts, no text, no UI."
     },
     "created_at": "2026-12-19T13:47:59Z",
-    "status": "pending",
-    "at": "2026-12-20T17:53:52Z"
-  },
-  {
-    "id": "kaimigou-82422-16",
-    "name": "Kaimigou",
-    "parents": [
-      "Kangourex",
-      "Kaiminus"
-    ],
-    "types": [
-      "Eau",
-      "Normal"
-    ],
-    "category": "Pokémon Crocodile-Poche",
-    "signature_move": "Croque-Ressac",
-    "fx_color": "#1FD4FF",
-    "lore": "Ce jeune amphibien stocke l'eau de rivière et des galets lisses dans sa poche ventrale élastique. Lorsqu'il charge un adversaire, il libère un jet sous pression tout en refermant ses mâchoires avec fougue.",
-    "stats": {
-      "PV": 78,
-      "ATK": 80,
-      "DEF": 72,
-      "ATK S": 42,
-      "DEF S": 64,
-      "VIT": 66
-    },
-    "moves": [
-      {
-        "name": "Croque-Ressac",
-        "type": "Eau",
-        "category": "Physique",
-        "power": 85,
-        "accuracy": 95,
-        "pp": 15
-      },
-      {
-        "name": "Poing-Glace",
-        "type": "Glace",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Morsure",
-        "type": "Ténèbres",
-        "category": "Physique",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 25
-      },
-      {
-        "name": "Pistolet à O",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 25
-      },
-      {
-        "name": "Hydrocanon",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Plaquage",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Ultimapoing",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 85,
-        "pp": 20
-      },
-      {
-        "name": "Damoclès",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Coup d'Boule",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Danse-Lames",
-        "type": "Normal",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 20
-      },
-      {
-        "name": "Groz'Yeux",
-        "type": "Normal",
-        "category": "Statut",
-        "power": null,
-        "accuracy": 100,
-        "pp": 30
-      },
-      {
-        "name": "Surf",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      }
-    ],
-    "image_front": "./data/assets/kaimigou-82422-16_front.png",
-    "image_back": null,
-    "animation_gif": null,
-    "prompts": {
-      "front": "Super Smash Bros. Ultimate style 3D sculpted figurine render of an original compact, cute, nimble first-stage amphibious marsupial-crocodilian creature in an energetic full-body three-quarter front battle stance. It has a rounded cyan-blue crocodilian head with a sturdy blunt snout, two small white lower fangs peeking out, expressive glossy crimson-amber anime eyes beneath warm sandy-tan natural brow plates, and a tiny cream droplet-shaped forehead crest. Smooth sandy-tan protective shoulder pads and forearm cuffs blend seamlessly onto its cyan-blue body. Across its chest and rounded belly sits a cream-beige marsupial pouch bordered by a smooth tan curved rim and a soft aqua-tinted center patch. Three smooth coral-red triangular dorsal fin-scales run down its back onto a thick, tapering cyan-blue tail. Short nimble arms end in three cream claws, and stout legs stand on broad padded feet. Clean Nintendo CGI quality with smooth matte-satin physical 3D shading, soft rim highlights, lineless geometry, zero 2D black outlines, zero ground shadow, zero drop shadow, zero outer glow, isolated cleanly on a pure transparent background.",
-      "back": "Render the exact same compact amphibious marsupial-crocodilian creature from the reference image in a true three-quarter back battle view designed for the player's side of the screen. The creature is turned away with its head in lost profile facing forward-right, NOT looking back at the camera. Its cyan-blue back, sandy-tan brow ridges and shoulder pads, three smooth coral-red dorsal fin-scales, and thick tapering tail face the viewer clearly, while the cream-beige belly pouch rim curves slightly into side profile. Preserve identical colors, smooth matte-satin 3D figurine shading, compact proportions, lineless geometry, zero 2D outlines, zero ground shadow, and zero outer glow, isolated on a pure transparent background.",
-      "gif": "Single unbroken continuous 3-second 3D CGI battle animation on a solid pure pitch-black background (#000000) with a fixed camera. Animate the exact compact cyan-blue and sandy-tan creature from the reference image executing a dynamic watery bite-and-surge attack: it crouches briefly, puffs its cream belly pouch glowing bright cyan-blue, lunges forward with reactive aqua water splashes bursting around its snapping jaws, and lands cleanly before hopping back smoothly into its idle battle stance. Expressive Nintendo 3D motion, reactive blue rim lighting, no scene cuts, no text, no UI, no dialogue."
-    },
-    "created_at": "2026-12-18T08:27:24Z",
     "status": "pending",
     "at": "2026-12-20T17:53:52Z"
   },
