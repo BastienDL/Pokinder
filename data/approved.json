@@ -1,5 +1,141 @@
 [
   {
+    "id": "pikoli-64829-99",
+    "name": "Pikoli",
+    "parents": [
+      "Évoli",
+      "Pikachu"
+    ],
+    "types": [
+      "Électrik",
+      "Normal"
+    ],
+    "category": "Pokémon Renard Étincelle",
+    "signature_move": "Éclat Statique",
+    "fx_color": "#FACC15",
+    "lore": "Sa collerette duveteuse emmagasine l'électricité statique à chaque bond jusqu'à illuminer ses pointes ambrées. D'un simple coup de sa queue en éclair pelucheuse, il projette une gerbe d'étincelles aussi vive qu'un coup de foudre.",
+    "stats": {
+      "PV": 48,
+      "ATK": 55,
+      "DEF": 45,
+      "ATK S": 50,
+      "DEF S": 58,
+      "VIT": 74
+    },
+    "moves": [
+      {
+        "name": "Éclat Statique",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vive-Attaque",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Électacle",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Météores",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Queue de Fer",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 75,
+        "pp": 15
+      },
+      {
+        "name": "Chang'Éclair",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Câlinerie",
+        "type": "Fée",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Machination",
+        "type": "Ténèbres",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Coup d'Jus",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ball'Ombre",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/pikoli-64829-99_front.png",
+    "image_back": "./data/assets/pikoli-64829-99_back.png",
+    "animation_gif": "./data/assets/pikoli-64829-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front view, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow. Subject: a cohesive original agile quadrupedal electric fox-mouse creature with compact, adorable stylized proportions and deep rounded clay-like 3D volumes, poised in a lively confident battle-ready stance. Its smooth matte-satin coat blends warm sunlit honey-gold with soft toasted caramel-brown paws and two sleek dark-cocoa stripes across its lower back. Around its neck and chest grows a plush sculpted cream-ivory fur ruff whose rounded tufts organically flare into crisp lightning-petal points tipped in luminous amber-gold. Its expressive rounded head features a cheerful smile, a tiny dark nose, plump rosy-crimson cheek pouches, large glossy 3D glass-sphere dark-chestnut eyes, and long sculpted honey-gold ears with dark-chocolate tips. Its single expressive tail rises gracefully behind it, blending a dark-caramel lightning-kink base into a broad honey-gold and cream-ivory jagged fox plume tip. Soft volumetric studio lighting and rich ambient occlusion.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted 3D electric fox-mouse figurine in lost profile, facing forward-right with the head NOT looking back at the camera. Prominently display the back of its long honey-gold ears with dark-chocolate tips, the plush cream-ivory neck ruff flaring into amber-gold lightning-petal tips around its shoulders, the two sleek dark-cocoa stripes across its honey-gold lower back, its toasted caramel-brown paws, and its rising tail transitioning from a dark-caramel lightning-kink base into a broad fluffy honey-gold and cream-ivory jagged plume tip. Identical matte-satin vinyl figurine materials, rounded 3D volumes, and studio lighting, isolated full-body on a pure flat white background (#FFFFFF), zero 2D outlines, zero ground shadow.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted electric fox-mouse creature executing its signature attack: its rosy-crimson cheeks and amber-gold ruff tips spark brightly as it crouches playfully, leaps into a swift spin, and whips its jagged cream-and-gold lightning-plume tail forward to unleash a crackling burst of glowing golden-yellow lightning arcs and floating starlight sparks, casting bright reactive amber-gold light across its matte-satin coat and cream ruff, then landing lightly back into its idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted electric fox-mouse creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting: its rosy-crimson cheek pouches and amber-gold ruff tips charge up with crackling golden static as it bounces eagerly on its caramel paws, arches its back, and swings its fluffy jagged lightning-plume tail forward to project a radiant cascading surge of golden-yellow electric arcs and sparkling starlight bursts before hopping smoothly back into its poised battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-19T13:45:10Z",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-19T14:24:02Z",
+    "approved_at": "2026-12-20T23:53:42Z"
+  },
+  {
     "id": "ecreoxys-1259-95",
     "name": "Écréoxys",
     "parents": [
