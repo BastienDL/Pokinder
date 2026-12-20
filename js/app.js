@@ -136,7 +136,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.7.2";
+  const APP_VERSION = window.POKINDER_VERSION || "2.7.3";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -2737,7 +2737,7 @@
       isSingleMega
         ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE MÉGA-FORME (Méga-Évolution ultime) originale et spectaculaire de ${pairs[0][0]} (nommée "Méga-${pairs[0][0]}", parents JSON ["${pairs[0][0]}", "Méga"], morphologie transcendée, armure/crêtes/aura d'énergie débordante, BST rehaussé digne d'une Méga-Évolution) :`
         : isSingleAlola
-          ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE FORME D'ALOLA (mutation régionale radicale et surprenante, dans l'esprit de Noadkoko d'Alola au cou géant, Gravalanch d'Alola magnétique à barbe ou Ossatueur d'Alola Spectre) de ${pairs[0][0]} (nommée "${pairs[0][0]} d'Alola", parents JSON ["${pairs[0][0]}", "Alola"]). RÈGLES STRICTES : changement complet de type(s) et forte mutation anatomique/silhouette adaptée à un biome inattendu (glacier, volcan d'obsidienne, abysses, désert aride, orage magnétique, brume spectrale, marais toxique ou cristal). INTERDICTION FORMELLE des clichés tropicaux répétitifs (PAS de collier de fleurs, PAS d'hibiscus, PAS de couronne florale, PAS de thème plage/Tahiti). Garde l'ADN reconnaissable de ${pairs[0][0]} tout en le rendant méconnaissable par son adaptation régionale :`
+          ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE FORME D'ALOLA (mutation régionale radicale et surprenante, dans l'esprit de Noadkoko d'Alola au cou géant, Gravalanch d'Alola magnétique à barbe ou Ossatueur d'Alola Spectre) de ${pairs[0][0]} (nommée "${pairs[0][0]} d'Alola", parents JSON ["${pairs[0][0]}", "Alola"]). RÈGLES STRICTES : changement complet de type(s) et forte mutation anatomique/silhouette adaptée à un biome inattendu (glacier, volcan d'obsidienne, abysses, désert aride, orage magnétique, brume spectrale, marais toxique ou cristal). INTERDICTION FORMELLE des clichés tropicaux répétitifs (PAS de collier de fleurs, PAS d'hibiscus, PAS de couronne florale, PAS de thème plage/Tahiti). RÈGLE VISAGE OBLIGATOIRE : préserve fidèlement le VISAGE, la forme des yeux, le regard et l'expression iconique de ${pairs[0][0]} afin qu'on reconnaisse immédiatement le Pokémon d'origine dès le premier coup d'œil, tout en transformant son corps, ses couleurs et ses éléments pour son nouveau biome :`
           : `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales de créatures` : "UNE nouvelle fusion originale de créature"} inspirée(s) de :`,
       pairsList,
       "",
@@ -2853,7 +2853,7 @@
       "",
       "▶ ÉTAPE 1 (À FAIRE MAINTENANT) : JSON + IMAGE DE FACE",
       "- Génère la fiche JSON complète au format Pokinder/Pokefight + l'image de FACE (figurine 3D studio sur fond blanc pur #FFFFFF).",
-      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-…, parents JSON [Parent1, \"Méga\"] et BST rehaussé)." : isSingleAlola ? "- Mode FORME D'ALOLA : mutation régionale radicale (changement complet de type(s), transformation anatomique forte adaptée à un biome surprenant : glacier, volcan, abysses, magnétisme, spectre, désert ou cristal — INTERDICTION de colliers de fleurs, hibiscus ou clichés Tahiti ; nom … d'Alola, parents JSON [Parent1, \"Alola\"])." : "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
+      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-…, parents JSON [Parent1, \"Méga\"] et BST rehaussé)." : isSingleAlola ? "- Mode FORME D'ALOLA : mutation régionale radicale (changement complet de type(s), transformation anatomique forte adaptée à un biome surprenant : glacier, volcan, abysses, magnétisme, spectre, désert ou cristal — INTERDICTION de colliers de fleurs, hibiscus ou clichés Tahiti ; RÈGLE VISAGE OBLIGATOIRE : garde fidèlement le visage, la forme des yeux et le regard reconnaissable du Pokémon d'origine tout en réinventant son corps ; nom … d'Alola, parents JSON [Parent1, \"Alola\"])." : "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
       "- À la fin de l'Étape 1, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 2 (vue de Dos). »",
       "",
       "▶ ÉTAPE 2 (UNIQUEMENT QUAND JE DIRAI « Go ») : IMAGE DE DOS",
@@ -2916,7 +2916,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.2
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.3
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -2927,11 +2927,18 @@
   const importFrontPreview = document.getElementById("importFrontPreview");
   const importFrontPlaceholder = document.getElementById("importFrontPlaceholder");
   const importBackFile = document.getElementById("importBackFile");
+  const importBackPreview = document.getElementById("importBackPreview");
+  const importBackPlaceholder = document.getElementById("importBackPlaceholder");
   const importGifFile = document.getElementById("importGifFile");
+  const importGifPreview = document.getElementById("importGifPreview");
+  const importGifVideoPreview = document.getElementById("importGifVideoPreview");
+  const importGifPlaceholder = document.getElementById("importGifPlaceholder");
   const importDirectApprove = document.getElementById("importDirectApprove");
 
   let parsedImportCards = [];
   let importFrontPreviewUrl = null;
+  let importBackPreviewUrl = null;
+  let importGifPreviewUrl = null;
 
   function resetImportPokemonModal() {
     parsedImportCards = [];
@@ -2957,6 +2964,29 @@
       importFrontPreview.removeAttribute("src");
     }
     if (importFrontPlaceholder) importFrontPlaceholder.hidden = false;
+    if (importBackPreviewUrl) {
+      URL.revokeObjectURL(importBackPreviewUrl);
+      importBackPreviewUrl = null;
+    }
+    if (importBackPreview) {
+      importBackPreview.hidden = true;
+      importBackPreview.removeAttribute("src");
+    }
+    if (importBackPlaceholder) importBackPlaceholder.hidden = false;
+    if (importGifPreviewUrl) {
+      URL.revokeObjectURL(importGifPreviewUrl);
+      importGifPreviewUrl = null;
+    }
+    if (importGifPreview) {
+      importGifPreview.hidden = true;
+      importGifPreview.removeAttribute("src");
+    }
+    if (importGifVideoPreview) {
+      try { importGifVideoPreview.pause(); } catch {}
+      importGifVideoPreview.hidden = true;
+      importGifVideoPreview.removeAttribute("src");
+    }
+    if (importGifPlaceholder) importGifPlaceholder.hidden = false;
   }
 
   function updateImportJsonStatusBadge() {
@@ -3062,6 +3092,52 @@
         importFrontPreview.hidden = false;
       }
       if (importFrontPlaceholder) importFrontPlaceholder.hidden = true;
+    };
+  }
+
+  if (importBackFile) {
+    importBackFile.onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (importBackPreviewUrl) URL.revokeObjectURL(importBackPreviewUrl);
+      importBackPreviewUrl = URL.createObjectURL(f);
+      if (importBackPreview) {
+        importBackPreview.src = importBackPreviewUrl;
+        importBackPreview.hidden = false;
+      }
+      if (importBackPlaceholder) importBackPlaceholder.hidden = true;
+    };
+  }
+
+  if (importGifFile) {
+    importGifFile.onchange = (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      if (importGifPreviewUrl) URL.revokeObjectURL(importGifPreviewUrl);
+      importGifPreviewUrl = URL.createObjectURL(f);
+      const isVid = /^video\//i.test(f.type || "") || /\.(mp4|webm|mov|m4v)$/i.test(f.name || "");
+      if (isVid) {
+        if (importGifPreview) {
+          importGifPreview.hidden = true;
+          importGifPreview.removeAttribute("src");
+        }
+        if (importGifVideoPreview) {
+          importGifVideoPreview.src = importGifPreviewUrl;
+          importGifVideoPreview.hidden = false;
+          importGifVideoPreview.play().catch(() => {});
+        }
+      } else {
+        if (importGifVideoPreview) {
+          try { importGifVideoPreview.pause(); } catch {}
+          importGifVideoPreview.hidden = true;
+          importGifVideoPreview.removeAttribute("src");
+        }
+        if (importGifPreview) {
+          importGifPreview.src = importGifPreviewUrl;
+          importGifPreview.hidden = false;
+        }
+      }
+      if (importGifPlaceholder) importGifPlaceholder.hidden = true;
     };
   }
 
@@ -3625,7 +3701,7 @@
       return interacting ? "0.82" : "0.58";
     }
     if (tcgHoloMode === "rainbow") {
-      return interacting ? "0.92" : "0.68";
+      return interacting ? "0.74" : "0.48";
     }
     return interacting ? "0.68" : "0.40";
   }
@@ -3642,7 +3718,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.2`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.3`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4251,7 +4327,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.7.2</span>
+            <span>© Pokinder V2.7.3</span>
           </div>
         </div>
       </div>
@@ -4269,7 +4345,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.2</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.3</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4524,7 +4600,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.2)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.3)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4814,7 +4890,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.7.2", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.7.3", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5087,7 +5163,7 @@
   });
 
 
-  // === V2.7.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V2.7.3 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
