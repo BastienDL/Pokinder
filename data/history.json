@@ -1482,7 +1482,7 @@
       }
     ],
     "image_front": "./data/assets/nimbopapil-50176-72_front.png",
-    "image_back": "./data/assets/nimbopapil-50176-72_back.png",
+    "image_back": "./data/assets/nimbopapil-50176-72_back.png?v=1797810032",
     "animation_gif": "./data/assets/nimbopapil-50176-72_attack.webp",
     "prompts": {
       "front": "A high-quality 3D CGI studio render of a small, whimsical hybrid creature. It has a spherical, cloud-like body made of smooth, matte-satin white PVC, with two large, translucent iridescent butterfly wings sprouting from its back. Instead of antennae, it features two soft, rounded nub-like crests on its head. The creature has large, glossy black glass-sphere eyes and a tiny, friendly smile. Its lower body tapers into two small, rounded droplets that act as feet. A subtle lavender ring motif is sculpted around its middle. The lighting is soft with volumetric ambient occlusion and gentle subsurface scattering, mimicking the look of a premium Nintendo Amiibo or a Pixar character. The surface is perfectly clean and smooth, isolated on a pure flat white background, three-quarter front view, no ground shadows.",
