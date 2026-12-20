@@ -5541,3 +5541,92 @@ video.tcg-sprite-gif {
     #ff00cc 100%
   ) !important;
 }
+
+
+/* =========================================================
+   PATCH V2.7.2 : MODALE DE TRI VISUELLE & GLISSER VERS LE BAS
+   ========================================================= */
+
+.sort-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  min-width: 102px;
+  white-space: nowrap;
+}
+
+.sort-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sort-option-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.82);
+  color: #f8fafc;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.sort-option-btn:active {
+  transform: scale(0.98);
+}
+
+.sort-option-btn.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.16);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.22);
+}
+
+.sort-opt-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.sort-opt-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sort-opt-meta strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.sort-opt-meta small {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.sort-opt-check {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: #38bdf8;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.sort-option-btn.active .sort-opt-check {
+  opacity: 1;
+}
