@@ -1,0 +1,133 @@
+{
+  "id": "rondogada-58421-99",
+  "name": "Rondogada",
+  "parents": [
+    "Rondoudou",
+    "Roigada"
+  ],
+  "types": [
+    "Fée",
+    "Psy"
+  ],
+  "category": "Pokémon Diva Royale",
+  "signature_move": "Aria Couronnée",
+  "fx_color": "#F472B6",
+  "lore": "Sa couronne-coquillage amplifie chacune de ses berceuses en une mélodie psychique d'une sagesse envoûtante. La perle turquoise au bout de sa queue résonne en harmonie avec sa collerette royale pour apaiser instantanément tout un champ de bataille.",
+  "stats": {
+    "PV": 105,
+    "ATK": 55,
+    "DEF": 55,
+    "ATK S": 85,
+    "DEF S": 75,
+    "VIT": 25
+  },
+  "moves": [
+    {
+      "name": "Aria Couronnée",
+      "type": "Fée",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Psyko",
+      "type": "Psy",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Pouvoir Lunaire",
+      "type": "Fée",
+      "category": "Spécial",
+      "power": 95,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Ébullition",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Mégaphone",
+      "type": "Normal",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Choc Psy",
+      "type": "Psy",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Éclat Magique",
+      "type": "Fée",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Laser Glace",
+      "type": "Glace",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Surf",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Berceuse",
+      "type": "Normal",
+      "category": "Statut",
+      "power": null,
+      "accuracy": 55,
+      "pp": 15
+    },
+    {
+      "name": "Plénitude",
+      "type": "Psy",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 20
+    },
+    {
+      "name": "Paresse",
+      "type": "Normal",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 5
+    }
+  ],
+  "image_front": "./data/assets/rondogada-58421-99_front.png",
+  "image_back": "./data/assets/rondogada-58421-99_back.png",
+  "animation_gif": null,
+  "prompts": {
+    "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original charming spherical royal-songstress balloon creature sculpted in smooth rounded tactile PVC volumes. Plump, perfectly round balloon-like body in soft warm pastel blush-pink matte-satin vinyl, with short stubby rounded arms, compact rounded feet, and two small triangular cat-like ears with dark-plum inner centers flanking the head. Huge, expressive, glossy 3D glass-marble round eyes with luminous sea-teal irises, tiny serene smile, and a fluffy curled blush-pink hair-tuft swirling onto the forehead. Organic royal fusion traits: nestled atop the crown of its round head is a sculpted matte cool-slate grey spiral conch-shell royal crown studded with small rounded spikes and a prominent glowing faceted ruby-red jewel embedded in the front center; encircling the lower half of its round body is a thick sculpted pleated royal ruff in alternating deep crimson-coral and warm butter-cream folds; and curving out from behind its lower back is a short plump pink tail tipped with a glossy translucent pearl-aqua acoustic orb. Soft volumetric studio lighting.",
+    "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl spherical royal-songstress balloon figurine in lost profile (body and head MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its plump pastel blush-pink spherical body and small triangular pink ears, the rear of its sculpted matte cool-slate grey spiral conch-shell royal crown studded with rounded spikes, the full rear loop of its thick sculpted pleated crimson-coral and warm butter-cream royal waist ruff, its compact rounded pink feet, and its short plump pink tail tipped with the glossy translucent pearl-aqua acoustic orb. Identical Nintendo 3D materials, colors, and proportions.",
+    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted blush-pink spherical royal balloon figurine hopping lightly as the faceted ruby jewel on its spiral slate-grey conch crown and the translucent pearl-aqua orb on its tail flare brightly; it puffs up slightly and sings out expanding concentric rings of glowing rose-pink fairy notes and shimmering turquoise psychic waves before settling smoothly back into its serene idle stance. No text, no UI.",
+    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted blush-pink spherical royal balloon figurine bouncing gently on its small feet as the ruby jewel on its spiral slate-grey conch crown and the translucent pearl-aqua orb at the tip of its tail ignite with radiant light; it raises its stubby arms and tilts its crowned head back in dynamic Nintendo 3D motion, unleashing a sweeping harmonic wave of glowing rose-pink musical rings and luminous turquoise psychic sparkles with reactive lighting across its pleated crimson-and-cream ruff and matte-satin vinyl body, then settles smoothly back into its poised idle battle stance. No scene cuts, no text, no UI."
+  },
+  "created_at": "2026-12-20T23:25:07Z",
+  "created_by": "Bastien"
+}
