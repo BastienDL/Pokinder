@@ -137,7 +137,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.0.1";
+  const APP_VERSION = window.POKINDER_VERSION || "3.0.2";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -1077,7 +1077,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.0.1 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.0.2 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -2974,7 +2974,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.0.1
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.0.2
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3814,7 +3814,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.1`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.2`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4423,7 +4423,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.0.1</span>
+            <span>© Pokinder V3.0.2</span>
           </div>
         </div>
       </div>
@@ -4441,7 +4441,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.1</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.2</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4696,7 +4696,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.0.1)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.0.2)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4986,7 +4986,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.0.1", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.0.2", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5259,7 +5259,7 @@
   });
 
 
-  // === V3.0.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.0.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5455,7 +5455,7 @@
 
 
   /* =========================================================
-     V3.0.1 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.0.2 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -5544,7 +5544,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.0.1 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.0.2 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
