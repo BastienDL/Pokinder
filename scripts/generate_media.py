@@ -579,7 +579,7 @@ def main() -> None:
                 if stale != out_path and stale.exists():
                     stale.unlink()
 
-            final_rel = f"./data/assets/{out_name}"
+            final_rel = f"./data/assets/{out_name}?v={int(time.time())}"
             sync_card_fields(card_id, {"animation_gif": final_rel}, pending, approved, superlikes, history)
             save_json(PENDING_PATH, pending)
             save_json(APPROVED_PATH, approved)
@@ -596,7 +596,7 @@ def main() -> None:
                 raise FileNotFoundError(f"Image importée introuvable : {source_rel}")
 
             field = "image_front" if kind == "front" else "image_back"
-            final_rel = f"./data/assets/{out_name}"
+            final_rel = f"./data/assets/{out_name}?v={int(time.time())}"
             sync_card_fields(card_id, {field: final_rel}, pending, approved, superlikes, history)
             save_json(PENDING_PATH, pending)
             save_json(APPROVED_PATH, approved)
