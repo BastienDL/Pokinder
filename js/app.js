@@ -102,7 +102,8 @@
   let modalEditMode = false;
 
   // Fusion modal mode
-  let fusionMode = "random"; // random | manual
+  let fusionMode = "manual"; // manual | random
+  let specialFormMode = null; // null | "mega" | "alola"
 
   // Mode Rejouer All (null | "demo" | "sync")
   let replaySessionMode = null;
@@ -135,7 +136,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.5.0";
+  const APP_VERSION = window.POKINDER_VERSION || "2.7.0";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -311,6 +312,23 @@
     setTimeout(() => layer.remove(), 1350);
   }
 
+
+  function isMegaCreature(c) {
+    if (!c) return false;
+    const parents = Array.isArray(c.parents) ? c.parents : [];
+    if (parents.length >= 2 && parents[0] && String(parents[0]).trim().toLowerCase() === String(parents[1]).trim().toLowerCase()) {
+      return true;
+    }
+    if (parents.some(p => /^m[eé]ga$/i.test(String(p || "").trim()))) return true;
+    return /^m[eé]ga[\s-]/i.test(String(c.name || "").trim());
+  }
+
+  function isAlolaCreature(c) {
+    if (!c) return false;
+    const parents = Array.isArray(c.parents) ? c.parents : [];
+    if (parents.some(p => /^alola$/i.test(String(p || "").trim()))) return true;
+    return /alola/i.test(String(c.name || "").trim());
+  }
 
   function isPokefightReady(c) {
     return Boolean(
@@ -1144,6 +1162,8 @@
 
     const filtered = all.filter(c => {
       if (currentFilter === "superliked" && !c.super_liked) return false;
+      if (currentFilter === "mega" && !isMegaCreature(c)) return false;
+      if (currentFilter === "alola" && !isAlolaCreature(c)) return false;
       if (currentFilter === "ready" && !isPokefightReady(c)) return false;
       if (currentFilter === "approved" && c.status !== "approved") return false;
       if (currentFilter === "pending" && c.status !== "pending") return false;
@@ -1511,6 +1531,7 @@
       <div class="story-bars"></div>
 
       <div class="view-chip">${viewLabels[el.dataset.view]}</div>
+      <button class="swipe-anim-pill ${swipeCycleEnabled ? "is-on" : ""}" type="button" title="Activer / couper le cycle d'animation" aria-pressed="${swipeCycleEnabled ? "true" : "false"}"><span class="sap-dot"></span><span>${swipeCycleEnabled ? "ANIM ON" : "ANIM OFF"}</span></button>
 
       <button class="flip-btn ${hasRealBack ? "has-back" : "no-back"}" type="button" ${backBusy ? "disabled" : ""} title="${hasRealBack ? "Afficher la vue de dos" : "Générer la vue de dos (IA)"}">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -1577,6 +1598,8 @@
           <div>
             <div class="name-line">
               <span class="poke-name">${item.name}</span>
+              ${isMegaCreature(item) ? `<span class="mega-badge-pill">⚡ MÉGA</span>` : ""}
+              ${isAlolaCreature(item) ? `<span class="alola-badge-pill">🌴 ALOLA</span>` : ""}
               <span class="verified-dot" title="Format compatible Pokefight">✓</span>
             </div>
             <div class="pill-row">
@@ -1709,6 +1732,14 @@
     const likeStamp = card.querySelector(".stamp.like");
     const nopeStamp = card.querySelector(".stamp.nope");
     const superStamp = card.querySelector(".stamp.superlike");
+
+    const animPillBtn = card.querySelector(".swipe-anim-pill");
+    if (animPillBtn) {
+      animPillBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleSwipeCycleEnabled();
+      });
+    }
 
     card.querySelector(".flip-btn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1854,6 +1885,8 @@
         <div class="match-info">
           <div class="match-top">
             <span class="match-name">${c.name}</span>
+            ${isMegaCreature(c) ? `<span class="mega-badge-pill">⚡ MÉGA</span>` : ""}
+            ${isAlolaCreature(c) ? `<span class="alola-badge-pill">🌴 ALOLA</span>` : ""}
             <span class="status-badge ${c.status}">${statusLabels[c.status] || c.status}</span>
             ${c.super_liked ? `<span class="super-badge">★ SUPER</span>` : ""}
             ${isPokefightReady(c) ? `<span class="ready-badge">PRÊT</span>` : ""}
@@ -2483,17 +2516,46 @@
     const numB = document.getElementById("fusionParentBNum");
 
     if (imgA) { imgA.src = getPokeApiArtworkUrl(pa); imgA.alt = pa; }
-    if (imgB) { imgB.src = getPokeApiArtworkUrl(pb); imgB.alt = pb; }
+    const cardB = document.getElementById("pickParentBBtn");
+    const stickerB = document.getElementById("fusionParentBSticker");
     const megaBtn = document.getElementById("megaFormBtn");
+    const alolaBtn = document.getElementById("alolaFormBtn");
+    const isMega = specialFormMode === "mega";
+    const isAlola = specialFormMode === "alola";
+
     if (megaBtn) {
-      const isMega = Boolean(pa && pa === pb);
       megaBtn.classList.toggle("is-mega", isMega);
       megaBtn.setAttribute("aria-pressed", isMega ? "true" : "false");
     }
+    if (alolaBtn) {
+      alolaBtn.classList.toggle("is-alola", isAlola);
+      alolaBtn.setAttribute("aria-pressed", isAlola ? "true" : "false");
+    }
+    if (cardB) {
+      cardB.classList.toggle("is-special-mega", isMega);
+      cardB.classList.toggle("is-special-alola", isAlola);
+    }
+
     if (nameA) nameA.textContent = pa;
-    if (nameB) nameB.textContent = pb;
     if (numA) numA.textContent = idA ? `#${String(idA).padStart(3, "0")}` : "";
-    if (numB) numB.textContent = idB ? `#${String(idB).padStart(3, "0")}` : "";
+
+    if (isMega || isAlola) {
+      if (imgB) imgB.hidden = true;
+      if (stickerB) {
+        stickerB.hidden = false;
+        stickerB.className = `fusion-special-sticker ${isMega ? "sticker-mega" : "sticker-alola"}`;
+        stickerB.innerHTML = isMega
+          ? `<span class="sticker-ico">⚡</span><span class="sticker-lbl">MÉGA</span>`
+          : `<span class="sticker-ico">🌴</span><span class="sticker-lbl">ALOLA</span>`;
+      }
+      if (nameB) nameB.textContent = isMega ? `Méga-${pa}` : `${pa} d'Alola`;
+      if (numB) numB.textContent = isMega ? "Forme Ultime" : "Forme Alternative";
+    } else {
+      if (imgB) { imgB.hidden = false; imgB.src = getPokeApiArtworkUrl(pb); imgB.alt = pb; }
+      if (stickerB) stickerB.hidden = true;
+      if (nameB) nameB.textContent = pb;
+      if (numB) numB.textContent = idB ? `#${String(idB).padStart(3, "0")}` : "";
+    }
   }
 
   function renderPokemonPickerGrid(query = "") {
@@ -2576,24 +2638,41 @@
   const pokemonPickerRandomBtn = document.getElementById("pokemonPickerRandomBtn");
 
   if (pickParentABtn) pickParentABtn.onclick = () => openPokemonPicker("A");
-  if (pickParentBBtn) pickParentBBtn.onclick = () => openPokemonPicker("B");
+  if (pickParentBBtn) pickParentBBtn.onclick = () => { specialFormMode = null; openPokemonPicker("B"); };
   if (diceParentABtn) diceParentABtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("A"); };
-  if (diceParentBBtn) diceParentBBtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("B"); };
+  if (diceParentBBtn) diceParentBBtn.onclick = (e) => { e.stopPropagation(); specialFormMode = null; rollRandomParent("B"); };
   const megaFormBtn = document.getElementById("megaFormBtn");
   if (megaFormBtn) {
     megaFormBtn.onclick = (e) => {
       e.stopPropagation();
       if (!selA.value) return;
-      selB.value = selA.value;
+      specialFormMode = specialFormMode === "mega" ? null : "mega";
       syncVisualFusionParents();
       hideFusionPromptPreview();
-      showToast(`⚡ Mode Méga-Forme activé : Méga-${selA.value}`);
+      showToast(specialFormMode === "mega" ? `⚡ Mode Méga-Forme : Méga-${selA.value}` : "Mode Fusion classique rétabli");
+    };
+  }
+  const alolaFormBtn = document.getElementById("alolaFormBtn");
+  if (alolaFormBtn) {
+    alolaFormBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (!selA.value) return;
+      specialFormMode = specialFormMode === "alola" ? null : "alola";
+      syncVisualFusionParents();
+      hideFusionPromptPreview();
+      showToast(specialFormMode === "alola" ? `🌴 Mode Alola : ${selA.value} d'Alola` : "Mode Fusion classique rétabli");
     };
   }
   const swapParentsBtn = document.getElementById("swapParentsBtn");
   if (swapParentsBtn) {
     swapParentsBtn.onclick = (e) => {
       e.stopPropagation();
+      if (specialFormMode) {
+        specialFormMode = null;
+        syncVisualFusionParents();
+        hideFusionPromptPreview();
+        return showToast("Mode Fusion classique rétabli");
+      }
       const tmpVal = selA.value;
       selA.value = selB.value;
       selB.value = tmpVal;
@@ -2646,18 +2725,23 @@
 
   function buildNewFusionMasterPrompt(pairs) {
     const isSeries = pairs.length > 1;
-    const isSingleMega = pairs.length === 1 && pairs[0][0] === pairs[0][1];
+    const isSingleMega = pairs.length === 1 && pairs[0][1] === "__MEGA__";
+    const isSingleAlola = pairs.length === 1 && pairs[0][1] === "__ALOLA__";
     const pairsList = pairs.map((p, i) => (
-      p[0] === p[1]
-        ? `- Méga-Forme ${i + 1} : Méga-${p[0]} (${p[0]} × ${p[0]})`
-        : `- Fusion ${i + 1} : ${p[0]} × ${p[1]}`
+      p[1] === "__MEGA__"
+        ? `- Méga-Forme ${i + 1} : Méga-${p[0]} (parents JSON : ["${p[0]}", "Méga"])`
+        : p[1] === "__ALOLA__"
+          ? `- Forme d'Alola ${i + 1} : ${p[0]} d'Alola (parents JSON : ["${p[0]}", "Alola"])`
+          : `- Fusion ${i + 1} : ${p[0]} × ${p[1]}`
     )).join("\n");
     const todayIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 
     return [
       isSingleMega
-        ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE MÉGA-FORME (Méga-Évolution ultime) originale et spectaculaire de ${pairs[0][0]} (nommée "Méga-${pairs[0][0]}" ou nom ultime cohérent, morphologie transcendée, armure/crêtes/aura d'énergie débordante, BST rehaussé digne d'une Méga-Évolution) :`
-        : `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales de créatures` : "UNE nouvelle fusion originale de créature"} inspirée(s) de :`,
+        ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE MÉGA-FORME (Méga-Évolution ultime) originale et spectaculaire de ${pairs[0][0]} (nommée "Méga-${pairs[0][0]}", parents JSON ["${pairs[0][0]}", "Méga"], morphologie transcendée, armure/crêtes/aura d'énergie débordante, BST rehaussé digne d'une Méga-Évolution) :`
+        : isSingleAlola
+          ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE FORME D'ALOLA (forme régionale très alternative et surprenante) de ${pairs[0][0]} (nommée "${pairs[0][0]} d'Alola", parents JSON ["${pairs[0][0]}", "Alola"], changement radical de type(s), palette chromatique et silhouette réinventées façon îles tropicales / volcaniques / mystiques d'Alola, tout en gardant l'ADN reconnaissable de ${pairs[0][0]}) :`
+          : `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales de créatures` : "UNE nouvelle fusion originale de créature"} inspirée(s) de :`,
       pairsList,
       "",
       "RÈGLES DE DESIGN STRICTES :",
@@ -2702,7 +2786,14 @@
     if (fusionMode === "manual") {
       const pa = selA.value;
       const pb = selB.value;
-      pairs = [[pa, pb]];
+      if (specialFormMode === "mega") {
+        pairs = [[pa, "__MEGA__"]];
+      } else if (specialFormMode === "alola") {
+        pairs = [[pa, "__ALOLA__"]];
+      } else {
+        if (pa === pb) return showToast("⚠ Choisis deux parents différents (ou clique sur MÉGA / ALOLA)");
+        pairs = [[pa, pb]];
+      }
     } else {
       const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
       pairs = pickUnusedRandomPairs(cnt);
@@ -2710,7 +2801,7 @@
     }
 
     const promptText = buildNewFusionMasterPrompt(pairs);
-    const pairSummary = pairs.map(p => (p[0] === p[1] ? `⚡ Méga-${p[0]}` : `${p[0]} × ${p[1]}`)).join(" • ");
+    const pairSummary = pairs.map(p => (p[1] === "__MEGA__" ? `⚡ Méga-${p[0]}` : p[1] === "__ALOLA__" ? `🌴 ${p[0]} d'Alola` : `${p[0]} × ${p[1]}`)).join(" • ");
 
     if (fusionPromptSummary) {
       fusionPromptSummary.textContent = fusionMode === "manual"
@@ -2750,8 +2841,13 @@
 
   function buildGuided3StepFusionPrompt(pairs) {
     const baseMaster = buildNewFusionMasterPrompt(pairs);
-    const isSingleMega = pairs.length === 1 && pairs[0][0] === pairs[0][1];
-    const pairLabel = pairs.map(p => (p[0] === p[1] ? `⚡ Méga-${p[0]} (Méga-Forme)` : `${p[0]} × ${p[1]}`)).join(" • ");
+    const isSingleMega = pairs.length === 1 && pairs[0][1] === "__MEGA__";
+    const isSingleAlola = pairs.length === 1 && pairs[0][1] === "__ALOLA__";
+    const pairLabel = pairs.map(p => (
+      p[1] === "__MEGA__" ? `⚡ Méga-${p[0]} (Méga-Forme)`
+        : p[1] === "__ALOLA__" ? `🌴 ${p[0]} d'Alola (Forme Alternative)`
+          : `${p[0]} × ${p[1]}`
+    )).join(" • ");
     return [
       "=== PROTOCOLE POKINDER — GÉNÉRATION GUIDÉE EN 3 ÉTAPES CONSÉCUTIVES ===",
       `Fusion(s) demandée(s) : ${pairLabel}`,
@@ -2760,7 +2856,7 @@
       "",
       "▶ ÉTAPE 1 (À FAIRE MAINTENANT) : JSON + IMAGE DE FACE",
       "- Génère la fiche JSON complète au format Pokinder/Pokefight + l'image de FACE (figurine 3D studio sur fond blanc pur #FFFFFF).",
-      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-… et BST rehaussé)." : "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
+      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-…, parents JSON [Parent1, \"Méga\"] et BST rehaussé)." : isSingleAlola ? "- Mode FORME D'ALOLA : crée une variante régionale très alternative (changement de type(s), design et couleurs radicalement réinventés façon Alola, nom … d'Alola, parents JSON [Parent1, \"Alola\"])." : "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
       "- À la fin de l'Étape 1, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 2 (vue de Dos). »",
       "",
       "▶ ÉTAPE 2 (UNIQUEMENT QUAND JE DIRAI « Go ») : IMAGE DE DOS",
@@ -2780,7 +2876,14 @@
     if (fusionMode === "manual") {
       const pa = selA.value;
       const pb = selB.value;
-      pairs = [[pa, pb]];
+      if (specialFormMode === "mega") {
+        pairs = [[pa, "__MEGA__"]];
+      } else if (specialFormMode === "alola") {
+        pairs = [[pa, "__ALOLA__"]];
+      } else {
+        if (pa === pb) return showToast("⚠ Choisis deux parents différents (ou clique sur MÉGA / ALOLA)");
+        pairs = [[pa, pb]];
+      }
     } else {
       const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
       pairs = pickUnusedRandomPairs(cnt);
@@ -2788,7 +2891,7 @@
     }
 
     const promptText = buildGuided3StepFusionPrompt(pairs);
-    const pairSummary = pairs.map(p => (p[0] === p[1] ? `⚡ Méga-${p[0]}` : `${p[0]} × ${p[1]}`)).join(" • ");
+    const pairSummary = pairs.map(p => (p[1] === "__MEGA__" ? `⚡ Méga-${p[0]}` : p[1] === "__ALOLA__" ? `🌴 ${p[0]} d'Alola` : `${p[0]} × ${p[1]}`)).join(" • ");
 
     if (fusionPromptSummary) {
       fusionPromptSummary.textContent = `Guidé 3 étapes : ${pairSummary}`;
@@ -2816,7 +2919,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.5.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3139,8 +3242,17 @@
     if (fusionMode === "manual") {
       const pa = selA.value;
       const pb = selB.value;
-      payload = { mode: "manual", parent_a: pa, parent_b: pb, count: 1 };
-      msg = `Générer la fusion ${pa} × ${pb} (PNG 3D transparent + stats + 12 attaques PokéAPI) ?`;
+      if (specialFormMode === "mega") {
+        payload = { mode: "manual", parent_a: pa, parent_b: pa, special_form: "mega", count: 1 };
+        msg = `Générer ⚡ Méga-${pa} (PNG 3D transparent + stats + 12 attaques PokéAPI) ?`;
+      } else if (specialFormMode === "alola") {
+        payload = { mode: "manual", parent_a: pa, parent_b: "Alola", special_form: "alola", count: 1 };
+        msg = `Générer 🌴 ${pa} d'Alola (forme alternative + stats + 12 attaques PokéAPI) ?`;
+      } else {
+        if (pa === pb) return showToast("⚠ Choisis deux parents différents (ou clique sur MÉGA / ALOLA)");
+        payload = { mode: "manual", parent_a: pa, parent_b: pb, count: 1 };
+        msg = `Générer la fusion ${pa} × ${pb} (PNG 3D transparent + stats + 12 attaques PokéAPI) ?`;
+      }
       cost = "💰 Coût API estimé : ~0,04 € (1 image 3D 1K + texte JSON)";
     } else {
       const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
@@ -3213,12 +3325,104 @@
     };
   });
 
-  document.getElementById("matchSearchInput").oninput = (e) => {
-    currentSearch = e.target.value;
-    renderMatches();
+  const matchSearchInputEl = document.getElementById("matchSearchInput");
+  const matchSearchClearBtn = document.getElementById("matchSearchClearBtn");
+  if (matchSearchInputEl) {
+    matchSearchInputEl.oninput = (e) => {
+      currentSearch = e.target.value;
+      if (matchSearchClearBtn) matchSearchClearBtn.hidden = !currentSearch.length;
+      renderMatches();
+    };
+  }
+  if (matchSearchClearBtn) {
+    matchSearchClearBtn.onclick = () => {
+      currentSearch = "";
+      if (matchSearchInputEl) {
+        matchSearchInputEl.value = "";
+        matchSearchInputEl.focus();
+      }
+      matchSearchClearBtn.hidden = true;
+      renderMatches();
+    };
+  }
+  const POKEAPI_TYPE_IDS = {
+    Normal: 1, Combat: 2, Vol: 3, Poison: 4, Sol: 5, Roche: 6,
+    Insecte: 7, Spectre: 8, Acier: 9, Feu: 10, Eau: 11, Plante: 12,
+    "Électrik": 13, Psy: 14, Glace: 15, Dragon: 16, "Ténèbres": 17, "Fée": 18
   };
+
+  function getPokeApiTypeBadgeUrl(typeName) {
+    const tid = POKEAPI_TYPE_IDS[typeName];
+    return tid ? `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/types/generation-viii/sword-shield/${tid}.png` : "";
+  }
+
+  function updateTypePickerTriggerUi() {
+    const lbl = document.getElementById("matchTypePickerLabel");
+    if (!lbl) return;
+    if (!currentTypeFilter) {
+      lbl.innerHTML = "Tous types";
+    } else {
+      const badgeUrl = getPokeApiTypeBadgeUrl(currentTypeFilter);
+      lbl.innerHTML = badgeUrl
+        ? `<img class="tp-mini-badge" src="${badgeUrl}" alt="${currentTypeFilter}" onerror="this.style.display='none'" />`
+        : currentTypeFilter;
+    }
+    const allBtn = document.getElementById("typePickerAllBtn");
+    if (allBtn) allBtn.classList.toggle("active", !currentTypeFilter);
+    const grid = document.getElementById("typePickerGrid");
+    if (grid) {
+      grid.querySelectorAll(".type-tile-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.typeName === currentTypeFilter);
+      });
+    }
+  }
+
+  function renderTypePickerGrid() {
+    const grid = document.getElementById("typePickerGrid");
+    if (!grid) return;
+    grid.innerHTML = ALL_TYPES.map(t => {
+      const badgeUrl = getPokeApiTypeBadgeUrl(t);
+      const col = (window.TYPE_COLORS && window.TYPE_COLORS[t]) || "#475569";
+      return `
+        <button class="type-tile-btn ${currentTypeFilter === t ? "active" : ""}" type="button" data-type-name="${t}">
+          <img src="${badgeUrl}" alt="${t}" loading="lazy" onerror="this.parentElement.classList.add('img-failed')" />
+          <span class="type-tile-fallback" style="background:${col}">${t}</span>
+          <span class="type-tile-name">${t}</span>
+        </button>`;
+    }).join("");
+
+    grid.querySelectorAll(".type-tile-btn").forEach(btn => {
+      btn.onclick = () => {
+        currentTypeFilter = btn.dataset.typeName || "";
+        typeSelect.value = currentTypeFilter;
+        updateTypePickerTriggerUi();
+        closeModal("typePickerModal");
+        renderMatches();
+      };
+    });
+  }
+
+  const matchTypePickerBtn = document.getElementById("matchTypePickerBtn");
+  const typePickerAllBtn = document.getElementById("typePickerAllBtn");
+  if (matchTypePickerBtn) {
+    matchTypePickerBtn.onclick = () => {
+      renderTypePickerGrid();
+      updateTypePickerTriggerUi();
+      openModal("typePickerModal");
+    };
+  }
+  if (typePickerAllBtn) {
+    typePickerAllBtn.onclick = () => {
+      currentTypeFilter = "";
+      typeSelect.value = "";
+      updateTypePickerTriggerUi();
+      closeModal("typePickerModal");
+      renderMatches();
+    };
+  }
   typeSelect.onchange = (e) => {
     currentTypeFilter = e.target.value;
+    updateTypePickerTriggerUi();
     renderMatches();
   };
   document.getElementById("matchSortSelect").onchange = (e) => {
@@ -3379,7 +3583,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.5.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -3988,7 +4192,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.5.0</span>
+            <span>© Pokinder V2.7.0</span>
           </div>
         </div>
       </div>
@@ -4006,7 +4210,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.5.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4261,7 +4465,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.5.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4550,7 +4754,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.5.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.7.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -4582,6 +4786,22 @@
     }
   }
 
+  async function loadSameOriginBlobUrl(url) {
+    if (!url) return { objectUrl: null, revoke: () => {} };
+    if (String(url).startsWith("data:") || String(url).startsWith("blob:")) {
+      return { objectUrl: url, revoke: () => {} };
+    }
+    try {
+      const resp = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (!resp.ok) throw new Error("fetch failed");
+      const b = await resp.blob();
+      const objUrl = URL.createObjectURL(b);
+      return { objectUrl: objUrl, revoke: () => { try { URL.revokeObjectURL(objUrl); } catch {} } };
+    } catch {
+      return { objectUrl: url, revoke: () => {} };
+    }
+  }
+
   async function buildTcgExportBlob(item, preferAnimated = true) {
     const W = 756;
     const H = 1056;
@@ -4592,66 +4812,120 @@
 
     const wantAnimated = preferAnimated && Boolean(item.animation_gif) && tcgLivingEnabled && typeof MediaRecorder !== "undefined" && typeof canvas.captureStream === "function";
 
-    // Tentative d'export animé (WebM / MP4) si carte vivante & support navigateur
+    // Export vidéo (MP4 / WebM) robuste sur mobile & desktop
     if (wantAnimated) {
-      const mimeTypes = ["video/mp4;codecs=avc1", "video/mp4", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"];
-      const supportedMime = mimeTypes.find(m => MediaRecorder.isTypeSupported(m));
-      if (supportedMime) {
+      const candidateMimes = [
+        "video/mp4;codecs=avc1.42E01E",
+        "video/mp4;codecs=avc1",
+        "video/mp4",
+        "video/webm;codecs=vp9",
+        "video/webm;codecs=vp8",
+        "video/webm"
+      ].filter(m => {
+        try { return MediaRecorder.isTypeSupported(m); } catch { return false; }
+      });
+
+      if (candidateMimes.length) {
+        let tempVideo = null;
+        let revokeMedia = () => {};
         try {
           let mediaEl = null;
+          let recDurationMs = 3000;
+          const loaded = await loadSameOriginBlobUrl(item.animation_gif);
+          revokeMedia = loaded.revoke;
+
           if (isVideoAsset(item.animation_gif)) {
-            mediaEl = document.createElement("video");
-            mediaEl.crossOrigin = "anonymous";
-            mediaEl.src = item.animation_gif;
-            mediaEl.muted = true;
-            mediaEl.loop = true;
-            mediaEl.playsInline = true;
+            tempVideo = document.createElement("video");
+            tempVideo.crossOrigin = "anonymous";
+            tempVideo.src = loaded.objectUrl;
+            tempVideo.muted = true;
+            tempVideo.loop = true;
+            tempVideo.playsInline = true;
+            tempVideo.setAttribute("muted", "");
+            tempVideo.setAttribute("playsinline", "");
+            tempVideo.style.cssText = "position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0.001;pointer-events:none;";
+            document.body.appendChild(tempVideo);
+
             await new Promise((res, rej) => {
-              mediaEl.onloadeddata = res;
-              mediaEl.onerror = rej;
-              setTimeout(rej, 4000);
+              const t = setTimeout(() => rej(new Error("video timeout")), 7000);
+              tempVideo.onloadeddata = () => { clearTimeout(t); res(); };
+              tempVideo.onerror = () => { clearTimeout(t); rej(new Error("video error")); };
+              tempVideo.load();
             });
-            await mediaEl.play().catch(() => {});
+            try { tempVideo.currentTime = 0; } catch {}
+            await tempVideo.play().catch(() => {});
+            if (Number.isFinite(tempVideo.duration) && tempVideo.duration > 0.6) {
+              recDurationMs = Math.min(5500, Math.max(2800, Math.round(tempVideo.duration * 1000)));
+            }
+            mediaEl = tempVideo;
           } else {
-            mediaEl = await loadImageForCanvas(item.animation_gif);
+            mediaEl = await loadImageForCanvas(loaded.objectUrl);
           }
 
           if (mediaEl) {
-            const stream = canvas.captureStream(24);
-            const recorder = new MediaRecorder(stream, { mimeType: supportedMime, videoBitsPerSecond: 3200000 });
-            const chunks = [];
-            recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-            const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+            for (const mime of candidateMimes) {
+              try {
+                // Dessiner une première frame avant de démarrer l'enregistreur
+                drawTcgCardFrame(ctx, W, H, item, mediaEl, true, 0);
+                const stream = canvas.captureStream(24);
+                let recorder;
+                try {
+                  recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2800000 });
+                } catch {
+                  recorder = new MediaRecorder(stream, { mimeType: mime });
+                }
+                const chunks = [];
+                recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+                const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
 
-            recorder.start();
-            const durationMs = 2800;
-            const tStart = performance.now();
-            await new Promise(resolve => {
-              function step(now) {
-                const p = Math.min(1, (now - tStart) / durationMs);
-                drawTcgCardFrame(ctx, W, H, item, mediaEl, true, p);
-                if (p < 1) requestAnimationFrame(step);
-                else resolve();
+                if (tempVideo) {
+                  try { tempVideo.currentTime = 0; } catch {}
+                  await tempVideo.play().catch(() => {});
+                }
+
+                recorder.start(150);
+                const tStart = performance.now();
+                await new Promise(resolve => {
+                  function step(now) {
+                    const p = Math.min(1, (now - tStart) / recDurationMs);
+                    drawTcgCardFrame(ctx, W, H, item, mediaEl, true, p);
+                    if (p < 1) requestAnimationFrame(step);
+                    else resolve();
+                  }
+                  requestAnimationFrame(step);
+                });
+
+                if (recorder.state !== "inactive") recorder.stop();
+                await donePromise;
+
+                const cleanMime = mime.split(";")[0];
+                const ext = cleanMime.includes("mp4") ? "mp4" : "webm";
+                const blob = new Blob(chunks, { type: cleanMime });
+                if (blob.size > 4000) {
+                  return { blob, ext, mime: cleanMime, animated: true };
+                }
+              } catch {
+                // Essayer le codec suivant
               }
-              requestAnimationFrame(step);
-            });
-            recorder.stop();
-            await donePromise;
-            if (mediaEl.pause) mediaEl.pause();
-
-            const ext = supportedMime.includes("mp4") ? "mp4" : "webm";
-            const blob = new Blob(chunks, { type: supportedMime.split(";")[0] });
-            if (blob.size > 4000) {
-              return { blob, ext, mime: blob.type, animated: true };
             }
           }
-        } catch { /* fallback PNG HD */ }
+        } catch {
+          // Fallback PNG HD ci-dessous
+        } finally {
+          if (tempVideo) {
+            try { tempVideo.pause(); } catch {}
+            try { tempVideo.remove(); } catch {}
+          }
+          revokeMedia();
+        }
       }
     }
 
     // Fallback fiable et ultra net : PNG Haute Définition (756×1056)
-    const frontImg = await loadImageForCanvas(item.image_front || item.image || "");
+    const frontLoaded = await loadSameOriginBlobUrl(item.image_front || item.image || "");
+    const frontImg = await loadImageForCanvas(frontLoaded.objectUrl);
     drawTcgCardFrame(ctx, W, H, item, frontImg, false, 0.45);
+    frontLoaded.revoke();
     const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png", 0.96));
     return { blob: pngBlob, ext: "png", mime: "image/png", animated: false };
   }
@@ -4662,9 +4936,10 @@
     tcgIsExporting = true;
     const activeBtn = mode === "share" ? tcgShareBtn : tcgDownloadBtn;
     const prevTxt = activeBtn ? activeBtn.textContent : "";
+    const willTryVideo = Boolean(item.animation_gif) && tcgLivingEnabled;
     if (activeBtn) {
       activeBtn.disabled = true;
-      activeBtn.textContent = "⏳ Rendu...";
+      activeBtn.textContent = willTryVideo ? "🎬 Encodage..." : "🖼️ Export PNG...";
     }
 
     try {
@@ -4679,7 +4954,7 @@
             text: `Découvre ma carte ${item.name} créée sur Pokinder !`,
             files: [file]
           });
-          showToast(animated ? "📤 Carte animée partagée !" : "📤 Carte Pokémon partagée !");
+          showToast(animated ? `📤 Carte vidéo (${ext.toUpperCase()}) partagée !` : "📤 Carte PNG partagée !");
           return;
         }
       }
@@ -4692,7 +4967,7 @@
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      showToast(animated ? `⬇ Carte animée (${ext.toUpperCase()}) téléchargée !` : `⬇ Carte PNG HD téléchargée !`);
+      showToast(animated ? `⬇ Carte vidéo (${ext.toUpperCase()}) téléchargée !` : "⬇ Carte PNG HD téléchargée !");
     } catch (err) {
       if (err && err.name !== "AbortError") {
         showToast("⚠ Impossible d'exporter la carte sur ce navigateur");
@@ -4752,34 +5027,43 @@
   });
 
 
-  // === V2.5.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V2.7.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
-    if (!btn) return;
-    btn.classList.toggle("is-on", swipeCycleEnabled);
-    btn.setAttribute("aria-checked", swipeCycleEnabled ? "true" : "false");
-    if (txt) txt.textContent = swipeCycleEnabled ? "ON" : "OFF";
+    if (btn) {
+      btn.classList.toggle("is-on", swipeCycleEnabled);
+      btn.setAttribute("aria-checked", swipeCycleEnabled ? "true" : "false");
+      if (txt) txt.textContent = swipeCycleEnabled ? "ON" : "OFF";
+    }
+    document.querySelectorAll(".swipe-anim-pill").forEach(pill => {
+      pill.classList.toggle("is-on", swipeCycleEnabled);
+      pill.setAttribute("aria-pressed", swipeCycleEnabled ? "true" : "false");
+      const lbl = pill.querySelector("span:last-child");
+      if (lbl) lbl.textContent = swipeCycleEnabled ? "ANIM ON" : "ANIM OFF";
+    });
+  }
+
+  function toggleSwipeCycleEnabled() {
+    swipeCycleEnabled = !swipeCycleEnabled;
+    localStorage.setItem("pokinder_swipe_cycle", swipeCycleEnabled ? "on" : "off");
+    syncSwipeCycleToggleUi();
+    showToast(swipeCycleEnabled ? "✨ Animation Swipe : ON" : "⏸ Animation Swipe : OFF");
+    const topCard = deckStage && deckStage.querySelector(".card.is-top");
+    if (!swipeCycleEnabled) {
+      stopSwipeCycle();
+      if (topCard && deck[0]) {
+        applySwipeAssetPhase(topCard, deck[0], "face", 0);
+      }
+    } else if (topCard && deck[0]) {
+      startSwipeLivingCycle(topCard, deck[0]);
+    }
   }
 
   const swipeCycleToggleBtn = document.getElementById("swipeCycleToggleBtn");
   if (swipeCycleToggleBtn) {
     syncSwipeCycleToggleUi();
-    swipeCycleToggleBtn.onclick = () => {
-      swipeCycleEnabled = !swipeCycleEnabled;
-      localStorage.setItem("pokinder_swipe_cycle", swipeCycleEnabled ? "on" : "off");
-      syncSwipeCycleToggleUi();
-      showToast(swipeCycleEnabled ? "✨ Cycle vivant sur Swipe : ON" : "⏸ Cycle vivant sur Swipe : OFF");
-      const topCard = deckStage && deckStage.querySelector(".card.is-top");
-      if (!swipeCycleEnabled) {
-        stopSwipeCycle();
-        if (topCard && deck[0]) {
-          applySwipeAssetPhase(topCard, deck[0], "face", 0);
-        }
-      } else if (topCard && deck[0]) {
-        startSwipeLivingCycle(topCard, deck[0]);
-      }
-    };
+    swipeCycleToggleBtn.onclick = () => toggleSwipeCycleEnabled();
   }
 
   function getItemAssetsPlan(item) {
