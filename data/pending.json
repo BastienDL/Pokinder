@@ -1,5 +1,138 @@
 [
   {
+    "id": "leuphorie-d-alola-10490-99",
+    "name": "Leuphorie d'Alola",
+    "parents": [
+      "Leuphorie",
+      "Alola"
+    ],
+    "types": [
+      "Fée",
+      "Eau"
+    ],
+    "category": "Pokémon Lagon Sacré",
+    "signature_move": "Éclosion de Corail",
+    "fx_color": "#FB7185",
+    "lore": "Cette variante insulaire abrite dans sa poche un œuf de corail ambré qui diffuse une chaleur apaisante aux créatures blessées. Son collier de fleurs et sa queue perlée vibrent doucement lorsque les marées montent.",
+    "stats": {
+      "PV": 255,
+      "ATK": 20,
+      "DEF": 35,
+      "ATK S": 95,
+      "DEF S": 135,
+      "VIT": 55
+    },
+    "moves": [
+      {
+        "name": "Éclosion de Corail",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Pouvoir Lunaire",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Ébullition",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éclat Magique",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "E-Coque",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Glas de Soin",
+        "type": "Fée",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Plénitude",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Vœu Soin",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      }
+    ],
+    "image_front": "./data/assets/leuphorie-d-alola-10490-99_front.png",
+    "image_back": "./data/assets/leuphorie-d-alola-10490-99_back.png",
+    "animation_gif": "./data/assets/leuphorie-d-alola-10490-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original tropical-mystic rounded nurse-egg creature with sturdy stylized Nintendo proportions and smooth molded PVC volumes. Sun-warmed pastel coral-rose and seafoam-mint matte-satin plump body paired with a warm sandy-cream ventral belly plate. Expressive gentle face with glossy 3D lagoon-turquoise glass-sphere eyes, soft coral cheek tufts, and twin curved coral-and-gold ear-wings. Original tropical traits: a warm glowing amber-coral pouch egg nestled seamlessly in its abdomen with delicate golden coral veins; a lush tropical plumeria-and-hibiscus lei crown around its neck in cream-gold, hibiscus-crimson, and palm-emerald leaves; and a short rounded tail tipped with a sculpted hibiscus-and-pearl bud. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted 3D matte-satin vinyl tropical-mystic rounded nurse-egg figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its coral-rose head and twin curved coral-and-gold ear-wings, the rear of its plumeria-and-hibiscus lei crown, its seafoam-mint plump back, and its short rounded tail tipped with the sculpted hibiscus-and-pearl bud. Identical Nintendo 3D figurine materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted coral-and-seafoam creature cradling its glowing amber-coral pouch egg as its floral lei and pearl tail bud shimmer; it releases a gentle expanding ring of rose-pink fairy light and turquoise lagoon mist, then settles smoothly back into its idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted coral-and-seafoam creature lifting its arms as its amber-coral pouch egg and pearl tail bud glow brightly with reactive lighting, unleashing a sweeping wave of shimmering coral petals, turquoise mist, and luminous fairy sparkles, then returning smoothly to its poised idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T10:49:07Z",
+    "status": "pending"
+  },
+  {
     "id": "levigia-84624-99",
     "name": "Lévigia",
     "parents": [
