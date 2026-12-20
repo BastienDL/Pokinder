@@ -1,5 +1,138 @@
 [
   {
+    "id": "goupix-d-alola-10570-99",
+    "name": "Goupix d'Alola",
+    "parents": [
+      "Goupix",
+      "Alola"
+    ],
+    "types": [
+      "Feu",
+      "Plante"
+    ],
+    "category": "Pokémon Renard Lagon",
+    "signature_move": "Braises d'Hibiscus",
+    "fx_color": "#2DD4BF",
+    "lore": "Adapté aux rivages volcaniques d'Alola, ce renardeau porte une couronne de fleurs qui filtre la chaleur de ses braises en brume tiède. Les bourgeons ambrés de ses queues s'illuminent d'un éclat doré dès qu'il sent une marée montante.",
+    "stats": {
+      "PV": 48,
+      "ATK": 50,
+      "DEF": 52,
+      "ATK S": 68,
+      "DEF S": 72,
+      "VIT": 74
+    },
+    "moves": [
+      {
+        "name": "Braises d'Hibiscus",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éco-Sphère",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Feu Follet",
+        "type": "Feu",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 85,
+        "pp": 15
+      },
+      {
+        "name": "Extrasenseur",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Éclat Magique",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Roue de Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 25
+      },
+      {
+        "name": "Queue de Fer",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 75,
+        "pp": 15
+      },
+      {
+        "name": "Aurore",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Zénith",
+        "type": "Feu",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Synthèse",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/goupix-d-alola-10570-99_front.png",
+    "image_back": "./data/assets/goupix-d-alola-10570-99_back.png",
+    "animation_gif": "./data/assets/goupix-d-alola-10570-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front agile battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original tropical-mystic Alolan fox creature with compact stylized Nintendo proportions and smooth molded PVC volumes. Sun-warmed sandy-gold and seafoam-mint matte-satin fur coat paired with a smooth warm cream ventral chest ruff. Expressive fox face with glossy 3D lagoon-turquoise glass-sphere eyes, coral-pink ear tips, and a sculpted hibiscus-and-gold forehead crest. Original Alolan traits: a lush collar lei of palm-emerald leaves and hibiscus-crimson blossoms around its neck; and a fan of four curled tropical tails in seafoam-turquoise, sandy-coral, and cream tipped with glowing bioluminescent lagoon-amber buds. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted 3D matte-satin vinyl tropical-mystic Alolan fox figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its seafoam-mint and sandy-gold back, the rear of its hibiscus-and-gold forehead crest, its palm-emerald and hibiscus collar lei, and its fan of four curled tropical tails with glowing bioluminescent lagoon-amber buds. Identical Nintendo 3D figurine materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted tropical-mystic fox flaring its hibiscus collar and glowing amber tail buds, then unleashing a swirling vortex of warm lagoon-gold embers and tropical petals before returning smoothly to idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted tropical-mystic fox lifting its front paw as its hibiscus-gold crest and glowing lagoon-amber tail buds ignite with reactive lighting, unleashing a sweeping wave of shimmering golden-teal embers and coral petals, then returning smoothly to its poised idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T10:57:05Z",
+    "status": "pending"
+  },
+  {
     "id": "dracaufeu-d-alola-10410-99",
     "name": "Dracaufeu d'Alola",
     "parents": [
