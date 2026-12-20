@@ -4807,11 +4807,10 @@ video.tcg-sprite-gif {
 
 
 /* =========================================================
-   AJOUTS V2.3.0 : CYCLE VIVANT (ZOOM/DÉZOOM), BARRES ADAPTATIVES,
+   AJOUTS V2.3.1 : CYCLE VIVANT (ZOOM/DÉZOOM), BARRES ADAPTATIVES,
    NOTE REPOSITIONNÉE, SWITCH ON/OFF PARAMÈTRES & LISTE ALLÉGÉE
    ========================================================= */
 
-/* Switch ON/OFF élégant dans Paramètres */
 .switch-toggle-btn {
   display: inline-flex;
   align-items: center;
@@ -4863,7 +4862,6 @@ video.tcg-sprite-gif {
   transform: translateX(16px);
 }
 
-/* Barres story adaptatives (0, 2 ou 3 barres selon les assets présents) */
 .story-bars.is-hidden-bars {
   display: none !important;
 }
@@ -4897,7 +4895,6 @@ video.tcg-sprite-gif {
   transition: none;
 }
 
-/* Badge Note repositionné hors du bouton DOS (en haut à gauche, à côté de STUDIO 3D) */
 .swipe-score-badge {
   top: 22px;
   left: 112px;
@@ -4911,7 +4908,6 @@ video.tcg-sprite-gif {
   opacity: 0;
 }
 
-/* Animations Face (zoom avant progressif 3,5 s) et Dos (dézoom + oscillation de marche 2,5 s) */
 @keyframes pokinderFaceZoomIn {
   0% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1); }
   100% { transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.1); }
@@ -4925,7 +4921,6 @@ video.tcg-sprite-gif {
   100% { transform: translate3d(calc(var(--px, 0px) + 2px), calc(var(--py, 0px) + 8px), 0) scale(0.88) rotate(0.6deg); }
 }
 
-/* Carte Pokémon (TCG) */
 .tcg-art-window.is-face-zoom .tcg-sprite-front {
   animation: pokinderFaceZoomIn 3.5s ease-out forwards;
 }
@@ -4934,7 +4929,6 @@ video.tcg-sprite-gif {
   animation: pokinderBackWalkOut 2.5s ease-in-out forwards;
 }
 
-/* Carte Swipe (.card) */
 .card.is-swipe-face-zoom .front-img {
   animation: pokinderFaceZoomIn 3.5s ease-out forwards;
 }
@@ -4943,7 +4937,6 @@ video.tcg-sprite-gif {
   animation: pokinderBackWalkOut 2.5s ease-in-out forwards;
 }
 
-/* Matchs & Créatures : sticker ★ SUPER sur une seule ligne + Note alignée avec palier */
 .match-top {
   display: flex;
   align-items: center;
