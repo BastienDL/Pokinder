@@ -136,7 +136,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.7.0";
+  const APP_VERSION = window.POKINDER_VERSION || "2.7.1";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -2740,7 +2740,7 @@
       isSingleMega
         ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE MÉGA-FORME (Méga-Évolution ultime) originale et spectaculaire de ${pairs[0][0]} (nommée "Méga-${pairs[0][0]}", parents JSON ["${pairs[0][0]}", "Méga"], morphologie transcendée, armure/crêtes/aura d'énergie débordante, BST rehaussé digne d'une Méga-Évolution) :`
         : isSingleAlola
-          ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE FORME D'ALOLA (forme régionale très alternative et surprenante) de ${pairs[0][0]} (nommée "${pairs[0][0]} d'Alola", parents JSON ["${pairs[0][0]}", "Alola"], changement radical de type(s), palette chromatique et silhouette réinventées façon îles tropicales / volcaniques / mystiques d'Alola, tout en gardant l'ADN reconnaissable de ${pairs[0][0]}) :`
+          ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE FORME D'ALOLA (mutation régionale radicale et surprenante, dans l'esprit de Noadkoko d'Alola au cou géant, Gravalanch d'Alola magnétique à barbe ou Ossatueur d'Alola Spectre) de ${pairs[0][0]} (nommée "${pairs[0][0]} d'Alola", parents JSON ["${pairs[0][0]}", "Alola"]). RÈGLES STRICTES : changement complet de type(s) et forte mutation anatomique/silhouette adaptée à un biome inattendu (glacier, volcan d'obsidienne, abysses, désert aride, orage magnétique, brume spectrale, marais toxique ou cristal). INTERDICTION FORMELLE des clichés tropicaux répétitifs (PAS de collier de fleurs, PAS d'hibiscus, PAS de couronne florale, PAS de thème plage/Tahiti). Garde l'ADN reconnaissable de ${pairs[0][0]} tout en le rendant méconnaissable par son adaptation régionale :`
           : `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales de créatures` : "UNE nouvelle fusion originale de créature"} inspirée(s) de :`,
       pairsList,
       "",
@@ -2856,7 +2856,7 @@
       "",
       "▶ ÉTAPE 1 (À FAIRE MAINTENANT) : JSON + IMAGE DE FACE",
       "- Génère la fiche JSON complète au format Pokinder/Pokefight + l'image de FACE (figurine 3D studio sur fond blanc pur #FFFFFF).",
-      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-…, parents JSON [Parent1, \"Méga\"] et BST rehaussé)." : isSingleAlola ? "- Mode FORME D'ALOLA : crée une variante régionale très alternative (changement de type(s), design et couleurs radicalement réinventés façon Alola, nom … d'Alola, parents JSON [Parent1, \"Alola\"])." : "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
+      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-…, parents JSON [Parent1, \"Méga\"] et BST rehaussé)." : isSingleAlola ? "- Mode FORME D'ALOLA : mutation régionale radicale (changement complet de type(s), transformation anatomique forte adaptée à un biome surprenant : glacier, volcan, abysses, magnétisme, spectre, désert ou cristal — INTERDICTION de colliers de fleurs, hibiscus ou clichés Tahiti ; nom … d'Alola, parents JSON [Parent1, \"Alola\"])." : "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
       "- À la fin de l'Étape 1, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 2 (vue de Dos). »",
       "",
       "▶ ÉTAPE 2 (UNIQUEMENT QUAND JE DIRAI « Go ») : IMAGE DE DOS",
@@ -2919,7 +2919,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.7.1
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3568,6 +3568,9 @@
     if (tcgHoloMode === "cosmos") {
       return interacting ? "0.82" : "0.58";
     }
+    if (tcgHoloMode === "rainbow") {
+      return interacting ? "0.92" : "0.68";
+    }
     return interacting ? "0.68" : "0.40";
   }
 
@@ -3583,7 +3586,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.1`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4192,7 +4195,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.7.0</span>
+            <span>© Pokinder V2.7.1</span>
           </div>
         </div>
       </div>
@@ -4210,7 +4213,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.7.1</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4465,7 +4468,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.7.1)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4550,11 +4553,12 @@
       borderGrad.addColorStop(0.66, "#ec4899");
       borderGrad.addColorStop(1, "#fde047");
     } else {
-      borderGrad.addColorStop(0, "#f9a8d4");
-      borderGrad.addColorStop(0.25, "#fde68a");
-      borderGrad.addColorStop(0.5, "#a7f3d0");
-      borderGrad.addColorStop(0.75, "#93c5fd");
-      borderGrad.addColorStop(1, "#ddd6fe");
+      borderGrad.addColorStop(0, "#ff0080");
+      borderGrad.addColorStop(0.2, "#ff7b00");
+      borderGrad.addColorStop(0.4, "#ffe600");
+      borderGrad.addColorStop(0.6, "#00f5a0");
+      borderGrad.addColorStop(0.8, "#00d2ff");
+      borderGrad.addColorStop(1, "#a855f7");
     }
     roundRectPath(ctx, 0, 0, W, H, 36);
     ctx.fillStyle = borderGrad;
@@ -4754,7 +4758,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.7.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.7.1", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5027,7 +5031,7 @@
   });
 
 
-  // === V2.7.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V2.7.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
