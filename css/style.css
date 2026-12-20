@@ -5099,3 +5099,372 @@ video.tcg-sprite-gif {
   color: #ffffff;
   box-shadow: 0 0 18px rgba(245, 158, 11, 0.65);
 }
+
+
+/* =========================================================
+   AJOUTS V2.6.0 : NOTE CENTRÉE AFFIRMÉE, MINI SWITCH ANIM SOUS STUDIO 3D,
+   BADGE & FILTRE ⚡ MÉGA, BOUTON ✕ EFFACER LA RECHERCHE
+   ========================================================= */
+
+/* Note centrée, plus grande et plus affirmée en haut de la carte Swipe */
+.swipe-score-badge {
+  top: 20px !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  padding: 4px 14px !important;
+  font-size: 0.92rem !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.02em;
+  border: 1.5px solid rgba(250, 204, 21, 0.78) !important;
+  background: rgba(10, 14, 28, 0.86) !important;
+  color: #fde68a !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5), 0 0 14px rgba(250, 204, 21, 0.24) !important;
+  z-index: 19;
+}
+
+/* Légère descente de la bannière GIF pour ne jamais toucher la note centrée */
+.gif-banner {
+  top: 66px !important;
+}
+
+/* Mini switch ON/OFF discret d'animation sous STUDIO 3D */
+.swipe-anim-pill {
+  position: absolute;
+  top: 53px;
+  left: 14px;
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(11, 13, 20, 0.52);
+  backdrop-filter: blur(8px);
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+}
+
+.swipe-anim-pill:active {
+  transform: scale(0.93);
+}
+
+.swipe-anim-pill .sap-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #64748b;
+  transition: background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.swipe-anim-pill.is-on {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(11, 18, 28, 0.62);
+  color: #bbf7d0;
+}
+
+.swipe-anim-pill.is-on .sap-dot {
+  background: #22c55e;
+  box-shadow: 0 0 7px rgba(34, 197, 94, 0.85);
+}
+
+/* Badge doré ⚡ MÉGA (Swipe & Matchs) */
+.mega-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 204, 21, 0.75);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(236, 72, 153, 0.28));
+  color: #fef08a;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.25);
+}
+
+.filter-chip.mega-chip {
+  border-color: rgba(250, 204, 21, 0.45);
+  color: #fde68a;
+}
+
+.filter-chip.mega-chip.active {
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  border-color: #fde047;
+  color: #ffffff;
+}
+
+/* Raccourci ✕ Effacer la recherche dans Matchs & Créatures */
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.search-input-wrap .search-input {
+  width: 100%;
+  padding-right: 30px;
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.search-clear-btn[hidden] {
+  display: none !important;
+}
+
+.search-clear-btn:active {
+  background: rgba(244, 63, 94, 0.45);
+}
+
+
+/* =========================================================
+   AJOUTS V2.7.0 : MODE ALOLA, STICKER PARENT 2 (MÉGA/ALOLA)
+   & SÉLECTEUR DE TYPES VISUEL POKEAPI
+   ========================================================= */
+
+/* Bouton ALOLA au centre de Nouvelle Fusion IA */
+.fusion-alola-btn {
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.55);
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(56, 189, 248, 0.22));
+  color: #99f6e4;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.fusion-alola-btn:active {
+  transform: scale(0.92);
+}
+
+.fusion-alola-btn.is-alola {
+  border-color: #5eead4;
+  background: linear-gradient(135deg, #0d9488, #0ea5e9);
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(20, 184, 166, 0.65);
+}
+
+/* Sticker spécial affiché dans la case Parent 2 quand MÉGA ou ALOLA est actif */
+.fusion-parent-card.is-special-mega {
+  border-color: rgba(250, 204, 21, 0.7) !important;
+  background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.22), rgba(15, 23, 42, 0.92)) !important;
+}
+
+.fusion-parent-card.is-special-alola {
+  border-color: rgba(45, 212, 191, 0.7) !important;
+  background: radial-gradient(circle at 50% 35%, rgba(20, 184, 166, 0.24), rgba(15, 23, 42, 0.92)) !important;
+}
+
+.fusion-special-sticker {
+  width: 78px;
+  height: 78px;
+  margin: 4px auto 6px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+}
+
+.fusion-special-sticker[hidden] {
+  display: none !important;
+}
+
+.fusion-special-sticker.sticker-mega {
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  border: 2px solid #fde047;
+  color: #ffffff;
+}
+
+.fusion-special-sticker.sticker-alola {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  border: 2px solid #5eead4;
+  color: #ffffff;
+}
+
+.fusion-special-sticker .sticker-ico {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.fusion-special-sticker .sticker-lbl {
+  font-size: 0.72rem;
+}
+
+/* Badge 🌴 ALOLA (Swipe & Matchs) */
+.alola-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(45, 212, 191, 0.75);
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.3), rgba(14, 165, 233, 0.3));
+  color: #99f6e4;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(20, 184, 166, 0.25);
+}
+
+.filter-chip.alola-chip {
+  border-color: rgba(45, 212, 191, 0.45);
+  color: #99f6e4;
+}
+
+.filter-chip.alola-chip.active {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  border-color: #5eead4;
+  color: #ffffff;
+}
+
+/* Bouton déclencheur & Modale Sélecteur de Types visuel (PokeAPI) */
+.type-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  min-width: 108px;
+  white-space: nowrap;
+}
+
+.type-picker-trigger .tp-mini-badge {
+  height: 16px;
+  width: auto;
+  border-radius: 4px;
+  display: block;
+  object-fit: contain;
+}
+
+.type-picker-caret {
+  opacity: 0.7;
+  font-size: 0.72rem;
+}
+
+.type-picker-sheet {
+  max-height: 82vh;
+  overflow-y: auto;
+}
+
+.type-all-btn {
+  width: 100%;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.type-all-btn.active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.18);
+  color: #ffffff;
+}
+
+.type-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.type-tile-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 6px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.78);
+  color: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.type-tile-btn:active {
+  transform: scale(0.95);
+}
+
+.type-tile-btn.active {
+  border-color: #fde047;
+  background: rgba(250, 204, 21, 0.16);
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.25);
+}
+
+.type-tile-btn img {
+  width: 74px;
+  height: 22px;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+
+.type-tile-btn .type-tile-fallback {
+  display: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+.type-tile-btn.img-failed img {
+  display: none;
+}
+
+.type-tile-btn.img-failed .type-tile-fallback {
+  display: inline-block;
+}
+
+.type-tile-btn .type-tile-name {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #e2e8f0;
+}
