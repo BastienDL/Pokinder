@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=2.8.0" />
+  <link rel="stylesheet" href="./css/style.css?v=2.8.1" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -57,7 +57,7 @@
           <span class="badge-count" id="dexCount">0</span>
         </button>
 
-        <button class="icon-btn" id="openQuickActionsBtn" type="button" title="Plus d'actions (Rejouer All, Importer, Synchro)" aria-label="Plus d'actions">
+        <button class="icon-btn" id="openQuickActionsBtn" type="button" data-open-modal="quickActionsModal" onclick="document.getElementById('quickActionsModal')?.classList.add('open')" title="Plus d'actions (Rejouer All, Importer, Synchro)" aria-label="Plus d'actions">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
           </svg>
@@ -555,7 +555,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v2.8.0)</strong>
+          <strong>Mise à jour &amp; Cache (v2.8.1)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -644,7 +644,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "2.8.0";
+    window.POKINDER_VERSION = "2.8.1";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -656,12 +656,12 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=2.8.0"></script>
-  <script src="./js/github-bridge.js?v=2.8.0"></script>
-  <script src="./js/app.js?v=2.8.0"></script>
+  <script src="./js/data-demo.js?v=2.8.1"></script>
+  <script src="./js/github-bridge.js?v=2.8.1"></script>
+  <script src="./js/app.js?v=2.8.1"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.8.0</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.8.1</div>
 
 </body>
 </html>
