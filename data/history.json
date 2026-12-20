@@ -1,5 +1,141 @@
 [
   {
+    "id": "tyrametal-71004-81",
+    "name": "Tyramétal",
+    "parents": [
+      "Tyranocif",
+      "Métalosse"
+    ],
+    "types": [
+      "Acier",
+      "Roche"
+    ],
+    "category": "Pokémon Titan Blindé",
+    "signature_move": "Impact Sismacier",
+    "fx_color": "#94A3B8",
+    "lore": "Son exosquelette de titane minéral résiste aux coulées de lave comme aux impacts de météorites. Quand il frappe le sol de ses poings magnétiques, une onde de choc soulève des falaises entières.",
+    "stats": {
+      "PV": 92,
+      "ATK": 135,
+      "DEF": 122,
+      "ATK S": 95,
+      "DEF S": 96,
+      "VIT": 65
+    },
+    "moves": [
+      {
+        "name": "Impact Sismacier",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Poing Météore",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Lame de Roc",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Pisto-Poing",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éboulement",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Psykoud'Boul",
+        "type": "Psy",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 90,
+        "pp": 15
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Surpuissance",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Danse Draco",
+        "type": "Dragon",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Piège de Roc",
+        "type": "Roche",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/tyrametal-71004-81_front.png",
+    "image_back": "./data/assets/tyrametal-71004-81_back.png",
+    "animation_gif": "./data/assets/tyrametal-71004-81_attack.gif",
+    "prompts": {
+      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original imposing bipedal armored titan-kaiju creature in a powerful three-quarter front battle stance, isolated full-body on a 100% solid pure white background (#FFFFFF). Heavy pseudo-legendary Nintendo proportions, smooth satin-metallic and sculpted stone-armor 3D shading, completely lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow. Thick olive-slate and brushed cobalt-steel interlocking armor plates covering a sturdy dinosaurian torso, featuring a bold sculpted silver X-shaped magnetic crest embedded cleanly across its broad chest and snout bridge. Glossy intense crimson anime eyes beneath a crowned angular steel-stone brow crest. Massive articulated piston-like cobalt-steel forearms ending in heavy silver three-clawed gauntlets, thick armored legs, rows of angular metallic dorsal spikes, and a heavy segmented steel-rock tail. Clean Nintendo studio lighting.",
+      "back": "Render the EXACT same imposing armored titan-kaiju creature from the front reference in a true three-quarter back battle view for a player-side battle screen, isolated full-body on a 100% solid pure white background (#FFFFFF). Head turned in lost profile facing forward-right, NOT looking back at the camera. Showcase its broad cobalt-steel and olive-slate armored back, rows of angular metallic dorsal spikes, massive piston-like armored shoulders, and heavy segmented steel-rock tail angled toward the viewer. Identical colors, proportions, and smooth lineless 3D figurine shading, zero ground shadow.",
+      "gif": "Super Smash Bros. Ultimate 3D CGI battle-action render on a solid pure pitch-black background (#000000). Depict the EXACT same armored titan-kaiju creature slamming its massive glowing silver-steel gauntlets downward as its chest X-crest flares electric cyan-silver, shattering the air with jagged floating rock shards and metallic shockwave rings. Smooth lineless 3D figurine style, dramatic reactive lighting, zero text, zero UI."
+    },
+    "created_at": "2026-12-18T02:03:00Z",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-19T16:48:23Z",
+    "approved_at": "2026-12-20T23:47:34Z",
+    "at": "2026-12-20T23:47:34Z"
+  },
+  {
     "id": "altalosse-82706-26",
     "name": "Altalosse",
     "parents": [
@@ -5028,141 +5164,6 @@
     },
     "created_at": "2026-12-19T13:47:59Z",
     "status": "pending",
-    "at": "2026-12-20T17:53:52Z"
-  },
-  {
-    "id": "tyrametal-71004-81",
-    "name": "Tyramétal",
-    "parents": [
-      "Tyranocif",
-      "Métalosse"
-    ],
-    "types": [
-      "Acier",
-      "Roche"
-    ],
-    "category": "Pokémon Titan Blindé",
-    "signature_move": "Impact Sismacier",
-    "fx_color": "#94A3B8",
-    "lore": "Son exosquelette de titane minéral résiste aux coulées de lave comme aux impacts de météorites. Quand il frappe le sol de ses poings magnétiques, une onde de choc soulève des falaises entières.",
-    "stats": {
-      "PV": 92,
-      "ATK": 135,
-      "DEF": 122,
-      "ATK S": 95,
-      "DEF S": 96,
-      "VIT": 65
-    },
-    "moves": [
-      {
-        "name": "Impact Sismacier",
-        "type": "Acier",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Poing Météore",
-        "type": "Acier",
-        "category": "Physique",
-        "power": 90,
-        "accuracy": 90,
-        "pp": 10
-      },
-      {
-        "name": "Lame de Roc",
-        "type": "Roche",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Séisme",
-        "type": "Sol",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Pisto-Poing",
-        "type": "Acier",
-        "category": "Physique",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30
-      },
-      {
-        "name": "Mâchouille",
-        "type": "Ténèbres",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Éboulement",
-        "type": "Roche",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10
-      },
-      {
-        "name": "Psykoud'Boul",
-        "type": "Psy",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 90,
-        "pp": 15
-      },
-      {
-        "name": "Poing Glace",
-        "type": "Glace",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Surpuissance",
-        "type": "Combat",
-        "category": "Physique",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 5
-      },
-      {
-        "name": "Danse Draco",
-        "type": "Dragon",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 20
-      },
-      {
-        "name": "Piège de Roc",
-        "type": "Roche",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 20
-      }
-    ],
-    "image_front": "./data/assets/tyrametal-71004-81_front.png",
-    "image_back": "./data/assets/tyrametal-71004-81_back.png",
-    "animation_gif": "./data/assets/tyrametal-71004-81_attack.gif",
-    "prompts": {
-      "front": "Super Smash Bros. Ultimate 3D sculpted figurine rendering of an original imposing bipedal armored titan-kaiju creature in a powerful three-quarter front battle stance, isolated full-body on a 100% solid pure white background (#FFFFFF). Heavy pseudo-legendary Nintendo proportions, smooth satin-metallic and sculpted stone-armor 3D shading, completely lineless, zero 2D outlines, zero ground shadow, zero drop shadow, zero outer glow. Thick olive-slate and brushed cobalt-steel interlocking armor plates covering a sturdy dinosaurian torso, featuring a bold sculpted silver X-shaped magnetic crest embedded cleanly across its broad chest and snout bridge. Glossy intense crimson anime eyes beneath a crowned angular steel-stone brow crest. Massive articulated piston-like cobalt-steel forearms ending in heavy silver three-clawed gauntlets, thick armored legs, rows of angular metallic dorsal spikes, and a heavy segmented steel-rock tail. Clean Nintendo studio lighting.",
-      "back": "Render the EXACT same imposing armored titan-kaiju creature from the front reference in a true three-quarter back battle view for a player-side battle screen, isolated full-body on a 100% solid pure white background (#FFFFFF). Head turned in lost profile facing forward-right, NOT looking back at the camera. Showcase its broad cobalt-steel and olive-slate armored back, rows of angular metallic dorsal spikes, massive piston-like armored shoulders, and heavy segmented steel-rock tail angled toward the viewer. Identical colors, proportions, and smooth lineless 3D figurine shading, zero ground shadow.",
-      "gif": "Super Smash Bros. Ultimate 3D CGI battle-action render on a solid pure pitch-black background (#000000). Depict the EXACT same armored titan-kaiju creature slamming its massive glowing silver-steel gauntlets downward as its chest X-crest flares electric cyan-silver, shattering the air with jagged floating rock shards and metallic shockwave rings. Smooth lineless 3D figurine style, dramatic reactive lighting, zero text, zero UI."
-    },
-    "created_at": "2026-12-18T02:03:00Z",
-    "status": "pending",
-    "super_liked": true,
-    "super_liked_at": "2026-12-19T16:48:23Z",
     "at": "2026-12-20T17:53:52Z"
   },
   {
