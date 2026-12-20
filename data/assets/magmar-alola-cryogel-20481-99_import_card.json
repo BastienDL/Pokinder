@@ -1,0 +1,132 @@
+{
+  "id": "magmar-alola-cryogel-20481-99",
+  "name": "Magmaglace",
+  "parents": [
+    "Magmar",
+    "Alola"
+  ],
+  "types": [
+    "Glace",
+    "Acier"
+  ],
+  "category": "Pokémon Volcan Polaire",
+  "signature_move": "Éruption Cryogénique",
+  "fx_color": "#72E8F0",
+  "lore": "Réfugié dans les calottes glaciaires, il a remplacé ses flammes par des geysers de vapeur glaciale comprimée. Son bec peut fracturer les glaciers les plus résistants en libérant une décharge thermique inversée.",
+  "stats": {
+    "PV": 80,
+    "ATK": 75,
+    "DEF": 95,
+    "ATK S": 100,
+    "DEF S": 90,
+    "VIT": 55
+  },
+  "moves": [
+    {
+      "name": "Éruption Cryogénique",
+      "type": "Glace",
+      "category": "Spécial",
+      "power": 95,
+      "accuracy": 95,
+      "pp": 10
+    },
+    {
+      "name": "Bec Permafrost",
+      "type": "Glace",
+      "category": "Physique",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Poing de Givre",
+      "type": "Glace",
+      "category": "Physique",
+      "power": 75,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Canon Cryogénique",
+      "type": "Glace",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 90,
+      "pp": 10
+    },
+    {
+      "name": "Griffe d'Acier",
+      "type": "Acier",
+      "category": "Physique",
+      "power": 70,
+      "accuracy": 100,
+      "pp": 20
+    },
+    {
+      "name": "Blizzard",
+      "type": "Glace",
+      "category": "Spécial",
+      "power": 110,
+      "accuracy": 70,
+      "pp": 5
+    },
+    {
+      "name": "Tête de Fer",
+      "type": "Acier",
+      "category": "Physique",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Brume Polaire",
+      "type": "Glace",
+      "category": "Statut",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 20
+    },
+    {
+      "name": "Mur de Givre",
+      "type": "Glace",
+      "category": "Statut",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Métalaser",
+      "type": "Acier",
+      "category": "Spécial",
+      "power": 140,
+      "accuracy": 95,
+      "pp": 5
+    },
+    {
+      "name": "Éclats de Glace",
+      "type": "Glace",
+      "category": "Physique",
+      "power": 40,
+      "accuracy": 100,
+      "pp": 30
+    },
+    {
+      "name": "Armure Polaire",
+      "type": "Acier",
+      "category": "Statut",
+      "power": 0,
+      "accuracy": 100,
+      "pp": 15
+    }
+  ],
+  "image_front": "./data/assets/magmar-alola-cryogel-20481-99_front.png",
+  "image_back": null,
+  "animation_gif": null,
+  "prompts": {
+    "front": "Create a premium 3D CGI collectible creature figurine, three-quarter front view, full body visible. A powerful upright duck-like cryogenic monster with the unmistakable broad hooked yellow-orange beak, expressive narrow glowing golden eyes, distinctive heavy brow and recognizable rounded head silhouette of a classic firebird creature. Completely reinvent its anatomy as an arctic steel guardian: smooth pearlescent ice-blue and frosted silver body armor, deep cobalt crystalline plates across its chest and shoulders, translucent turquoise ice ridges replacing its original fiery crest, thick armored thighs, compact powerful arms ending in metallic frost claws. Two large sculpted glacier-like shoulder fins and subtle frozen vapor vents integrated organically into its back. Fine crystalline details, icy cyan internal glow, beautiful rounded sculptural proportions, premium matte-satin vinyl and clay material, glossy glass-like 3D eyes. Blender Cycles, Nintendo Amiibo and Super Smash Bros. Ultimate collectible quality. Clean studio lighting, isolated full-body character, perfectly solid pure white background (#FFFFFF), no floor, absolutely zero ground shadow, no text, no outlines, no cel shading, no 2D illustration.",
+    "back": "Edit the exact established cryogenic duck-like creature figurine into a true three-quarter BACK battle view. Its entire body, head and hooked beak MUST face toward the RIGHT side of the frame, in lost profile, NEVER facing left and NEVER looking back at the camera. Preserve the exact icy blue, pearlescent silver, cobalt and turquoise palette, original proportions, crystalline crest, shoulder fins, armored anatomy and matte-satin sculpted vinyl material. Clearly reveal the integrated glacier armor, rear crystalline ridges and frozen vapor vents. Full body visible, premium Blender Cycles 3D collectible figurine, solid pure white background (#FFFFFF), no floor and absolutely zero ground shadow.",
+    "gif": "Generate a seamless looping animated GIF, square 1:1, fixed camera, solid pure black #000000 background. Animate this exact icy blue, silver and cobalt armored duck-like cryogenic creature executing Éruption Cryogénique: it draws in icy energy, raises its head, opens its beak and releases a spectacular compressed turquoise-white freezing eruption with crystalline particles and a circular frost shockwave. It then returns smoothly to its original idle stance. Preserve the exact established creature design and proportions. No text, no UI.",
+    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000). Animate this exact icy blue, silver and cobalt armored duck-like cryogenic creature executing Éruption Cryogénique with dynamic Nintendo-style 3D motion: it gathers glowing cyan energy, thrusts its head forward, fires a powerful concentrated freezing blast, and releases a crystalline frost shockwave before returning smoothly to its idle battle stance. Preserve the exact established model, colors, anatomy and proportions. No scene cuts, no text, no UI."
+  },
+  "created_at": "2026-12-20T16:38:31Z"
+}
