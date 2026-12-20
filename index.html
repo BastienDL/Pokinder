@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=2.5.0" />
+  <link rel="stylesheet" href="./css/style.css?v=2.7.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -130,10 +130,17 @@
 
       <!-- RECHERCHE + TRI + TYPE -->
       <div class="search-controls">
-        <input id="matchSearchInput" class="search-input" type="search" placeholder="Rechercher nom ou parent..." autocomplete="off" />
-        <select id="matchTypeFilter" class="mini-select" aria-label="Filtrer par type">
+        <div class="search-input-wrap">
+          <input id="matchSearchInput" class="search-input" type="search" placeholder="Rechercher nom ou parent..." autocomplete="off" />
+          <button class="search-clear-btn" id="matchSearchClearBtn" type="button" title="Effacer la recherche" aria-label="Effacer la recherche" hidden>✕</button>
+        </div>
+        <select id="matchTypeFilter" class="mini-select" aria-label="Filtrer par type" hidden>
           <option value="">Tous types</option>
         </select>
+        <button id="matchTypePickerBtn" class="mini-select type-picker-trigger" type="button" aria-haspopup="dialog">
+          <span id="matchTypePickerLabel">Tous types</span>
+          <span class="type-picker-caret">▾</span>
+        </button>
         <select id="matchSortSelect" class="mini-select" aria-label="Trier par">
           <option value="recent">Récents</option>
           <option value="note">Note ↓</option>
@@ -146,6 +153,8 @@
 
       <div class="filter-bar" id="matchesFilters">
         <button class="filter-chip super-chip active" data-filter="superliked" type="button">★ Super-liké</button>
+        <button class="filter-chip mega-chip" data-filter="mega" type="button">⚡ Méga</button>
+        <button class="filter-chip alola-chip" data-filter="alola" type="button">🌴 Alola</button>
         <button class="filter-chip" data-filter="approved" type="button">Liké</button>
         <button class="filter-chip" data-filter="pending" type="button">En attente</button>
         <button class="filter-chip" data-filter="all" type="button">Tous</button>
@@ -223,11 +232,11 @@
       </p>
 
       <div class="fusion-mode-tabs">
-        <button class="asset-tab-btn active" id="fusionTabRandom" type="button">Série aléatoire (×3)</button>
-        <button class="asset-tab-btn" id="fusionTabManual" type="button">Choix des 2 parents</button>
+        <button class="asset-tab-btn active" id="fusionTabManual" type="button">Choix des 2 parents</button>
+        <button class="asset-tab-btn" id="fusionTabRandom" type="button">Série aléatoire (×3)</button>
       </div>
 
-      <div id="fusionRandomBox">
+      <div id="fusionRandomBox" hidden>
         <div class="field">
           <label for="fusionCount">Nombre de fusions aléatoires (1 à 3)</label>
           <select id="fusionCount" class="full-select">
@@ -238,7 +247,7 @@
         </div>
       </div>
 
-      <div id="fusionManualBox" hidden>
+      <div id="fusionManualBox">
         <div class="fusion-visual-picker">
           <div class="fusion-parent-card" id="pickParentABtn" role="button" tabindex="0" title="Choisir le Parent 1">
             <span class="fusion-parent-tag">Parent 1</span>
@@ -249,7 +258,8 @@
           </div>
 
           <div class="fusion-center-col">
-            <button class="fusion-mega-btn" id="megaFormBtn" type="button" title="Activer le mode Méga-Forme (Parent 2 = Parent 1)" aria-pressed="false">MÉGA</button>
+            <button class="fusion-mega-btn" id="megaFormBtn" type="button" title="Activer le mode Méga-Forme" aria-pressed="false">MÉGA</button>
+            <button class="fusion-alola-btn" id="alolaFormBtn" type="button" title="Activer le mode Forme d'Alola (alternative)" aria-pressed="false">ALOLA</button>
             <button class="fusion-swap-btn" id="swapParentsBtn" type="button" title="Inverser Parent 1 et Parent 2" aria-label="Inverser Parent 1 et Parent 2">↔️</button>
           </div>
 
@@ -257,6 +267,7 @@
             <span class="fusion-parent-tag">Parent 2</span>
             <button class="fusion-dice-btn" id="diceParentBBtn" type="button" title="Tirer Parent 2 au hasard">🎲</button>
             <img id="fusionParentBImg" src="" alt="Parent 2" />
+            <div class="fusion-special-sticker" id="fusionParentBSticker" hidden></div>
             <strong id="fusionParentBName">Aquali</strong>
             <span class="fusion-parent-num" id="fusionParentBNum">#134</span>
           </div>
@@ -524,7 +535,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v2.5.0)</strong>
+          <strong>Mise à jour &amp; Cache (v2.7.0)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -533,7 +544,7 @@
   </div>
 
   <script>
-    window.POKINDER_VERSION = "2.5.0";
+    window.POKINDER_VERSION = "2.7.0";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -545,11 +556,24 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=2.5.0"></script>
-  <script src="./js/github-bridge.js?v=2.5.0"></script>
-  <script src="./js/app.js?v=2.5.0"></script>
+  <script src="./js/data-demo.js?v=2.7.0"></script>
+  <script src="./js/github-bridge.js?v=2.7.0"></script>
+  <script src="./js/app.js?v=2.7.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.5.0</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.7.0</div>
+
+  <!-- MODALE SÉLECTEUR DE TYPE VISUEL (POKEAPI) — V2.7.0 -->
+  <div class="modal" id="typePickerModal" aria-hidden="true">
+    <div class="sheet type-picker-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Filtrer par type</h3>
+        <button class="ghost-btn" type="button" data-close-modal="typePickerModal">Fermer</button>
+      </div>
+      <button class="type-all-btn active" id="typePickerAllBtn" type="button">✨ Tous les types</button>
+      <div class="type-picker-grid" id="typePickerGrid"></div>
+    </div>
+  </div>
 </body>
 </html>
