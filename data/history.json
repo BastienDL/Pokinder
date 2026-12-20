@@ -1,5 +1,142 @@
 [
   {
+    "id": "raikizarre-83025-99",
+    "name": "Raikizarre",
+    "parents": [
+      "Raikou",
+      "Florizarre"
+    ],
+    "types": [
+      "Électrik",
+      "Plante"
+    ],
+    "category": "Pokémon Tigre Floral",
+    "signature_move": "Orage Pollinique",
+    "fx_color": "#FACC15",
+    "lore": "La fleur tropicale qui ceint son cou capte l'énergie solaire pour la convertir en décharges statiques dans ses étamines lumineuses. Lorsqu'il bondit à travers la jungle, l'étoile au bout de sa queue-liane déclenche une pluie d'étincelles dorées.",
+    "stats": {
+      "PV": 86,
+      "ATK": 83,
+      "DEF": 80,
+      "ATK S": 110,
+      "DEF S": 100,
+      "VIT": 96
+    },
+    "moves": [
+      {
+        "name": "Orage Pollinique",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Tempête Verte",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 130,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Change Éclair",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Bombe Beurk",
+        "type": "Poison",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Éco-Sphère",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Coup d'Jus",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Telluriforce",
+        "type": "Sol",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Ball'Ombre",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Plénitude",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Synthèse",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/raikizarre-83025-99_front.png",
+    "image_back": "./data/assets/raikizarre-83025-99_back.png",
+    "animation_gif": "./data/assets/raikizarre-83025-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front agile battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original majestic quadrupedal saber-toothed botanical thunder-tiger creature with powerful stylized Nintendo proportions and smooth rounded tactile PVC volumes. Sleek muscular sea-teal and turquoise-emerald matte-satin feline body marked with jagged deep-forest lightning-bolt tiger stripes along its flanks and legs, paired with a fluffy pale-cream chest ruff. Fierce noble saber-toothed feline head with glossy 3D glowing amber-gold glass eyes, twin curved pearl-ivory saber fangs, tufted teal ears, and a sculpted dark-emerald and brushed-gold botanical forehead crest holding a glowing golden-amber pollen gem. Original organic traits: a sweeping botanical storm-bloom mane made of lush layered dark-emerald tropical palm fronds cradling vibrant crimson-coral spotted flower petals and glowing golden-yellow electric stamens around its neck and shoulders; mossy-gold vine cuffs wrapped around its ankles; and a supple dark-green vine tail curving behind its back tipped with a radiant translucent golden-amber crystal star blossom. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted 3D matte-satin vinyl quadrupedal saber-toothed botanical thunder-tiger figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its sleek sea-teal back marked with jagged deep-forest lightning-bolt tiger stripes, the lush rear layers of its dark-emerald tropical palm-frond cape and vibrant crimson-coral spotted flower petals with glowing golden-yellow electric stamens framing its neck and shoulders, its sturdy clawed tiger paws with mossy-gold vine ankle cuffs, and its supple dark-green vine tail curving cleanly upward to hold the radiant translucent golden-amber crystal star blossom. Identical Nintendo 3D figurine materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted sea-teal botanical saber-toothed tiger creature crouching into a fierce pounce stance as its golden forehead gem, glowing electric flower stamens, and translucent amber crystal star tail flare brightly; it lets out a roar and whips its vine tail overhead, unleashing a swirling storm of crackling golden-yellow lightning bolts and luminous emerald-pollen petals before settling smoothly back into its agile idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted sea-teal botanical saber-toothed tiger creature bracing its clawed paws as its golden forehead gem, crimson-coral bloom stamens, and glowing translucent amber star tail ignite with crackling solar-electric energy; it rears slightly with a fierce roar and sweeps its vine tail forward to unleash a surging tempest of golden lightning arcs, shimmering emerald pollen, and reactive warm light across its matte-satin vinyl coat, then settles smoothly back into its poised idle battle stance. Dynamic Nintendo 3D motion, no scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T03:02:35Z",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-20T23:42:28Z",
+    "approved_at": "2026-12-20T23:42:28Z",
+    "at": "2026-12-20T23:42:28Z"
+  },
+  {
     "id": "nimbopapil-50176-72",
     "name": "Nimbopapil",
     "parents": [
@@ -1626,140 +1763,6 @@
       "gif": "Single unbroken continuous 3-second shot, fixed camera, solid pure pitch-black background (#000000). Animate the exact amphibious sea-dragon creature from the reference image in its battle stance: it plants its webbed paws, arches its neck frill, and charges its chest hydro-orb with bright turquoise energy before lunging forward to unleash a swirling aqua-teal abyssal beam toward the right, casting dynamic reactive cyan lighting across its glossy eyes and satin scales, then smoothly recoils back into its alert idle stance. No scene cuts, no dialogue, no text."
     },
     "created_at": "2026-12-18T08:29:55Z",
-    "status": "pending",
-    "at": "2026-12-20T17:53:52Z"
-  },
-  {
-    "id": "raikizarre-83025-99",
-    "name": "Raikizarre",
-    "parents": [
-      "Raikou",
-      "Florizarre"
-    ],
-    "types": [
-      "Électrik",
-      "Plante"
-    ],
-    "category": "Pokémon Tigre Floral",
-    "signature_move": "Orage Pollinique",
-    "fx_color": "#FACC15",
-    "lore": "La fleur tropicale qui ceint son cou capte l'énergie solaire pour la convertir en décharges statiques dans ses étamines lumineuses. Lorsqu'il bondit à travers la jungle, l'étoile au bout de sa queue-liane déclenche une pluie d'étincelles dorées.",
-    "stats": {
-      "PV": 86,
-      "ATK": 83,
-      "DEF": 80,
-      "ATK S": 110,
-      "DEF S": 100,
-      "VIT": 96
-    },
-    "moves": [
-      {
-        "name": "Orage Pollinique",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 100,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Giga-Sangsue",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Tonnerre",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Tempête Verte",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 130,
-        "accuracy": 90,
-        "pp": 5
-      },
-      {
-        "name": "Change Éclair",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Bombe Beurk",
-        "type": "Poison",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Éco-Sphère",
-        "type": "Plante",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Coup d'Jus",
-        "type": "Électrik",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Telluriforce",
-        "type": "Sol",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Ball'Ombre",
-        "type": "Spectre",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Plénitude",
-        "type": "Psy",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 20
-      },
-      {
-        "name": "Synthèse",
-        "type": "Plante",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 5
-      }
-    ],
-    "image_front": "./data/assets/raikizarre-83025-99_front.png",
-    "image_back": "./data/assets/raikizarre-83025-99_back.png",
-    "animation_gif": "./data/assets/raikizarre-83025-99_attack.webp",
-    "prompts": {
-      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front agile battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original majestic quadrupedal saber-toothed botanical thunder-tiger creature with powerful stylized Nintendo proportions and smooth rounded tactile PVC volumes. Sleek muscular sea-teal and turquoise-emerald matte-satin feline body marked with jagged deep-forest lightning-bolt tiger stripes along its flanks and legs, paired with a fluffy pale-cream chest ruff. Fierce noble saber-toothed feline head with glossy 3D glowing amber-gold glass eyes, twin curved pearl-ivory saber fangs, tufted teal ears, and a sculpted dark-emerald and brushed-gold botanical forehead crest holding a glowing golden-amber pollen gem. Original organic traits: a sweeping botanical storm-bloom mane made of lush layered dark-emerald tropical palm fronds cradling vibrant crimson-coral spotted flower petals and glowing golden-yellow electric stamens around its neck and shoulders; mossy-gold vine cuffs wrapped around its ankles; and a supple dark-green vine tail curving behind its back tipped with a radiant translucent golden-amber crystal star blossom. Soft volumetric studio lighting.",
-      "back": "Render the EXACT same sculpted 3D matte-satin vinyl quadrupedal saber-toothed botanical thunder-tiger figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its sleek sea-teal back marked with jagged deep-forest lightning-bolt tiger stripes, the lush rear layers of its dark-emerald tropical palm-frond cape and vibrant crimson-coral spotted flower petals with glowing golden-yellow electric stamens framing its neck and shoulders, its sturdy clawed tiger paws with mossy-gold vine ankle cuffs, and its supple dark-green vine tail curving cleanly upward to hold the radiant translucent golden-amber crystal star blossom. Identical Nintendo 3D figurine materials, colors, and proportions.",
-      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted sea-teal botanical saber-toothed tiger creature crouching into a fierce pounce stance as its golden forehead gem, glowing electric flower stamens, and translucent amber crystal star tail flare brightly; it lets out a roar and whips its vine tail overhead, unleashing a swirling storm of crackling golden-yellow lightning bolts and luminous emerald-pollen petals before settling smoothly back into its agile idle battle stance. No text, no UI.",
-      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted sea-teal botanical saber-toothed tiger creature bracing its clawed paws as its golden forehead gem, crimson-coral bloom stamens, and glowing translucent amber star tail ignite with crackling solar-electric energy; it rears slightly with a fierce roar and sweeps its vine tail forward to unleash a surging tempest of golden lightning arcs, shimmering emerald pollen, and reactive warm light across its matte-satin vinyl coat, then settles smoothly back into its poised idle battle stance. Dynamic Nintendo 3D motion, no scene cuts, no text, no UI."
-    },
-    "created_at": "2026-12-20T03:02:35Z",
     "status": "pending",
     "at": "2026-12-20T17:53:52Z"
   },
