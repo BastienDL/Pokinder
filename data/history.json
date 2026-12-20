@@ -1,5 +1,139 @@
 [
   {
+    "id": "caninos-d-alola-38412-99",
+    "name": "Caninos d'Alola",
+    "parents": [
+      "Caninos",
+      "Alola"
+    ],
+    "types": [
+      "Glace",
+      "Roche"
+    ],
+    "category": "Pokémon Sérac Gardien",
+    "signature_move": "Croc Givre-Sérac",
+    "fx_color": "#38BDF8",
+    "lore": "Adapté aux crêtes glacières d'Alola, il a troqué sa fourrure ardente contre une collerette de séracs bleutés qui réfracte le blizzard. Ses cornes cristallines vibrent comme un carillon avant de déclencher des avalanches ciblées.",
+    "stats": {
+      "PV": 65,
+      "ATK": 82,
+      "DEF": 68,
+      "ATK S": 74,
+      "DEF S": 62,
+      "VIT": 73
+    },
+    "moves": [
+      {
+        "name": "Croc Givre-Sérac",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Éboulement",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Pouvoir Antique",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Éclats Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Vitesse Extrême",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lyophilisation",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Lance-Roc",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 25,
+        "accuracy": 90,
+        "pp": 15
+      },
+      {
+        "name": "Hurlement",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Voile Aurore",
+        "type": "Glace",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Poliroche",
+        "type": "Roche",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/caninos-d-alola-38412-99_front.png",
+    "image_back": "./data/assets/caninos-d-alola-38412-99_back.png",
+    "animation_gif": "./data/assets/caninos-d-alola-38412-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original radical alpine-glacier regional canine guardian creature adapted to a high-altitude ice-shelf biome with stylized Nintendo proportions and smooth rounded tactile PVC volumes. Broad frost-ivory and glacial-white matte-satin body with sculpted ice-blue layered shoulder ruffs replacing a traditional mane, deep cobalt-slate crystalline ridges along the snout and brow, and piercing luminous ice-cyan 3D glass-sphere eyes. Original organic traits: a pair of translucent frost-blue crystalline horn-flares sweeping back from the temples like wind-carved glaciers, and a thick snow-white segmented tail ending in a faceted glacier-crystal plume. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted matte-satin vinyl alpine-glacier canine figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its translucent frost-blue crystalline temple horns, cobalt-slate brow ridge, layered ice-blue shoulder ruffs, frost-ivory back and limbs, and thick snow-white tail ending in a faceted glacier-crystal plume. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted frost-ivory and ice-blue canine guardian bracing its paws as its crystalline horns and glacier tail glow bright cyan; it lunges forward snapping a jagged arc of frost shards and sparkling ice mist before returning smoothly to its idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted frost-ivory and ice-blue canine guardian planting its stance as its translucent horns and layered ice-blue ruff pulse with cold cyan light; it lunges forward unleashing a swirling burst of faceted ice crystals and shimmering snow shards with reactive light across its matte-satin body, then returns smoothly to its idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T12:02:49Z",
+    "status": "pending",
+    "at": "2026-12-20T13:08:42Z"
+  },
+  {
     "id": "mega-electhor-65634-99",
     "name": "Méga-Électhor",
     "parents": [
