@@ -1,5 +1,138 @@
 [
   {
+    "id": "spoink-d-alola-84219-99",
+    "name": "Spoink d'Alola",
+    "parents": [
+      "Spoink",
+      "Alola"
+    ],
+    "types": [
+      "Psy",
+      "Acier"
+    ],
+    "category": "Pokémon Bobine Cristal",
+    "signature_move": "Onde Améthyste",
+    "fx_color": "#A855F7",
+    "lore": "Dans les canyons magnétiques d'Alola, sa queue s'est muée en une bobine d'acier et de bronze qui génère un champ électrique à chaque rebond. L'orbe d'améthyste posé sur sa tête amplifie ses ondes psychiques tant qu'il ne cesse jamais de sauter.",
+    "stats": {
+      "PV": 55,
+      "ATK": 25,
+      "DEF": 60,
+      "ATK S": 75,
+      "DEF S": 70,
+      "VIT": 45
+    },
+    "moves": [
+      {
+        "name": "Onde Améthyste",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Luminocanon",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Choc Psy",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Rayon Gemme",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Coup d'Jus",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Miroi-Tir",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 65,
+        "accuracy": 85,
+        "pp": 10
+      },
+      {
+        "name": "Rayon Signal",
+        "type": "Insecte",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Rebond",
+        "type": "Vol",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 85,
+        "pp": 5
+      },
+      {
+        "name": "Plénitude",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Mur de Fer",
+        "type": "Acier",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 15
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/spoink-d-alola-84219-99_front.png",
+    "image_back": "./data/assets/spoink-d-alola-84219-99_back.png",
+    "animation_gif": "./data/assets/spoink-d-alola-84219-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original radical magnetic-desert regional bouncing piglet creature adapted to a high-voltage obsidian canyon biome, with stylized Nintendo proportions and smooth rounded tactile PVC volumes. PRESERVE THE EXACT ICONIC HEAD AND FACE: a plump rounded sculpted matte slate-charcoal piglet head with a small flattened rounded dusty-rose snout, two compact flopped pointed ears tilted slightly outward, and cute glossy oval 3D glass-sphere eyes with bright electric-amber irises and a focused playful expression. Organic regional body substitution: its lower body tapers seamlessly into a sturdy coiled matte-bronze and brushed-steel electromagnetic spring tail that compresses tightly under its round obsidian-slate belly, with subtle glowing cyan-violet static rings tucked inside the metal coils. Original signature trait: balanced cleanly atop its head without floating too far is a large faceted translucent royal-amethyst crystal geode orb encased in a thin sculpted brushed-gold magnetic ring collar. Soft volumetric studio lighting.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted 3D matte-satin vinyl magnetic-desert bouncing piglet figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently display the back of its plump matte slate-charcoal rounded head and small ears, the large faceted translucent royal-amethyst crystal geode orb resting in its thin brushed-gold magnetic collar on top of its head, its smooth rounded back, and its thick coiled matte-bronze and brushed-steel electromagnetic spring tail with subtle glowing cyan-violet rings. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted slate-charcoal bouncing piglet figurine compressing its coiled bronze-and-steel spring tail tightly as the royal-amethyst crystal orb atop its head flares electric violet and cyan; it bounces upward releasing a pulsing ring of glowing magnetic-violet shockwaves and sparkling static arcs before landing smoothly back into its idle bouncing stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted slate-charcoal bouncing piglet figurine compressing its coiled bronze-and-steel electromagnetic spring tail tightly as the brushed-gold collar and faceted royal-amethyst crystal orb atop its head flare with glowing violet-cyan energy; it springs straight upward in dynamic Nintendo 3D motion unleashing a radiant concentric burst of electric violet psychic-magnetic rings and metallic sparks with reactive lighting across its matte-satin body, then lands smoothly back into its poised idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T19:28:00Z",
+    "status": "pending"
+  },
+  {
     "id": "suikhlass-5994-93",
     "name": "Suikhlass",
     "parents": [
