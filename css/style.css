@@ -5689,3 +5689,44 @@ video.tcg-sprite-gif {
 .import-thumb-box video[hidden] {
   display: none !important;
 }
+
+
+/* =========================================================
+   V2.8.0 : BARRE DU HAUT ÉPURÉE & MASQUAGE AUTO BOUTON PWA
+   ========================================================= */
+
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  #installPwaBtn,
+  .pwa-btn {
+    display: none !important;
+  }
+}
+
+#installPwaBtn.is-installed,
+#installPwaBtn[hidden] {
+  display: none !important;
+}
+
+.topbar {
+  gap: 10px;
+}
+
+.topbar-center {
+  margin-right: auto;
+  margin-left: 2px;
+}
+
+.top-actions {
+  gap: 8px;
+}
+
+.quick-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-actions-list #replayAllBtn.is-demo {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+}
