@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=2.8.1" />
+  <link rel="stylesheet" href="./css/style.css?v=3.0.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -534,7 +534,37 @@
         <button class="ghost-btn" id="clearGhBtn" type="button">Effacer</button>
       </div>
 
-      <div class="pwa-install-card">
+      <div class="pwa-install-card v3-profile-card">
+        <div>
+          <strong>Profil actif : <span id="settingsProfileName">Non défini</span></strong>
+          <p id="settingsProfilePath">users/profil/profil.json • Import / Export isolé</p>
+        </div>
+        <button class="ghost-btn" id="settingsOpenProfileBtn" type="button">👤 Profil</button>
+      </div>
+
+      <div class="v3-local-keys-box">
+        <div class="v3-local-keys-head">
+          <strong>Clés API IA personnelles (optionnel)</strong>
+          <span class="v3-local-badge">🔒 100 % local</span>
+        </div>
+        <p class="sheet-desc" style="margin:4px 0 8px;">
+          Stockées uniquement sur cet appareil (jamais incluses dans <code>profil.json</code> ni partagées). Tu peux swiper et voter sans aucune clé.
+        </p>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="localGeminiKey">Clé API Gemini personnelle</label>
+          <input id="localGeminiKey" type="password" placeholder="AIza..." autocomplete="off" />
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label for="localFalKey">Clé API fal.ai personnelle</label>
+          <input id="localFalKey" type="password" placeholder="fal_..." autocomplete="off" />
+        </div>
+        <div class="sheet-footer-actions" style="margin-top:4px;">
+          <button class="ghost-btn" style="flex:1" id="saveLocalAiKeysBtn" type="button">💾 Enregistrer mes clés locales</button>
+          <button class="ghost-btn" id="clearLocalAiKeysBtn" type="button">Effacer</button>
+        </div>
+      </div>
+
+      <div class="pwa-install-card" style="margin-top:8px;">
         <div>
           <strong>Application mobile (PWA)</strong>
           <p id="pwaStatusText">Installe Pokinder sur ton écran d'accueil en plein écran.</p>
@@ -555,7 +585,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v2.8.1)</strong>
+          <strong>Mise à jour &amp; Cache (v3.0.0)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -623,6 +653,10 @@
         <button class="ghost-btn" type="button" data-close-modal="quickActionsModal">Fermer</button>
       </div>
       <div class="quick-actions-list">
+        <button class="sort-option-btn quick-profile-btn" id="quickProfileBtn" type="button">
+          <span class="sort-opt-ico">👤</span>
+          <span class="sort-opt-meta"><strong id="quickProfileName">Mon Profil</strong><small id="quickProfileSub">Changer de profil, exporter ou importer profil.json</small></span>
+        </button>
         <button class="sort-option-btn" id="replayAllBtn" type="button">
           <span class="sort-opt-ico">↻</span>
           <span class="sort-opt-meta"><strong>Rejouer All</strong><small>Remettre tous les Pokémon en jeu dans le Swipe</small></span>
@@ -643,8 +677,107 @@
     </div>
   </div>
 
+  <!-- MODALE D'ACCUEIL PREMIÈRE ARRIVÉE (ONBOARDING) — V3.0.0 -->
+  <div class="modal-backdrop" id="onboardingModal" data-lock-backdrop="true">
+    <div class="sheet onboarding-sheet">
+      <div class="sheet-handle"></div>
+      <div class="onboarding-hero">
+        <div class="onboarding-badge">Pokinder v3.0.0 • Multi-profils</div>
+        <h2>Bienvenue sur Pokinder !</h2>
+        <p>
+          Explore le catalogue commun de fusions, Méga et Alola tout en gardant <strong>tes propres likes, super likes et historique</strong> dans ton fichier <code>profil.json</code>.
+        </p>
+      </div>
+
+      <div id="onboardingExistingBox" class="v3-section" hidden>
+        <label class="v3-label">Profils déjà présents sur cet appareil</label>
+        <div class="v3-profile-chips" id="onboardingExistingList"></div>
+      </div>
+
+      <div class="v3-section">
+        <label class="v3-label" for="onboardingNameInput">Ton prénom ou pseudo</label>
+        <input id="onboardingNameInput" class="v3-input" type="text" placeholder="ex: Bastien, Lucas, Chloé..." autocomplete="off" maxlength="32" />
+        <div class="v3-slug-hint" id="onboardingSlugHint">Fichier dédié : <code>users/mon-profil/profil.json</code></div>
+      </div>
+
+      <div class="v3-section v3-import-inline">
+        <div class="v3-import-inline-head">
+          <span>Tu as déjà un <code>profil.json</code> ?</span>
+          <label class="ghost-btn v3-file-label" for="onboardingImportFile">📥 Importer</label>
+          <input type="file" id="onboardingImportFile" accept=".json,application/json" hidden />
+        </div>
+        <div class="v3-import-preview" id="onboardingImportPreview" hidden></div>
+      </div>
+
+      <div class="v3-privacy-note">
+        🔒 <strong>Clés API 100 % locales :</strong> aucune clé n'est partagée ni incluse dans <code>profil.json</code>. Tu peux swiper, liker et découvrir tout le catalogue sans aucune clé.
+      </div>
+
+      <button class="primary-btn v3-start-btn" id="onboardingStartBtn" type="button">🚀 Commencer à swiper</button>
+    </div>
+  </div>
+
+  <!-- MODALE MON PROFIL & IMPORT / EXPORT PROFIL.JSON — V3.0.0 -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="sheet profile-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Mon Profil (v3.0.0)</h3>
+        <button class="ghost-btn" type="button" data-close-modal="profileModal">Fermer</button>
+      </div>
+
+      <div class="v3-active-banner">
+        <div class="v3-avatar" id="profileAvatarLetter">B</div>
+        <div class="v3-active-meta">
+          <strong id="profileActiveDisplayName">Bastien</strong>
+          <small id="profileActivePath">users/bastien/profil.json</small>
+        </div>
+        <button class="ghost-btn" id="exportProfileBtn" type="button">⬇ Exporter</button>
+      </div>
+
+      <div class="v3-stats-grid" id="profileStatsGrid">
+        <div class="v3-stat-pill"><span>💚 Likés</span><strong id="profStatApproved">0</strong></div>
+        <div class="v3-stat-pill"><span>★ Super</span><strong id="profStatSuper">0</strong></div>
+        <div class="v3-stat-pill"><span>✖ Rejetés</span><strong id="profStatRejected">0</strong></div>
+        <div class="v3-stat-pill"><span>⏳ Attente</span><strong id="profStatPending">0</strong></div>
+      </div>
+
+      <div class="v3-section">
+        <div class="v3-section-head">
+          <label class="v3-label">Changer ou créer un profil local</label>
+          <button class="ghost-btn v3-mini-btn" id="reopenOnboardingBtn" type="button">✨ Écran d'accueil</button>
+        </div>
+        <div class="v3-profile-chips" id="profileSwitcherList"></div>
+        <div class="v3-new-profile-row">
+          <input id="newProfileNameInput" class="v3-input" type="text" placeholder="Nouveau profil (ex: Alex)" maxlength="32" autocomplete="off" />
+          <button class="ghost-btn" id="createProfileBtn" type="button">+ Créer</button>
+        </div>
+      </div>
+
+      <div class="v3-section">
+        <div class="v3-section-head">
+          <label class="v3-label">Importer un profil.json</label>
+          <button class="ghost-btn v3-mini-btn" id="fetchRepoProfileBtn" type="button">☁ Charger depuis GitHub</button>
+        </div>
+        <div class="v3-import-actions">
+          <label class="ghost-btn v3-file-label" style="flex:1; text-align:center;" for="profileImportFile">📂 Choisir un fichier profil.json</label>
+          <input type="file" id="profileImportFile" accept=".json,application/json" hidden />
+        </div>
+        <div class="v3-merge-mode-row">
+          <label class="v3-radio-chip"><input type="radio" name="profileImportMode" value="merge" checked /><span>Fusion intelligente</span></label>
+          <label class="v3-radio-chip"><input type="radio" name="profileImportMode" value="replace" /><span>Remplacer tout</span></label>
+        </div>
+        <div class="v3-import-preview" id="profileImportPreview" hidden></div>
+        <div class="v3-regression-warn" id="profileRegressionWarn" hidden>
+          ⚠ Ce fichier <code>profil.json</code> est <strong>plus ancien</strong> que ton état local. Confirme explicitement si tu veux l'appliquer.
+        </div>
+        <button class="primary-btn" id="confirmProfileImportBtn" type="button" style="width:100%; margin-top:8px;" hidden>✅ Appliquer cet import</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    window.POKINDER_VERSION = "2.8.1";
+    window.POKINDER_VERSION = "3.0.0";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -656,12 +789,12 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=2.8.1"></script>
-  <script src="./js/github-bridge.js?v=2.8.1"></script>
-  <script src="./js/app.js?v=2.8.1"></script>
+  <script src="./js/data-demo.js?v=3.0.0"></script>
+  <script src="./js/github-bridge.js?v=3.0.0"></script>
+  <script src="./js/app.js?v=3.0.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.8.1</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v3.0.0</div>
 
 </body>
 </html>

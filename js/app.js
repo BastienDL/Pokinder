@@ -88,6 +88,7 @@
   let approved = JSON.parse(localStorage.getItem("pokinder_approved") || "[]");
   let superlikes = JSON.parse(localStorage.getItem("pokinder_superlikes") || "[]");
   let remoteHistory = [];
+  let sharedCatalogMap = new Map(); // Catalogue commun en lecture (v3.0.0)
   let currentView = "studio"; // studio | arena | stats
   let currentPage = "swipe"; // swipe | matches
   let currentFilter = "superliked";
@@ -136,7 +137,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.8.1";
+  const APP_VERSION = window.POKINDER_VERSION || "3.0.0";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -1075,6 +1076,17 @@
         });
       }
     } catch { /* ignore */ }
+
+    // V3.0.0 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    sharedCatalogMap = new Map();
+    [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
+      if (x && x.id && !sharedCatalogMap.has(x.id)) {
+        sharedCatalogMap.set(x.id, { ...x });
+      }
+    });
+    if (typeof applyActiveProfileToCatalog === "function") {
+      applyActiveProfileToCatalog();
+    }
   }
 
   async function loadDeck(notify = false) {
@@ -1258,6 +1270,7 @@
         localStorage.setItem("pokinder_approved", JSON.stringify(approved));
         localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
       }
+      if (typeof recordProfileAction === "function" && !isDemoReplay) recordProfileAction(item.id, "superlike");
       triggerSuperLikeWahou();
       showToast(isDemoReplay ? `🌟 Super Like sur ${item.name} !` : `🌟 ${item.name} — Super Like + Matchs !`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
@@ -1271,6 +1284,7 @@
       if (!isDemoReplay) {
         localStorage.setItem("pokinder_approved", JSON.stringify(approved));
       }
+      if (typeof recordProfileAction === "function" && !isDemoReplay) recordProfileAction(item.id, "like");
       showToast(isDemoReplay ? `💚 Match avec ${item.name} !` : `💚 ${item.name} passé en Validé !`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
         enqueueGitHubDispatch("pokinder_approve", { id: item.id, name: item.name });
@@ -1285,6 +1299,7 @@
         localStorage.setItem("pokinder_approved", JSON.stringify(approved));
         localStorage.setItem("pokinder_superlikes", JSON.stringify(superlikes));
       }
+      if (typeof recordProfileAction === "function" && !isDemoReplay) recordProfileAction(item.id, "dislike");
       showToast(isDemoReplay ? `✖ ${item.name} passé` : `✖ ${item.name} passé en Rejeté`);
       if (!isDemoReplay && window.GitHubBridge.isConfigured()) {
         enqueueGitHubDispatch("pokinder_reject", { id: item.id, name: item.name });
@@ -2959,7 +2974,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.8.1
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.0.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3232,6 +3247,7 @@
       image_front: `./data/assets/${uid}_front.png`,
       image_back: backFile ? `./data/assets/${uid}_back.png` : null,
       animation_gif: gifFile ? `./data/assets/${uid}_attack.webp` : null,
+      created_by: String(rawCard.created_by || (typeof getActiveProfileDisplayName === "function" ? getActiveProfileDisplayName() : "") || "").trim() || undefined,
       created_at: String(rawCard.created_at || nowIso)
     };
 
@@ -3709,7 +3725,7 @@
   });
 
   document.querySelectorAll(".modal-backdrop").forEach(m => {
-    m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
+    m.addEventListener("click", (e) => { if (e.target === m && m.dataset.lockBackdrop !== "true") m.classList.remove("open"); });
     const sheet = m.querySelector(".sheet");
     if (sheet) {
       let sy = 0, dy = 0, draggingSheet = false;
@@ -3730,7 +3746,7 @@
         if (!draggingSheet) return;
         draggingSheet = false;
         sheet.style.transform = "";
-        if (dy > 70) m.classList.remove("open");
+        if (dy > 70 && m.dataset.lockBackdrop !== "true") m.classList.remove("open");
       });
     }
   });
@@ -3797,7 +3813,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.8.1`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4406,7 +4422,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.8.1</span>
+            <span>© Pokinder V3.0.0</span>
           </div>
         </div>
       </div>
@@ -4424,7 +4440,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.8.1</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4679,7 +4695,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.8.1)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.0.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4969,7 +4985,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.8.1", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.0.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5242,7 +5258,7 @@
   });
 
 
-  // === V2.8.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.0.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5436,6 +5452,656 @@
     step();
   }
 
-    refreshPwaUi();
+
+  /* =========================================================
+     V3.0.0 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     (Catalogue commun en lecture + profil isolé par utilisateur
+      + clés API 100 % locales jamais exportées)
+     ========================================================= */
+  const V3_ACTIVE_PROFILE_KEY = "pokinder_v3_active_profile";
+  const V3_PROFILES_INDEX_KEY = "pokinder_v3_profiles_index";
+  const V3_LOCAL_AI_KEYS = "pokinder_local_ai_keys";
+
+  let activeProfile = null;
+  let pendingProfileImportData = null;
+  let pendingOnboardingImportData = null;
+
+  function slugifyProfileId(name) {
+    const clean = String(name || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 28);
+    return clean || "joueur";
+  }
+
+  function profileStorageKey(slug) {
+    return `pokinder_v3_${slug}_profile`;
+  }
+
+  function getProfilesIndex() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(V3_PROFILES_INDEX_KEY) || "[]");
+      return Array.isArray(arr) ? arr.filter(p => p && p.user_id) : [];
+    } catch { return []; }
+  }
+
+  function saveProfilesIndex(list) {
+    try {
+      localStorage.setItem(V3_PROFILES_INDEX_KEY, JSON.stringify(list));
+    } catch { /* ignore */ }
+  }
+
+  function createEmptyProfile(displayName, slugOverride = null) {
+    const cleanName = String(displayName || "Joueur").trim() || "Joueur";
+    const slug = slugOverride ? slugifyProfileId(slugOverride) : slugifyProfileId(cleanName);
+    const nowIso = new Date().toISOString();
+    return {
+      schema_version: 1,
+      user_id: slug,
+      display_name: cleanName,
+      updated_at: nowIso,
+      last_seen_catalog_rev: APP_VERSION,
+      onboarding_completed_at: nowIso,
+      lists: {
+        pending: [],
+        approved: [],
+        rejected: [],
+        super_liked: []
+      },
+      history: [],
+      prefs: {
+        swipe_cycle_enabled: swipeCycleEnabled,
+        tcg_holo_mode: typeof tcgHoloMode === "string" ? tcgHoloMode : "rainbow",
+        default_sort: currentSort || "recent"
+      }
+    };
+  }
+
+  function validateProfileSchema(obj) {
+    if (!obj || typeof obj !== "object") return { ok: false, reason: "JSON invalide" };
+    if (obj.schema_version !== 1) return { ok: false, reason: `schema_version incompatible (${obj.schema_version})` };
+    if (!obj.lists || typeof obj.lists !== "object") return { ok: false, reason: "Champ 'lists' manquant" };
+    const keys = ["pending", "approved", "rejected", "super_liked"];
+    for (const k of keys) {
+      if (!Array.isArray(obj.lists[k]) || !obj.lists[k].every(v => typeof v === "string")) {
+        return { ok: false, reason: `lists.${k} doit être un tableau de chaînes` };
+      }
+    }
+    return { ok: true };
+  }
+
+  function sanitizeProfileForExport(prof) {
+    // SÉCURITÉ V3.0.0 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    const lists = prof.lists || {};
+    return {
+      schema_version: 1,
+      user_id: slugifyProfileId(prof.user_id || prof.display_name || "joueur"),
+      display_name: String(prof.display_name || prof.user_id || "Joueur").trim(),
+      updated_at: prof.updated_at || new Date().toISOString(),
+      last_seen_catalog_rev: APP_VERSION,
+      onboarding_completed_at: prof.onboarding_completed_at || new Date().toISOString(),
+      lists: {
+        pending: Array.from(new Set(lists.pending || [])),
+        approved: Array.from(new Set(lists.approved || [])),
+        rejected: Array.from(new Set(lists.rejected || [])),
+        super_liked: Array.from(new Set(lists.super_liked || []))
+      },
+      history: Array.isArray(prof.history) ? prof.history.slice(-250) : [],
+      prefs: {
+        swipe_cycle_enabled: Boolean(prof.prefs ? prof.prefs.swipe_cycle_enabled : swipeCycleEnabled),
+        tcg_holo_mode: (prof.prefs && prof.prefs.tcg_holo_mode) || (typeof tcgHoloMode === "string" ? tcgHoloMode : "rainbow"),
+        default_sort: (prof.prefs && prof.prefs.default_sort) || currentSort || "recent"
+      }
+    };
+  }
+
+  function loadStoredProfile(slug) {
+    if (!slug) return null;
+    try {
+      const raw = localStorage.getItem(profileStorageKey(slug));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return validateProfileSchema(parsed).ok ? sanitizeProfileForExport(parsed) : null;
+    } catch { return null; }
+  }
+
+  function persistActiveProfile() {
+    if (!activeProfile) return;
+    activeProfile = sanitizeProfileForExport(activeProfile);
+    try {
+      localStorage.setItem(profileStorageKey(activeProfile.user_id), JSON.stringify(activeProfile));
+      localStorage.setItem(V3_ACTIVE_PROFILE_KEY, activeProfile.user_id);
+      const idx = getProfilesIndex().filter(p => p.user_id !== activeProfile.user_id);
+      idx.unshift({ user_id: activeProfile.user_id, display_name: activeProfile.display_name });
+      saveProfilesIndex(idx);
+    } catch { /* ignore */ }
+    refreshProfileUi();
+  }
+
+  function getActiveProfileDisplayName() {
+    return activeProfile ? activeProfile.display_name : "";
+  }
+
+  function mergeProfilesSmart(localProf, importedProf, mode = "merge") {
+    const cleanImp = sanitizeProfileForExport(importedProf);
+    if (mode === "replace") {
+      return {
+        ...cleanImp,
+        user_id: localProf ? localProf.user_id : cleanImp.user_id,
+        display_name: localProf ? localProf.display_name : cleanImp.display_name,
+        updated_at: new Date().toISOString()
+      };
+    }
+    const base = localProf ? sanitizeProfileForExport(localProf) : createEmptyProfile(cleanImp.display_name, cleanImp.user_id);
+    const localTime = Date.parse(base.updated_at || "") || 0;
+    const impTime = Date.parse(cleanImp.updated_at || "") || 0;
+    const impWins = impTime >= localTime;
+
+    const statusOf = (p, id) => {
+      if (p.lists.approved.includes(id)) return "approved";
+      if (p.lists.rejected.includes(id)) return "rejected";
+      if (p.lists.pending.includes(id)) return "pending";
+      return null;
+    };
+    const rank = { approved: 3, rejected: 2, pending: 1 };
+
+    const allIds = new Set([
+      ...base.lists.approved, ...base.lists.rejected, ...base.lists.pending, ...base.lists.super_liked,
+      ...cleanImp.lists.approved, ...cleanImp.lists.rejected, ...cleanImp.lists.pending, ...cleanImp.lists.super_liked
+    ]);
+
+    const approvedIds = [];
+    const rejectedIds = [];
+    const pendingIds = [];
+    const superSet = new Set([...base.lists.super_liked, ...cleanImp.lists.super_liked]);
+
+    allIds.forEach(id => {
+      const sLoc = statusOf(base, id);
+      const sImp = statusOf(cleanImp, id);
+      let chosen = sLoc || sImp || "pending";
+      if (sLoc && sImp && sLoc !== sImp) {
+        if (localTime !== impTime) {
+          chosen = impWins ? sImp : sLoc;
+        } else {
+          chosen = (rank[sImp] || 0) >= (rank[sLoc] || 0) ? sImp : sLoc;
+        }
+      }
+      if (chosen === "approved") {
+        approvedIds.push(id);
+      } else if (chosen === "rejected") {
+        rejectedIds.push(id);
+        superSet.delete(id);
+      } else {
+        pendingIds.push(id);
+      }
+    });
+
+    const mergedHistory = [...(base.history || []), ...(cleanImp.history || [])]
+      .sort((a, b) => (Date.parse(a.at || "") || 0) - (Date.parse(b.at || "") || 0))
+      .slice(-250);
+
+    return {
+      ...base,
+      updated_at: new Date().toISOString(),
+      lists: {
+        pending: pendingIds,
+        approved: approvedIds,
+        rejected: rejectedIds,
+        super_liked: Array.from(superSet)
+      },
+      history: mergedHistory,
+      prefs: impWins ? { ...base.prefs, ...cleanImp.prefs } : { ...cleanImp.prefs, ...base.prefs }
+    };
+  }
+
+  function recordProfileAction(cardId, action) {
+    if (!activeProfile || !cardId) return;
+    const lists = activeProfile.lists;
+    lists.pending = lists.pending.filter(id => id !== cardId);
+    lists.approved = lists.approved.filter(id => id !== cardId);
+    lists.rejected = lists.rejected.filter(id => id !== cardId);
+    if (action === "superlike") {
+      lists.approved.unshift(cardId);
+      if (!lists.super_liked.includes(cardId)) lists.super_liked.unshift(cardId);
+    } else if (action === "like") {
+      lists.approved.unshift(cardId);
+    } else if (action === "dislike") {
+      lists.rejected.unshift(cardId);
+      lists.super_liked = lists.super_liked.filter(id => id !== cardId);
+    }
+    activeProfile.history = [
+      ...(activeProfile.history || []).slice(-249),
+      { id: cardId, action, at: new Date().toISOString() }
+    ];
+    activeProfile.updated_at = new Date().toISOString();
+    persistActiveProfile();
+  }
+
+  function seedProfileFromCurrentCatalogIfEmpty(prof, inheritV2State = false) {
+    if (!prof || !sharedCatalogMap.size) return;
+    const hasJudgments =
+      prof.lists.approved.length > 0 ||
+      prof.lists.rejected.length > 0 ||
+      prof.lists.super_liked.length > 0 ||
+      prof.lists.pending.length > 0;
+    if (hasJudgments) return;
+
+    if (inheritV2State) {
+      prof.lists.approved = approved.map(x => x && x.id).filter(Boolean);
+      prof.lists.super_liked = superlikes.map(x => x && x.id).filter(Boolean);
+      prof.lists.rejected = remoteHistory.filter(x => x && x.id && x.status === "rejected").map(x => x.id);
+      prof.lists.pending = deck.map(x => x && x.id).filter(Boolean);
+    } else {
+      prof.lists.pending = Array.from(sharedCatalogMap.keys());
+    }
+  }
+
+  function applyActiveProfileToCatalog() {
+    if (!activeProfile || !sharedCatalogMap.size) {
+      refreshProfileUi();
+      return;
+    }
+    const appSet = new Set(activeProfile.lists.approved || []);
+    const rejSet = new Set(activeProfile.lists.rejected || []);
+    const supSet = new Set(activeProfile.lists.super_liked || []);
+    supSet.forEach(id => appSet.add(id));
+
+    const newDeck = [];
+    const newApproved = [];
+    const newSuper = [];
+    const newRejected = [];
+
+    sharedCatalogMap.forEach((rawCard, id) => {
+      if (appSet.has(id)) {
+        const isSup = supSet.has(id);
+        const card = { ...rawCard, status: "approved", super_liked: isSup };
+        newApproved.push(card);
+        if (isSup) newSuper.push(card);
+      } else if (rejSet.has(id)) {
+        newRejected.push({ ...rawCard, status: "rejected", super_liked: false });
+      } else {
+        newDeck.push({ ...rawCard, status: "pending", super_liked: false });
+      }
+    });
+
+    deck = newDeck;
+    approved = newApproved;
+    superlikes = newSuper;
+    remoteHistory = newRejected;
+    activeProfile.lists.pending = newDeck.map(x => x.id);
+    activeProfile.last_seen_catalog_rev = APP_VERSION;
+
+    // Appliquer les préférences du profil actif
+    if (activeProfile.prefs) {
+      if (typeof activeProfile.prefs.swipe_cycle_enabled === "boolean") {
+        swipeCycleEnabled = activeProfile.prefs.swipe_cycle_enabled;
+        if (typeof refreshSwipeCycleUi === "function") refreshSwipeCycleUi();
+      }
+      if (activeProfile.prefs.default_sort && typeof SORT_LABELS !== "undefined" && SORT_LABELS[activeProfile.prefs.default_sort]) {
+        currentSort = activeProfile.prefs.default_sort;
+        if (typeof updateSortPickerUi === "function") updateSortPickerUi();
+      }
+    }
+
+    persistActiveProfile();
+  }
+
+  function switchActiveProfile(slug) {
+    const loaded = loadStoredProfile(slug);
+    if (!loaded) return;
+    activeProfile = loaded;
+    localStorage.setItem(V3_ACTIVE_PROFILE_KEY, activeProfile.user_id);
+    historyStack = [];
+    replaySessionMode = null;
+    applyActiveProfileToCatalog();
+    updateCounters();
+    renderDeck();
+    if (currentPage === "matches") renderMatches();
+    refreshProfileUi();
+    showToast(`👤 Profil actif : ${activeProfile.display_name}`);
+  }
+
+  function refreshProfileUi() {
+    const name = activeProfile ? activeProfile.display_name : "Non défini";
+    const slug = activeProfile ? activeProfile.user_id : "joueur";
+    const pathTxt = `users/${slug}/profil.json`;
+
+    const quickName = document.getElementById("quickProfileName");
+    const quickSub = document.getElementById("quickProfileSub");
+    if (quickName) quickName.textContent = `Profil : ${name}`;
+    if (quickSub) quickSub.textContent = `${pathTxt} • Changer / Importer / Exporter`;
+
+    const setName = document.getElementById("settingsProfileName");
+    const setPath = document.getElementById("settingsProfilePath");
+    if (setName) setName.textContent = name;
+    if (setPath) setPath.textContent = `${pathTxt} • Import / Export isolé`;
+
+    const avatar = document.getElementById("profileAvatarLetter");
+    const actName = document.getElementById("profileActiveDisplayName");
+    const actPath = document.getElementById("profileActivePath");
+    if (avatar) avatar.textContent = (name[0] || "P").toUpperCase();
+    if (actName) actName.textContent = name;
+    if (actPath) actPath.textContent = pathTxt;
+
+    const lists = (activeProfile && activeProfile.lists) || { approved: [], super_liked: [], rejected: [], pending: [] };
+    const elApp = document.getElementById("profStatApproved");
+    const elSup = document.getElementById("profStatSuper");
+    const elRej = document.getElementById("profStatRejected");
+    const elPen = document.getElementById("profStatPending");
+    if (elApp) elApp.textContent = lists.approved.length;
+    if (elSup) elSup.textContent = lists.super_liked.length;
+    if (elRej) elRej.textContent = lists.rejected.length;
+    if (elPen) elPen.textContent = lists.pending.length;
+
+    const switcher = document.getElementById("profileSwitcherList");
+    if (switcher) {
+      const idx = getProfilesIndex();
+      switcher.innerHTML = idx.map(p =>
+        `<button class="v3-profile-chip ${activeProfile && p.user_id === activeProfile.user_id ? "active" : ""}" type="button" data-switch-profile="${escapeHtml(p.user_id)}">${escapeHtml(p.display_name)}</button>`
+      ).join("");
+      switcher.querySelectorAll("[data-switch-profile]").forEach(btn => {
+        btn.onclick = () => switchActiveProfile(btn.dataset.switchProfile);
+      });
+    }
+  }
+
+  function renderProfileImportPreview(data, targetEl, warnEl, confirmBtn) {
+    const lists = data.lists || {};
+    const cur = (activeProfile && activeProfile.lists) || { approved: [], super_liked: [], rejected: [], pending: [] };
+    if (targetEl) {
+      targetEl.innerHTML =
+        `<strong>${escapeHtml(data.display_name || data.user_id)}</strong> (màj : ${escapeHtml((data.updated_at || "").slice(0, 16).replace("T", " "))})<br/>` +
+        `💚 Likés : ${cur.approved.length} → <strong>${lists.approved.length}</strong> • ` +
+        `★ Super : ${cur.super_liked.length} → <strong>${lists.super_liked.length}</strong> • ` +
+        `✖ Rejetés : ${cur.rejected.length} → <strong>${lists.rejected.length}</strong>`;
+      targetEl.hidden = false;
+    }
+    if (warnEl) {
+      const localTs = activeProfile ? (Date.parse(activeProfile.updated_at || "") || 0) : 0;
+      const impTs = Date.parse(data.updated_at || "") || 0;
+      warnEl.hidden = !(localTs > 0 && impTs > 0 && impTs < localTs);
+    }
+    if (confirmBtn) confirmBtn.hidden = false;
+  }
+
+  function openOnboardingModal() {
+    const idx = getProfilesIndex();
+    const box = document.getElementById("onboardingExistingBox");
+    const listEl = document.getElementById("onboardingExistingList");
+    const nameInput = document.getElementById("onboardingNameInput");
+    const hint = document.getElementById("onboardingSlugHint");
+    const prevEl = document.getElementById("onboardingImportPreview");
+    pendingOnboardingImportData = null;
+    if (prevEl) prevEl.hidden = true;
+
+    if (box && listEl) {
+      box.hidden = idx.length === 0;
+      listEl.innerHTML = idx.map(p =>
+        `<button class="v3-profile-chip" type="button" data-onb-slug="${escapeHtml(p.user_id)}">👤 ${escapeHtml(p.display_name)}</button>`
+      ).join("");
+      listEl.querySelectorAll("[data-onb-slug]").forEach(btn => {
+        btn.onclick = () => {
+          closeModal("onboardingModal");
+          switchActiveProfile(btn.dataset.onbSlug);
+        };
+      });
+    }
+    if (nameInput && !nameInput.value) {
+      const hasV2 = Boolean(localStorage.getItem("pokinder_approved") || window.GitHubBridge.isConfigured());
+      if (hasV2) nameInput.value = "Bastien";
+    }
+    if (hint && nameInput) {
+      const sl = slugifyProfileId(nameInput.value || "mon-profil");
+      hint.innerHTML = `Fichier dédié : <code>users/${escapeHtml(sl)}/profil.json</code>`;
+    }
+    openModal("onboardingModal");
+  }
+
+  function initLocalAiKeysUi() {
+    const gemInput = document.getElementById("localGeminiKey");
+    const falInput = document.getElementById("localFalKey");
+    const saveBtn = document.getElementById("saveLocalAiKeysBtn");
+    const clearBtn = document.getElementById("clearLocalAiKeysBtn");
+    try {
+      const saved = JSON.parse(localStorage.getItem(V3_LOCAL_AI_KEYS) || "{}");
+      if (gemInput && saved.gemini) gemInput.value = saved.gemini;
+      if (falInput && saved.fal) falInput.value = saved.fal;
+    } catch { /* ignore */ }
+
+    if (saveBtn) {
+      saveBtn.onclick = () => {
+        const payload = {
+          gemini: (gemInput ? gemInput.value : "").trim(),
+          fal: (falInput ? falInput.value : "").trim()
+        };
+        localStorage.setItem(V3_LOCAL_AI_KEYS, JSON.stringify(payload));
+        showToast("🔒 Clés API enregistrées uniquement en local sur cet appareil");
+      };
+    }
+    if (clearBtn) {
+      clearBtn.onclick = () => {
+        localStorage.removeItem(V3_LOCAL_AI_KEYS);
+        if (gemInput) gemInput.value = "";
+        if (falInput) falInput.value = "";
+        showToast("🧹 Clés API locales effacées");
+      };
+    }
+  }
+
+  function wireV3ProfileControls() {
+    const quickProfileBtn = document.getElementById("quickProfileBtn");
+    if (quickProfileBtn) {
+      quickProfileBtn.onclick = () => {
+        closeModal("quickActionsModal");
+        refreshProfileUi();
+        openModal("profileModal");
+      };
+    }
+    const settingsOpenProfileBtn = document.getElementById("settingsOpenProfileBtn");
+    if (settingsOpenProfileBtn) {
+      settingsOpenProfileBtn.onclick = () => {
+        closeModal("settingsModal");
+        refreshProfileUi();
+        openModal("profileModal");
+      };
+    }
+    const reopenOnboardingBtn = document.getElementById("reopenOnboardingBtn");
+    if (reopenOnboardingBtn) {
+      reopenOnboardingBtn.onclick = () => {
+        closeModal("profileModal");
+        openOnboardingModal();
+      };
+    }
+
+    const onbName = document.getElementById("onboardingNameInput");
+    const onbHint = document.getElementById("onboardingSlugHint");
+    if (onbName && onbHint) {
+      onbName.addEventListener("input", () => {
+        const sl = slugifyProfileId(onbName.value || "mon-profil");
+        onbHint.innerHTML = `Fichier dédié : <code>users/${escapeHtml(sl)}/profil.json</code>`;
+      });
+    }
+
+    const onbFile = document.getElementById("onboardingImportFile");
+    if (onbFile) {
+      onbFile.onchange = async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          const check = validateProfileSchema(parsed);
+          if (!check.ok) return showToast(`⚠ profil.json invalide : ${check.reason}`);
+          pendingOnboardingImportData = sanitizeProfileForExport(parsed);
+          if (onbName && !onbName.value.trim()) onbName.value = pendingOnboardingImportData.display_name;
+          renderProfileImportPreview(pendingOnboardingImportData, document.getElementById("onboardingImportPreview"), null, null);
+          showToast("✅ profil.json prêt à être appliqué !");
+        } catch {
+          showToast("⚠ Impossible de lire ce fichier profil.json");
+        }
+        e.target.value = "";
+      };
+    }
+
+    const onbStartBtn = document.getElementById("onboardingStartBtn");
+    if (onbStartBtn) {
+      onbStartBtn.onclick = () => {
+        const chosenName = (onbName ? onbName.value : "").trim() || (pendingOnboardingImportData && pendingOnboardingImportData.display_name) || "Joueur";
+        const slug = slugifyProfileId(chosenName);
+        const isFirstEver = getProfilesIndex().length === 0;
+        const hasV2Data = Boolean(localStorage.getItem("pokinder_approved") || window.GitHubBridge.isConfigured());
+
+        let prof = loadStoredProfile(slug) || createEmptyProfile(chosenName, slug);
+        if (pendingOnboardingImportData) {
+          prof = mergeProfilesSmart(prof, pendingOnboardingImportData, "replace");
+          prof.display_name = chosenName;
+          prof.user_id = slug;
+        } else {
+          seedProfileFromCurrentCatalogIfEmpty(prof, isFirstEver && hasV2Data);
+        }
+        prof.onboarding_completed_at = new Date().toISOString();
+        activeProfile = prof;
+        persistActiveProfile();
+        applyActiveProfileToCatalog();
+        updateCounters();
+        renderDeck();
+        if (currentPage === "matches") renderMatches();
+        closeModal("onboardingModal");
+        showToast(`🚀 Bienvenue ${activeProfile.display_name} !`);
+      };
+    }
+
+    const createProfileBtn = document.getElementById("createProfileBtn");
+    const newProfileInput = document.getElementById("newProfileNameInput");
+    if (createProfileBtn && newProfileInput) {
+      createProfileBtn.onclick = () => {
+        const nm = newProfileInput.value.trim();
+        if (!nm) return showToast("Entre un prénom ou pseudo");
+        const slug = slugifyProfileId(nm);
+        if (loadStoredProfile(slug)) {
+          switchActiveProfile(slug);
+          newProfileInput.value = "";
+          return;
+        }
+        const prof = createEmptyProfile(nm, slug);
+        seedProfileFromCurrentCatalogIfEmpty(prof, false);
+        activeProfile = prof;
+        persistActiveProfile();
+        applyActiveProfileToCatalog();
+        updateCounters();
+        renderDeck();
+        if (currentPage === "matches") renderMatches();
+        newProfileInput.value = "";
+        showToast(`✨ Profil "${nm}" créé !`);
+      };
+    }
+
+    const exportProfileBtn = document.getElementById("exportProfileBtn");
+    if (exportProfileBtn) {
+      exportProfileBtn.onclick = () => {
+        if (!activeProfile) return showToast("Aucun profil actif");
+        const clean = sanitizeProfileForExport(activeProfile);
+        const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `profil-${clean.user_id}.json`;
+        a.click();
+        showToast(`⬇ profil-${clean.user_id}.json exporté (sans clés API)`);
+      };
+    }
+
+    const profImportFile = document.getElementById("profileImportFile");
+    if (profImportFile) {
+      profImportFile.onchange = async (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        try {
+          const parsed = JSON.parse(await f.text());
+          const check = validateProfileSchema(parsed);
+          if (!check.ok) return showToast(`⚠ profil.json invalide : ${check.reason}`);
+          pendingProfileImportData = sanitizeProfileForExport(parsed);
+          renderProfileImportPreview(
+            pendingProfileImportData,
+            document.getElementById("profileImportPreview"),
+            document.getElementById("profileRegressionWarn"),
+            document.getElementById("confirmProfileImportBtn")
+          );
+        } catch {
+          showToast("⚠ Fichier JSON invalide");
+        }
+        e.target.value = "";
+      };
+    }
+
+    const fetchRepoProfileBtn = document.getElementById("fetchRepoProfileBtn");
+    if (fetchRepoProfileBtn) {
+      fetchRepoProfileBtn.onclick = async () => {
+        if (!activeProfile) return;
+        const rel = `./users/${activeProfile.user_id}/profil.json`;
+        try {
+          const res = await fetch(`${rel}?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) return showToast(`Aucun fichier trouvé sur ${rel}`);
+          const parsed = await res.json();
+          const check = validateProfileSchema(parsed);
+          if (!check.ok) return showToast(`⚠ profil.json distant invalide : ${check.reason}`);
+          pendingProfileImportData = sanitizeProfileForExport(parsed);
+          renderProfileImportPreview(
+            pendingProfileImportData,
+            document.getElementById("profileImportPreview"),
+            document.getElementById("profileRegressionWarn"),
+            document.getElementById("confirmProfileImportBtn")
+          );
+          showToast(`☁ Profil chargé depuis ${rel} — vérifie l'aperçu avant d'appliquer`);
+        } catch {
+          showToast(`Impossible de charger ${rel}`);
+        }
+      };
+    }
+
+    const confirmProfileImportBtn = document.getElementById("confirmProfileImportBtn");
+    if (confirmProfileImportBtn) {
+      confirmProfileImportBtn.onclick = () => {
+        if (!pendingProfileImportData || !activeProfile) return;
+        const warnEl = document.getElementById("profileRegressionWarn");
+        if (warnEl && !warnEl.hidden) {
+          const ok = window.confirm("Ce profil.json est plus ancien que ton état local. Confirmer quand même son application ?");
+          if (!ok) return;
+        }
+        const modeEl = document.querySelector('input[name="profileImportMode"]:checked');
+        const mode = modeEl ? modeEl.value : "merge";
+        activeProfile = mergeProfilesSmart(activeProfile, pendingProfileImportData, mode);
+        pendingProfileImportData = null;
+        persistActiveProfile();
+        applyActiveProfileToCatalog();
+        updateCounters();
+        renderDeck();
+        if (currentPage === "matches") renderMatches();
+        const prevEl = document.getElementById("profileImportPreview");
+        if (prevEl) prevEl.hidden = true;
+        if (warnEl) warnEl.hidden = true;
+        confirmProfileImportBtn.hidden = true;
+        showToast(`✅ Profil "${activeProfile.display_name}" mis à jour (${mode === "replace" ? "remplacé" : "fusionné"}) !`);
+      };
+    }
+
+    initLocalAiKeysUi();
+  }
+
+  function bootV3Profiles() {
+    wireV3ProfileControls();
+    const activeSlug = localStorage.getItem(V3_ACTIVE_PROFILE_KEY);
+    if (activeSlug) {
+      activeProfile = loadStoredProfile(activeSlug);
+    }
+    refreshProfileUi();
+    if (!activeProfile) {
+      openOnboardingModal();
+    }
+  }
+
+  refreshPwaUi();
+  bootV3Profiles();
   loadDeck();
 })();
