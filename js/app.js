@@ -135,7 +135,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.2.0";
+  const APP_VERSION = window.POKINDER_VERSION || "2.3.0";
   let swReloadTriggered = false;
 
   async function purgeAllCachesAndReload(targetVersion = null) {
@@ -1504,11 +1504,7 @@
     const gifBusy = isJobRunning(item.id, "gif");
 
     el.innerHTML = `
-      <div class="story-bars">
-        <div class="story-bar ${el.dataset.view === "studio" ? "active" : ""}" data-setview="studio"></div>
-        <div class="story-bar ${el.dataset.view === "arena" ? "active" : ""}" data-setview="arena"></div>
-        <div class="story-bar ${el.dataset.view === "stats" ? "active" : ""}" data-setview="stats"></div>
-      </div>
+      <div class="story-bars"></div>
 
       <div class="view-chip">${viewLabels[el.dataset.view]}</div>
 
@@ -1577,7 +1573,6 @@
           <div>
             <div class="name-line">
               <span class="poke-name">${item.name}</span>
-              <span class="poke-bst">${sumStats(item.stats)}</span>
               <span class="verified-dot" title="Format compatible Pokefight">✓</span>
             </div>
             <div class="pill-row">
@@ -1604,9 +1599,7 @@
     currentView = nextView;
     cardEl.dataset.view = nextView;
     cardEl.querySelector(".view-chip").textContent = labels[nextView];
-    cardEl.querySelectorAll(".story-bar").forEach(b => {
-      b.classList.toggle("active", b.dataset.setview === nextView);
-    });
+    // Barres story désormais pilotées par les assets réels (Face / GIF / Dos)
   }
 
   function toggleFlip(cardEl, item) {
@@ -1700,8 +1693,11 @@
       return;
     }
 
+    stopSwipeCycle();
     if (deck[1]) deckStage.appendChild(createCardEl(deck[1], false));
-    deckStage.appendChild(createCardEl(deck[0], true));
+    const topCardEl = createCardEl(deck[0], true);
+    deckStage.appendChild(topCardEl);
+    startSwipeLivingCycle(topCardEl, deck[0]);
   }
 
   function attachCardEvents(card, item) {
@@ -1712,7 +1708,10 @@
 
     card.querySelector(".flip-btn").addEventListener("click", (e) => {
       e.stopPropagation();
+      stopSwipeCycle();
       toggleFlip(card, item);
+      const nextKey = card.dataset.side === "back" ? "back" : "face";
+      updateStoryBarsForItem(card, item, nextKey, 0);
     });
 
     card.querySelector(".tcg-swipe-btn").addEventListener("click", (e) => {
@@ -1722,7 +1721,10 @@
 
     card.querySelector(".gif-btn").addEventListener("click", (e) => {
       e.stopPropagation();
+      stopSwipeCycle();
       toggleGifMode(card, item);
+      const nextKey = card.dataset.gifMode === "on" ? "anim" : (card.dataset.side === "back" ? "back" : "face");
+      updateStoryBarsForItem(card, item, nextKey, 0);
     });
 
     card.querySelector(".info-btn").addEventListener("click", (e) => {
@@ -1730,17 +1732,13 @@
       openInfoModal(item, deck);
     });
 
-    card.querySelectorAll(".story-bar").forEach(bar => {
-      bar.addEventListener("click", (e) => {
-        e.stopPropagation();
-        setCardView(card, bar.dataset.setview);
-      });
-    });
+    updateStoryBarsForItem(card, item, "face", 0);
 
     card.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button") || e.target.closest(".story-bar")) return;
       dragging = true;
       moved = false;
+      card.classList.add("is-dragging");
       startX = e.clientX;
       startY = e.clientY;
       dx = 0; dy = 0;
@@ -1772,6 +1770,7 @@
     card.addEventListener("pointerup", (e) => {
       if (!dragging) return;
       dragging = false;
+      card.classList.remove("is-dragging");
 
       if (!moved) {
         const zone = e.target.closest("[data-step]");
@@ -1855,7 +1854,7 @@
             ${c.super_liked ? `<span class="super-badge">★ SUPER</span>` : ""}
             ${isPokefightReady(c) ? `<span class="ready-badge">PRÊT</span>` : ""}
           </div>
-          <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""} • BST ${sumStats(c.stats)} <span class="tier-badge ${getBstTier(c.stats).cls}">${getBstTier(c.stats).label}</span></div>
+          <div class="match-parents">${(c.parents || []).join(" × ")} ${(c.types || []).length ? "• " + c.types.join(" / ") : ""}<span class="match-score-line"><strong>${computeRating100(c.stats)}</strong><span class="tier-badge ${getBstTier(c.stats).cls}">${getBstTier(c.stats).label}</span></span></div>
           <div class="asset-badges">
             <span class="asset-pill ${c.image_front ? "ok" : ""}">Face ${c.image_front ? "✓" : "—"}</span>
             <span class="asset-pill clickable-pill ${c.image_back ? "ok" : ""}" data-quick-asset="back" data-id="${c.id}" title="${c.image_back ? "Voir la fiche" : "Prompt / Importer le Dos"}">Dos ${isJobRunning(c.id, "back") ? "⏳" : (c.image_back ? "✓" : "—")}</span>
@@ -2075,7 +2074,7 @@
     else if (modalAssetSide === "gif" && item.animation_gif) activeSrc = item.animation_gif;
     else modalAssetSide = "front";
 
-    document.getElementById("infoTitle").textContent = `${item.name} • ${computeRating100(item.stats)}`;
+    document.getElementById("infoTitle").textContent = `${item.name} • ${computeRating100(item.stats)}/100`;
     document.getElementById("infoCounter").textContent = modalList.length > 1
       ? `${modalIndex + 1} / ${modalList.length} • Glisser ← →`
       : "1 / 1";
@@ -2716,7 +2715,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.2.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.3.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3280,7 +3279,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.2.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -3563,6 +3562,7 @@
 
     win.classList.toggle("is-living", isAnim);
     win.classList.toggle("is-back", isBack);
+    win.classList.toggle("is-face-zoom", mode === "face" && tcgLivingEnabled && !tcgManualFlipPaused);
     win.dataset.phase = mode;
 
     if (chipTxt) {
@@ -3602,13 +3602,13 @@
     const hasGif = Boolean(item && item.animation_gif);
     const hasBack = Boolean(item && item.image_back);
 
-    if (!item || (!hasGif && !hasBack) || !tcgLivingEnabled) {
+    if (!item || (!hasGif && !hasBack) || !tcgLivingEnabled || tcgManualFlipPaused) {
       setTcgLivingPhase("face");
       return;
     }
 
-    const FACE_MS = 2500;
-    const BACK_MS = 1500;
+    const FACE_MS = 3500;
+    const BACK_MS = 2500;
 
     const isStillValid = () =>
       runId === tcgLivingRunId && tcgModal.classList.contains("open") && tcgLivingEnabled;
@@ -3643,7 +3643,7 @@
             clearTimeout(tcgLivingTimer);
             tcgLivingTimer = null;
           }
-          runBack();
+          tcgLivingTimer = setTimeout(runBack, 700);
         };
         animEl.onended = done;
         const estMs = await getAnimationDurationMs(item.animation_gif, animEl);
@@ -3655,7 +3655,7 @@
 
       const durMs = await getAnimationDurationMs(item.animation_gif, animEl);
       if (!isStillValid()) return;
-      tcgLivingTimer = setTimeout(runBack, durMs);
+      tcgLivingTimer = setTimeout(runBack, durMs + 700);
     };
 
     const runFace = () => {
@@ -3888,7 +3888,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.2.0</span>
+            <span>© Pokinder V2.3.0</span>
           </div>
         </div>
       </div>
@@ -3906,7 +3906,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.2.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -3970,7 +3970,7 @@
     if (!tcgList.length || tcgList.length === 1 || tcgStepping) return;
 
     const applyNext = () => {
-      tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
+      tcgManualFlipPaused = false;\n      tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
       syncHoloModeFromCurrentCard();
       tcgCard3d.classList.remove("is-flipped", "is-flipping");
       tcgIsFlipping = false;
@@ -4136,6 +4136,12 @@
     tcgCard3d.classList.add("is-flipping");
     const flipped = tcgCard3d.classList.toggle("is-flipped");
     tcgFlipCardBtn.textContent = flipped ? "↺ Voir Face" : "↺ Retourner";
+    tcgManualFlipPaused = flipped;
+    if (flipped) {
+      if (tcgLivingTimer) { clearTimeout(tcgLivingTimer); tcgLivingTimer = null; }
+    } else if (tcgLivingEnabled && tcgList[tcgIndex]) {
+      scheduleTcgLivingCycle(tcgList[tcgIndex], false);
+    }
     setTimeout(() => {
       tcgCard3d.classList.remove("is-flipping");
       tcgIsFlipping = false;
@@ -4154,7 +4160,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.2.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.3.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4443,7 +4449,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.2.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.3.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -4644,6 +4650,197 @@
     else if (key === "c" && topCard && deck[0]) openTcgCardModal(deck[0], deck);
   });
 
-  refreshPwaUi();
+
+  // === V2.3.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
+  let swipeCycleTimer = null;
+  let swipeCycleRunId = 0;
+  let tcgManualFlipPaused = false;
+
+  function syncSwipeCycleToggleUi() {
+    const btn = document.getElementById("swipeCycleToggleBtn");
+    const txt = document.getElementById("swipeCycleToggleTxt");
+    if (!btn) return;
+    btn.classList.toggle("is-on", swipeCycleEnabled);
+    btn.setAttribute("aria-checked", swipeCycleEnabled ? "true" : "false");
+    if (txt) txt.textContent = swipeCycleEnabled ? "ON" : "OFF";
+  }
+
+  const swipeCycleToggleBtn = document.getElementById("swipeCycleToggleBtn");
+  if (swipeCycleToggleBtn) {
+    syncSwipeCycleToggleUi();
+    swipeCycleToggleBtn.onclick = () => {
+      swipeCycleEnabled = !swipeCycleEnabled;
+      localStorage.setItem("pokinder_swipe_cycle", swipeCycleEnabled ? "on" : "off");
+      syncSwipeCycleToggleUi();
+      showToast(swipeCycleEnabled ? "✨ Cycle vivant sur Swipe : ON" : "⏸ Cycle vivant sur Swipe : OFF");
+      const topCard = deckStage && deckStage.querySelector(".card.is-top");
+      if (!swipeCycleEnabled) {
+        stopSwipeCycle();
+        if (topCard && deck[0]) {
+          applySwipeAssetPhase(topCard, deck[0], "face", 0);
+        }
+      } else if (topCard && deck[0]) {
+        startSwipeLivingCycle(topCard, deck[0]);
+      }
+    };
+  }
+
+  function getItemAssetsPlan(item) {
+    if (!item) return [];
+    const plan = [];
+    if (item.image_front || item.image) plan.push({ key: "face", src: item.image_front || item.image });
+    if (item.animation_gif) plan.push({ key: "anim", src: item.animation_gif });
+    if (item.image_back) plan.push({ key: "back", src: item.image_back });
+    return plan;
+  }
+
+  function updateStoryBarsForItem(cardEl, item, activeKey = "face", durationMs = 0) {
+    if (!cardEl) return;
+    const barsWrap = cardEl.querySelector(".story-bars");
+    if (!barsWrap) return;
+    const plan = getItemAssetsPlan(item);
+    if (plan.length < 2) {
+      barsWrap.classList.add("is-hidden-bars");
+      barsWrap.innerHTML = "";
+      return;
+    }
+    barsWrap.classList.remove("is-hidden-bars");
+    const activeIdx = Math.max(0, plan.findIndex(p => p.key === activeKey));
+    if (barsWrap.children.length !== plan.length) {
+      barsWrap.innerHTML = plan.map((p, idx) =>
+        `<div class="story-bar" data-bar-key="${p.key}" data-bar-idx="${idx}"><i></i></div>`
+      ).join("");
+      barsWrap.querySelectorAll(".story-bar").forEach(bar => {
+        bar.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const targetKey = bar.dataset.barKey;
+          if (!deck[0]) return;
+          stopSwipeCycle();
+          applySwipeAssetPhase(cardEl, item, targetKey, 0);
+        });
+      });
+    }
+    barsWrap.querySelectorAll(".story-bar").forEach((bar, idx) => {
+      bar.classList.remove("is-done", "is-active", "is-instant", "active");
+      bar.style.removeProperty("--bar-dur");
+      if (idx < activeIdx) {
+        bar.classList.add("is-done");
+      } else if (idx === activeIdx) {
+        if (durationMs > 0) {
+          bar.style.setProperty("--bar-dur", `${durationMs}ms`);
+          void bar.offsetWidth;
+          bar.classList.add("is-active");
+        } else {
+          bar.classList.add("is-instant");
+        }
+      }
+    });
+  }
+
+  function stopSwipeCycle() {
+    swipeCycleRunId += 1;
+    if (swipeCycleTimer) {
+      clearTimeout(swipeCycleTimer);
+      swipeCycleTimer = null;
+    }
+    if (deckStage) {
+      deckStage.querySelectorAll(".card").forEach(c => {
+        c.classList.remove("is-swipe-face-zoom", "is-swipe-back-walk");
+      });
+    }
+  }
+
+  function applySwipeAssetPhase(cardEl, item, key, durationMs = 0) {
+    if (!cardEl || !item) return;
+    cardEl.classList.remove("is-swipe-face-zoom", "is-swipe-back-walk");
+    const flipLabel = cardEl.querySelector(".flip-label");
+
+    if (key === "anim" && item.animation_gif) {
+      if (cardEl.dataset.side === "back") {
+        cardEl.dataset.side = "front";
+        if (flipLabel) flipLabel.textContent = "DOS";
+      }
+      if (cardEl.dataset.gifMode !== "on") {
+        toggleGifMode(cardEl, item, false);
+      } else {
+        const vid = cardEl.querySelector(".front-video");
+        const fImg = cardEl.querySelector(".front-img");
+        if (vid && !vid.hidden) {
+          try { vid.currentTime = 0; } catch { /* ignore */ }
+          vid.play().catch(() => {});
+        } else if (fImg && !fImg.hidden) {
+          const orig = item.animation_gif;
+          fImg.removeAttribute("src");
+          void fImg.offsetWidth;
+          fImg.setAttribute("src", orig);
+        }
+      }
+      updateStoryBarsForItem(cardEl, item, "anim", durationMs);
+    } else if (key === "back" && item.image_back) {
+      if (cardEl.dataset.gifMode === "on") toggleGifMode(cardEl, item, true);
+      cardEl.dataset.side = "back";
+      if (flipLabel) flipLabel.textContent = "FACE";
+      void cardEl.offsetWidth;
+      if (durationMs > 0) cardEl.classList.add("is-swipe-back-walk");
+      updateStoryBarsForItem(cardEl, item, "back", durationMs);
+    } else {
+      if (cardEl.dataset.gifMode === "on") toggleGifMode(cardEl, item, true);
+      cardEl.dataset.side = "front";
+      if (flipLabel) flipLabel.textContent = item.image_back ? "DOS" : "+ DOS";
+      void cardEl.offsetWidth;
+      if (durationMs > 0) cardEl.classList.add("is-swipe-face-zoom");
+      updateStoryBarsForItem(cardEl, item, "face", durationMs);
+    }
+  }
+
+  function startSwipeLivingCycle(cardEl, item) {
+    stopSwipeCycle();
+    if (!cardEl || !item) return;
+    const plan = getItemAssetsPlan(item);
+    if (!swipeCycleEnabled || plan.length < 2) {
+      updateStoryBarsForItem(cardEl, item, "face", 0);
+      return;
+    }
+
+    swipeCycleRunId += 1;
+    const runId = swipeCycleRunId;
+    const isValid = () =>
+      runId === swipeCycleRunId &&
+      swipeCycleEnabled &&
+      currentPage === "swipe" &&
+      document.body.contains(cardEl) &&
+      deck[0] && deck[0].id === item.id;
+
+    let idx = 0;
+    const step = async () => {
+      if (!isValid()) return;
+      if (cardEl.classList.contains("is-dragging")) {
+        swipeCycleTimer = setTimeout(step, 350);
+        return;
+      }
+      const entry = plan[idx % plan.length];
+      let dur = 3500;
+      if (entry.key === "face") {
+        dur = 3500;
+      } else if (entry.key === "back") {
+        dur = 2500;
+      } else if (entry.key === "anim") {
+        const vidEl = cardEl.querySelector(".front-video");
+        const baseMs = await getAnimationDurationMs(entry.src, isVideoAsset(entry.src) ? vidEl : null);
+        dur = baseMs + 700;
+      }
+      if (!isValid()) return;
+      applySwipeAssetPhase(cardEl, item, entry.key, dur);
+      swipeCycleTimer = setTimeout(() => {
+        idx = (idx + 1) % plan.length;
+        step();
+      }, dur);
+    };
+
+    step();
+  }
+
+    refreshPwaUi();
   loadDeck();
 })();
