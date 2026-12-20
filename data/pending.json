@@ -1,5 +1,138 @@
 [
   {
+    "id": "dardaufeu-84915-73",
+    "name": "Dardaufeu",
+    "parents": [
+      "Dardargnan",
+      "Dracaufeu"
+    ],
+    "types": [
+      "Insecte",
+      "Feu"
+    ],
+    "category": "Pokémon Frelon Brasier",
+    "signature_move": "Dard Infernal",
+    "fx_color": "#FF6A1A",
+    "lore": "Il fonce sur ses proies en faisant vibrer ses quatre ailes turquoise jusqu'à embraser ses deux lances d'obsidienne. La flamme qui brûle au bout de son dard indique la température interne de son collier thermique.",
+    "stats": {
+      "PV": 72,
+      "ATK": 94,
+      "DEF": 62,
+      "ATK S": 82,
+      "DEF S": 76,
+      "VIT": 88
+    },
+    "moves": [
+      {
+        "name": "Dard Infernal",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Plaie Croix",
+        "type": "Insecte",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Boutefeu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Demi-Tour",
+        "type": "Insecte",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Direct Toxik",
+        "type": "Poison",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Dracogriffe",
+        "type": "Dragon",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lame d'Air",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Dard-Nuée",
+        "type": "Insecte",
+        "category": "Physique",
+        "power": 25,
+        "accuracy": 95,
+        "pp": 20
+      },
+      {
+        "name": "Danse Draco",
+        "type": "Dragon",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Danse Lames",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Atterrissage",
+        "type": "Vol",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      }
+    ],
+    "image_front": "./data/assets/dardaufeu-84915-73_front.png",
+    "image_back": "./data/assets/dardaufeu-84915-73_back.png",
+    "animation_gif": "./data/assets/dardaufeu-84915-73_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front hovering battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original sleek hovering fire-hornet draconic creature with compact stylized Nintendo proportions and smooth rounded tactile PVC volumes. Primary insectoid wasp silhouette fused with fire-dragon biology: vibrant flame-orange matte-satin carapace with warm butter-cream ventral chest and belly plates, and charcoal-black band markings around its tapered abdomen. Streamlined draconic-wasp head with glossy 3D crimson-amber glass-sphere eyes, a confident fierce expression, and twin swept-back curved charcoal horn-antennae. Original traits: a sculpted charcoal-and-gold forge-collar around the thorax with glowing amber thermal vents, and twin conical obsidian-and-orange forearm flame-lances etched with warm glowing ember grooves. Two pairs of sleek layered dragon-wasp wings with deep teal-blue inner membranes framed by flame-orange ribs. Its striped abdomen tapers into a sharp stinger tipped with a sculpted translucent roaring orange-yellow flame. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted 3D matte-satin vinyl fire-hornet draconic figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its two pairs of sleek layered deep teal-blue and flame-orange dragon-wasp wings, the rear of its sculpted charcoal-and-gold thoracic forge-collar, its twin swept-back curved charcoal horn-antennae, its flame-orange and charcoal-banded tapered abdomen ending in the sculpted translucent orange-yellow stinger flame, and the rear profile of its twin obsidian-and-ember forearm lances. Identical Nintendo 3D figurine materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted fire-hornet draconic creature hovering dynamically as its thoracic amber forge-vents and stinger flame flare brightly, crossing and thrusting its twin obsidian-and-ember forearm lances forward in a blazing X-shaped fiery slash with glowing embers and heat sparks, then returning smoothly to its hovering idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted fire-hornet draconic creature beating its four teal-and-orange wings rapidly as its charcoal-and-gold forge-collar vents ignite and its tail stinger flame surges; it darts forward to unleash a blazing cross-thrust with its twin glowing obsidian flame-lances surrounded by fiery sparks and reactive orange-gold lighting, then glides smoothly back into its hovering idle battle stance. Dynamic Nintendo 3D motion, no scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T00:49:15Z",
+    "status": "pending"
+  },
+  {
     "id": "ecreoxys-84217-99",
     "name": "Écréoxys",
     "parents": [
