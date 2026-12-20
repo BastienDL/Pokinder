@@ -135,7 +135,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.3.1";
+  const APP_VERSION = window.POKINDER_VERSION || "2.4.0";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -2573,6 +2573,18 @@
   if (pickParentBBtn) pickParentBBtn.onclick = () => openPokemonPicker("B");
   if (diceParentABtn) diceParentABtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("A"); };
   if (diceParentBBtn) diceParentBBtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("B"); };
+  const swapParentsBtn = document.getElementById("swapParentsBtn");
+  if (swapParentsBtn) {
+    swapParentsBtn.onclick = (e) => {
+      e.stopPropagation();
+      const tmpVal = selA.value;
+      selA.value = selB.value;
+      selB.value = tmpVal;
+      syncVisualFusionParents();
+      hideFusionPromptPreview();
+      showToast(`↔️ Parents inversés : ${selA.value} × ${selB.value}`);
+    };
+  }
   if (pokemonPickerSearch) pokemonPickerSearch.addEventListener("input", (e) => renderPokemonPickerGrid(e.target.value));
   if (pokemonPickerRandomBtn) {
     pokemonPickerRandomBtn.onclick = () => {
@@ -2713,13 +2725,75 @@
     hideFusionPromptPreview();
   };
 
+  function buildGuided3StepFusionPrompt(pairs) {
+    const baseMaster = buildNewFusionMasterPrompt(pairs);
+    const pairLabel = pairs.map(p => `${p[0]} × ${p[1]}`).join(" • ");
+    return [
+      "=== PROTOCOLE POKINDER — GÉNÉRATION GUIDÉE EN 3 ÉTAPES CONSÉCUTIVES ===",
+      `Fusion(s) demandée(s) : ${pairLabel}`,
+      "",
+      "RÈGLE IMPORTANTE : Tu dois procéder en 3 étapes consécutives et t'arrêter après chaque étape en attendant mon feu vert (« Go »).",
+      "",
+      "▶ ÉTAPE 1 (À FAIRE MAINTENANT) : JSON + IMAGE DE FACE",
+      "- Génère la fiche JSON complète au format Pokinder/Pokefight + l'image de FACE (figurine 3D studio sur fond blanc pur #FFFFFF).",
+      "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
+      "- À la fin de l'Étape 1, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 2 (vue de Dos). »",
+      "",
+      "▶ ÉTAPE 2 (UNIQUEMENT QUAND JE DIRAI « Go ») : IMAGE DE DOS",
+      "- Génère la vue de DOS (trois-quarts dos / dos complet) strictement cohérente avec la figurine de Face (mêmes couleurs, proportions, accessoires, style 3D studio sur fond blanc pur #FFFFFF).",
+      "- À la fin de l'Étape 2, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 3 (vidéo d'animation). »",
+      "",
+      "▶ ÉTAPE 3 (UNIQUEMENT QUAND JE DIRAI « Go » À NOUVEAU) : VIDÉO D'ANIMATION",
+      "- Génère ou propose la vidéo d'animation courte (3 à 5 s, boucle fluide) montrant la créature en train d'exécuter son attaque signature, cohérente avec le design de la Face, prête à être importée dans Pokinder.",
+      "",
+      "--- CAHIER DES CHARGES TECHNIQUE POKINDER (POUR L'ÉTAPE 1) ---",
+      baseMaster
+    ].join("\n");
+  }
+
+  function generateAndCopyGuidedStepPrompt() {
+    let pairs = [];
+    if (fusionMode === "manual") {
+      const pa = selA.value;
+      const pb = selB.value;
+      if (pa === pb) return showToast("⚠ Choisis deux parents différents");
+      pairs = [[pa, pb]];
+    } else {
+      const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
+      pairs = pickUnusedRandomPairs(cnt);
+      if (!pairs.length) return showToast("⚠ Impossible de tirer une paire inédite");
+    }
+
+    const promptText = buildGuided3StepFusionPrompt(pairs);
+    const pairSummary = pairs.map(p => `${p[0]} × ${p[1]}`).join(" • ");
+
+    if (fusionPromptSummary) {
+      fusionPromptSummary.textContent = `Guidé 3 étapes : ${pairSummary}`;
+    }
+    if (rerollFusionPromptBtn) {
+      rerollFusionPromptBtn.hidden = fusionMode !== "random";
+    }
+    if (fusionPromptTextarea) {
+      fusionPromptTextarea.value = promptText;
+    }
+    if (fusionPromptPreviewBox) {
+      fusionPromptPreviewBox.hidden = false;
+    }
+
+    copyPrompt(promptText, `Prompt guidé 3 étapes (${pairSummary})`);
+  }
+
   document.getElementById("copyFusionPromptBtn").onclick = () => generateAndCopyFusionPrompt();
+  const copyGuidedStepPromptBtn = document.getElementById("copyGuidedStepPromptBtn");
+  if (copyGuidedStepPromptBtn) {
+    copyGuidedStepPromptBtn.onclick = () => generateAndCopyGuidedStepPrompt();
+  }
   if (rerollFusionPromptBtn) {
     rerollFusionPromptBtn.onclick = () => generateAndCopyFusionPrompt();
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.3.1
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.4.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3283,7 +3357,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.1`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.4.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -3892,7 +3966,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.3.1</span>
+            <span>© Pokinder V2.4.0</span>
           </div>
         </div>
       </div>
@@ -3910,7 +3984,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.3.1</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.4.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4165,7 +4239,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.3.1)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.4.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4454,7 +4528,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.3.1", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.4.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -4656,7 +4730,7 @@
   });
 
 
-  // === V2.3.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V2.4.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -4820,11 +4894,11 @@
         return;
       }
       const entry = plan[idx % plan.length];
-      let dur = 3500;
+      let dur = 4000;
       if (entry.key === "face") {
-        dur = 3500;
+        dur = 4000;
       } else if (entry.key === "back") {
-        dur = 2500;
+        dur = 3000;
       } else if (entry.key === "anim") {
         const vidEl = cardEl.querySelector(".front-video");
         const baseMs = await getAnimationDurationMs(entry.src, isVideoAsset(entry.src) ? vidEl : null);
