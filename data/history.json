@@ -1,5 +1,140 @@
 [
   {
+    "id": "dracolosse-d-alola-93741-99",
+    "name": "Dracolosse d'Alola",
+    "parents": [
+      "Dracolosse",
+      "Alola"
+    ],
+    "types": [
+      "Électrik",
+      "Acier"
+    ],
+    "category": "Pokémon Dragon Orage",
+    "signature_move": "Foudre Magnétique",
+    "fx_color": "#38BDF8",
+    "lore": "Élevé au sommet des pics orageux d'Alola, il a développé des plaques ventrales en métal conducteur et des ailes de résine chargées d'électricité. Ses antennes sphériques et sa queue paratonnerre captent la foudre pour guider les navires perdus dans la tempête.",
+    "stats": {
+      "PV": 95,
+      "ATK": 115,
+      "DEF": 110,
+      "ATK S": 120,
+      "DEF S": 90,
+      "VIT": 70
+    },
+    "moves": [
+      {
+        "name": "Foudre Magnétique",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Luminocanon",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Fatal-Foudre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Tête de Fer",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Éclair",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Vitesse Extrême",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Mur de Fer",
+        "type": "Acier",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 15
+      },
+      {
+        "name": "Atterrissage",
+        "type": "Vol",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      }
+    ],
+    "image_front": "./data/assets/dracolosse-d-alola-93741-99_front.png",
+    "image_back": "./data/assets/dracolosse-d-alola-93741-99_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "Photorealistic studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original radical magnetic-storm regional plump bipedal dragon creature adapted to high-altitude thundercloud peaks, with stylized Nintendo proportions and smooth rounded tactile PVC volumes. PRESERVE THE EXACT ICONIC HEAD AND FACE: a friendly noble rounded matte storm-cobalt blue dragon head with a broad smooth snout, warm closed-mouth smile, large glossy 3D glass-sphere oval eyes with bright golden-amber irises, a single small brushed-silver forehead horn, and two long slender curving cobalt-blue antennae tipped with glowing translucent golden-amber glass orbs. Organic storm-steel body substitution: a sturdy rotund storm-cobalt blue torso with softly ribbed brushed-silver belly plates, sturdy legs with metallic silver claws, and sleek dark-gunmetal magnetic collar and wrist/ankle rings studded with glowing cyan beads. Original signature traits: a glowing faceted cyan crystal diamond set cleanly into the front of its neck collar, broad dark-gunmetal wing frames holding translucent glowing cyan-and-amber lightning membranes, and a thick tapering cobalt-and-silver tail ending in a sculpted twin-pronged brushed-steel lightning-rod tip cradling a glowing amber crystal. Soft volumetric studio lighting.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl magnetic-storm plump bipedal dragon figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its rounded storm-cobalt blue head, small silver forehead horn, and twin curving antennae with glowing golden-amber glass orbs angled to the right, its dark-gunmetal magnetic neck collar with glowing cyan beads, the rear of its broad dark-gunmetal wing frames with translucent glowing cyan-and-amber lightning membranes, its rounded cobalt back and dark-gunmetal wrist/ankle rings, and its thick tapering tail ending in the twin-pronged brushed-steel lightning-rod tip cradling a glowing amber crystal. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted storm-cobalt blue and brushed-silver dragon figurine spreading its translucent cyan-and-amber lightning wings as its golden antenna orbs, chest cyan diamond, and twin-pronged tail crystal flare brightly; it thrusts its chest forward unleashing a crackling arc of electric cyan-and-gold magnetic lightning before settling smoothly back into its idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted storm-cobalt blue and brushed-silver dragon figurine planting its feet and flaring its broad dark-gunmetal wings as its translucent cyan-and-amber lightning membranes, golden antenna orbs, chest cyan diamond, and twin-pronged lightning-rod tail crystal blaze with electric light; it surges forward in dynamic Nintendo 3D motion unleashing a spiraling discharge of glowing electric-cyan and amber magnetic lightning bolts with reactive lighting across its matte-satin vinyl body, then returns smoothly to its poised idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T23:07:25Z",
+    "created_by": "Bastien",
+    "status": "pending",
+    "at": "2026-12-20T23:18:03Z"
+  },
+  {
     "id": "mewtwo-d-alola-61842-99",
     "name": "Mewtwo d'Alola",
     "parents": [
