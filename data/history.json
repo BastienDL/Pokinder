@@ -1,5 +1,143 @@
 [
   {
+    "id": "mewtwo-d-alola-61842-99",
+    "name": "Mewtwo d'Alola",
+    "parents": [
+      "Mewtwo",
+      "Alola"
+    ],
+    "types": [
+      "Sol",
+      "Spectre"
+    ],
+    "category": "Pokémon Mirage Souverain",
+    "signature_move": "Linceul des Sables",
+    "fx_color": "#14B8A6",
+    "lore": "Retiré dans les déserts d'obsidienne d'Alola, son corps s'est drapé de grès et de pierre volcanique tandis que sa queue s'est dissoute en un voile de sable spectral. D'un simple geste, il lève des mirages dorés qui engloutissent ses adversaires dans une tempête fantôme.",
+    "stats": {
+      "PV": 100,
+      "ATK": 120,
+      "DEF": 105,
+      "ATK S": 140,
+      "DEF S": 95,
+      "VIT": 120
+    },
+    "moves": [
+      {
+        "name": "Linceul des Sables",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Telluriforce",
+        "type": "Sol",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Ball'Ombre",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Châtiment",
+        "type": "Spectre",
+        "category": "Spécial",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Aurasphère",
+        "type": "Combat",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Vibrobscur",
+        "type": "Ténèbres",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Rayon Gemme",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Tempête de Sable",
+        "type": "Roche",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Machination",
+        "type": "Ténèbres",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Soin",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/mewtwo-d-alola-61842-99_front.png",
+    "image_back": "./data/assets/mewtwo-d-alola-61842-99_back.png",
+    "animation_gif": "./data/assets/mewtwo-d-alola-61842-99_attack.webp",
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front hovering battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original radical arid-desert spectral-mirage regional bipedal feline-humanoid sovereign creature with sleek stylized Nintendo proportions and smooth rounded tactile PVC volumes. Preserve the exact iconic head and face: a smooth sculpted pale sandstone-ivory feline-humanoid head featuring the exact iconic sharp furrowed brow ridge, narrow fierce inward-angled almond-shaped glossy 3D glass-sphere eyes with glowing spectral-turquoise irises, a sleek rounded feline snout with a stern regal expression, and two short rounded upright stubby ear-horns rising from the top of the head. Organic regional desert-wraith body substitution: a slender pale sandstone-ivory torso encased in a sculpted matte obsidian-charcoal natural desert-stone breastplate with clean weathered sandstone ridges, arching from the back of the neck to the upper back is a sculpted brushed-gold and obsidian crescent spectral-bridge collar with tiny turquoise gem inlays, and muscular dark obsidian-slate thighs and digitigrade legs with three-toed feet. Original signature traits: slender sandstone arms with thin brushed-gold wrist cuffs and rounded three-fingered hands poised in telekinetic command, and a long sweeping tail emerging from a sculpted obsidian base that dissolves organically into a translucent glowing turquoise-and-gold spectral sand-mist plume curving gracefully upward. Soft volumetric studio lighting.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl arid-desert spectral-mirage feline-humanoid figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its pale sandstone-ivory head and twin upright stubby ear-horns, the sculpted brushed-gold and obsidian crescent collar with turquoise inlays arching behind its neck and upper back, its matte obsidian-charcoal natural stone back-plate, its slender sandstone arms with thin brushed-gold wrist cuffs, its dark obsidian-slate thighs and digitigrade legs, and its sculpted obsidian tail base dissolving into the sweeping translucent glowing turquoise-and-gold spectral sand-mist plume. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted sandstone-and-obsidian feline-humanoid sovereign levitating smoothly as its turquoise eyes, brushed-gold neck collar gems, and translucent turquoise-and-gold spectral sand-mist tail flare brightly; it thrusts its three-fingered hand forward to unleash a swirling tempest of glowing spectral-turquoise wisps and shimmering golden desert sand before drifting smoothly back into its regal hovering idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted sandstone-and-obsidian feline-humanoid sovereign hovering gracefully as its glowing turquoise eyes, brushed-gold crescent collar inlays, and translucent turquoise-and-gold spectral sand-mist tail ignite with radiant ghostly light; it sweeps its slender arms forward in dynamic Nintendo 3D motion to conjure a surging vortex of luminous emerald-turquoise phantom mist and glittering golden desert sand with reactive lighting across its matte-satin vinyl body, then settles smoothly back into its poised hovering battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T22:58:19Z",
+    "created_by": "Bastien",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-20T23:38:11Z",
+    "approved_at": "2026-12-20T23:38:11Z",
+    "at": "2026-12-20T23:38:11Z"
+  },
+  {
     "id": "hokazam-49263-99",
     "name": "Hokazam",
     "parents": [
@@ -546,141 +684,6 @@
     "created_by": "Bastien",
     "status": "pending",
     "at": "2026-12-20T23:18:03Z"
-  },
-  {
-    "id": "mewtwo-d-alola-61842-99",
-    "name": "Mewtwo d'Alola",
-    "parents": [
-      "Mewtwo",
-      "Alola"
-    ],
-    "types": [
-      "Sol",
-      "Spectre"
-    ],
-    "category": "Pokémon Mirage Souverain",
-    "signature_move": "Linceul des Sables",
-    "fx_color": "#14B8A6",
-    "lore": "Retiré dans les déserts d'obsidienne d'Alola, son corps s'est drapé de grès et de pierre volcanique tandis que sa queue s'est dissoute en un voile de sable spectral. D'un simple geste, il lève des mirages dorés qui engloutissent ses adversaires dans une tempête fantôme.",
-    "stats": {
-      "PV": 100,
-      "ATK": 120,
-      "DEF": 105,
-      "ATK S": 140,
-      "DEF S": 95,
-      "VIT": 120
-    },
-    "moves": [
-      {
-        "name": "Linceul des Sables",
-        "type": "Spectre",
-        "category": "Spécial",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Telluriforce",
-        "type": "Sol",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Ball'Ombre",
-        "type": "Spectre",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Séisme",
-        "type": "Sol",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Châtiment",
-        "type": "Spectre",
-        "category": "Spécial",
-        "power": 65,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Aurasphère",
-        "type": "Combat",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": null,
-        "pp": 20
-      },
-      {
-        "name": "Vibrobscur",
-        "type": "Ténèbres",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Laser Glace",
-        "type": "Glace",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Rayon Gemme",
-        "type": "Roche",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Tempête de Sable",
-        "type": "Roche",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 10
-      },
-      {
-        "name": "Machination",
-        "type": "Ténèbres",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 20
-      },
-      {
-        "name": "Soin",
-        "type": "Normal",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 5
-      }
-    ],
-    "image_front": "./data/assets/mewtwo-d-alola-61842-99_front.png",
-    "image_back": "./data/assets/mewtwo-d-alola-61842-99_back.png",
-    "animation_gif": "./data/assets/mewtwo-d-alola-61842-99_attack.webp",
-    "prompts": {
-      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front hovering battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original radical arid-desert spectral-mirage regional bipedal feline-humanoid sovereign creature with sleek stylized Nintendo proportions and smooth rounded tactile PVC volumes. Preserve the exact iconic head and face: a smooth sculpted pale sandstone-ivory feline-humanoid head featuring the exact iconic sharp furrowed brow ridge, narrow fierce inward-angled almond-shaped glossy 3D glass-sphere eyes with glowing spectral-turquoise irises, a sleek rounded feline snout with a stern regal expression, and two short rounded upright stubby ear-horns rising from the top of the head. Organic regional desert-wraith body substitution: a slender pale sandstone-ivory torso encased in a sculpted matte obsidian-charcoal natural desert-stone breastplate with clean weathered sandstone ridges, arching from the back of the neck to the upper back is a sculpted brushed-gold and obsidian crescent spectral-bridge collar with tiny turquoise gem inlays, and muscular dark obsidian-slate thighs and digitigrade legs with three-toed feet. Original signature traits: slender sandstone arms with thin brushed-gold wrist cuffs and rounded three-fingered hands poised in telekinetic command, and a long sweeping tail emerging from a sculpted obsidian base that dissolves organically into a translucent glowing turquoise-and-gold spectral sand-mist plume curving gracefully upward. Soft volumetric studio lighting.",
-      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl arid-desert spectral-mirage feline-humanoid figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its pale sandstone-ivory head and twin upright stubby ear-horns, the sculpted brushed-gold and obsidian crescent collar with turquoise inlays arching behind its neck and upper back, its matte obsidian-charcoal natural stone back-plate, its slender sandstone arms with thin brushed-gold wrist cuffs, its dark obsidian-slate thighs and digitigrade legs, and its sculpted obsidian tail base dissolving into the sweeping translucent glowing turquoise-and-gold spectral sand-mist plume. Identical Nintendo 3D materials, colors, and proportions.",
-      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted sandstone-and-obsidian feline-humanoid sovereign levitating smoothly as its turquoise eyes, brushed-gold neck collar gems, and translucent turquoise-and-gold spectral sand-mist tail flare brightly; it thrusts its three-fingered hand forward to unleash a swirling tempest of glowing spectral-turquoise wisps and shimmering golden desert sand before drifting smoothly back into its regal hovering idle stance. No text, no UI.",
-      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted sandstone-and-obsidian feline-humanoid sovereign hovering gracefully as its glowing turquoise eyes, brushed-gold crescent collar inlays, and translucent turquoise-and-gold spectral sand-mist tail ignite with radiant ghostly light; it sweeps its slender arms forward in dynamic Nintendo 3D motion to conjure a surging vortex of luminous emerald-turquoise phantom mist and glittering golden desert sand with reactive lighting across its matte-satin vinyl body, then settles smoothly back into its poised hovering battle stance. No scene cuts, no text, no UI."
-    },
-    "created_at": "2026-12-20T22:58:19Z",
-    "created_by": "Bastien",
-    "status": "pending",
-    "at": "2026-12-20T23:06:05Z"
   },
   {
     "id": "spoink-d-alola-84219-99",
