@@ -1,1 +1,138 @@
-[]
+[
+  {
+    "id": "mega-ronflex-62415-99",
+    "name": "Méga-Ronflex",
+    "parents": [
+      "Ronflex",
+      "Ronflex"
+    ],
+    "types": [
+      "Normal",
+      "Sol"
+    ],
+    "category": "Pokémon Titan Tellurique",
+    "signature_move": "Séisme Impérial",
+    "fx_color": "#F59E0B",
+    "lore": "Éveillé par la Méga-Évolution, ce colosse s'est drapé d'une corde sacrée chargée d'énergie tellurique et de gantelets de basalte fissurés d'or. Lorsqu'il frappe le sol de ses poings, la secousse résonne sur des kilomètres à la ronde.",
+    "stats": {
+      "PV": 160,
+      "ATK": 140,
+      "DEF": 105,
+      "ATK S": 75,
+      "DEF S": 130,
+      "VIT": 30
+    },
+    "moves": [
+      {
+        "name": "Séisme Impérial",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 110,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Giga Impact",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 150,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Tacle Lourd",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Marto-Poing",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éboulement",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Malédiction",
+        "type": "Spectre",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Repos",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/mega-ronflex-62415-99_front.png",
+    "image_back": "./data/assets/mega-ronflex-62415-99_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front commanding sumo-guardian battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original majestic transcendent colossal bipedal bear-titan creature with hefty stylized Nintendo proportions and smooth rounded tactile PVC volumes. Deep ocean-teal and dark spruce-blue matte-satin fur paired with a broad warm butter-cream round belly, lower face, and thick sturdy paws with neat pale-cream claws. Noble broad ursine head with a confident awakened expression, glossy 3D glowing amber-gold glass-sphere eyes beneath determined brows, twin sharp upright fangs, pointed dark-teal ears tipped in burnished gold, and a sculpted swept-back three-tuft golden-trimmed brow crest. Original transcendent traits: a massive sculpted braided pale-gold and dark-basalt sacred guardian rope sash draped over its shoulders and waist accented with glowing amber-gold tectonic energy orbs and a faceted golden-amber earth-crystal medallion centered on its upper chest; and heavy sculpted dark-basalt forearm gauntlets etched with warm glowing molten-gold seismic cracks and burnished-gold cuffs. Standing firmly planted on two massive clawed feet in a powerful wide battle stance. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted 3D matte-satin vinyl transcendent colossal bipedal bear-titan figurine from the front reference in a true three-quarter BACK battle view in lost profile (head angled forward-right, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its broad deep ocean-teal and dark spruce-blue sculpted back, the rear of its massive braided pale-gold and dark-basalt sacred guardian rope sash crossing its shoulders and tying into a grand thick knot across its lower back with glowing amber-gold energy orbs, the back of its pointed gold-tipped ears and golden-trimmed head crest, its heavy dark-basalt forearm gauntlets with glowing molten-gold seismic cracks and gold cuffs, and its thick sturdy legs and clawed feet planted in a wide sumo-guardian stance. Identical Nintendo 3D figurine materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted colossal ocean-teal bear-titan creature raising its heavy basalt-and-gold gauntlets high as its amber chest crystal, glowing rope-sash orbs, and molten-gold gauntlet cracks flare brightly; it slams both fists and stomps one massive foot down with seismic force, unleashing concentric golden-amber tectonic shockwave rings and levitating glowing basalt shards before rising smoothly back into its commanding sumo-guardian idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted colossal ocean-teal bear-titan creature bracing its wide sumo stance as its faceted golden-amber chest medallion, sacred rope-sash energy orbs, and molten-gold basalt gauntlet fissures ignite intensely; it raises its massive armored arms and slams both fists downward in a thunderous tectonic strike, erupting radiant golden-amber seismic shockwave rings, swirling earth energy, and reactive warm light across its matte-satin vinyl coat, then settles smoothly back into its commanding idle battle stance. Dynamic Nintendo 3D motion, no scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T02:04:15Z",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-20T02:21:35Z",
+    "approved_at": "2026-12-20T02:21:35Z"
+  }
+]
