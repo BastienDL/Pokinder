@@ -5468,3 +5468,76 @@ video.tcg-sprite-gif {
   font-weight: 800;
   color: #e2e8f0;
 }
+
+
+/* =========================================================
+   PATCH V2.7.1 : HOLOGRAPHIQUE RAINBOW ULTRA-PRISMATIQUE
+   ========================================================= */
+
+.tcg-card-3d.holo-rainbow .tcg-face-front {
+  background: linear-gradient(
+    var(--holo-angle, 130deg),
+    #ff0080 0%,
+    #ff6b00 16%,
+    #ffe600 32%,
+    #00f5a0 48%,
+    #00d2ff 64%,
+    #8b5cf6 80%,
+    #ff00cc 92%,
+    #ffe600 100%
+  ) !important;
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.82),
+    0 0 42px rgba(236, 72, 153, 0.45),
+    0 0 24px rgba(0, 210, 255, 0.35),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.85) !important;
+}
+
+.tcg-card-3d.holo-rainbow .tcg-art-shell {
+  background: linear-gradient(
+    135deg,
+    #ff0080 0%,
+    #ffe600 28%,
+    #00f5a0 52%,
+    #00d2ff 76%,
+    #a855f7 100%
+  ) !important;
+}
+
+.tcg-card-3d.holo-rainbow .tcg-holo-foil {
+  background-image:
+    repeating-linear-gradient(
+      calc(var(--holo-angle, 125deg) + 15deg),
+      rgba(255, 0, 128, 0.55) 0%,
+      rgba(255, 165, 0, 0.55) 14%,
+      rgba(255, 240, 0, 0.55) 28%,
+      rgba(0, 255, 160, 0.55) 42%,
+      rgba(0, 210, 255, 0.6) 56%,
+      rgba(139, 92, 246, 0.6) 72%,
+      rgba(255, 0, 204, 0.55) 86%,
+      rgba(255, 0, 128, 0.55) 100%
+    ),
+    radial-gradient(
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.16) 28%,
+      transparent 62%
+    ) !important;
+  background-size: 260% 260%, 100% 100% !important;
+  opacity: var(--holo-opacity, 0.72) !important;
+  mix-blend-mode: color-dodge !important;
+  filter: brightness(1.08) contrast(1.28) saturate(1.95) !important;
+}
+
+.tcg-card-3d.holo-rainbow .tcg-face-back {
+  background: linear-gradient(
+    var(--holo-angle, 130deg),
+    #ff0080 0%,
+    #ff6b00 18%,
+    #ffe600 36%,
+    #00f5a0 54%,
+    #00d2ff 72%,
+    #8b5cf6 88%,
+    #ff00cc 100%
+  ) !important;
+}
