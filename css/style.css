@@ -5730,3 +5730,16 @@ video.tcg-sprite-gif {
   border-color: #38bdf8;
   background: rgba(56, 189, 248, 0.14);
 }
+
+
+/* =========================================================
+   PATCH V2.8.1 : FIABILISATION BOUTON "..." & MODALE ACTIONS
+   ========================================================= */
+
+.icon-btn svg {
+  pointer-events: none;
+}
+
+#quickActionsModal {
+  z-index: 260;
+}
