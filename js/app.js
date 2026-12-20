@@ -3970,7 +3970,8 @@
     if (!tcgList.length || tcgList.length === 1 || tcgStepping) return;
 
     const applyNext = () => {
-      tcgManualFlipPaused = false;\n      tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
+      tcgManualFlipPaused = false;
+      tcgIndex = (tcgIndex + delta + tcgList.length) % tcgList.length;
       syncHoloModeFromCurrentCard();
       tcgCard3d.classList.remove("is-flipped", "is-flipping");
       tcgIsFlipping = false;
