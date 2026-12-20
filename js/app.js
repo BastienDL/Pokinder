@@ -135,7 +135,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "2.4.0";
+  const APP_VERSION = window.POKINDER_VERSION || "2.5.0";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -2484,6 +2484,12 @@
 
     if (imgA) { imgA.src = getPokeApiArtworkUrl(pa); imgA.alt = pa; }
     if (imgB) { imgB.src = getPokeApiArtworkUrl(pb); imgB.alt = pb; }
+    const megaBtn = document.getElementById("megaFormBtn");
+    if (megaBtn) {
+      const isMega = Boolean(pa && pa === pb);
+      megaBtn.classList.toggle("is-mega", isMega);
+      megaBtn.setAttribute("aria-pressed", isMega ? "true" : "false");
+    }
     if (nameA) nameA.textContent = pa;
     if (nameB) nameB.textContent = pb;
     if (numA) numA.textContent = idA ? `#${String(idA).padStart(3, "0")}` : "";
@@ -2573,6 +2579,17 @@
   if (pickParentBBtn) pickParentBBtn.onclick = () => openPokemonPicker("B");
   if (diceParentABtn) diceParentABtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("A"); };
   if (diceParentBBtn) diceParentBBtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("B"); };
+  const megaFormBtn = document.getElementById("megaFormBtn");
+  if (megaFormBtn) {
+    megaFormBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (!selA.value) return;
+      selB.value = selA.value;
+      syncVisualFusionParents();
+      hideFusionPromptPreview();
+      showToast(`⚡ Mode Méga-Forme activé : Méga-${selA.value}`);
+    };
+  }
   const swapParentsBtn = document.getElementById("swapParentsBtn");
   if (swapParentsBtn) {
     swapParentsBtn.onclick = (e) => {
@@ -2629,11 +2646,18 @@
 
   function buildNewFusionMasterPrompt(pairs) {
     const isSeries = pairs.length > 1;
-    const pairsList = pairs.map((p, i) => `- Fusion ${i + 1} : ${p[0]} × ${p[1]}`).join("\n");
+    const isSingleMega = pairs.length === 1 && pairs[0][0] === pairs[0][1];
+    const pairsList = pairs.map((p, i) => (
+      p[0] === p[1]
+        ? `- Méga-Forme ${i + 1} : Méga-${p[0]} (${p[0]} × ${p[0]})`
+        : `- Fusion ${i + 1} : ${p[0]} × ${p[1]}`
+    )).join("\n");
     const todayIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 
     return [
-      `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales de créatures` : "UNE nouvelle fusion originale de créature"} inspirée(s) de :`,
+      isSingleMega
+        ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE MÉGA-FORME (Méga-Évolution ultime) originale et spectaculaire de ${pairs[0][0]} (nommée "Méga-${pairs[0][0]}" ou nom ultime cohérent, morphologie transcendée, armure/crêtes/aura d'énergie débordante, BST rehaussé digne d'une Méga-Évolution) :`
+        : `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales de créatures` : "UNE nouvelle fusion originale de créature"} inspirée(s) de :`,
       pairsList,
       "",
       "RÈGLES DE DESIGN STRICTES :",
@@ -2678,7 +2702,6 @@
     if (fusionMode === "manual") {
       const pa = selA.value;
       const pb = selB.value;
-      if (pa === pb) return showToast("⚠ Choisis deux parents différents");
       pairs = [[pa, pb]];
     } else {
       const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
@@ -2687,7 +2710,7 @@
     }
 
     const promptText = buildNewFusionMasterPrompt(pairs);
-    const pairSummary = pairs.map(p => `${p[0]} × ${p[1]}`).join(" • ");
+    const pairSummary = pairs.map(p => (p[0] === p[1] ? `⚡ Méga-${p[0]}` : `${p[0]} × ${p[1]}`)).join(" • ");
 
     if (fusionPromptSummary) {
       fusionPromptSummary.textContent = fusionMode === "manual"
@@ -2727,7 +2750,8 @@
 
   function buildGuided3StepFusionPrompt(pairs) {
     const baseMaster = buildNewFusionMasterPrompt(pairs);
-    const pairLabel = pairs.map(p => `${p[0]} × ${p[1]}`).join(" • ");
+    const isSingleMega = pairs.length === 1 && pairs[0][0] === pairs[0][1];
+    const pairLabel = pairs.map(p => (p[0] === p[1] ? `⚡ Méga-${p[0]} (Méga-Forme)` : `${p[0]} × ${p[1]}`)).join(" • ");
     return [
       "=== PROTOCOLE POKINDER — GÉNÉRATION GUIDÉE EN 3 ÉTAPES CONSÉCUTIVES ===",
       `Fusion(s) demandée(s) : ${pairLabel}`,
@@ -2736,7 +2760,7 @@
       "",
       "▶ ÉTAPE 1 (À FAIRE MAINTENANT) : JSON + IMAGE DE FACE",
       "- Génère la fiche JSON complète au format Pokinder/Pokefight + l'image de FACE (figurine 3D studio sur fond blanc pur #FFFFFF).",
-      "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
+      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-… et BST rehaussé)." : "- Respecte l'ordre des parents : le Parent 1 influence prioritairement la silhouette/morphologie, le Parent 2 apporte davantage les textures, couleurs et éléments.",
       "- À la fin de l'Étape 1, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 2 (vue de Dos). »",
       "",
       "▶ ÉTAPE 2 (UNIQUEMENT QUAND JE DIRAI « Go ») : IMAGE DE DOS",
@@ -2756,7 +2780,6 @@
     if (fusionMode === "manual") {
       const pa = selA.value;
       const pb = selB.value;
-      if (pa === pb) return showToast("⚠ Choisis deux parents différents");
       pairs = [[pa, pb]];
     } else {
       const cnt = Math.max(1, Math.min(3, Number(document.getElementById("fusionCount").value) || 3));
@@ -2765,7 +2788,7 @@
     }
 
     const promptText = buildGuided3StepFusionPrompt(pairs);
-    const pairSummary = pairs.map(p => `${p[0]} × ${p[1]}`).join(" • ");
+    const pairSummary = pairs.map(p => (p[0] === p[1] ? `⚡ Méga-${p[0]}` : `${p[0]} × ${p[1]}`)).join(" • ");
 
     if (fusionPromptSummary) {
       fusionPromptSummary.textContent = `Guidé 3 étapes : ${pairSummary}`;
@@ -2793,7 +2816,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.4.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V2.5.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3116,7 +3139,6 @@
     if (fusionMode === "manual") {
       const pa = selA.value;
       const pb = selB.value;
-      if (pa === pb) return showToast("⚠ Choisis deux parents différents");
       payload = { mode: "manual", parent_a: pa, parent_b: pb, count: 1 };
       msg = `Générer la fusion ${pa} × ${pb} (PNG 3D transparent + stats + 12 attaques PokéAPI) ?`;
       cost = "💰 Coût API estimé : ~0,04 € (1 image 3D 1K + texte JSON)";
@@ -3357,7 +3379,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.4.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.5.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -3966,7 +3988,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V2.4.0</span>
+            <span>© Pokinder V2.5.0</span>
           </div>
         </div>
       </div>
@@ -3984,7 +4006,7 @@
         <div class="tcg-back-emblem">
           <div class="tcg-back-emblem-core">✦</div>
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.4.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V2.5.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4239,7 +4261,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.4.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V2.5.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4528,7 +4550,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V2.4.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V2.5.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -4730,7 +4752,7 @@
   });
 
 
-  // === V2.4.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V2.5.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
