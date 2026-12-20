@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=2.7.3" />
+  <link rel="stylesheet" href="./css/style.css?v=2.8.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -31,12 +31,6 @@
 
       <div class="topbar-center">
         <div class="batch-pill" id="batchPill" title="Synchroniser avec GitHub">0/0 ↻</div>
-        <button class="replay-all-btn" id="replayAllBtn" type="button" title="Remettre tous les Pokémon en jeu (Swipe)">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
-          </svg>
-          <span class="replay-all-txt">Rejouer<br />All</span>
-        </button>
       </div>
 
       <div class="top-actions">
@@ -61,6 +55,12 @@
             <circle cx="12" cy="12" r="3" fill="#0d1018"/>
           </svg>
           <span class="badge-count" id="dexCount">0</span>
+        </button>
+
+        <button class="icon-btn" id="openQuickActionsBtn" type="button" title="Plus d'actions (Rejouer All, Importer, Synchro)" aria-label="Plus d'actions">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+          </svg>
         </button>
 
         <button class="icon-btn" id="openSettingsBtn" type="button" title="Passerelle GitHub Actions" aria-label="Paramètres GitHub">
@@ -555,7 +555,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v2.7.3)</strong>
+          <strong>Mise à jour &amp; Cache (v2.8.0)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -614,8 +614,37 @@
     </div>
   </div>
 
+  <!-- MODALE ACTIONS RAPIDES (MENU ⋯) — V2.8.0 -->
+  <div class="modal-backdrop" id="quickActionsModal">
+    <div class="sheet quick-actions-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3>Actions rapides</h3>
+        <button class="ghost-btn" type="button" data-close-modal="quickActionsModal">Fermer</button>
+      </div>
+      <div class="quick-actions-list">
+        <button class="sort-option-btn" id="replayAllBtn" type="button">
+          <span class="sort-opt-ico">↻</span>
+          <span class="sort-opt-meta"><strong>Rejouer All</strong><small>Remettre tous les Pokémon en jeu dans le Swipe</small></span>
+        </button>
+        <button class="sort-option-btn" id="quickImportPokemonBtn" type="button">
+          <span class="sort-opt-ico">📥</span>
+          <span class="sort-opt-meta"><strong>Importer un Pokémon</strong><small>Charger une fiche JSON + Face / Dos / Animation</small></span>
+        </button>
+        <button class="sort-option-btn" id="quickSyncBtn" type="button">
+          <span class="sort-opt-ico">🔄</span>
+          <span class="sort-opt-meta"><strong>Synchroniser maintenant</strong><small>Recharger les créatures depuis GitHub</small></span>
+        </button>
+        <button class="sort-option-btn" id="quickSettingsBtn" type="button">
+          <span class="sort-opt-ico">⚙</span>
+          <span class="sort-opt-meta"><strong>Paramètres &amp; Passerelle</strong><small>Token GitHub, PWA, cache et diagnostic</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    window.POKINDER_VERSION = "2.7.3";
+    window.POKINDER_VERSION = "2.8.0";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -627,12 +656,12 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=2.7.3"></script>
-  <script src="./js/github-bridge.js?v=2.7.3"></script>
-  <script src="./js/app.js?v=2.7.3"></script>
+  <script src="./js/data-demo.js?v=2.8.0"></script>
+  <script src="./js/github-bridge.js?v=2.8.0"></script>
+  <script src="./js/app.js?v=2.8.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.7.3</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v2.8.0</div>
 
 </body>
 </html>
