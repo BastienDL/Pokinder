@@ -1,5 +1,139 @@
 [
   {
+    "id": "tygnon-d-alola-72941-99",
+    "name": "Tygnon d'Alola",
+    "parents": [
+      "Tygnon",
+      "Alola"
+    ],
+    "types": [
+      "Feu",
+      "Roche"
+    ],
+    "category": "Pokémon Boxeur Volcanique",
+    "signature_move": "Poing Magma-Basalte",
+    "fx_color": "#F97316",
+    "lore": "Endurci dans les caldeiras d'Alola, il a forgé ses gants et sa tunique dans une croûte de basalte parcourue de veines de magma en fusion. Chaque crochet qu'il décoche projette une gerbe d'étincelles capables de fendre la roche volcanique.",
+    "stats": {
+      "PV": 60,
+      "ATK": 115,
+      "DEF": 95,
+      "ATK S": 45,
+      "DEF S": 85,
+      "VIT": 65
+    },
+    "moves": [
+      {
+        "name": "Poing Magma-Basalte",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lame de Roc",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Éboulement",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Boutefeu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Nitrocharge",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 50,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Poing Éclair",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Pisto-Poing",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Sabotage",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Poliroche",
+        "type": "Roche",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Piège de Roc",
+        "type": "Roche",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/tygnon-d-alola-72941-99_front.png",
+    "image_back": "./data/assets/tygnon-d-alola-72941-99_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character quality), three-quarter front boxing battle stance, isolated full-body on a 100% solid pure flat white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero contact shadow. An original radical volcanic-caldera regional humanoid boxer creature with stylized Nintendo proportions and smooth rounded tactile PVC volumes. Preserve the exact iconic head and face: a smooth sculpted matte volcanic-basalt taupe head topped with an iconic five-pointed rounded crown-like crest rising from the forehead, clean minimalist cheek planes without a snout, a serious tight-lipped determined boxer expression, and sharp inward-angled stoic almond-shaped 3D glass-sphere eyes with glowing magma-amber irises set in dark obsidian eye sockets. Organic volcanic body substitution: broad layered matte obsidian-charcoal volcanic rock shoulder pauldrons and a sculpted pleated basalt battle tunic-kilt with warm glowing molten-orange magma fissures tucked cleanly along the natural skirt folds and waist belt. Original signature traits: oversized rounded matte-obsidian volcanic-stone boxing gloves with glowing molten-amber lava cracks radiating across the knuckles, and sturdy dark charcoal basalt shins ending in lava-rimmed flat boxing boots. Clean three-color palette of volcanic charcoal, warm basalt taupe, and glowing magma orange. Soft volumetric studio lighting.",
+      "back": "Render the EXACT same sculpted matte-satin vinyl volcanic-caldera humanoid boxer figurine from the front reference in a true three-quarter BACK battle view in lost profile (body and head/face MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its five-pointed rounded basalt-taupe crown crest, the rear of its layered matte obsidian-charcoal shoulder pauldrons and basalt torso with glowing molten-orange magma seams, its oversized magma-cracked obsidian boxing gloves held in guard to the right, its pleated volcanic rock battle kilt with glowing orange folds, and its dark basalt shins and lava-rimmed boxing boots. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted volcanic-basalt humanoid boxer bouncing lightly in guard as the molten-orange magma cracks across its obsidian boxing gloves and pleated basalt tunic flare bright gold; it pivots and throws a powerful flaming molten-rock uppercut unleashing a swirling burst of glowing embers and volcanic sparks before snapping smoothly back into its idle boxing stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted volcanic-basalt humanoid boxer planting its boots as the glowing magma fissures across its oversized obsidian boxing gloves, shoulder pauldrons, and pleated basalt kilt blaze with incandescent orange-gold light; it twists its torso and delivers a blazing molten-basalt cross-punch that erupts in glowing lava sparks and fiery ember rings with reactive warm lighting across its matte-satin vinyl body, then returns smoothly to its poised idle boxing stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-20T13:41:05Z",
+    "status": "approved",
+    "approved_at": "2026-12-20T13:51:07Z"
+  },
+  {
     "id": "arckillon-49162-99",
     "name": "Arckillon",
     "parents": [
