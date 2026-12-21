@@ -1,5 +1,143 @@
 [
   {
+    "id": "rondoleon-21203-99",
+    "name": "Rondoléon",
+    "parents": [
+      "Rondoudou",
+      "Kecleon"
+    ],
+    "types": [
+      "Fée",
+      "Normal"
+    ],
+    "category": "Pokémon Caméléon Ballon",
+    "signature_move": "Berceuse Prisme",
+    "fx_color": "#F43F5E",
+    "lore": "En chantant, sa peau rebondie adopte les couleurs du décor tandis que seule sa bande cramoisie en zigzag reste visible dans la pénombre. La perle irisée au bout de sa queue en spirale réfracte sa voix en ondes chatoyantes qui apaisent instantanément ses adversaires.",
+    "stats": {
+      "PV": 88,
+      "ATK": 68,
+      "DEF": 45,
+      "ATK S": 55,
+      "DEF S": 72,
+      "VIT": 32
+    },
+    "moves": [
+      {
+        "name": "Berceuse Prisme",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Voix Enjôleuse",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": null,
+        "pp": 15
+      },
+      {
+        "name": "Mégaphone",
+        "type": "Normal",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Câlinerie",
+        "type": "Fée",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éclat Magique",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Ombre Portée",
+        "type": "Spectre",
+        "category": "Physique",
+        "power": 40,
+        "accuracy": 100,
+        "pp": 30
+      },
+      {
+        "name": "Coup Bas",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Berceuse",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 55,
+        "pp": 15
+      },
+      {
+        "name": "Soin",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/rondoleon-21203-99_front.png",
+    "image_back": "./data/assets/rondoleon-21203-99_back.png?v=1797893065",
+    "animation_gif": null,
+    "prompts": {
+      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original adorable, plump, spherical balloon-chameleon creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a compact, round, bouncy balloon-shaped bipedal body with tiny stubby three-fingered arms, small rounded feet, and vibrant spring-lime green and soft mint-green matte-satin vinyl skin; wrapped cleanly horizontally across the center of its plump spherical belly is a bold raised sculpted crimson-red zigzag stripe. Head and face: seamlessly part of the round body, featuring huge, sparkling glossy 3D glass-sphere eyes with luminous turquoise-teal irises encircled by warm sunshine-yellow eyelid rims, a tiny cheerful open smiling mouth, and two large pointed cat-like ears shaped like scalloped green leaf-frills with pale golden-yellow interiors. Organic chameleon fusion and signature traits: crowning its forehead is a smooth sculpted coiled spring-green spiral curl-tuft tipped in warm crimson-gold; soft scalloped sunshine-yellow chameleon cheek-frills frame the sides of its round cheeks; and curling playfully out from its lower back is a tightly coiled spiral spring-green and yellow chameleon tail ending in a small translucent iridescent prism-pearl bead. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl plump spherical balloon-chameleon figurine in lost profile (body and head MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its round spring-lime green matte-satin back encircled by the rear continuation of the bold raised crimson-red zigzag stripe, the tightly coiled spiral spring-green and golden-yellow chameleon tail ending in the small translucent iridescent prism-pearl bead, the back of its two large scalloped green leaf-frill pointed ears and coiled spring-green crimson-gold forehead curl-tuft angled strictly to the right, its scalloped sunshine-yellow cheek-frills, and its tiny stubby green arms and small rounded feet. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted spring-green spherical balloon-chameleon figurine bouncing cheerfully on its tiny feet as its crimson zigzag belly stripe and the translucent iridescent prism-pearl bead on its coiled spiral tail glow brightly; it puffs up slightly and sings out a sparkling ring of luminous rose-crimson and rainbow pastel musical soundwaves before settling smoothly back into its cute bouncy idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted spring-green spherical balloon-chameleon figurine hopping lightly on its small rounded feet as its glossy turquoise glass eyes, raised crimson zigzag belly band, and the iridescent prism-pearl bead on its coiled spiral tail ignite with shimmering fairy light; it puffs its round body playfully in dynamic Nintendo 3D motion and releases a radiant expanding cascade of glowing rose-crimson and pastel prismatic musical rings with reactive colorful reflections across its matte-satin vinyl skin, then settles smoothly back into its cheerful idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-21T21:20:35Z",
+    "created_by": "Bastien",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-21T23:11:50Z",
+    "approved_at": "2026-12-21T23:11:50Z",
+    "at": "2026-12-21T23:11:50Z"
+  },
+  {
     "id": "smogilusion-12345-99",
     "name": "Smogilusion",
     "parents": [
@@ -134,141 +272,6 @@
     "status": "approved",
     "approved_at": "2026-12-21T22:25:23Z",
     "at": "2026-12-21T22:25:23Z"
-  },
-  {
-    "id": "rondoleon-21203-99",
-    "name": "Rondoléon",
-    "parents": [
-      "Rondoudou",
-      "Kecleon"
-    ],
-    "types": [
-      "Fée",
-      "Normal"
-    ],
-    "category": "Pokémon Caméléon Ballon",
-    "signature_move": "Berceuse Prisme",
-    "fx_color": "#F43F5E",
-    "lore": "En chantant, sa peau rebondie adopte les couleurs du décor tandis que seule sa bande cramoisie en zigzag reste visible dans la pénombre. La perle irisée au bout de sa queue en spirale réfracte sa voix en ondes chatoyantes qui apaisent instantanément ses adversaires.",
-    "stats": {
-      "PV": 88,
-      "ATK": 68,
-      "DEF": 45,
-      "ATK S": 55,
-      "DEF S": 72,
-      "VIT": 32
-    },
-    "moves": [
-      {
-        "name": "Berceuse Prisme",
-        "type": "Fée",
-        "category": "Spécial",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Voix Enjôleuse",
-        "type": "Fée",
-        "category": "Spécial",
-        "power": 40,
-        "accuracy": null,
-        "pp": 15
-      },
-      {
-        "name": "Mégaphone",
-        "type": "Normal",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Câlinerie",
-        "type": "Fée",
-        "category": "Physique",
-        "power": 90,
-        "accuracy": 90,
-        "pp": 10
-      },
-      {
-        "name": "Plaquage",
-        "type": "Normal",
-        "category": "Physique",
-        "power": 85,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Éclat Magique",
-        "type": "Fée",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Ombre Portée",
-        "type": "Spectre",
-        "category": "Physique",
-        "power": 40,
-        "accuracy": 100,
-        "pp": 30
-      },
-      {
-        "name": "Coup Bas",
-        "type": "Ténèbres",
-        "category": "Physique",
-        "power": 70,
-        "accuracy": 100,
-        "pp": 5
-      },
-      {
-        "name": "Poing Glace",
-        "type": "Glace",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Psyko",
-        "type": "Psy",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Berceuse",
-        "type": "Normal",
-        "category": "Statut",
-        "power": null,
-        "accuracy": 55,
-        "pp": 15
-      },
-      {
-        "name": "Soin",
-        "type": "Normal",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 5
-      }
-    ],
-    "image_front": "./data/assets/rondoleon-21203-99_front.png",
-    "image_back": "./data/assets/rondoleon-21203-99_back.png?v=1797893065",
-    "animation_gif": null,
-    "prompts": {
-      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original adorable, plump, spherical balloon-chameleon creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a compact, round, bouncy balloon-shaped bipedal body with tiny stubby three-fingered arms, small rounded feet, and vibrant spring-lime green and soft mint-green matte-satin vinyl skin; wrapped cleanly horizontally across the center of its plump spherical belly is a bold raised sculpted crimson-red zigzag stripe. Head and face: seamlessly part of the round body, featuring huge, sparkling glossy 3D glass-sphere eyes with luminous turquoise-teal irises encircled by warm sunshine-yellow eyelid rims, a tiny cheerful open smiling mouth, and two large pointed cat-like ears shaped like scalloped green leaf-frills with pale golden-yellow interiors. Organic chameleon fusion and signature traits: crowning its forehead is a smooth sculpted coiled spring-green spiral curl-tuft tipped in warm crimson-gold; soft scalloped sunshine-yellow chameleon cheek-frills frame the sides of its round cheeks; and curling playfully out from its lower back is a tightly coiled spiral spring-green and yellow chameleon tail ending in a small translucent iridescent prism-pearl bead. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
-      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl plump spherical balloon-chameleon figurine in lost profile (body and head MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its round spring-lime green matte-satin back encircled by the rear continuation of the bold raised crimson-red zigzag stripe, the tightly coiled spiral spring-green and golden-yellow chameleon tail ending in the small translucent iridescent prism-pearl bead, the back of its two large scalloped green leaf-frill pointed ears and coiled spring-green crimson-gold forehead curl-tuft angled strictly to the right, its scalloped sunshine-yellow cheek-frills, and its tiny stubby green arms and small rounded feet. Identical Nintendo 3D materials, colors, and proportions.",
-      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted spring-green spherical balloon-chameleon figurine bouncing cheerfully on its tiny feet as its crimson zigzag belly stripe and the translucent iridescent prism-pearl bead on its coiled spiral tail glow brightly; it puffs up slightly and sings out a sparkling ring of luminous rose-crimson and rainbow pastel musical soundwaves before settling smoothly back into its cute bouncy idle stance. No text, no UI.",
-      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted spring-green spherical balloon-chameleon figurine hopping lightly on its small rounded feet as its glossy turquoise glass eyes, raised crimson zigzag belly band, and the iridescent prism-pearl bead on its coiled spiral tail ignite with shimmering fairy light; it puffs its round body playfully in dynamic Nintendo 3D motion and releases a radiant expanding cascade of glowing rose-crimson and pastel prismatic musical rings with reactive colorful reflections across its matte-satin vinyl skin, then settles smoothly back into its cheerful idle battle stance. No scene cuts, no text, no UI."
-    },
-    "created_at": "2026-12-21T21:20:35Z",
-    "created_by": "Bastien",
-    "status": "pending",
-    "at": "2026-12-21T21:24:21Z"
   },
   {
     "id": "ronflex-d-alola-21125-99",
