@@ -6461,3 +6461,135 @@ video.tcg-sprite-gif {
 .tcg-art-window.is-back[data-anim-back="dive"] .tcg-sprite-back { animation: pkBackDive 2.8s ease-in-out forwards !important; }
 .card.is-swipe-back-walk[data-anim-back="sprint"] .back-img,
 .tcg-art-window.is-back[data-anim-back="sprint"] .tcg-sprite-back { animation: pkBackSprint 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
+
+
+/* =========================================================
+   PATCH V3.1.1 : DOS TCG LOGO SEUL, FILTRE GEN & ANIMATIONS
+   ========================================================= */
+
+/* 1. Dos de carte TCG : supprimer la barre noire Pokéball et agrandir le logo */
+.tcg-back-emblem {
+  width: 152px !important;
+  height: 152px !important;
+  background: transparent !important;
+  border: 3px solid rgba(253, 224, 71, 0.85) !important;
+  box-shadow: 0 0 36px rgba(255, 107, 74, 0.48), 0 0 18px rgba(56, 189, 248, 0.35) !important;
+  overflow: hidden !important;
+}
+.tcg-back-emblem::before {
+  display: none !important;
+  content: none !important;
+}
+.tcg-back-emblem-img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  z-index: 2;
+}
+
+/* 2. Filtre par génération dans le sélecteur de parents : ne jamais écraser en flex */
+.picker-gen-bar {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  min-height: 38px !important;
+  padding: 2px 0 6px !important;
+  margin-bottom: 6px !important;
+  overflow-x: auto !important;
+}
+.picker-gen-pill {
+  flex-shrink: 0 !important;
+  padding: 7px 12px !important;
+  line-height: 1.15 !important;
+}
+
+/* 3. Animations Face & Dos plus expressives et lisibles (Swipe, TCG et aperçu Fiche) */
+@keyframes pkFrontFlyIn {
+  0%   { transform: translate3d(0, -90px, 0) scale(0.72) rotate(-6deg); opacity: 0.25; }
+  45%  { transform: translate3d(0, 12px, 0) scale(1.06) rotate(3deg); opacity: 1; }
+  70%  { transform: translate3d(0, -10px, 0) scale(1.12) rotate(-2deg); opacity: 1; }
+  100% { transform: translate3d(0, 0, 0) scale(1.18) rotate(0deg); opacity: 1; }
+}
+@keyframes pkFrontFlash {
+  0%   { transform: scale(0.55); filter: brightness(3.2) drop-shadow(0 0 28px #ffffff); opacity: 0; }
+  18%  { transform: scale(1.12); filter: brightness(2.2) drop-shadow(0 0 20px #38bdf8); opacity: 1; }
+  32%  { transform: scale(0.96); filter: brightness(1.1); opacity: 1; }
+  100% { transform: scale(1.18); filter: brightness(1); opacity: 1; }
+}
+@keyframes pkFrontImpact {
+  0%   { transform: translate3d(0, -110px, 0) scale(1.02); opacity: 0.2; }
+  26%  { transform: translate3d(0, 14px, 0) scale(1.18, 0.84); opacity: 1; }
+  36%  { transform: translate3d(-10px, -4px, 0) scale(1.05, 1.06); }
+  46%  { transform: translate3d(10px, 2px, 0) scale(1.08, 0.98); }
+  58%  { transform: translate3d(-4px, 0, 0) scale(1.1); }
+  100% { transform: translate3d(0, 0, 0) scale(1.18); }
+}
+@keyframes pkFrontGhostIn {
+  0%   { transform: translate3d(0, 32px, 0) scale(0.84); filter: blur(10px) brightness(1.4); opacity: 0; }
+  45%  { transform: translate3d(0, -10px, 0) scale(1.06); filter: blur(1px) brightness(1.1); opacity: 0.92; }
+  100% { transform: translate3d(0, -6px, 0) scale(1.18); filter: blur(0px) brightness(1); opacity: 1; }
+}
+@keyframes pkFrontHopIn {
+  0%   { transform: translate3d(0, 36px, 0) scale(0.78); opacity: 0.4; }
+  20%  { transform: translate3d(0, -44px, 0) scale(0.94, 1.12); opacity: 1; }
+  38%  { transform: translate3d(0, 10px, 0) scale(1.12, 0.88); }
+  56%  { transform: translate3d(0, -24px, 0) scale(1.06, 1.08); }
+  74%  { transform: translate3d(0, 4px, 0) scale(1.14, 0.96); }
+  100% { transform: translate3d(0, 0, 0) scale(1.18); }
+}
+
+@keyframes pkBackFly {
+  0%   { transform: translate3d(0, 0, 0) scale(1.02) rotate(0deg); opacity: 1; }
+  28%  { transform: translate3d(-16px, -32px, 0) scale(0.94) rotate(-6deg); opacity: 1; }
+  62%  { transform: translate3d(18px, -58px, 0) scale(0.82) rotate(6deg); opacity: 0.95; }
+  100% { transform: translate3d(0, -88px, 0) scale(0.66) rotate(-3deg); opacity: 0.72; }
+}
+@keyframes pkBackHop {
+  0%   { transform: translate3d(0, 0, 0) scale(1.04, 0.92); }
+  18%  { transform: translate3d(-6px, -48px, 0) scale(0.92, 1.1); }
+  36%  { transform: translate3d(0, 6px, 0) scale(0.96, 0.84); }
+  54%  { transform: translate3d(8px, -38px, 0) scale(0.84, 1.02); }
+  74%  { transform: translate3d(0, 4px, 0) scale(0.82, 0.78); }
+  100% { transform: translate3d(0, -18px, 0) scale(0.7); }
+}
+@keyframes pkBackGhost {
+  0%   { transform: translate3d(0, 0, 0) scale(1.02); filter: blur(0px); opacity: 1; }
+  45%  { transform: translate3d(0, -24px, 0) scale(0.92); filter: blur(3px) brightness(1.25); opacity: 0.65; }
+  100% { transform: translate3d(0, -54px, 0) scale(0.74); filter: blur(10px) brightness(1.5); opacity: 0.06; }
+}
+@keyframes pkBackTeleport {
+  0%   { transform: scale(1); filter: brightness(1); opacity: 1; }
+  35%  { transform: scale(0.96); filter: brightness(1.4); opacity: 1; }
+  52%  { transform: scale(1.16, 0.76); filter: brightness(2.8) drop-shadow(0 0 24px #38bdf8); opacity: 0.9; }
+  72%  { transform: scale(0.18, 1.75); filter: brightness(3.5) drop-shadow(0 0 30px #ffffff); opacity: 0.6; }
+  100% { transform: scale(0.02, 2.1); filter: brightness(4); opacity: 0; }
+}
+@keyframes pkBackDive {
+  0%   { transform: translate3d(0, 0, 0) scale(1.02) rotate(0deg); opacity: 1; }
+  28%  { transform: translate3d(24px, 16px, 0) scale(0.94) rotate(8deg); opacity: 1; }
+  60%  { transform: translate3d(-24px, 38px, 0) scale(0.82) rotate(-8deg); opacity: 0.85; }
+  100% { transform: translate3d(10px, 68px, 0) scale(0.66) rotate(4deg); opacity: 0.35; }
+}
+@keyframes pkBackSprint {
+  0%   { transform: translate3d(0, 0, 0) scale(1.02); opacity: 1; }
+  22%  { transform: translate3d(0, 14px, 0) scale(1.14, 0.86); opacity: 1; }
+  100% { transform: translate3d(0, -76px, 0) scale(0.56); opacity: 0.45; }
+}
+
+/* Aperçu direct dans la fiche d'infos */
+#modalPreviewStage.is-preview-front-zoom #modalPreviewImg { animation: pokinderFaceZoomIn 2.2s ease-out forwards; }
+#modalPreviewStage.is-preview-front-fly_in #modalPreviewImg { animation: pkFrontFlyIn 2.2s ease-out forwards; }
+#modalPreviewStage.is-preview-front-flash #modalPreviewImg { animation: pkFrontFlash 2.2s ease-out forwards; }
+#modalPreviewStage.is-preview-front-impact #modalPreviewImg { animation: pkFrontImpact 2.2s ease-out forwards; }
+#modalPreviewStage.is-preview-front-ghost_in #modalPreviewImg { animation: pkFrontGhostIn 2.2s ease-out forwards; }
+#modalPreviewStage.is-preview-front-hop_in #modalPreviewImg { animation: pkFrontHopIn 2.2s ease-out forwards; }
+
+#modalPreviewStage.is-preview-back-walk #modalPreviewImg { animation: pokinderBackWalkOut 2.2s ease-in-out forwards; }
+#modalPreviewStage.is-preview-back-fly #modalPreviewImg { animation: pkBackFly 2.2s ease-in-out forwards; }
+#modalPreviewStage.is-preview-back-hop #modalPreviewImg { animation: pkBackHop 2.2s ease-in-out forwards; }
+#modalPreviewStage.is-preview-back-ghost #modalPreviewImg { animation: pkBackGhost 2.2s ease-in-out forwards; }
+#modalPreviewStage.is-preview-back-teleport #modalPreviewImg { animation: pkBackTeleport 2.2s ease-in forwards; }
+#modalPreviewStage.is-preview-back-dive #modalPreviewImg { animation: pkBackDive 2.2s ease-in-out forwards; }
+#modalPreviewStage.is-preview-back-sprint #modalPreviewImg { animation: pkBackSprint 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
