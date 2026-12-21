@@ -1,0 +1,133 @@
+{
+  "id": "mega-feunard-83519-99",
+  "name": "Méga-Feunard",
+  "parents": [
+    "Feunard",
+    "Méga"
+  ],
+  "types": [
+    "Feu",
+    "Psy"
+  ],
+  "category": "Pokémon Renard Céleste",
+  "signature_move": "Bûcher des Neuf Âmes",
+  "fx_color": "#F97316",
+  "lore": "La Méga-Évolution a éveillé la sagesse millénaire enfouie dans ses neuf queues, dont les pointes cristallisées brûlent d'un feu psychique inextinguible. Le joyau solaire de son diadème et l'orbe ambré de son collier canalisent une énergie mystique capable de plier l'esprit de ses adversaires.",
+  "stats": {
+    "PV": 75,
+    "ATK": 75,
+    "DEF": 85,
+    "ATK S": 135,
+    "DEF S": 115,
+    "VIT": 120
+  },
+  "moves": [
+    {
+      "name": "Bûcher des Neuf Âmes",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 110,
+      "accuracy": 95,
+      "pp": 5
+    },
+    {
+      "name": "Psyko",
+      "type": "Psy",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Déflagration",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 110,
+      "accuracy": 85,
+      "pp": 5
+    },
+    {
+      "name": "Lance-Flammes",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Choc Psy",
+      "type": "Psy",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Lance-Soleil",
+      "type": "Plante",
+      "category": "Spécial",
+      "power": 120,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Ball'Ombre",
+      "type": "Spectre",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Éco-Sphère",
+      "type": "Plante",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Canicule",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 95,
+      "accuracy": 90,
+      "pp": 10
+    },
+    {
+      "name": "Feu Follet",
+      "type": "Feu",
+      "category": "Statut",
+      "power": null,
+      "accuracy": 85,
+      "pp": 15
+    },
+    {
+      "name": "Machination",
+      "type": "Ténèbres",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 20
+    },
+    {
+      "name": "Plénitude",
+      "type": "Psy",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 20
+    }
+  ],
+  "image_front": "./data/assets/mega-feunard-83519-99_front.png",
+  "image_back": "./data/assets/mega-feunard-83519-99_back.png",
+  "animation_gif": null,
+  "prompts": {
+    "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original majestic transcendent nine-tailed celestial kitsune fox creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a graceful, regal quadrupedal mystical fox with slender poised legs, delicate paws, and rich matte warm champagne-gold and pale apricot-cream sculpted fur (clearly tinted warm champagne-cream, never pure white) with sleek brushed-gold and deep vermilion-red ornate ankle bands. Head and face: a noble sleek vulpine head with piercing expressive glossy 3D glass-sphere eyes with glowing ruby-crimson irises, elongated swept-back fox ears with vermilion tips, a sweeping sculpted golden-cream head crest flowing gracefully backward, and an ornate brushed-gold crescent tiara holding a glowing faceted ruby-amber spirit gem on the forehead. Transcendent signature traits: a sculpted ceremonial vermilion-crimson and brushed-gold chest collar framing its lush layered neck mane with a glowing translucent solar-amber orb at the center; and nine dramatic, sweeping, arched sculptural tails fanning out in a majestic mandala behind its body, transitioning smoothly from warm champagne-cream bases into translucent glowing incandescent fiery-orange, solar-gold, and luminous violet-magenta psychic-fire crystal tips. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+    "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl transcendent nine-tailed celestial kitsune fox figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the sweeping mandala fan of its nine sculpted warm champagne-cream tails transitioning into translucent glowing incandescent fiery-orange, solar-gold, and luminous violet-magenta crystal tips, the back of its slender champagne-gold fox body and poised legs fitted with deep vermilion-red and brushed-gold ornate ankle bands, the rear of its ceremonial vermilion-and-gold chest collar wrapping over its shoulders, and the back of its noble vulpine head, vermilion-tipped fox ears, and flowing golden-cream head crest angled strictly to the right. Identical Nintendo 3D materials, colors, and proportions.",
+    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted champagne-gold nine-tailed celestial fox figurine flaring its nine radiant fiery-orange and violet-magenta crystal-tipped tails wide as its ruby forehead gem and solar-amber chest orb blaze with light; it arches its regal neck to unleash nine converging streams of incandescent golden-orange fire and shimmering violet psychic flames before settling smoothly back into its graceful idle stance. No text, no UI.",
+    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted warm champagne-gold nine-tailed celestial fox figurine bracing its ornate gold-and-vermilion-banded legs as its ruby forehead tiara gem, solar-amber chest orb, and nine translucent fiery-orange and violet-magenta crystal tail tips ignite with radiant celestial brilliance; it sweeps all nine tails forward in dynamic Nintendo 3D motion to unleash a swirling tempest of golden-crimson spirit fire and luminous violet psychic flames with reactive lighting across its matte-satin vinyl coat, then settles smoothly back into its regal idle battle stance. No scene cuts, no text, no UI."
+  },
+  "created_at": "2026-12-21T11:40:07Z",
+  "created_by": "Bastien"
+}
