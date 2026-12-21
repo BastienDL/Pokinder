@@ -120,7 +120,7 @@
         "pp": 5
       }
     ],
-    "image_front": "./data/assets/monakogneur-74821-99_front.png",
+    "image_front": "./data/assets/monakogneur-74821-99_front.png?v=1797887152",
     "image_back": "./data/assets/monakogneur-74821-99_back.png",
     "animation_gif": "./data/assets/monakogneur-74821-99_attack.webp",
     "prompts": {
