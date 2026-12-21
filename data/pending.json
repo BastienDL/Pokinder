@@ -15,12 +15,12 @@
     "fx_color": "#FB7185",
     "lore": "Blotti dans sa coquille calcaire incrustée de motifs marins, il purifie les lagons grâce à la perle turquoise nichée sur son rebord. Ses petites branches de corail rose brillent d'un éclat féerique lorsqu'il partage sa joie avec les marins.",
     "stats": {
-      "PV": 50,
       "ATK": 35,
-      "DEF": 80,
       "ATK S": 55,
+      "DEF": 80,
       "DEF S": 80,
-      "VIT": 30
+      "PV": 50,
+      "VIT": 300
     },
     "moves": [
       {
