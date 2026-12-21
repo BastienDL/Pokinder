@@ -6110,3 +6110,354 @@ video.tcg-sprite-gif {
   padding: 2px 13px 13px;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+
+/* =========================================================
+   V3.1.0 : LOGO APP/TCG, BOUTON SWIPE ARGENTÉ, MINIATURES,
+            DÉ CASINO, ANTI-DOUBLON & ANIMATIONS FACE/DOS
+   ========================================================= */
+
+.brand-icon {
+  overflow: hidden;
+}
+.brand-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bouton argenté "Voir la carte swipe du Pokémon" */
+.swipe-modal-launch-btn {
+  width: 100%;
+  margin: 0 0 12px;
+  padding: 11px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(203, 213, 225, 0.45);
+  background: linear-gradient(135deg, rgba(148, 163, 184, 0.22), rgba(226, 232, 240, 0.16) 50%, rgba(100, 116, 139, 0.24));
+  color: #f1f5f9;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(148, 163, 184, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+.swipe-modal-launch-btn:active {
+  transform: scale(0.98);
+}
+
+/* Dos de carte TCG : nouveau logo Pokinder */
+.tcg-back-emblem-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 0 24px rgba(255, 107, 74, 0.55), 0 0 8px rgba(255, 255, 255, 0.35);
+}
+
+/* Dé central Mode Casino */
+.fusion-casino-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(249, 115, 22, 0.24));
+  color: #fef08a;
+  font-size: 1.05rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.2s ease;
+}
+.fusion-casino-btn:active {
+  transform: scale(0.9);
+}
+.fusion-casino-btn.is-rolling {
+  animation: casinoDiceSpin 0.45s linear infinite;
+  pointer-events: none;
+}
+@keyframes casinoDiceSpin {
+  0% { transform: rotate(0deg) scale(1.06); }
+  50% { transform: rotate(180deg) scale(0.94); }
+  100% { transform: rotate(360deg) scale(1.06); }
+}
+.fusion-parent-card.is-casino-slot {
+  border-color: rgba(250, 204, 21, 0.65) !important;
+  box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
+}
+
+/* Bandeau anti-doublon sous les parents */
+.fusion-dup-warn {
+  margin: 10px 0 6px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.48);
+  color: #fde68a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fusion-dup-warn[hidden] {
+  display: none !important;
+}
+.fusion-dup-view-btn {
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Filtres génération dans le picker */
+.picker-gen-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  scrollbar-width: none;
+}
+.picker-gen-bar::-webkit-scrollbar { display: none; }
+.picker-gen-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.picker-gen-pill.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+/* Miniatures dans les boîtes Importer / Remplacer */
+.upload-box-v31 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.upload-thumb-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: rgba(2, 6, 23, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.upload-thumb-wrap img,
+.upload-thumb-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.upload-thumb-empty {
+  font-size: 1.15rem;
+  opacity: 0.45;
+}
+.upload-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.upload-meta-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.upload-meta-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #38bdf8;
+}
+.upload-status-pill {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.upload-status-pill.ok {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.upload-status-pill.miss {
+  color: #cbd5e1;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+}
+.upload-file-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f8fafc;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  width: fit-content;
+}
+
+/* Sélecteurs d'animations Face / Dos dans la fiche */
+.anim-prefs-box {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.anim-pref-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.anim-pref-field label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+.anim-pref-field select {
+  width: 100%;
+  padding: 8px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(2, 6, 23, 0.85);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+#assetActionModal {
+  z-index: 300;
+}
+
+/* =========================================================
+   ANIMATIONS PERSONNALISABLES FACE (6) & DOS (7)
+   ========================================================= */
+
+/* --- FACE ARRIVAL KEYFRAMES --- */
+@keyframes pkFrontFlyIn {
+  0%   { transform: translate3d(0, -34px, 0) scale(0.86); opacity: 0.7; }
+  55%  { transform: translate3d(0, 5px, 0) scale(1.08); opacity: 1; }
+  100% { transform: translate3d(0, -4px, 0) scale(1.16); opacity: 1; }
+}
+@keyframes pkFrontFlash {
+  0%   { transform: scale(0.72); filter: brightness(2.6) drop-shadow(0 0 24px #fff); opacity: 0.2; }
+  25%  { transform: scale(1.06); filter: brightness(1.5); opacity: 1; }
+  100% { transform: scale(1.18); filter: brightness(1); opacity: 1; }
+}
+@keyframes pkFrontImpact {
+  0%   { transform: translate3d(0, -46px, 0) scale(1.05); opacity: 0.7; }
+  28%  { transform: translate3d(0, 4px, 0) scale(1.12, 0.94); opacity: 1; }
+  38%  { transform: translate3d(-4px, -2px, 0) scale(1.06); }
+  48%  { transform: translate3d(4px, 0, 0) scale(1.08); }
+  60%  { transform: translate3d(0, 0, 0) scale(1.1); }
+  100% { transform: translate3d(0, 0, 0) scale(1.18); }
+}
+@keyframes pkFrontGhostIn {
+  0%   { transform: translate3d(0, 14px, 0) scale(0.92); filter: blur(6px); opacity: 0.15; }
+  45%  { transform: translate3d(0, -4px, 0) scale(1.06); filter: blur(0px); opacity: 0.95; }
+  100% { transform: translate3d(0, -8px, 0) scale(1.16); filter: blur(0px); opacity: 1; }
+}
+@keyframes pkFrontHopIn {
+  0%   { transform: translate3d(0, 16px, 0) scale(0.86); }
+  22%  { transform: translate3d(0, -18px, 0) scale(0.96, 1.06); }
+  40%  { transform: translate3d(0, 4px, 0) scale(1.08, 0.94); }
+  62%  { transform: translate3d(0, -10px, 0) scale(1.1, 1.04); }
+  80%  { transform: translate3d(0, 0, 0) scale(1.14); }
+  100% { transform: translate3d(0, 0, 0) scale(1.18); }
+}
+
+/* --- BACK DEPARTURE KEYFRAMES --- */
+@keyframes pkBackFly {
+  0%   { transform: translate3d(0, 0, 0) scale(1.02) rotate(0deg); }
+  30%  { transform: translate3d(-4px, -16px, 0) scale(0.94) rotate(-2.5deg); }
+  65%  { transform: translate3d(5px, -24px, 0) scale(0.86) rotate(2.5deg); }
+  100% { transform: translate3d(0, -34px, 0) scale(0.76) rotate(-1deg); }
+}
+@keyframes pkBackHop {
+  0%   { transform: translate3d(0, 0, 0) scale(1.02, 0.96); }
+  18%  { transform: translate3d(0, -22px, 0) scale(0.95, 1.05); }
+  36%  { transform: translate3d(0, 2px, 0) scale(0.96, 0.9); }
+  54%  { transform: translate3d(0, -18px, 0) scale(0.88, 0.96); }
+  74%  { transform: translate3d(0, 2px, 0) scale(0.86, 0.82); }
+  100% { transform: translate3d(0, -10px, 0) scale(0.76); }
+}
+@keyframes pkBackGhost {
+  0%   { transform: translate3d(0, 0, 0) scale(1); filter: blur(0px); opacity: 1; }
+  55%  { transform: translate3d(0, -12px, 0) scale(0.9); filter: blur(2px); opacity: 0.65; }
+  100% { transform: translate3d(0, -24px, 0) scale(0.78); filter: blur(6px); opacity: 0.15; }
+}
+@keyframes pkBackTeleport {
+  0%   { transform: scale(1); filter: brightness(1); opacity: 1; }
+  45%  { transform: scale(0.96); filter: brightness(1.3); opacity: 1; }
+  62%  { transform: scale(1.08, 0.85); filter: brightness(2.4); opacity: 0.85; }
+  78%  { transform: scale(0.25, 1.55); filter: brightness(3); opacity: 0.5; }
+  100% { transform: scale(0.05, 1.8); filter: brightness(3.5); opacity: 0; }
+}
+@keyframes pkBackDive {
+  0%   { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  30%  { transform: translate3d(10px, 8px, 0) scale(0.93) rotate(4deg); }
+  65%  { transform: translate3d(-10px, 18px, 0) scale(0.85) rotate(-4deg); }
+  100% { transform: translate3d(4px, 28px, 0) scale(0.75) rotate(2deg); opacity: 0.72; }
+}
+@keyframes pkBackSprint {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  22%  { transform: translate3d(0, 6px, 0) scale(1.07, 0.94); }
+  100% { transform: translate3d(0, -26px, 0) scale(0.68); }
+}
+
+/* Bindings on Swipe card & TCG Living Portrait */
+.card.is-swipe-face-zoom[data-anim-front="fly_in"] .front-img,
+.tcg-art-window.is-face-zoom[data-anim-front="fly_in"] .tcg-sprite-front { animation: pkFrontFlyIn 3.6s ease-out forwards !important; }
+.card.is-swipe-face-zoom[data-anim-front="flash"] .front-img,
+.tcg-art-window.is-face-zoom[data-anim-front="flash"] .tcg-sprite-front { animation: pkFrontFlash 3.6s ease-out forwards !important; }
+.card.is-swipe-face-zoom[data-anim-front="impact"] .front-img,
+.tcg-art-window.is-face-zoom[data-anim-front="impact"] .tcg-sprite-front { animation: pkFrontImpact 3.6s ease-out forwards !important; }
+.card.is-swipe-face-zoom[data-anim-front="ghost_in"] .front-img,
+.tcg-art-window.is-face-zoom[data-anim-front="ghost_in"] .tcg-sprite-front { animation: pkFrontGhostIn 3.6s ease-out forwards !important; }
+.card.is-swipe-face-zoom[data-anim-front="hop_in"] .front-img,
+.tcg-art-window.is-face-zoom[data-anim-front="hop_in"] .tcg-sprite-front { animation: pkFrontHopIn 3.6s ease-out forwards !important; }
+
+.card.is-swipe-back-walk[data-anim-back="fly"] .back-img,
+.tcg-art-window.is-back[data-anim-back="fly"] .tcg-sprite-back { animation: pkBackFly 2.8s ease-in-out forwards !important; }
+.card.is-swipe-back-walk[data-anim-back="hop"] .back-img,
+.tcg-art-window.is-back[data-anim-back="hop"] .tcg-sprite-back { animation: pkBackHop 2.8s ease-in-out forwards !important; }
+.card.is-swipe-back-walk[data-anim-back="ghost"] .back-img,
+.tcg-art-window.is-back[data-anim-back="ghost"] .tcg-sprite-back { animation: pkBackGhost 2.8s ease-in-out forwards !important; }
+.card.is-swipe-back-walk[data-anim-back="teleport"] .back-img,
+.tcg-art-window.is-back[data-anim-back="teleport"] .tcg-sprite-back { animation: pkBackTeleport 2.6s ease-in forwards !important; }
+.card.is-swipe-back-walk[data-anim-back="dive"] .back-img,
+.tcg-art-window.is-back[data-anim-back="dive"] .tcg-sprite-back { animation: pkBackDive 2.8s ease-in-out forwards !important; }
+.card.is-swipe-back-walk[data-anim-back="sprint"] .back-img,
+.tcg-art-window.is-back[data-anim-back="sprint"] .tcg-sprite-back { animation: pkBackSprint 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important; }
