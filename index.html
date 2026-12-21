@@ -11,8 +11,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3.1.0" />
   <title>Pokinder — Fusion &amp; Curation Pokefight</title>
-  <link rel="stylesheet" href="./css/style.css?v=3.0.2" />
+  <link rel="stylesheet" href="./css/style.css?v=3.1.0" />
 </head>
 <body>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -22,9 +23,7 @@
     <header class="topbar">
       <div class="brand" id="navHomeBtn" role="button" tabindex="0" title="Retour au Swipe">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="white">
-            <path d="M12.5 2c2.5 3.1 5.5 6.1 5.5 10.6a6 6 0 1 1-12 0c0-2.3 1.1-4.3 2.5-6.1.5 1.8 1.5 2.7 2.5 2.7 1 0 1.8-1.9 1.5-7.2z"/>
-          </svg>
+          <img src="./icon-192.png?v=3.1.0" alt="" />
         </div>
         <span>Pokinder</span>
       </div>
@@ -261,6 +260,7 @@
           </div>
 
           <div class="fusion-center-col">
+            <button class="fusion-casino-btn" id="casinoRollBtn" type="button" title="Tirer 2 parents au hasard (Mode Casino)">🎲</button>
             <button class="fusion-mega-btn" id="megaFormBtn" type="button" title="Activer le mode Méga-Forme" aria-pressed="false">MÉGA</button>
             <button class="fusion-alola-btn" id="alolaFormBtn" type="button" title="Activer le mode Forme d'Alola (alternative)" aria-pressed="false">ALOLA</button>
             <button class="fusion-swap-btn" id="swapParentsBtn" type="button" title="Inverser Parent 1 et Parent 2" aria-label="Inverser Parent 1 et Parent 2">↔️</button>
@@ -274,6 +274,10 @@
             <strong id="fusionParentBName">Aquali</strong>
             <span class="fusion-parent-num" id="fusionParentBNum">#134</span>
           </div>
+        </div>
+        <div class="fusion-dup-warn" id="fusionDuplicateWarn" hidden>
+          <span id="fusionDuplicateText">⚠ Cette fusion existe déjà en base !</span>
+          <button class="ghost-btn fusion-dup-view-btn" id="fusionDuplicateViewBtn" type="button">Voir →</button>
         </div>
         <select id="fusionParentA" hidden></select>
         <select id="fusionParentB" hidden></select>
@@ -307,6 +311,13 @@
       <div class="picker-search-bar">
         <input id="pokemonPickerSearch" class="search-input" type="search" placeholder="Rechercher par nom ou n° (ex: Dracaufeu, 150)..." autocomplete="off" />
         <button class="ghost-btn" id="pokemonPickerRandomBtn" type="button" title="Tirer au hasard">🎲</button>
+      </div>
+      <div class="picker-gen-bar" id="pickerGenBar" role="group" aria-label="Filtrer par génération">
+        <button class="picker-gen-pill active" type="button" data-gen="all">Toutes (486)</button>
+        <button class="picker-gen-pill" type="button" data-gen="1">Gen 1</button>
+        <button class="picker-gen-pill" type="button" data-gen="2">Gen 2</button>
+        <button class="picker-gen-pill" type="button" data-gen="3">Gen 3</button>
+        <button class="picker-gen-pill" type="button" data-gen="4-9">Gen 4–9</button>
       </div>
       <div class="pokemon-picker-grid" id="pokemonPickerGrid"></div>
     </div>
@@ -594,7 +605,7 @@
 
       <div class="pwa-install-card" style="margin-top:8px;">
         <div>
-          <strong>Mise à jour &amp; Cache (v3.0.2)</strong>
+          <strong>Mise à jour &amp; Cache (v3.1.0)</strong>
           <p>Vide le cache local et recharge immédiatement la toute dernière version.</p>
         </div>
         <button class="ghost-btn" id="forceClearCacheBtn" type="button">🧹 Vider cache</button>
@@ -731,7 +742,7 @@
     <div class="sheet profile-sheet">
       <div class="sheet-handle"></div>
       <div class="sheet-head">
-        <h3>Mon Profil (v3.0.2)</h3>
+        <h3>Mon Profil (v3.1.0)</h3>
         <button class="ghost-btn" type="button" data-close-modal="profileModal">Fermer</button>
       </div>
 
@@ -785,8 +796,34 @@
     </div>
   </div>
 
+  <!-- MODALE ACTIONS ASSET (+ AJOUTER FACE / DOS / GIF) — V3.1.0 -->
+  <div class="modal-backdrop" id="assetActionModal">
+    <div class="sheet quick-actions-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h3 id="assetActionTitle">Ajouter un média</h3>
+        <button class="ghost-btn" type="button" data-close-modal="assetActionModal">Fermer</button>
+      </div>
+      <p class="sheet-desc" id="assetActionSub" style="margin-top:0;">Choisis comment ajouter ou remplacer ce média :</p>
+      <div class="quick-actions-list">
+        <button class="sort-option-btn" id="assetActImportBtn" type="button">
+          <span class="sort-opt-ico">🖼️</span>
+          <span class="sort-opt-meta"><strong id="assetActImportLabel">Importer une image / vidéo</strong><small>Depuis la galerie ou les fichiers de ton téléphone</small></span>
+        </button>
+        <button class="sort-option-btn" id="assetActPromptBtn" type="button">
+          <span class="sort-opt-ico">📋</span>
+          <span class="sort-opt-meta"><strong id="assetActPromptLabel">Récupérer le prompt pour IA</strong><small>Copie le prompt optimisé pour Gemini / ton IA préférée</small></span>
+        </button>
+        <button class="sort-option-btn" id="assetActApiBtn" type="button">
+          <span class="sort-opt-ico">⚡</span>
+          <span class="sort-opt-meta"><strong id="assetActApiLabel">Générer par clé API</strong><small id="assetActApiSub">Déclenche la génération automatique (Admin / Clé API)</small></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    window.POKINDER_VERSION = "3.0.2";
+    window.POKINDER_VERSION = "3.1.0";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -798,12 +835,13 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./js/data-demo.js?v=3.0.2"></script>
-  <script src="./js/github-bridge.js?v=3.0.2"></script>
-  <script src="./js/app.js?v=3.0.2"></script>
+  <script src="./js/data-demo.js?v=3.1.0"></script>
+  <script src="./js/github-bridge.js?v=3.1.0"></script>
+  <script src="./js/pokedex-roster.js?v=3.1.0"></script>
+  <script src="./js/app.js?v=3.1.0"></script>
 
   <!-- VERSION DISCRÈTE -->
-  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v3.0.2</div>
+  <div id="appVersionBadge" style="position:fixed;right:10px;bottom:max(4px, env(safe-area-inset-bottom));font-size:10px;font-weight:700;letter-spacing:0.04em;color:rgba(148,163,184,0.42);pointer-events:none;z-index:300;user-select:none;">v3.1.0</div>
 
 </body>
 </html>
