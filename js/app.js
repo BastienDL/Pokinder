@@ -1,42 +1,5 @@
 (() => {
-  const POPULAR_PARENTS = [
-    "Abra", "Absol", "Aéromite", "Airmure", "Akwakwak", "Alakazam",
-    "Aligatueur", "Altaria", "Amonistar", "Aquali", "Arbok", "Arcanin",
-    "Arcko", "Armaldo", "Artikodin", "Axoloto", "Azumarill", "Branette",
-    "Braségali", "Brouhabam", "Bulbizarre", "Cacturne", "Camérupt", "Canarticho",
-    "Caninos", "Capumain", "Carapuce", "Caratroc", "Celebi", "Chapignon",
-    "Charmillon", "Charmina", "Chartor", "Cizayox", "Cochignon", "Colhomard",
-    "Colossinge", "Corayon", "Cornèbre", "Cotovol", "Crustabri", "Dardargnan",
-    "Démanta", "Démolosse", "Deoxys", "Donphan", "Draby", "Dracaufeu",
-    "Dracolosse", "Drattak", "Écrémeuh", "Ectoplasma", "Élecsprint", "Électhor",
-    "Élektek", "Embrylex", "Empiflor", "Entei", "Évoli", "Fantominus",
-    "Farfuret", "Feuforêve", "Feunard", "Flagadoss", "Florizarre", "Foretress",
-    "Galekid", "Galeking", "Galopa", "Gardevoir", "Germignon", "Girafarig",
-    "Gobou", "Goupix", "Grahyèna", "Grolem", "Grotadmorv", "Groudon",
-    "Hariyama", "Hélédelle", "Héricendre", "Ho-Oh", "Hyporoi", "Insécateur",
-    "Jirachi", "Joliflor", "Jungko", "Kabutops", "Kaiminus", "Kaimorse",
-    "Kangourex", "Kaorine", "Kecleon", "Kicklee", "Krabboss", "Kraknoix",
-    "Kyogre", "Laggron", "Lamantine", "Lanturn", "Latias", "Latios",
-    "Leuphorie", "Léviator", "Libégon", "Linéon", "Lokhlass", "Ludicolo",
-    "Lugia", "Mackogneur", "Magicarpe", "Magmar", "Magnéton", "Mangriff",
-    "Maraiste", "Marill", "Maskadra", "Méganium", "Mélofée", "Mentali",
-    "Métalosse", "Mew", "Mewtwo", "Miaouss", "Migalos", "Milobellus",
-    "Minidraco", "Monaflèmit", "Morphéo", "Munja", "Mysdibule", "Mystherbe",
-    "Nidoking", "Nidoqueen", "Ninjask", "Noadkoko", "Noarfang", "Noctali",
-    "Nostenfer", "Octillery", "Oniglali", "Onix", "Ossatueur", "Osselait",
-    "Papilusion", "Parasect", "Persian", "Pharamp", "Pikachu", "Porygon",
-    "Porygon2", "Poussifeu", "Psykokwak", "Ptéra", "Pyroli", "Qulbutoké",
-    "Rafflesia", "Raichu", "Raikou", "Ramoloss", "Rayquaza", "Regice",
-    "Regirock", "Registeel", "Rhinoféros", "Roigada", "Rondoudou", "Ronflex",
-    "Rosélia", "Roucarnage", "Sablaireau", "Salamèche", "Saquedeneu", "Scarabrute",
-    "Scarhino", "Scorplane", "Séléroc", "Séviper", "Sharpedo", "Simularbre",
-    "Skitty", "Smogogo", "Solaroc", "Spectrum", "Staross", "Steelix",
-    "Suicune", "Sulfura", "Tarpaud", "Tarsal", "Tartard", "Taupiqueur",
-    "Tauros", "Teddiursa", "Ténéfix", "Tengalice", "Tentacruel", "Téraclope",
-    "Terhal", "Togepi", "Togetic", "Tortank", "Tropius", "Tygnon",
-    "Typhlosion", "Tyranocif", "Ursaring", "Vacilys", "Volcaropod", "Voltali",
-    "Wailord", "Wattouat", "Xatu", "Yanma",
-  ];
+  const POPULAR_PARENTS = (Array.isArray(window.POKINDER_POPULAR_PARENTS) && window.POKINDER_POPULAR_PARENTS.length) ? window.POKINDER_POPULAR_PARENTS : ["Dracaufeu", "Ectoplasma", "Pikachu", "Mewtwo"];
 
   // Table complète des 18 types Pokémon (défenseur -> multiplicateurs par attaquant)
   const ALL_TYPES = [
@@ -44,7 +7,8 @@
     "Vol", "Psy", "Insecte", "Roche", "Spectre", "Dragon", "Ténèbres", "Acier", "Fée"
   ];
 
-  const POKEMON_DEX_IDS = {"Bulbizarre": 1, "Florizarre": 3, "Salamèche": 4, "Dracaufeu": 6, "Carapuce": 7, "Tortank": 9, "Papilusion": 12, "Dardargnan": 15, "Roucarnage": 18, "Arbok": 24, "Pikachu": 25, "Raichu": 26, "Sablaireau": 28, "Nidoqueen": 31, "Nidoking": 34, "Mélofée": 35, "Goupix": 37, "Feunard": 38, "Rondoudou": 39, "Mystherbe": 43, "Rafflesia": 45, "Parasect": 47, "Aéromite": 49, "Taupiqueur": 50, "Miaouss": 52, "Persian": 53, "Psykokwak": 54, "Akwakwak": 55, "Colossinge": 57, "Caninos": 58, "Arcanin": 59, "Tartard": 62, "Abra": 63, "Alakazam": 65, "Mackogneur": 68, "Empiflor": 71, "Tentacruel": 73, "Grolem": 76, "Galopa": 78, "Ramoloss": 79, "Flagadoss": 80, "Magnéton": 82, "Canarticho": 83, "Lamantine": 87, "Grotadmorv": 89, "Crustabri": 91, "Fantominus": 92, "Spectrum": 93, "Ectoplasma": 94, "Onix": 95, "Krabboss": 99, "Noadkoko": 103, "Osselait": 104, "Ossatueur": 105, "Kicklee": 106, "Tygnon": 107, "Smogogo": 110, "Rhinoféros": 112, "Saquedeneu": 114, "Kangourex": 115, "Staross": 121, "Insécateur": 123, "Élektek": 125, "Magmar": 126, "Scarabrute": 127, "Tauros": 128, "Magicarpe": 129, "Léviator": 130, "Lokhlass": 131, "Évoli": 133, "Aquali": 134, "Voltali": 135, "Pyroli": 136, "Porygon": 137, "Amonistar": 139, "Kabutops": 141, "Ptéra": 142, "Ronflex": 143, "Artikodin": 144, "Électhor": 145, "Sulfura": 146, "Minidraco": 147, "Dracolosse": 149, "Mewtwo": 150, "Mew": 151, "Germignon": 152, "Méganium": 154, "Héricendre": 155, "Typhlosion": 157, "Kaiminus": 158, "Aligatueur": 160, "Noarfang": 164, "Migalos": 168, "Nostenfer": 169, "Lanturn": 171, "Togepi": 175, "Togetic": 176, "Xatu": 178, "Wattouat": 179, "Pharamp": 181, "Joliflor": 182, "Marill": 183, "Azumarill": 184, "Simularbre": 185, "Tarpaud": 186, "Cotovol": 189, "Capumain": 190, "Yanma": 193, "Axoloto": 194, "Maraiste": 195, "Mentali": 196, "Noctali": 197, "Cornèbre": 198, "Roigada": 199, "Feuforêve": 200, "Qulbutoké": 202, "Girafarig": 203, "Foretress": 205, "Scorplane": 207, "Steelix": 208, "Cizayox": 212, "Caratroc": 213, "Scarhino": 214, "Farfuret": 215, "Teddiursa": 216, "Ursaring": 217, "Volcaropod": 219, "Cochignon": 221, "Corayon": 222, "Octillery": 224, "Démanta": 226, "Airmure": 227, "Démolosse": 229, "Hyporoi": 230, "Donphan": 232, "Porygon2": 233, "Écrémeuh": 241, "Leuphorie": 242, "Raikou": 243, "Entei": 244, "Suicune": 245, "Embrylex": 246, "Tyranocif": 248, "Lugia": 249, "Ho-Oh": 250, "Celebi": 251, "Arcko": 252, "Jungko": 254, "Poussifeu": 255, "Braségali": 257, "Gobou": 258, "Laggron": 260, "Grahyèna": 262, "Linéon": 264, "Charmillon": 267, "Ludicolo": 272, "Tengalice": 275, "Hélédelle": 277, "Tarsal": 280, "Gardevoir": 282, "Maskadra": 284, "Chapignon": 286, "Monaflèmit": 289, "Ninjask": 291, "Munja": 292, "Brouhabam": 295, "Hariyama": 297, "Skitty": 300, "Ténéfix": 302, "Mysdibule": 303, "Galekid": 304, "Galeking": 306, "Charmina": 308, "Élecsprint": 310, "Rosélia": 315, "Sharpedo": 319, "Wailord": 321, "Camérupt": 323, "Chartor": 324, "Kraknoix": 328, "Libégon": 330, "Cacturne": 332, "Altaria": 334, "Mangriff": 335, "Séviper": 336, "Séléroc": 337, "Solaroc": 338, "Colhomard": 342, "Kaorine": 344, "Vacilys": 346, "Armaldo": 348, "Milobellus": 350, "Morphéo": 351, "Kecleon": 352, "Branette": 354, "Téraclope": 356, "Tropius": 357, "Absol": 359, "Oniglali": 362, "Kaimorse": 365, "Draby": 371, "Drattak": 373, "Terhal": 374, "Métalosse": 376, "Regirock": 377, "Regice": 378, "Registeel": 379, "Latias": 380, "Latios": 381, "Kyogre": 382, "Groudon": 383, "Rayquaza": 384, "Jirachi": 385, "Deoxys": 386};
+  const POKEMON_DEX_IDS = (window.POKINDER_DEX_IDS && Object.keys(window.POKINDER_DEX_IDS).length) ? window.POKINDER_DEX_IDS : { "Dracaufeu": 6, "Ectoplasma": 94, "Pikachu": 25, "Mewtwo": 150 };
+  const POKEMON_GEN_MAP = window.POKINDER_GEN_MAP || {};
 
   function getPokeApiArtworkUrl(name) {
     const id = POKEMON_DEX_IDS[name];
@@ -137,7 +101,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.0.2";
+  const APP_VERSION = window.POKINDER_VERSION || "3.1.0";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -1077,7 +1041,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.0.2 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.1.0 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -2192,12 +2156,12 @@
       </div>
 
       <div class="asset-tabs">
-        <button class="asset-tab-btn ${modalAssetSide === "front" ? "active" : ""}" type="button" id="tabFront">Face ✓</button>
+        <button class="asset-tab-btn ${modalAssetSide === "front" ? "active" : ""} ${item.image_front ? "" : "missing"}" type="button" id="tabFront">${item.image_front ? "Face ✓" : "+ Ajouter Face"}</button>
         <button class="asset-tab-btn ${modalAssetSide === "back" ? "active" : ""} ${item.image_back ? "" : "missing"}" type="button" id="tabBack" ${backBusy ? "disabled" : ""}>
-          ${backBusy ? "Dos ⏳" : (item.image_back ? "Dos ✓" : (window.GitHubBridge.isConfigured() ? "+ Générer Dos" : "+ Prompt Dos"))}
+          ${backBusy ? "Dos ⏳" : (item.image_back ? "Dos ✓" : "+ Ajouter Dos")}
         </button>
         <button class="asset-tab-btn ${modalAssetSide === "gif" ? "active" : ""} ${item.animation_gif ? "" : "missing"}" type="button" id="tabGif" ${gifBusy ? "disabled" : ""}>
-          ${gifBusy ? "GIF ⏳" : (item.animation_gif ? "GIF ✓" : (window.GitHubBridge.isConfigured() ? "+ Générer GIF" : "+ Prompt GIF"))}
+          ${gifBusy ? "GIF ⏳" : (item.animation_gif ? "GIF ✓" : "+ Ajouter GIF")}
         </button>
       </div>
 
@@ -2211,6 +2175,11 @@
         <span>✦</span>
         <span>Générer sa carte Pokémon</span>
         <span>✦</span>
+      </button>
+
+      <button class="swipe-modal-launch-btn" type="button" id="modalViewSwipeBtn">
+        <span>🃏</span>
+        <span>Voir la carte swipe du Pokémon</span>
       </button>
 
       <div class="pill-row" style="margin-bottom:10px; align-items:center;">
@@ -2262,18 +2231,77 @@
         <button class="ghost-btn prompt-pack-btn" type="button" id="copyAllPromptsPack">📦 Copier tout le pack prompts</button>
       </div>
 
+      <div class="anim-prefs-box">
+        <div class="anim-pref-field">
+          <label for="animFrontSelect">🎬 Animation arrivée (Face)</label>
+          <select id="animFrontSelect">
+            <option value="zoom" ${(item.anim_front || "zoom") === "zoom" ? "selected" : ""}>🔍 Zoom avant (défaut)</option>
+            <option value="fly_in" ${item.anim_front === "fly_in" ? "selected" : ""}>🦅 Descente en vol</option>
+            <option value="flash" ${item.anim_front === "flash" ? "selected" : ""}>⚡ Apparition éclair</option>
+            <option value="impact" ${item.anim_front === "impact" ? "selected" : ""}>💥 Chute lourde (Impact)</option>
+            <option value="ghost_in" ${item.anim_front === "ghost_in" ? "selected" : ""}>🌀 Émergence spectrale</option>
+            <option value="hop_in" ${item.anim_front === "hop_in" ? "selected" : ""}>🦘 Bond d'entrée</option>
+          </select>
+        </div>
+        <div class="anim-pref-field">
+          <label for="animBackSelect">🎬 Animation départ (Dos)</label>
+          <select id="animBackSelect">
+            <option value="walk" ${(item.anim_back || "walk") === "walk" ? "selected" : ""}>🚶 Marche (défaut)</option>
+            <option value="fly" ${item.anim_back === "fly" ? "selected" : ""}>🕊️ Vol / Lévitation</option>
+            <option value="hop" ${item.anim_back === "hop" ? "selected" : ""}>🦘 Sautillement</option>
+            <option value="ghost" ${item.anim_back === "ghost" ? "selected" : ""}>👻 Disparition spectrale</option>
+            <option value="teleport" ${item.anim_back === "teleport" ? "selected" : ""}>⚡ Téléportation / Flash</option>
+            <option value="dive" ${item.anim_back === "dive" ? "selected" : ""}>🌊 Plongée / Ondulation</option>
+            <option value="sprint" ${item.anim_back === "sprint" ? "selected" : ""}>💨 Sprint / Charge</option>
+          </select>
+        </div>
+      </div>
+
       <div class="upload-grid">
-        <div class="upload-box">
-          <label for="upFront">Importer / remplacer FACE (PNG / JPG / WebP)</label>
-          <input type="file" accept="image/*" id="upFront" />
+        <div class="upload-box-v31">
+          <div class="upload-thumb-wrap">
+            ${item.image_front ? `<img src="${item.image_front}" alt="Face" />` : `<span class="upload-thumb-empty">🖼️</span>`}
+          </div>
+          <div class="upload-meta">
+            <div class="upload-meta-head">
+              <span class="upload-meta-title">FACE (PNG / JPG / WebP)</span>
+              <span class="upload-status-pill ${item.image_front ? "ok" : "miss"}">${item.image_front ? "Présent ✓" : "Manquant"}</span>
+            </div>
+            <label class="upload-file-btn" for="upFront">📂 ${item.image_front ? "Remplacer Face" : "Importer Face"}</label>
+            <input type="file" accept="image/*" id="upFront" hidden />
+          </div>
         </div>
-        <div class="upload-box">
-          <label for="upBack">Importer / remplacer DOS (PNG / JPG / WebP)</label>
-          <input type="file" accept="image/*" id="upBack" />
+
+        <div class="upload-box-v31">
+          <div class="upload-thumb-wrap">
+            ${item.image_back ? `<img src="${item.image_back}" alt="Dos" />` : `<span class="upload-thumb-empty">🔄</span>`}
+          </div>
+          <div class="upload-meta">
+            <div class="upload-meta-head">
+              <span class="upload-meta-title">DOS (PNG / JPG / WebP)</span>
+              <span class="upload-status-pill ${item.image_back ? "ok" : "miss"}">${item.image_back ? "Présent ✓" : "Manquant"}</span>
+            </div>
+            <label class="upload-file-btn" for="upBack">📂 ${item.image_back ? "Remplacer Dos" : "Importer Dos"}</label>
+            <input type="file" accept="image/*" id="upBack" hidden />
+          </div>
         </div>
-        <div class="upload-box">
-          <label for="upGif">Importer / remplacer Animation (MP4 / WebM / GIF / WebP)</label>
-          <input type="file" accept="image/gif,image/webp,video/mp4,video/webm,video/quicktime,video/*,image/*" id="upGif" />
+
+        <div class="upload-box-v31">
+          <div class="upload-thumb-wrap">
+            ${item.animation_gif
+              ? (isVideoAsset(item.animation_gif)
+                  ? `<video src="${item.animation_gif}" autoplay loop muted playsinline></video>`
+                  : `<img src="${item.animation_gif}" alt="Animation" />`)
+              : `<span class="upload-thumb-empty">🎬</span>`}
+          </div>
+          <div class="upload-meta">
+            <div class="upload-meta-head">
+              <span class="upload-meta-title">Animation (MP4 / WebM / GIF / WebP)</span>
+              <span class="upload-status-pill ${item.animation_gif ? "ok" : "miss"}">${item.animation_gif ? "Présent ✓" : "Manquant"}</span>
+            </div>
+            <label class="upload-file-btn" for="upGif">📂 ${item.animation_gif ? "Remplacer Animation" : "Importer Animation"}</label>
+            <input type="file" accept="image/gif,image/webp,video/mp4,video/webm,video/quicktime,video/*,image/*" id="upGif" hidden />
+          </div>
         </div>
       </div>
 
@@ -2347,14 +2375,17 @@
     };
 
     document.getElementById("tabFront").onclick = () => {
+      if (!item.image_front) {
+        openAssetActionModal(item, "front");
+        return;
+      }
       modalAssetSide = "front";
       renderInfoModalContent();
     };
 
     document.getElementById("tabBack").onclick = () => {
       if (!item.image_back) {
-        closeModal("infoModal");
-        requestAssetGeneration(item, "back");
+        openAssetActionModal(item, "back");
         return;
       }
       modalAssetSide = "back";
@@ -2363,13 +2394,37 @@
 
     document.getElementById("tabGif").onclick = () => {
       if (!item.animation_gif) {
-        closeModal("infoModal");
-        requestAssetGeneration(item, "gif");
+        openAssetActionModal(item, "gif");
         return;
       }
       modalAssetSide = "gif";
       renderInfoModalContent();
     };
+
+    const modalViewSwipeBtn = document.getElementById("modalViewSwipeBtn");
+    if (modalViewSwipeBtn) {
+      modalViewSwipeBtn.onclick = () => {
+        closeModal("infoModal");
+        deck = [item, ...deck.filter(x => x && x.id !== item.id)];
+        switchPage("swipe");
+        renderDeck();
+        updateCounters();
+        showToast(`🃏 ${item.name} affiché en mode Swipe`);
+      };
+    }
+
+    const animFrontSel = document.getElementById("animFrontSelect");
+    if (animFrontSel) {
+      animFrontSel.onchange = () => {
+        saveCardEdits(item, { anim_front: animFrontSel.value });
+      };
+    }
+    const animBackSel = document.getElementById("animBackSelect");
+    if (animBackSel) {
+      animBackSel.onchange = () => {
+        saveCardEdits(item, { anim_back: animBackSel.value });
+      };
+    }
 
     const btnCopyFront = document.getElementById("copyFrontPrompt");
     if (btnCopyFront && item.prompts && item.prompts.front) {
@@ -2611,6 +2666,7 @@
       if (nameB) nameB.textContent = pb;
       if (numB) numB.textContent = idB ? `#${String(idB).padStart(3, "0")}` : "";
     }
+      if (typeof updateFusionDuplicateWarning === "function") updateFusionDuplicateWarning();
   }
 
   function renderPokemonPickerGrid(query = "") {
@@ -2974,7 +3030,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.0.2
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.1.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3814,7 +3870,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.2`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4095,6 +4151,11 @@
     if (tcgCard3d) tcgCard3d.classList.toggle("is-card-living", isAnim);
     if (!win) return;
 
+    const curTcgItem = tcgList[tcgIndex];
+    if (curTcgItem) {
+      win.dataset.animFront = curTcgItem.anim_front || "zoom";
+      win.dataset.animBack = curTcgItem.anim_back || "walk";
+    }
     win.classList.toggle("is-living", isAnim);
     win.classList.toggle("is-back", isBack);
     win.classList.toggle("is-face-zoom", mode === "face" && tcgLivingEnabled && !tcgManualFlipPaused);
@@ -4423,7 +4484,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.0.2</span>
+            <span>© Pokinder V3.1.0</span>
           </div>
         </div>
       </div>
@@ -4439,9 +4500,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <div class="tcg-back-emblem-core">✦</div>
+          <img class="tcg-back-emblem-img" src="./icon-192.png?v=3.1.0" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.0.2</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4696,7 +4757,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.0.2)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.1.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -4986,7 +5047,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.0.2", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.1.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5259,7 +5320,7 @@
   });
 
 
-  // === V3.0.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.1.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5365,6 +5426,8 @@
 
   function applySwipeAssetPhase(cardEl, item, key, durationMs = 0) {
     if (!cardEl || !item) return;
+    cardEl.dataset.animFront = item.anim_front || "zoom";
+    cardEl.dataset.animBack = item.anim_back || "walk";
     cardEl.classList.remove("is-swipe-face-zoom", "is-swipe-back-walk");
     const flipLabel = cardEl.querySelector(".flip-label");
 
@@ -5455,7 +5518,7 @@
 
 
   /* =========================================================
-     V3.0.2 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.1.0 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -5544,7 +5607,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.0.2 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.1.0 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6111,7 +6174,206 @@
     }
   }
 
+
+  /* =========================================================
+     V3.1.0 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     ========================================================= */
+  function openAssetActionModal(item, kind) {
+    if (!item) return;
+    const labels = { front: "Face", back: "Dos", gif: "Animation / GIF" };
+    const lbl = labels[kind] || kind;
+    const titleEl = document.getElementById("assetActionTitle");
+    const subEl = document.getElementById("assetActionSub");
+    const impLbl = document.getElementById("assetActImportLabel");
+    const prmLbl = document.getElementById("assetActPromptLabel");
+    const apiLbl = document.getElementById("assetActApiLabel");
+    const apiSub = document.getElementById("assetActApiSub");
+    const hasApi = Boolean(window.GitHubBridge && window.GitHubBridge.isConfigured());
+
+    if (titleEl) titleEl.textContent = `Ajouter ${lbl} — ${item.name}`;
+    if (subEl) subEl.textContent = `Choisis comment ajouter ${lbl} pour ${item.name} :`;
+    if (impLbl) impLbl.textContent = kind === "gif" ? "Importer une vidéo / GIF" : `Importer une image (${lbl})`;
+    if (prmLbl) prmLbl.textContent = `Récupérer le prompt ${lbl} pour IA`;
+    if (apiLbl) apiLbl.textContent = `Générer ${lbl} par clé API`;
+    if (apiSub) {
+      apiSub.textContent = hasApi
+        ? "Lance la génération automatique via GitHub Actions"
+        : "🔒 Clé API / Mode Admin non renseigné dans Paramètres";
+    }
+
+    const impBtn = document.getElementById("assetActImportBtn");
+    const prmBtn = document.getElementById("assetActPromptBtn");
+    const apiBtn = document.getElementById("assetActApiBtn");
+
+    if (impBtn) {
+      impBtn.onclick = () => {
+        closeModal("assetActionModal");
+        const inputId = kind === "front" ? "upFront" : (kind === "back" ? "upBack" : "upGif");
+        const inp = document.getElementById(inputId);
+        if (inp) inp.click();
+      };
+    }
+
+    if (prmBtn) {
+      prmBtn.onclick = () => {
+        closeModal("assetActionModal");
+        if (kind === "front") {
+          const p = (item.prompts && item.prompts.front) || `Sprite Pokémon 3D officiel de face de ${item.name}`;
+          copyPrompt(p, "Face");
+        } else if (kind === "back") {
+          const p = (item.prompts && item.prompts.back) || `Sprite Pokémon 3D officiel de dos (orienté à droite) de ${item.name}`;
+          copyPrompt(p, "Dos");
+        } else {
+          copyPrompt(buildSpecialGifPrompt(item), "GIF spécial");
+        }
+      };
+    }
+
+    if (apiBtn) {
+      apiBtn.onclick = () => {
+        if (!hasApi) {
+          showToast("🔒 Clé API / Mode Admin non renseigné — configure-la dans Paramètres");
+          return;
+        }
+        if (kind === "front") {
+          showToast("ℹ La génération API directe concerne Dos & GIF ; utilise Importer ou Prompt pour Face");
+          return;
+        }
+        closeModal("assetActionModal");
+        closeModal("infoModal");
+        requestAssetGeneration(item, kind);
+      };
+    }
+
+    openModal("assetActionModal");
+  }
+
+  function findExistingFusionInCatalog(pa, pb, formMode) {
+    const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const na = norm(pa);
+    const nb = norm(pb);
+    if (!na) return null;
+    const all = getAllCreatures();
+    return all.find(c => {
+      if (!c) return false;
+      const parents = Array.isArray(c.parents) ? c.parents.map(norm) : [];
+      const cname = norm(c.name);
+      if (formMode === "mega") {
+        return (parents.includes(na) && parents.some(p => p.includes("mega"))) ||
+               (cname.includes("mega") && cname.includes(na));
+      }
+      if (formMode === "alola") {
+        return (parents.includes(na) && parents.some(p => p.includes("alola"))) ||
+               (cname.includes("alola") && cname.includes(na));
+      }
+      if (parents.length >= 2 && nb) {
+        return (parents[0] === na && parents[1] === nb) || (parents[0] === nb && parents[1] === na);
+      }
+      return false;
+    }) || null;
+  }
+
+  function updateFusionDuplicateWarning() {
+    const warnEl = document.getElementById("fusionDuplicateWarn");
+    const txtEl = document.getElementById("fusionDuplicateText");
+    const viewBtn = document.getElementById("fusionDuplicateViewBtn");
+    if (!warnEl) return;
+    const pa = selA ? selA.value : "";
+    const pb = selB ? selB.value : "";
+    const existing = findExistingFusionInCatalog(pa, pb, specialFormMode);
+    if (!existing) {
+      warnEl.hidden = true;
+      return;
+    }
+    if (txtEl) txtEl.textContent = `⚠ Déjà en base : ${existing.name}`;
+    if (viewBtn) {
+      viewBtn.onclick = () => {
+        closeModal("fusionModal");
+        const all = getAllCreatures();
+        const idx = all.findIndex(x => x && x.id === existing.id);
+        openInfoModal(all, idx >= 0 ? idx : 0);
+      };
+    }
+    warnEl.hidden = false;
+  }
+
+  function wireV310Controls() {
+    // Dé Casino central
+    const casinoBtn = document.getElementById("casinoRollBtn");
+    if (casinoBtn) {
+      let casinoRolling = false;
+      casinoBtn.onclick = (e) => {
+        e.stopPropagation();
+        if (casinoRolling || POPULAR_PARENTS.length < 2) return;
+        casinoRolling = true;
+        casinoBtn.classList.add("is-rolling");
+
+        const cardA = document.getElementById("pickParentABtn");
+        const cardB = document.getElementById("pickParentBBtn");
+        if (cardA) cardA.classList.add("is-casino-slot");
+        if (cardB && !specialFormMode) cardB.classList.add("is-casino-slot");
+
+        // Choisir une cible inédite (évite les doublons existants)
+        let finalA = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+        let finalB = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+        for (let attempt = 0; attempt < 25; attempt++) {
+          const candA = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+          let candB = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+          while (candB === candA) candB = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+          if (!findExistingFusionInCatalog(candA, candB, specialFormMode)) {
+            finalA = candA;
+            finalB = candB;
+            break;
+          }
+        }
+
+        const delays = [55, 60, 65, 75, 85, 100, 115, 135, 160, 195];
+        let step = 0;
+        const tick = () => {
+          if (step < delays.length) {
+            if (step < delays.length - 3) {
+              selA.value = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+            } else {
+              selA.value = finalA;
+              if (cardA) cardA.classList.remove("is-casino-slot");
+            }
+            if (!specialFormMode) {
+              selB.value = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+            }
+            syncVisualFusionParents();
+            const d = delays[step++];
+            setTimeout(tick, d);
+          } else {
+            selA.value = finalA;
+            if (!specialFormMode) selB.value = finalB;
+            syncVisualFusionParents();
+            hideFusionPromptPreview();
+            if (cardA) cardA.classList.remove("is-casino-slot");
+            if (cardB) cardB.classList.remove("is-casino-slot");
+            casinoBtn.classList.remove("is-rolling");
+            casinoRolling = false;
+            showToast(specialFormMode ? `🎰 ${finalA} (${specialFormMode.toUpperCase()}) tiré !` : `🎰 ${finalA} × ${finalB} !`);
+          }
+        };
+        tick();
+      };
+    }
+
+    // Filtres par génération dans le picker de parents
+    const genBar = document.getElementById("pickerGenBar");
+    if (genBar) {
+      genBar.querySelectorAll(".picker-gen-pill").forEach(btn => {
+        btn.onclick = () => {
+          activePickerGen = btn.dataset.gen || "all";
+          genBar.querySelectorAll(".picker-gen-pill").forEach(b => b.classList.toggle("active", b === btn));
+          if (typeof renderPokemonPickerGrid === "function") renderPokemonPickerGrid();
+        };
+      });
+    }
+  }
+
   refreshPwaUi();
+  wireV310Controls();
   try {
     bootV3Profiles();
   } catch (e) {
