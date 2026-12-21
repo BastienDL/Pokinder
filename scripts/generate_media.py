@@ -223,7 +223,7 @@ def _merge_card_records(existing: dict | None, incoming: dict) -> dict:
         "prompts",
         "lore",
         "category",
-        "signature_move",
+        "signature_move", "anim_front", "anim_back",
         "fx_color",
     ):
         if not merged.get(field) and existing.get(field):
