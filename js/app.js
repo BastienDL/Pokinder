@@ -101,7 +101,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.1.0";
+  const APP_VERSION = window.POKINDER_VERSION || "3.1.1";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -1041,7 +1041,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.1.0 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.1.1 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -2413,16 +2413,42 @@
       };
     }
 
+    function playModalAnimPreview(side, animKey) {
+      const stage = document.getElementById("modalPreviewStage");
+      if (!stage) return;
+      Array.from(stage.classList).forEach(c => {
+        if (c.startsWith("is-preview-")) stage.classList.remove(c);
+      });
+      void stage.offsetWidth;
+      stage.classList.add(`is-preview-${side}-${animKey}`);
+      clearTimeout(stage._animPrevTimer);
+      stage._animPrevTimer = setTimeout(() => {
+        stage.classList.remove(`is-preview-${side}-${animKey}`);
+      }, 2400);
+    }
+
     const animFrontSel = document.getElementById("animFrontSelect");
     if (animFrontSel) {
       animFrontSel.onchange = () => {
-        saveCardEdits(item, { anim_front: animFrontSel.value });
+        const val = animFrontSel.value;
+        saveCardEdits(item, { anim_front: val });
+        if (modalAssetSide !== "front") {
+          modalAssetSide = "front";
+          renderInfoModalContent();
+        }
+        setTimeout(() => playModalAnimPreview("front", val), 40);
       };
     }
     const animBackSel = document.getElementById("animBackSelect");
     if (animBackSel) {
       animBackSel.onchange = () => {
-        saveCardEdits(item, { anim_back: animBackSel.value });
+        const val = animBackSel.value;
+        saveCardEdits(item, { anim_back: val });
+        if (item.image_back && modalAssetSide !== "back") {
+          modalAssetSide = "back";
+          renderInfoModalContent();
+        }
+        if (item.image_back) setTimeout(() => playModalAnimPreview("back", val), 40);
       };
     }
 
@@ -3030,7 +3056,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.1.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.1.1
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3870,7 +3896,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.1`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4484,7 +4510,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.1.0</span>
+            <span>© Pokinder V3.1.1</span>
           </div>
         </div>
       </div>
@@ -4500,9 +4526,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <img class="tcg-back-emblem-img" src="./icon-192.png?v=3.1.0" alt="Pokinder" draggable="false" />
+          <img class="tcg-back-emblem-img" src="./icon-192.png?v=3.1.1" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.1</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4757,7 +4783,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.1.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.1.1)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -5047,7 +5073,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.1.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.1.1", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5320,7 +5346,7 @@
   });
 
 
-  // === V3.1.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.1.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5518,7 +5544,7 @@
 
 
   /* =========================================================
-     V3.1.0 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.1.1 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -5607,7 +5633,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.1.0 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.1.1 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6176,7 +6202,7 @@
 
 
   /* =========================================================
-     V3.1.0 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     V3.1.1 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
      ========================================================= */
   function openAssetActionModal(item, kind) {
     if (!item) return;
