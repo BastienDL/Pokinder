@@ -8486,7 +8486,7 @@
       }
     ],
     "image_front": "./data/assets/mollusme-50199-48_front.png",
-    "image_back": null,
+    "image_back": "./data/assets/mollusme-50199-48_back.png?v=1797888945",
     "animation_gif": null,
     "prompts": {
       "front": "A high-quality 3D CGI render of a cute, plump amphibious creature. It has a smooth, rounded pink body with a soft matte-satin PVC texture. The creature features a long, tubular snout similar to a suction nozzle and large, vacant, glossy 3D glass eyes with circular pupils. Its four limbs are stubby and end in suction-cup pads. A row of soft, yellow bulbous bumps runs down its spine to a thick, curled tail. The head is topped with a small, rounded crest. The lighting is soft and volumetric with subtle subsurface scattering, resembling a Nintendo Amiibo or a Pixar toy. The creature is posed in a three-quarter front view on a pure white background, showcasing its clean, sculpted volumes and rich depth without any 2D outlines or painterly textures.",
