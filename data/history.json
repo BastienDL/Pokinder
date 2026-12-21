@@ -1,5 +1,140 @@
 [
   {
+    "id": "togecora-62948-99",
+    "name": "Togécora",
+    "parents": [
+      "Togepi",
+      "Corayon"
+    ],
+    "types": [
+      "Fée",
+      "Eau"
+    ],
+    "category": "Pokémon Œuf Corail",
+    "signature_move": "Éclat Corail",
+    "fx_color": "#FB7185",
+    "lore": "Blotti dans sa coquille calcaire incrustée de motifs marins, il purifie les lagons grâce à la perle turquoise nichée sur son rebord. Ses petites branches de corail rose brillent d'un éclat féerique lorsqu'il partage sa joie avec les marins.",
+    "stats": {
+      "PV": 50,
+      "ATK": 35,
+      "DEF": 80,
+      "ATK S": 55,
+      "DEF S": 80,
+      "VIT": 30
+    },
+    "moves": [
+      {
+        "name": "Éclat Corail",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éclat Magique",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Ébullition",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Rayon Gemme",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Pouvoir Antique",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Vibraqua",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Voix Enjôleuse",
+        "type": "Fée",
+        "category": "Spécial",
+        "power": 40,
+        "accuracy": null,
+        "pp": 15
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Vœu",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Soin",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Anneau Hydro",
+        "type": "Eau",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/togecora-62948-99_front.png",
+    "image_back": "./data/assets/togecora-62948-99_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original adorable small compact ovoid reef-egg fairy creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a tiny, plump, endearing baby creature nestled inside a rounded lower calcareous reef-egg shell, with short stubby soft warm butter-cream arms and cute tiny rounded cream feet with pink pads peeking beneath the shell. Head and face: a round, joyful soft warm butter-cream head (clearly tinted warm creamy-peach, never pure white) with a sweet cheerful open smile, rosy coral-blush cheeks, and large expressive glossy 3D glass-sphere oval eyes with bright luminous ocean-teal irises. Organic coral-reef fusion and signature traits: growing seamlessly from the crown of its round head in place of ordinary spikes are five smooth, rounded, branching vibrant coral-pink marine reef-horn sprouts with glossy pearlescent pink tips; its rounded lower eggshell is sculpted in warm pearlescent sandy-ivory calcareous stone textured with subtle reef-pores and decorated with embossed triangular mosaic inlays in vibrant coral-pink and luminous seafoam-turquoise; and nestled cleanly at the front center of the jagged shell rim is a glowing translucent aqua-blue sea pearl flanked by tiny sculpted ivory shell-beads. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl ovoid reef-egg fairy figurine in lost profile (body and head MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the back of its rounded warm pearlescent sandy-ivory calcareous reef-eggshell textured with subtle pores and decorated with embossed triangular mosaic inlays in vibrant coral-pink and luminous seafoam-turquoise, the rear of its round warm butter-cream head and stubby little arms, the full crown of five smooth rounded branching vibrant coral-pink marine reef-horn sprouts with glossy pearlescent pink tips angling slightly right, and its tiny rounded cream feet peeking neatly beneath the shell. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted butter-cream and coral-pink reef-egg fairy figurine hopping happily as its branching coral-pink head sprouts and the glowing translucent aqua-blue sea pearl at its shell rim shine brightly; it waves its stubby little arms to project a sparkling ring of luminous rose-pink fairy petals, glowing aqua bubbles, and shimmering coral light before bouncing smoothly back into its cheerful idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted butter-cream and coral-pink reef-egg fairy figurine waddling and hopping joyfully as its branching pearlescent coral-pink reef-horn sprouts and the glowing translucent aqua-blue sea pearl at the front of its calcareous shell ignite with radiant pastel brilliance; it raises its stubby arms in dynamic Nintendo 3D motion to unleash a swirling wave of glittering rose-coral fairy sparkles and luminous turquoise sea-bubbles with reactive pastel lighting across its matte-satin vinyl shell, then lands softly back into its happy idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-21T11:46:03Z",
+    "created_by": "Bastien",
+    "status": "pending",
+    "at": "2026-12-21T11:50:02Z"
+  },
+  {
     "id": "mega-feunard-83519-99",
     "name": "Méga-Feunard",
     "parents": [
