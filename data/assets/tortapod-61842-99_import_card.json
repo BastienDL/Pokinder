@@ -1,0 +1,133 @@
+{
+  "id": "tortapod-61842-99",
+  "name": "Tortapod",
+  "parents": [
+    "Tortank",
+    "Volcaropod"
+  ],
+  "types": [
+    "Eau",
+    "Feu"
+  ],
+  "category": "Pokémon Tortue Magma",
+  "signature_move": "Geyser Magmatique",
+  "fx_color": "#F97316",
+  "lore": "Les fumerolles de basalte plantées dans sa carapace mélangent eau bouillante et lave en fusion pour projeter des geysers dévastateurs. Sa peau incandescente durcit au contact des océans, formant des bracelets de magma translucide autour de ses poignets.",
+  "stats": {
+    "PV": 75,
+    "ATK": 65,
+    "DEF": 115,
+    "ATK S": 95,
+    "DEF S": 95,
+    "VIT": 50
+  },
+  "moves": [
+    {
+      "name": "Geyser Magmatique",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 95,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Ébullition",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Ébullilave",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Hydrocanon",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 110,
+      "accuracy": 80,
+      "pp": 5
+    },
+    {
+      "name": "Telluriforce",
+      "type": "Sol",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Rayon Gemme",
+      "type": "Roche",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 20
+    },
+    {
+      "name": "Lance-Flammes",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Surf",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Luminocanon",
+      "type": "Acier",
+      "category": "Spécial",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Exuviation",
+      "type": "Normal",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 15
+    },
+    {
+      "name": "Soin",
+      "type": "Normal",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 5
+    },
+    {
+      "name": "Mur de Fer",
+      "type": "Acier",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 15
+    }
+  ],
+  "image_front": "./data/assets/tortapod-61842-99_front.png",
+  "image_back": "./data/assets/tortapod-61842-99_back.png",
+  "animation_gif": null,
+  "prompts": {
+    "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original sturdy bipedal volcanic magma-turtle creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a heavy, stocky bipedal turtle build with thick muscular arms, stout clawed legs ending in three clean dark-basalt claws, a short thick tail, and vibrant glowing molten vermilion-orange and fiery tangerine-red matte-satin vinyl skin with soft translucent amber-gold subsurface warmth; across its broad belly is a segmented warm charcoal-slate cooled-lava plastron traced with thin glowing molten-orange fissures. Head and face: a noble determined reptilian turtle head in molten crimson-orange with a bold sculpted brow, small rounded flame-like ear ridges, a confident fierce expression, and large expressive glossy 3D glass-sphere eyes with luminous bright golden-yellow irises. Organic volcanic fusion and signature traits: encasing its entire back is a massive, ruggedly sculpted dark charcoal-grey volcanic basalt and pumice carapace cracked with glowing incandescent amber-orange magma veins; emerging symmetrically from the upper left and right shoulders of the basalt shell are twin thick volcanic fumarole rock cannons with rough cooled-obsidian collars and glowing molten-gold nozzle rims; and smooth glowing translucent amber-orange viscous lava-drip cuffs accent its sturdy wrists. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+    "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl bipedal volcanic magma-turtle figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its massive rugged dark charcoal-grey volcanic basalt carapace cracked with glowing incandescent amber-orange magma veins, the rear of the twin thick volcanic fumarole rock cannons with glowing molten-gold nozzle rims emerging from the upper shell shoulders, the back of its molten vermilion-orange reptilian head and small flame-like cheek ridges angled strictly to the right, its muscular molten-orange arms with glowing translucent amber lava-drip wrist cuffs, its stout clawed legs with dark-basalt claws, and its short thick molten-orange tail. Identical Nintendo 3D materials, colors, and proportions.",
+    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted molten-orange volcanic basalt-shelled turtle figurine bracing its dark-clawed feet as the magma fissures across its basalt carapace, plastron, and translucent lava-drip wrist cuffs flare brightly; it leans forward unleashing twin pressurized blasts of glowing incandescent amber magma and scalding steam from its twin volcanic shoulder cannons before settling smoothly back into its sturdy idle battle stance. No text, no UI.",
+    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted molten-orange and charcoal-basalt volcanic turtle figurine planting its dark-clawed feet and clenching its lava-cuffed fists as the glowing incandescent orange magma veins across its basalt carapace and twin volcanic fumarole shoulder cannons ignite with blazing geothermal energy; it braces forward in dynamic Nintendo 3D motion unleashing twin roaring geysers of glowing liquid lava and swirling superheated steam with reactive fiery lighting across its matte-satin vinyl body, then settles smoothly back into its poised idle battle stance. No scene cuts, no text, no UI."
+  },
+  "created_at": "2026-12-21T15:42:09Z",
+  "created_by": "Bastien"
+}
