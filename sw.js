@@ -1,16 +1,16 @@
-const APP_VERSION = "3.2.0";
+const APP_VERSION = "3.2.1";
 const CACHE_NAME = `pokinder-shell-v${APP_VERSION}`;
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/style.css?v=3.2.0",
-  "./js/pokedex-roster.js?v=3.2.0",
-  "./js/app.js?v=3.2.0",
-  "./icon-192.png?v=3.2.0",
-  "./logo-pokinder.png?v=3.2.0",
-  "./js/data-demo.js?v=3.2.0",
-  "./js/github-bridge.js?v=3.2.0"
+  "./css/style.css?v=3.2.1",
+  "./js/pokedex-roster.js?v=3.2.1",
+  "./js/app.js?v=3.2.1",
+  "./icon-192.png?v=3.2.1",
+  "./logo-pokinder.png?v=3.2.1",
+  "./js/data-demo.js?v=3.2.1",
+  "./js/github-bridge.js?v=3.2.1"
 ];
 
 self.addEventListener("install", (event) => {

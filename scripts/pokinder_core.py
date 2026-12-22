@@ -714,7 +714,7 @@ def generate_attack_webp_gemini(front_path: Path, gif_prompt: str, out_webp_path
     tmp_mp4.write_bytes(video_bytes)
 
     try:
-        vf = "crop='min(iw,ih)':'min(iw,ih)',scale=512:512:flags=lanczos,fps=15"
+        vf = "scale='min(720,iw)':-2:flags=lanczos,fps=15"
         cmd = [
             "ffmpeg", "-y",
             "-i", str(tmp_mp4),
@@ -742,7 +742,7 @@ def generate_attack_webp_gemini(front_path: Path, gif_prompt: str, out_webp_path
 def _convert_mp4_to_webp(mp4_path: Path, out_webp_path: Path) -> Path:
     """Convertit un clip MP4 en WebP animé 512x512 en boucle via ffmpeg."""
     out_webp_path.parent.mkdir(parents=True, exist_ok=True)
-    vf = "crop='min(iw,ih)':'min(iw,ih)',scale=512:512:flags=lanczos,fps=15"
+    vf = "scale='min(720,iw)':-2:flags=lanczos,fps=15"
     cmd = [
         "ffmpeg", "-y",
         "-i", str(mp4_path),

@@ -101,7 +101,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.2.0";
+  const APP_VERSION = window.POKINDER_VERSION || "3.2.1";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let videoSoundEnabled = localStorage.getItem("pokinder_sound_enabled") !== "off";
@@ -1042,7 +1042,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.2.0 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.2.1 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -1717,7 +1717,7 @@
     if (banner) {
       banner.textContent = `⚡ ${item.signature_move || "Attaque"} • ${framing === "zoom" ? "Plan zoomé" : "Plan large"}`;
     }
-    if (animCanvas && framing !== "zoom") {
+    if (animCanvas && !isCycleManaged) {
       animCanvas.classList.remove("is-active");
       animCanvas.hidden = true;
     }
@@ -3125,7 +3125,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.0
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.1
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3965,7 +3965,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.0`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.1`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4267,15 +4267,50 @@
     return buf;
   }
 
-  // Joue la 2e moitié (50% -> 100%) d'un WebP/GIF via ImageDecoder.
-  // Retombe sur l'image zoomée pendant estMs / 2 si non supporté (ex. ancien Safari).
-  async function playAnimatedSecondHalf(url, imgEl, canvasEl, estMs, isStillValid) {
-    const halfFallbackMs = Math.max(1500, Math.round(estMs / 2));
+  function tagAnimAspect(containerEl, w, h) {
+    if (!containerEl || !w || !h) return;
+    containerEl.dataset.animAspect = (w / h) > 1.22 ? "wide" : "square";
+  }
+
+  function detectElementAspect(containerEl, mediaEl) {
+    if (!containerEl || !mediaEl) return;
+    if (mediaEl.tagName === "VIDEO") {
+      if (mediaEl.videoWidth && mediaEl.videoHeight) {
+        tagAnimAspect(containerEl, mediaEl.videoWidth, mediaEl.videoHeight);
+      } else {
+        mediaEl.addEventListener("loadedmetadata", () => {
+          tagAnimAspect(containerEl, mediaEl.videoWidth, mediaEl.videoHeight);
+        }, { once: true });
+      }
+    } else if (mediaEl.tagName === "IMG") {
+      if (mediaEl.naturalWidth && mediaEl.naturalHeight) {
+        tagAnimAspect(containerEl, mediaEl.naturalWidth, mediaEl.naturalHeight);
+      } else {
+        mediaEl.addEventListener("load", () => {
+          tagAnimAspect(containerEl, mediaEl.naturalWidth, mediaEl.naturalHeight);
+        }, { once: true });
+      }
+    }
+  }
+
+  // Joue exactement un segment [startFrac -> endFrac] d'un WebP/GIF frame par frame via ImageDecoder.
+  // keepLastFrame = true fige la toute dernière frame sur le canvas jusqu'au changement de phase :
+  // zéro flash ni relance involontaire de la boucle à la fin !
+  async function playAnimatedSegment(url, imgEl, canvasEl, startFrac, endFrac, estMs, isStillValid, opts = {}) {
+    const keepLastFrame = opts.keepLastFrame !== false;
+    const containerEl = opts.containerEl || null;
+    const spanMs = Math.max(400, Math.round(estMs * Math.max(0.1, endFrac - startFrac)));
+
     if (!("ImageDecoder" in window) || !canvasEl) {
-      await new Promise(r => setTimeout(r, halfFallbackMs));
+      if (imgEl && containerEl) detectElementAspect(containerEl, imgEl);
+      const t0 = performance.now();
+      await new Promise(r => setTimeout(r, Math.max(250, spanMs - 80)));
+      void t0;
       return;
     }
+
     let decoder = null;
+    let paintedOnCanvas = false;
     try {
       const buf = await fetchAnimBytes(url);
       if (!buf || !isStillValid()) return;
@@ -4285,17 +4320,16 @@
       await decoder.completed;
       const track = decoder.tracks.selectedTrack;
       if (!track || !track.animated || track.frameCount < 2) {
-        await new Promise(r => setTimeout(r, halfFallbackMs));
+        if (imgEl && containerEl) detectElementAspect(containerEl, imgEl);
+        await new Promise(r => setTimeout(r, Math.max(250, spanMs - 80)));
         return;
       }
 
-      const startIdx = Math.floor(track.frameCount / 2);
+      const startIdx = Math.max(0, Math.min(track.frameCount - 1, Math.floor(track.frameCount * startFrac)));
+      const endIdx = Math.max(startIdx + 1, Math.min(track.frameCount, Math.ceil(track.frameCount * endFrac)));
       const ctx = canvasEl.getContext("2d");
-      canvasEl.hidden = false;
-      canvasEl.classList.add("is-active");
-      if (imgEl) imgEl.style.opacity = "0";
 
-      for (let i = startIdx; i < track.frameCount; i++) {
+      for (let i = startIdx; i < endIdx; i++) {
         if (!isStillValid()) break;
         const { image } = await decoder.decode({ frameIndex: i });
         if (!isStillValid()) {
@@ -4306,26 +4340,42 @@
           canvasEl.width = image.displayWidth;
           canvasEl.height = image.displayHeight;
         }
+        if (containerEl) tagAnimAspect(containerEl, image.displayWidth, image.displayHeight);
         ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
         ctx.drawImage(image, 0, 0);
-        const delayMs = Math.max(16, Math.round((image.duration || 40000) / 1000));
+        if (!paintedOnCanvas) {
+          paintedOnCanvas = true;
+          canvasEl.hidden = false;
+          canvasEl.classList.add("is-active");
+          if (imgEl) imgEl.style.opacity = "0";
+        }
+        const rawDurUs = image.duration || 40000;
+        const delayMs = Math.max(16, Math.round(rawDurUs / 1000));
         image.close();
+        // Sur la dernière frame, pas besoin d'attendre plus que son temps d'affichage exact
         await new Promise(r => setTimeout(r, delayMs));
       }
     } catch {
       if (isStillValid()) {
-        await new Promise(r => setTimeout(r, halfFallbackMs));
+        if (imgEl && containerEl) detectElementAspect(containerEl, imgEl);
+        await new Promise(r => setTimeout(r, Math.max(250, spanMs - 80)));
       }
     } finally {
       if (decoder) {
         try { decoder.close(); } catch { /* ignore */ }
       }
-      if (canvasEl) {
-        canvasEl.classList.remove("is-active");
-        canvasEl.hidden = true;
+      if (!keepLastFrame || !paintedOnCanvas || !isStillValid()) {
+        if (canvasEl) {
+          canvasEl.classList.remove("is-active");
+          canvasEl.hidden = true;
+        }
+        if (imgEl) imgEl.style.opacity = "";
       }
-      if (imgEl) imgEl.style.opacity = "";
     }
+  }
+
+  async function playAnimatedSecondHalf(url, imgEl, canvasEl, estMs, isStillValid, containerEl = null) {
+    return playAnimatedSegment(url, imgEl, canvasEl, 0.5, 1.0, estMs, isStillValid, { keepLastFrame: true, containerEl });
   }
 
   async function getAnimationDurationMs(url, mediaEl = null) {
@@ -4413,15 +4463,17 @@
     }
 
     const canvasEl = win.querySelector(".tcg-sprite-canvas");
-    if (canvasEl && !isAnimZoom) {
+    if (canvasEl && !isAnimAny) {
       canvasEl.classList.remove("is-active");
       canvasEl.hidden = true;
     }
 
     const animEl = win.querySelector(".tcg-sprite-gif");
     if (animEl) {
-      animEl.style.opacity = "";
+      detectElementAspect(win, animEl);
+      if (!isAnimAny) animEl.style.opacity = "";
       if (animEl.tagName === "VIDEO") {
+        animEl.style.opacity = "";
         if (isAnimWide) {
           animEl.onended = null;
           animEl.loop = false;
@@ -4431,7 +4483,7 @@
           animEl.onended = null;
           animEl.pause();
         }
-      } else if (isAnimWide) {
+      } else if (isAnimWide && !("ImageDecoder" in window)) {
         const origSrc = animEl.dataset.animSrc || animEl.getAttribute("src");
         if (origSrc) {
           animEl.dataset.animSrc = origSrc;
@@ -4487,6 +4539,7 @@
       const canvasEl = win ? win.querySelector(".tcg-sprite-canvas") : null;
 
       if (animEl && animEl.tagName === "VIDEO") {
+        detectElementAspect(win, animEl);
         let finished = false;
         const done = () => {
           if (finished) return;
@@ -4496,22 +4549,22 @@
             clearTimeout(tcgLivingTimer);
             tcgLivingTimer = null;
           }
-          tcgLivingTimer = setTimeout(runBack, 550);
+          tcgLivingTimer = setTimeout(runBack, 120);
         };
         animEl.onended = done;
         const estMs = await getAnimationDurationMs(item.animation_gif, animEl);
         if (!isStillValid() || finished) return;
         const remMs = await seekVideoToHalfAndPlay(animEl, estMs, videoSoundEnabled, false);
         if (!isStillValid() || finished) return;
-        tcgLivingTimer = setTimeout(done, remMs + 700);
+        tcgLivingTimer = setTimeout(done, remMs + 900);
         return;
       }
 
       const durMs = await getAnimationDurationMs(item.animation_gif, animEl);
       if (!isStillValid()) return;
-      await playAnimatedSecondHalf(item.animation_gif, animEl, canvasEl, durMs, isStillValid);
+      await playAnimatedSegment(item.animation_gif, animEl, canvasEl, 0.5, 1.0, durMs, isStillValid, { keepLastFrame: true, containerEl: win });
       if (!isStillValid()) return;
-      tcgLivingTimer = setTimeout(runBack, 550);
+      tcgLivingTimer = setTimeout(runBack, 120);
     };
 
     const runAnim = async () => {
@@ -4523,8 +4576,10 @@
       setTcgLivingPhase("anim");
       const win = document.getElementById("tcgArtWindow");
       const animEl = win ? win.querySelector(".tcg-sprite-gif") : null;
+      const canvasEl = win ? win.querySelector(".tcg-sprite-canvas") : null;
 
       if (animEl && animEl.tagName === "VIDEO") {
+        detectElementAspect(win, animEl);
         let finished = false;
         const done = () => {
           if (finished) return;
@@ -4534,19 +4589,20 @@
             clearTimeout(tcgLivingTimer);
             tcgLivingTimer = null;
           }
-          tcgLivingTimer = setTimeout(runAnimZoom, 120);
+          tcgLivingTimer = setTimeout(runAnimZoom, 60);
         };
         animEl.onended = done;
         const estMs = await getAnimationDurationMs(item.animation_gif, animEl);
         if (!isStillValid() || finished) return;
-        // Filet de sécurité (+700ms) si onended ne se déclenche pas
-        tcgLivingTimer = setTimeout(done, estMs + 700);
+        tcgLivingTimer = setTimeout(done, estMs + 900);
         return;
       }
 
       const durMs = await getAnimationDurationMs(item.animation_gif, animEl);
       if (!isStillValid()) return;
-      tcgLivingTimer = setTimeout(runAnimZoom, durMs + 120);
+      await playAnimatedSegment(item.animation_gif, animEl, canvasEl, 0.0, 1.0, durMs, isStillValid, { keepLastFrame: true, containerEl: win });
+      if (!isStillValid()) return;
+      tcgLivingTimer = setTimeout(runAnimZoom, 40);
     };
 
     const runFace = () => {
@@ -4784,7 +4840,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.2.0</span>
+            <span>© Pokinder V3.2.1</span>
           </div>
         </div>
       </div>
@@ -4800,9 +4856,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.0" alt="Pokinder" draggable="false" />
+          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.1" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.0</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.1</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -5062,7 +5118,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.0)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.1)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -5352,7 +5408,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.2.0", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.2.1", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5625,7 +5681,7 @@
   });
 
 
-  // === V3.2.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.2.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5825,8 +5881,45 @@
 
       if (entry.key === "anim") {
         const vidEl = cardEl.querySelector(".front-video");
+        const imgEl = cardEl.querySelector(".front-img");
+        const canvasEl = cardEl.querySelector(".creature-anim-canvas");
         applySwipeAssetPhase(cardEl, item, "anim", 0, true);
         if (isVideoAsset(entry.src) && vidEl) {
+          detectElementAspect(cardEl, vidEl);
+          let finished = false;
+          const done = () => {
+            if (finished) return;
+            finished = true;
+            vidEl.onended = null;
+            if (swipeCycleTimer) {
+              clearTimeout(swipeCycleTimer);
+              swipeCycleTimer = null;
+            }
+            swipeCycleTimer = setTimeout(nextStep, 60);
+          };
+          vidEl.onended = done;
+          const baseMs = await getAnimationDurationMs(entry.src, vidEl);
+          if (!isValid() || finished) return;
+          updateStoryBarsForItem(cardEl, item, "anim", baseMs + 60);
+          swipeCycleTimer = setTimeout(done, baseMs + 900);
+          return;
+        }
+        const baseMs = await getAnimationDurationMs(entry.src, null);
+        if (!isValid()) return;
+        updateStoryBarsForItem(cardEl, item, "anim", baseMs + 40);
+        await playAnimatedSegment(entry.src, imgEl, canvasEl, 0.0, 1.0, baseMs, isValid, { keepLastFrame: true, containerEl: cardEl });
+        if (!isValid()) return;
+        swipeCycleTimer = setTimeout(nextStep, 40);
+        return;
+      }
+
+      if (entry.key === "anim_zoom") {
+        const vidEl = cardEl.querySelector(".front-video");
+        const imgEl = cardEl.querySelector(".front-img");
+        const canvasEl = cardEl.querySelector(".creature-anim-canvas");
+        applySwipeAssetPhase(cardEl, item, "anim_zoom", 0, true);
+        if (isVideoAsset(entry.src) && vidEl) {
+          detectElementAspect(cardEl, vidEl);
           let finished = false;
           const done = () => {
             if (finished) return;
@@ -5839,53 +5932,21 @@
             swipeCycleTimer = setTimeout(nextStep, 120);
           };
           vidEl.onended = done;
-          const baseMs = await getAnimationDurationMs(entry.src, vidEl);
-          if (!isValid() || finished) return;
-          updateStoryBarsForItem(cardEl, item, "anim", baseMs + 120);
-          swipeCycleTimer = setTimeout(done, baseMs + 700);
-          return;
-        }
-        const baseMs = await getAnimationDurationMs(entry.src, null);
-        if (!isValid()) return;
-        const dur = baseMs + 120;
-        updateStoryBarsForItem(cardEl, item, "anim", dur);
-        swipeCycleTimer = setTimeout(nextStep, dur);
-        return;
-      }
-
-      if (entry.key === "anim_zoom") {
-        const vidEl = cardEl.querySelector(".front-video");
-        const imgEl = cardEl.querySelector(".front-img");
-        const canvasEl = cardEl.querySelector(".creature-anim-canvas");
-        applySwipeAssetPhase(cardEl, item, "anim_zoom", 0, true);
-        if (isVideoAsset(entry.src) && vidEl) {
-          let finished = false;
-          const done = () => {
-            if (finished) return;
-            finished = true;
-            vidEl.onended = null;
-            if (swipeCycleTimer) {
-              clearTimeout(swipeCycleTimer);
-              swipeCycleTimer = null;
-            }
-            swipeCycleTimer = setTimeout(nextStep, 550);
-          };
-          vidEl.onended = done;
           const estMs = await getAnimationDurationMs(entry.src, vidEl);
           if (!isValid() || finished) return;
           const remMs = await seekVideoToHalfAndPlay(vidEl, estMs, videoSoundEnabled, false);
           if (!isValid() || finished) return;
-          updateStoryBarsForItem(cardEl, item, "anim_zoom", remMs + 550);
-          swipeCycleTimer = setTimeout(done, remMs + 700);
+          updateStoryBarsForItem(cardEl, item, "anim_zoom", remMs + 120);
+          swipeCycleTimer = setTimeout(done, remMs + 900);
           return;
         }
         const baseMs = await getAnimationDurationMs(entry.src, null);
         if (!isValid()) return;
-        const halfDur = Math.round(baseMs / 2) + 550;
+        const halfDur = Math.round(baseMs / 2) + 120;
         updateStoryBarsForItem(cardEl, item, "anim_zoom", halfDur);
-        await playAnimatedSecondHalf(entry.src, imgEl, canvasEl, baseMs, isValid);
+        await playAnimatedSegment(entry.src, imgEl, canvasEl, 0.5, 1.0, baseMs, isValid, { keepLastFrame: true, containerEl: cardEl });
         if (!isValid()) return;
-        swipeCycleTimer = setTimeout(nextStep, 550);
+        swipeCycleTimer = setTimeout(nextStep, 120);
       }
     };
 
@@ -5894,7 +5955,7 @@
 
 
   /* =========================================================
-     V3.2.0 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.2.1 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -5983,7 +6044,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.2.0 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.2.1 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6552,7 +6613,7 @@
 
 
   /* =========================================================
-     V3.2.0 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     V3.2.1 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
      ========================================================= */
   function openAssetActionModal(item, kind) {
     if (!item) return;
@@ -6676,7 +6737,7 @@
 
 
   /* =========================================================
-     V3.2.0 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
+     V3.2.1 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
               & CONTRÔLE SON / MUTE GLOBAL UNIFIÉ
      ========================================================= */
   const CRY_OGG_BASE = "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/";

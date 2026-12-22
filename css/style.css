@@ -6895,3 +6895,101 @@ video.tcg-sprite-gif {
   0%   { transform: scale(1); }
   100% { transform: scale(1.05); }
 }
+
+
+/* =========================================================
+   PATCH V3.2.1 : PLAN LARGE / ZOOM CALIBRÉ (16:9 vs 1:1)
+                  & CANVAS ACTIF EN LARGE + ZOOM (ZÉRO FLASH)
+   ========================================================= */
+
+/* TCG : Canvas visible dès qu'il est actif (en Large ET en Zoom) */
+.tcg-art-window.is-living .tcg-sprite-canvas.is-active {
+  opacity: 1 !important;
+}
+
+/* TCG Phase 1 : Plan large — 16:9 plein cadre sans bandes latérales */
+.tcg-art-window.is-living:not(.is-zoomed) .tcg-sprite-gif,
+.tcg-art-window.is-living:not(.is-zoomed) .tcg-sprite-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+  filter: contrast(1.05) saturate(1.06);
+}
+
+/* TCG Phase 1 sur anciens WebP carrés 1:1 : fondu doux sur les bords (pas de coupe sèche) */
+.tcg-art-window.is-living:not(.is-zoomed)[data-anim-aspect="square"] {
+  background: radial-gradient(circle at 50% 50%, #0d1322 0%, #05070d 72%, #020307 100%) !important;
+}
+.tcg-art-window.is-living:not(.is-zoomed)[data-anim-aspect="square"] .tcg-sprite-gif,
+.tcg-art-window.is-living:not(.is-zoomed)[data-anim-aspect="square"] .tcg-sprite-canvas {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+}
+
+/* TCG Phase 2 : Plan zoomé calibré (moins agressif) */
+/* Pour du 16:9 : cover + léger scale 1.02 (~1.20x propre) */
+.tcg-art-window.is-living.is-zoomed .tcg-sprite-gif,
+.tcg-art-window.is-living.is-zoomed .tcg-sprite-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  transform: translate3d(calc(var(--px, 0px) * 0.4), calc(var(--py, 0px) * 0.4), 0) scale(1.02) !important;
+  filter: contrast(1.07) saturate(1.08);
+}
+
+/* Pour un ancien WebP carré 1:1 : contain + scale 1.24 (au lieu de cover 1.60x qui coupait le Pokémon) */
+.tcg-art-window.is-living.is-zoomed[data-anim-aspect="square"] .tcg-sprite-gif,
+.tcg-art-window.is-living.is-zoomed[data-anim-aspect="square"] .tcg-sprite-canvas {
+  object-fit: contain !important;
+  transform: translate3d(calc(var(--px, 0px) * 0.35), calc(var(--py, 0px) * 0.35), 0) scale(1.24) !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+}
+
+/* SWIPE : Canvas & média en Plan large (100% visible) et Plan zoomé calibré (+22% uniforme) */
+.card[data-gif-mode="on"][data-anim-framing="wide"] .creature-video,
+.card[data-gif-mode="on"][data-anim-framing="wide"] .creature-img.is-real-gif,
+.card[data-gif-mode="on"][data-anim-framing="wide"] .creature-anim-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-radius: 0 !important;
+  filter: contrast(1.05) saturate(1.06) !important;
+  transform: scale(1) !important;
+}
+
+.card[data-gif-mode="on"][data-anim-framing="zoom"] .creature-video,
+.card[data-gif-mode="on"][data-anim-framing="zoom"] .creature-img.is-real-gif,
+.card[data-gif-mode="on"][data-anim-framing="zoom"] .creature-anim-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  mix-blend-mode: normal !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  border-radius: 0 !important;
+  filter: contrast(1.07) saturate(1.08) !important;
+  transform: scale(1.22) !important;
+}
