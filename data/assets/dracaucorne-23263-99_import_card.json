@@ -1,0 +1,133 @@
+{
+  "id": "dracaucorne-23263-99",
+  "name": "Dracaucorne",
+  "parents": [
+    "Dracaufeu",
+    "Rhinocorne"
+  ],
+  "types": [
+    "Feu",
+    "Roche"
+  ],
+  "category": "Pokémon Dragon Basalte",
+  "signature_move": "Corne Magmatique",
+  "fx_color": "#F97316",
+  "lore": "La chaleur de son cœur volcanique fuse à travers les failles de sa cuirasse de granit jusqu'au brasero de basalte qui coiffe sa queue. En plein vol rasant, il fait tourner sa corne-foreuse chauffée à blanc pour pulvériser les falaises d'un seul impact.",
+  "stats": {
+    "PV": 80,
+    "ATK": 90,
+    "DEF": 92,
+    "ATK S": 68,
+    "DEF S": 58,
+    "VIT": 62
+  },
+  "moves": [
+    {
+      "name": "Corne Magmatique",
+      "type": "Feu",
+      "category": "Physique",
+      "power": 100,
+      "accuracy": 95,
+      "pp": 10
+    },
+    {
+      "name": "Lame de Roc",
+      "type": "Roche",
+      "category": "Physique",
+      "power": 100,
+      "accuracy": 80,
+      "pp": 5
+    },
+    {
+      "name": "Boutefeu",
+      "type": "Feu",
+      "category": "Physique",
+      "power": 120,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Tunnelier",
+      "type": "Sol",
+      "category": "Physique",
+      "power": 80,
+      "accuracy": 95,
+      "pp": 10
+    },
+    {
+      "name": "Éboulement",
+      "type": "Roche",
+      "category": "Physique",
+      "power": 75,
+      "accuracy": 90,
+      "pp": 10
+    },
+    {
+      "name": "Séisme",
+      "type": "Sol",
+      "category": "Physique",
+      "power": 100,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Crocs Feu",
+      "type": "Feu",
+      "category": "Physique",
+      "power": 65,
+      "accuracy": 95,
+      "pp": 15
+    },
+    {
+      "name": "Draco-Griffe",
+      "type": "Dragon",
+      "category": "Physique",
+      "power": 80,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Lance-Flammes",
+      "type": "Feu",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Poliroche",
+      "type": "Roche",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 20
+    },
+    {
+      "name": "Danse Draco",
+      "type": "Dragon",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 20
+    },
+    {
+      "name": "Piège de Roc",
+      "type": "Roche",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 20
+    }
+  ],
+  "image_front": "./data/assets/dracaucorne-23263-99_front.png",
+  "image_back": "./data/assets/dracaucorne-23263-99_back.png",
+  "animation_gif": "./data/assets/dracaucorne-23263-99_attack.webp",
+  "prompts": {
+    "front": "3D CGI studio render of a physical sculpted matte-satin PVC vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front battle stance, isolated full-body on a 100% pure flat solid white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero floor. An original sturdy bipedal armored volcanic rock-dragon creature with stylized Nintendo proportions and smooth rounded tactile 3D volumes. Built with an upright dragon silhouette, its body is sheathed in overlapping angular matte slate-grey and cool granite-ash stone armor plates with beveled edges, contrasting with dark charcoal recessed joints and a smooth segmented warm sandstone-ochre belly plate. Subtle glowing molten-amber thermal fissures pulse softly between its chest and shoulder armor plates. Its bold armored draconic head features glossy 3D glass-sphere fiery-amber eyes, swept-back sculpted slate-stone ear-crests, and a prominent spiraled charcoal-granite drill horn rising organically from its snout. Sweeping from its back are sculpted dark-basalt ribbed dragon wings with rich matte burnt-terracotta and molten-amber membranes. Thick rock-plated legs with sturdy pale-ivory claws, and a heavy armored tail ending in a cupped basalt brazier tip cradling a blazing translucent orange-gold flame. Crisp studio rim lighting.",
+    "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl bipedal slate-grey armored volcanic rock-dragon figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its overlapping slate-grey and granite-ash dorsal stone armor plates with subtle glowing molten-amber shoulder seams, its sweeping dark-basalt ribbed wings with burnt-terracotta membranes and pale-ivory wing claws, the back of its swept-back rocky head horns and spiraled snout drill horn angled right, its thick clawed legs, and its heavy armored tail ending in the cupped basalt brazier cradling a blazing translucent orange-gold flame. Identical Nintendo 3D materials, colors, and proportions.",
+    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted bipedal slate-grey armored volcanic rock-dragon bracing its clawed legs as the spiraled charcoal-granite drill horn on its snout, the molten-amber fissures between its chest plates, and its cupped basalt tail brazier flare blazing orange; it spreads its dark-basalt terracotta wings and lunges forward with a glowing magma-charged horn thrust, unleashing a spiraling burst of fiery sparks and molten rock embers before returning smoothly to its powerful idle stance. No text, no UI.",
+    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted bipedal slate-grey armored volcanic rock-dragon planting its heavy clawed feet as the spiraled charcoal-granite drill horn on its snout, its glowing molten-amber armor seams, and the blazing flame inside its cupped basalt tail brazier ignite intensely; it spreads its dark-basalt burnt-terracotta wings wide and charges forward in dynamic Nintendo 3D motion delivering a blazing magma-wreathed horn thrust that erupts in swirling fiery embers and glowing volcanic rock sparks with warm reactive orange lighting across its matte-satin stone armor, then settles smoothly back into its imposing idle battle stance. No scene cuts, no text, no UI."
+  },
+  "created_at": "2026-12-22T23:26:30Z",
+  "created_by": "Bastien"
+}
