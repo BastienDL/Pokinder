@@ -560,13 +560,25 @@ def main() -> None:
         if kind == "gif":
             ext = src_path.suffix.lower()
             is_video = ext in (".mp4", ".webm", ".mov", ".m4v", ".ogv")
-            out_name = f"{card_id}_attack.gif" if ext == ".gif" else f"{card_id}_attack.webp"
+            out_name = f"{card_id}_attack.mp4" if is_video else (f"{card_id}_attack.gif" if ext == ".gif" else f"{card_id}_attack.webp")
             out_path = ASSETS_DIR / out_name
 
             if src_path.exists():
                 if is_video:
-                    print(f"[Pokinder] Conversion vidéo importée {src_path.name} -> {out_name} (ffmpeg)...")
-                    _convert_mp4_to_webp(src_path, out_path)
+                    import subprocess
+                    print(f"[Pokinder] Optimisation vidéo MP4 (avec audio) {src_path.name} -> {out_name} (ffmpeg)...")
+                    cmd = [
+                        "ffmpeg", "-y", "-i", str(src_path),
+                        "-vf", "scale='min(720,iw)':-2",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-pix_fmt", "yuv420p",
+                        "-c:a", "aac", "-b:a", "128k",
+                        "-movflags", "+faststart",
+                        str(out_path)
+                    ]
+                    res = subprocess.run(cmd, capture_output=True, text=True)
+                    if res.returncode != 0 or not out_path.exists() or out_path.stat().st_size < 1000:
+                        print(f"[Pokinder] Fallback copie directe MP4 (ffmpeg rc={res.returncode})")
+                        shutil.copy2(src_path, out_path)
                 elif src_path != out_path:
                     shutil.copy2(src_path, out_path)
                 if src_path != out_path and src_path.exists():
