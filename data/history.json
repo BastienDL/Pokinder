@@ -1,5 +1,140 @@
 [
   {
+    "id": "florifeu-15022-99",
+    "name": "Florifeu",
+    "parents": [
+      "Florizarre",
+      "Dracaufeu"
+    ],
+    "types": [
+      "Plante",
+      "Feu"
+    ],
+    "category": "Pokémon Lotus Ardent",
+    "signature_move": "Fleur Incandescente",
+    "fx_color": "#F97316",
+    "lore": "Les racines incandescentes de son lotus dorsal puisent leur chaleur dans son cœur draconique pour embraser l'air autour de lui. Lorsqu'il déploie ses ailes feuillues bleu sarcelle, le calice au bout de sa queue s'embrase et libère une bourrasque de pétales brûlants.",
+    "stats": {
+      "PV": 82,
+      "ATK": 83,
+      "DEF": 82,
+      "ATK S": 108,
+      "DEF S": 90,
+      "VIT": 85
+    },
+    "moves": [
+      {
+        "name": "Fleur Incandescente",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Lance-Soleil",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Déflagration",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 85,
+        "pp": 5
+      },
+      {
+        "name": "Éco-Sphère",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lame d'Air",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Bombe Beurk",
+        "type": "Poison",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Telluriforce",
+        "type": "Sol",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Zénith",
+        "type": "Feu",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      },
+      {
+        "name": "Synthèse",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/florifeu-15022-99_front.png",
+    "image_back": null,
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin PVC vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front battle stance, isolated full-body on a 100% pure flat solid white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero floor. An original massive quadrupedal fire-lotus dragon-toad creature with stylized final-evolution Nintendo proportions and smooth rounded tactile 3D volumes. Wide, heavy, low-slung quadrupedal dinosaur-toad body in vibrant sunset-tangerine orange skin with subtle warm vermilion mottling and a smooth butter-cream belly and lower jaw. Broad imposing draconic-toad head with glossy 3D glass emerald-teal eyes, wide determined jaw with small pointed upper ivory fangs, and twin swept-back tangerine dragon horns. Growing organically from its broad back is a sturdy dark charred-wood trunk ringed by green sepals and topped by a giant blooming incandescent crimson-and-gold sun-lotus flower, flanked by sweeping draconic leaf-wings with sculpted orange ribbed frames and deep teal-emerald veined membranes. Four thick pillar-like orange legs with sharp ivory claws, and a tapering orange dragon tail tipped with a blazing translucent amber-gold flame bud cradled in dark-emerald calyx leaves. Crisp studio rim lighting.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl quadrupedal sunset-orange fire-lotus dragon-toad figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the giant blooming crimson-and-gold sun-lotus flower atop its dark charred-wood trunk ringed with green sepals, its sweeping draconic leaf-wings with sculpted orange ribbed frames and deep teal-emerald veined membranes, the back of its twin swept-back tangerine dragon horns angled right, its thick clawed orange legs, and its tapering orange tail tipped with a blazing translucent amber-gold flame bud in dark-emerald calyx leaves. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted quadrupedal sunset-orange fire-lotus dragon-toad bracing its thick clawed legs as the giant crimson-and-gold sun-lotus on its back, its sweeping teal-emerald draconic leaf-wings, and its calyx-cradled amber tail flame flare brightly; it roars forward unleashing a blazing vortex of glowing molten-gold petals, swirling orange flames, and sparkling embers before settling smoothly back into its powerful idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted quadrupedal sunset-orange fire-lotus dragon-toad planting its heavy clawed feet firmly as the giant crimson-and-gold sun-lotus atop its charred-wood trunk, its deep teal-emerald draconic leaf-wings, and its calyx-cradled amber tail flame ignite with blazing solar-pyro energy; it flares its veined wings wide and roars forward in dynamic Nintendo 3D motion, unleashing a swirling torrent of incandescent fire and glowing golden-crimson petals with warm reactive orange lighting across its matte-satin vinyl scales, then settles smoothly back into its imposing idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-22T15:02:23Z",
+    "created_by": "Bastien",
+    "status": "pending",
+    "at": "2026-12-22T15:09:07Z"
+  },
+  {
     "id": "floritank-14552-99",
     "name": "Floritank",
     "parents": [
