@@ -136,7 +136,7 @@
   },
   {
     "id": "floritank-14552-99",
-    "name": "Floritank",
+    "name": "Tortazard",
     "parents": [
       "Florizarre",
       "Tortank"
@@ -150,11 +150,11 @@
     "fx_color": "#0EA5E9",
     "lore": "Ses deux canons d'acier enlacés de lianes puisent l'eau stockée sous sa carapace pour nourrir le lotus géant qui couronne son dos. En combat, il expulse des torrents haute pression chargés de pétales coupants capables de percer l'acier.",
     "stats": {
-      "PV": 84,
       "ATK": 82,
-      "DEF": 96,
       "ATK S": 98,
+      "DEF": 96,
       "DEF S": 102,
+      "PV": 84,
       "VIT": 66
     },
     "moves": [
