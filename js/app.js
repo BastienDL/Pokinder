@@ -101,7 +101,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.1.1";
+  const APP_VERSION = window.POKINDER_VERSION || "3.1.2";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let swipeCycleTimer = null;
@@ -1041,7 +1041,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.1.1 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.1.2 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -2695,6 +2695,8 @@
       if (typeof updateFusionDuplicateWarning === "function") updateFusionDuplicateWarning();
   }
 
+  let activePickerGen = "all";
+
   function renderPokemonPickerGrid(query = "") {
     const grid = document.getElementById("pokemonPickerGrid");
     if (!grid) return;
@@ -2703,6 +2705,7 @@
     const otherSelected = activePickerSlot === "A" ? selB.value : selA.value;
 
     const list = POPULAR_PARENTS.filter(name => {
+      if (activePickerGen !== "all" && (POKEMON_GEN_MAP[name] || "1") !== activePickerGen) return false;
       if (!q) return true;
       const norm = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       const idStr = String(POKEMON_DEX_IDS[name] || "");
@@ -3056,7 +3059,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.1.1
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.1.2
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3896,7 +3899,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.1`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.2`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4468,7 +4471,8 @@
             ${hasLiving ? `<span class="tcg-living-chip"><span class="tcg-living-dot"></span><span id="tcgLivingChipText">PORTRAIT</span></span>` : ""}
             <img class="tcg-sprite-front" src="${item.image_front || item.image || ""}" alt="${item.name}" draggable="false" />
             ${hasBack ? `<img class="tcg-sprite-back" src="${item.image_back}" alt="${item.name} (dos)" draggable="false" />` : ""}
-            ${hasGif ? (isVideoAsset(item.animation_gif) ? `<video class="tcg-sprite-gif" src="${item.animation_gif}" muted playsinline preload="auto"></video>` : `<img class="tcg-sprite-gif" src="${item.animation_gif}" data-anim-src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />`) : ""}
+            ${hasGif && isVideoAsset(item.animation_gif) ? `<button class="tcg-sound-btn ${videoSoundEnabled ? "is-on" : ""}" id="tcgSoundBtn" type="button" title="Activer / couper le son">${videoSoundEnabled ? "🔊" : "🔇"}</button>` : ""}
+            ${hasGif ? (isVideoAsset(item.animation_gif) ? `<video class="tcg-sprite-gif" src="${item.animation_gif}" ${videoSoundEnabled ? "" : "muted"} playsinline preload="auto"></video>` : `<img class="tcg-sprite-gif" src="${item.animation_gif}" data-anim-src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />`) : ""}
           </div>
         </div>
 
@@ -4510,7 +4514,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.1.1</span>
+            <span>© Pokinder V3.1.2</span>
           </div>
         </div>
       </div>
@@ -4526,9 +4530,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <img class="tcg-back-emblem-img" src="./icon-192.png?v=3.1.1" alt="Pokinder" draggable="false" />
+          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.1.2" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.1</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.2</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4783,7 +4787,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.1.1)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.1.2)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -5073,7 +5077,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.1.1", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.1.2", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5346,7 +5350,7 @@
   });
 
 
-  // === V3.1.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.1.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5469,6 +5473,7 @@
         const fImg = cardEl.querySelector(".front-img");
         if (vid && !vid.hidden) {
           try { vid.currentTime = 0; } catch { /* ignore */ }
+          vid.muted = !videoSoundEnabled;
           vid.play().catch(() => {});
         } else if (fImg && !fImg.hidden) {
           const orig = item.animation_gif;
@@ -5544,7 +5549,7 @@
 
 
   /* =========================================================
-     V3.1.1 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.1.2 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -5633,7 +5638,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.1.1 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.1.2 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6202,7 +6207,7 @@
 
 
   /* =========================================================
-     V3.1.1 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     V3.1.2 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
      ========================================================= */
   function openAssetActionModal(item, kind) {
     if (!item) return;
@@ -6323,6 +6328,30 @@
     warnEl.hidden = false;
   }
 
+  let videoSoundEnabled = false;
+
+  function syncAllVideoSoundState() {
+    document.querySelectorAll("video.tcg-sprite-gif, video.front-video").forEach(v => {
+      v.muted = !videoSoundEnabled;
+      if (videoSoundEnabled && !v.paused) {
+        v.volume = 1;
+      }
+    });
+    document.querySelectorAll(".tcg-sound-btn, .swipe-sound-btn").forEach(btn => {
+      btn.classList.toggle("is-on", videoSoundEnabled);
+      btn.textContent = videoSoundEnabled ? "🔊" : "🔇";
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target && e.target.closest ? e.target.closest(".tcg-sound-btn, .swipe-sound-btn") : null;
+    if (!btn) return;
+    e.stopPropagation();
+    videoSoundEnabled = !videoSoundEnabled;
+    syncAllVideoSoundState();
+    showToast(videoSoundEnabled ? "🔊 Son vidéo activé" : "🔇 Son vidéo coupé");
+  });
+
   function wireV310Controls() {
     // Dé Casino central
     const casinoBtn = document.getElementById("casinoRollBtn");
@@ -6392,7 +6421,7 @@
         btn.onclick = () => {
           activePickerGen = btn.dataset.gen || "all";
           genBar.querySelectorAll(".picker-gen-pill").forEach(b => b.classList.toggle("active", b === btn));
-          if (typeof renderPokemonPickerGrid === "function") renderPokemonPickerGrid();
+          if (typeof renderPokemonPickerGrid === "function") renderPokemonPickerGrid(pokemonPickerSearch ? pokemonPickerSearch.value : "");
         };
       });
     }
