@@ -1,1 +1,139 @@
-[]
+[
+  {
+    "id": "tropigice-49281-99",
+    "name": "Tropigice",
+    "parents": [
+      "Tropius",
+      "Regice"
+    ],
+    "types": [
+      "Plante",
+      "Glace"
+    ],
+    "category": "Pokémon Sauropode Givré",
+    "signature_move": "Ailes Boréales",
+    "fx_color": "#7DD3FC",
+    "lore": "Né dans les vallées polaires préhistoriques, ses quatre ailes de glace cristalline brassent des vents glaciaux qui font éclore des fruits de givre lumineux à la base de son cou. Les sept gemmes dorées incrustées dans sa crête captent la lumière des aurores pour régénérer son armure de cristal.",
+    "stats": {
+      "PV": 90,
+      "ATK": 60,
+      "DEF": 95,
+      "ATK S": 90,
+      "DEF S": 135,
+      "VIT": 50
+    },
+    "moves": [
+      {
+        "name": "Ailes Boréales",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Giga-Sangsue",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Blizzard",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 5
+      },
+      {
+        "name": "Éco-Sphère",
+        "type": "Plante",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lame d'Air",
+        "type": "Vol",
+        "category": "Spécial",
+        "power": 75,
+        "accuracy": 95,
+        "pp": 15
+      },
+      {
+        "name": "Luminocanon",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Pouvoir Antique",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Draco-Choc",
+        "type": "Dragon",
+        "category": "Spécial",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Atterrissage",
+        "type": "Vol",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Vampigraine",
+        "type": "Plante",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Amnésie",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/tropigice-49281-99_front.png",
+    "image_back": "./data/assets/tropigice-49281-99_back.png",
+    "animation_gif": "./data/assets/tropigice-49281-99_attack.webp",
+    "prompts": {
+      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original majestic quadrupedal winged glacial sauropod dinosaur creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a sturdy, graceful long-necked quadrupedal dinosaur build with four solid pillar-like legs in cool frosted glacier-blue and deep cerulean-slate matte-satin vinyl, accented with sculpted angular pale-cyan ice-crystal knee, shoulder, and flank armor plates and clean icy-white blunt toes. Head and face: a noble serene sauropod head crowned with a swept-back sculpted faceted ice-crystal leaf helmet crest, large expressive glossy 3D glass-sphere eyes with glowing golden-amber irises, a gentle confident closed-mouth expression, and an inlaid horizontal cross pattern of seven tiny glowing golden-yellow crystal dots gleaming cleanly across its faceted icy forehead crest. Organic glacial fusion and signature traits: hanging naturally at the base of its neck and chest is a neat collar cluster of three translucent glowing pale-gold and frost-aqua crystal icicle-fruits; unfurling symmetrically from its upper back are four broad, sweeping sculpted translucent glacier-cyan and frosted-teal crystalline palm-leaf ice wings veined with subtle frosty ridges; and its tapering frosted-blue tail ends in a smooth faceted glacier-ice leaf blade. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl quadrupedal winged glacial sauropod figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase the rear of its four broad sweeping sculpted translucent glacier-cyan and frosted-teal crystalline palm-leaf ice wings veined with frosty ridges, the back of its frosted glacier-blue long neck and swept-back faceted ice-crystal helmet crest angled strictly to the right, its sturdy cerulean-slate hindquarters and pillar-like legs fitted with angular pale-cyan ice-crystal shoulder, flank, and shin plates and blunt icy-white toes, and its tapering frosted-blue tail ending in the smooth faceted glacier-ice leaf blade. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted frosted glacier-blue winged sauropod figurine bracing its four pillar-like legs as the seven golden forehead crystal dots and the three glowing pale-gold frost-aqua icicle-fruits at its chest flare brightly; it spreads its four translucent glacier-cyan crystalline leaf wings wide to unleash a swirling tempest of sparkling cyan frost shards and luminous aurora ribbons before settling smoothly back into its noble idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted frosted glacier-blue and cerulean-slate winged sauropod figurine planting its icy-toed pillar legs as the seven golden crystal dots on its faceted forehead crest and the three translucent pale-gold icicle-fruits at its chest ignite with radiant light; it rears its long neck slightly and sweeps its four broad translucent glacier-cyan crystalline palm-leaf wings forward in dynamic Nintendo 3D motion, unleashing a sweeping vortex of shimmering ice-crystal petals and glowing cyan frost energy with reactive lighting across its matte-satin vinyl armor plates, then settles smoothly back into its poised idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-21T14:25:30Z",
+    "created_by": "Bastien",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-22T17:00:23Z",
+    "approved_at": "2026-12-22T17:00:23Z"
+  }
+]
