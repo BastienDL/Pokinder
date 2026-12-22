@@ -1,5 +1,140 @@
 [
   {
+    "id": "xerneas-d-alola-94836-99",
+    "name": "Xerneas d'Alola",
+    "parents": [
+      "Xerneas",
+      "Alola"
+    ],
+    "types": [
+      "Acier",
+      "Électrik"
+    ],
+    "category": "Pokémon Cerf Magnétique",
+    "signature_move": "Ramure Voltaïque",
+    "fx_color": "#38BDF8",
+    "lore": "Exposé aux orages magnétiques des sommets d'Alola, il a mué son pelage en plaques de titane et ses bois en paratonnerres cerclés de bobines conductrices. Sa queue en diapason capte la foudre ambiante pour recharger son armure avant de libérer une décharge fulgurante.",
+    "stats": {
+      "PV": 118,
+      "ATK": 95,
+      "DEF": 116,
+      "ATK S": 136,
+      "DEF S": 105,
+      "VIT": 110
+    },
+    "moves": [
+      {
+        "name": "Ramure Voltaïque",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 95,
+        "pp": 5
+      },
+      {
+        "name": "Luminocanon",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Fatal-Foudre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 70,
+        "pp": 10
+      },
+      {
+        "name": "Change-Éclair",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 70,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Tête de Fer",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éclair Fou",
+        "type": "Électrik",
+        "category": "Physique",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Aurasphère",
+        "type": "Combat",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Vol Magnétik",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Cage Éclair",
+        "type": "Électrik",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 90,
+        "pp": 20
+      },
+      {
+        "name": "Mur de Fer",
+        "type": "Acier",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/xerneas-d-alola-94836-99_front.png",
+    "image_back": "./data/assets/xerneas-d-alola-94836-99_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), smooth lineless 3D PVC volumes, zero 2D black outlines, zero cel-shading, isolated full-body in a proud three-quarter front battle stance on a 100% pure flat solid white background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original majestic regional storm-magnet stag creature with stylized Nintendo proportions. Preserved iconic noble deer face: sleek elongated stag head with a dark storm-indigo upper face mask sweeping over the brow and pointed muzzle, crisp pale silver-white cheeks, swept-back pointed ears, and piercing glossy 3D glass almond eyes with glowing electric-cyan X-shaped pupils. Radical magnetic-storm body mutation: deep gunmetal-slate matte-satin torso armored with interlocking brushed titanium-silver plates; sweeping branched antlers forged like dark gunmetal and brushed-silver electromagnetic lightning-rod conductors studded with glowing electric-cyan and copper-gold coil rings; a sculpted tiered silver-and-cyan conductor-fin collar around the proud arched neck; four slender legs ending in cloven storm-steel hooves with glowing cyan fetlock rings, and a sleek silver tuning-fork lightning tail. Crisp studio rim lighting.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl storm-magnet stag figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its interlocking brushed titanium-silver back and haunch armor plates with glowing cyan seams, its sleek upright silver tuning-fork tail, the back of its tiered silver-and-cyan neck conductor collar, its sweeping dark gunmetal antlers ringed with copper-gold and glowing cyan coils, and its slender slate legs with cyan fetlock rings and cloven steel hooves. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted gunmetal-slate and brushed-silver magnetic stag bracing its steel hooves as its silver tuning-fork tail vibrates and the copper-and-cyan coil rings along its antlers ignite with blazing electric-cyan energy; it lowers its antlers forward unleashing a crackling arc of cyan lightning bolts and magnetic pulse rings before returning smoothly to its proud idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted gunmetal-slate and brushed-silver magnetic stag planting its cloven storm-steel hooves as its silver tuning-fork tail hums and the glowing cyan seams and copper-ringed conductor antlers surge with high-voltage energy; it rears slightly and sweeps its electrified antlers forward in dynamic Nintendo 3D motion, unleashing a branching torrent of dazzling electric-cyan lightning arcs and glowing magnetic shockwaves with reactive blue lighting across its titanium-silver armor, then returns smoothly to its regal idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-22T08:48:36Z",
+    "created_by": "Bastien",
+    "status": "approved",
+    "approved_at": "2026-12-22T16:57:22Z"
+  },
+  {
     "id": "galeferos-45301-35",
     "name": "Galeféros",
     "parents": [
