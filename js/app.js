@@ -101,9 +101,10 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.1.2";
+  const APP_VERSION = window.POKINDER_VERSION || "3.2.0";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
+  let videoSoundEnabled = localStorage.getItem("pokinder_sound_enabled") !== "off";
   let swipeCycleTimer = null;
   let swipeCycleRunId = 0;
   let tcgManualFlipPaused = false;
@@ -1041,7 +1042,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.1.2 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.2.0 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -1340,7 +1341,12 @@
     swipePage.classList.toggle("active", page === "swipe");
     matchesPage.classList.toggle("active", page === "matches");
     toggleMatchesBtn.classList.toggle("is-active", page === "matches");
-    if (page === "matches") renderMatches();
+    if (page === "matches") {
+      stopActiveCry();
+      renderMatches();
+    } else if (page === "swipe" && deck[0]) {
+      triggerAutoCryFor(deck[0], "swipe");
+    }
   }
 
   function openConfirm(title, message, costText, onConfirm) {
@@ -1571,6 +1577,8 @@
         <span class="gif-label">${gifBusy ? "EN COURS..." : (hasRealGif ? "PLAY GIF" : "GIF")}</span>
       </button>
 
+      <button class="swipe-sound-btn ${videoSoundEnabled ? "is-on" : ""}" type="button" aria-pressed="${videoSoundEnabled ? "true" : "false"}" title="Activer / couper le son">${videoSoundEnabled ? "🔊" : "🔇"}</button>
+
       <div class="gif-banner">⚡ ${item.signature_move || "Attaque"} • Mode GIF</div>
 
       <div class="stamp like">POKEFIGHT</div>
@@ -1590,7 +1598,8 @@
           <div class="creature-flipper">
             <div class="creature-face front">
               <img class="creature-img front-img" src="${frontSrc}" alt="${item.name} (face)" draggable="false" />
-              <video class="creature-img creature-video front-video is-real-gif" autoplay loop muted playsinline hidden></video>
+              <video class="creature-img creature-video front-video is-real-gif" autoplay muted playsinline preload="auto" hidden></video>
+              <canvas class="creature-img creature-anim-canvas" hidden></canvas>
             </div>
             <div class="creature-face back">
               <img class="creature-img back-img" src="${backSrc}" alt="${item.name} (dos)" draggable="false" />
@@ -1660,23 +1669,33 @@
     cardEl.querySelector(".flip-label").textContent = nextSide === "back" ? "FACE" : "DOS";
   }
 
-  function toggleGifMode(cardEl, item, forceOff = false) {
+  function toggleGifMode(cardEl, item, forceOff = false, framing = "wide", isCycleManaged = false) {
     if (isJobRunning(item.id, "gif")) return;
     const btn = cardEl.querySelector(".gif-btn");
-    const label = btn.querySelector(".gif-label");
+    const label = btn ? btn.querySelector(".gif-label") : null;
     const frontImg = cardEl.querySelector(".front-img");
     const frontVideo = cardEl.querySelector(".front-video");
+    const animCanvas = cardEl.querySelector(".creature-anim-canvas");
+    const banner = cardEl.querySelector(".gif-banner");
     const isOn = cardEl.dataset.gifMode === "on";
 
-    if (isOn || forceOff) {
+    if ((isOn && !isCycleManaged) || forceOff) {
       cardEl.dataset.gifMode = "off";
-      btn.classList.remove("is-playing");
-      label.textContent = item.animation_gif ? "PLAY GIF" : "GIF";
+      delete cardEl.dataset.animFraming;
+      if (btn) btn.classList.remove("is-playing");
+      if (label) label.textContent = item.animation_gif ? "PLAY GIF" : "GIF";
+      if (banner) banner.textContent = `⚡ ${item.signature_move || "Attaque"} • Mode GIF`;
+      if (animCanvas) {
+        animCanvas.classList.remove("is-active");
+        animCanvas.hidden = true;
+      }
       if (frontVideo) {
+        frontVideo.onended = null;
         frontVideo.pause();
         frontVideo.hidden = true;
         frontVideo.removeAttribute("src");
       }
+      frontImg.style.opacity = "";
       frontImg.hidden = false;
       frontImg.classList.remove("is-real-gif");
       frontImg.src = item.image_front || item.image || "";
@@ -1690,26 +1709,51 @@
 
     if (cardEl.dataset.side === "back") {
       cardEl.dataset.side = "front";
-      cardEl.querySelector(".flip-label").textContent = "DOS";
+      const fl = cardEl.querySelector(".flip-label");
+      if (fl) fl.textContent = "DOS";
+    }
+
+    cardEl.dataset.animFraming = framing === "zoom" ? "zoom" : "wide";
+    if (banner) {
+      banner.textContent = `⚡ ${item.signature_move || "Attaque"} • ${framing === "zoom" ? "Plan zoomé" : "Plan large"}`;
+    }
+    if (animCanvas && framing !== "zoom") {
+      animCanvas.classList.remove("is-active");
+      animCanvas.hidden = true;
     }
 
     if (isVideoAsset(item.animation_gif) && frontVideo) {
       frontImg.hidden = true;
-      frontVideo.src = item.animation_gif;
+      frontImg.style.opacity = "";
+      if (frontVideo.getAttribute("src") !== item.animation_gif) {
+        frontVideo.src = item.animation_gif;
+      }
+      frontVideo.loop = !isCycleManaged;
       frontVideo.hidden = false;
-      frontVideo.play().catch(() => {});
+      if (framing !== "zoom") {
+        try { frontVideo.currentTime = 0; } catch { /* ignore */ }
+      }
+      safePlayVideo(frontVideo, videoSoundEnabled);
     } else {
       if (frontVideo) {
+        frontVideo.onended = null;
         frontVideo.pause();
         frontVideo.hidden = true;
       }
+      frontImg.style.opacity = "";
       frontImg.hidden = false;
-      frontImg.src = item.animation_gif;
+      if (frontImg.getAttribute("src") !== item.animation_gif) {
+        frontImg.src = item.animation_gif;
+      } else if (!isCycleManaged || framing === "wide") {
+        frontImg.removeAttribute("src");
+        void frontImg.offsetWidth;
+        frontImg.setAttribute("src", item.animation_gif);
+      }
       frontImg.classList.add("is-real-gif");
     }
     cardEl.dataset.gifMode = "on";
-    btn.classList.add("is-playing");
-    label.textContent = "STOP";
+    if (btn) btn.classList.add("is-playing");
+    if (label) label.textContent = "STOP";
   }
 
   function renderDeck() {
@@ -1744,6 +1788,7 @@
     const topCardEl = createCardEl(deck[0], true);
     deckStage.appendChild(topCardEl);
     startSwipeLivingCycle(topCardEl, deck[0]);
+    if (currentPage === "swipe") triggerAutoCryFor(deck[0], "swipe");
   }
 
   function attachCardEvents(card, item) {
@@ -1780,6 +1825,12 @@
       const nextKey = card.dataset.gifMode === "on" ? "anim" : (card.dataset.side === "back" ? "back" : "face");
       updateStoryBarsForItem(card, item, nextKey, 0);
     });
+
+    const swSoundBtn = card.querySelector(".swipe-sound-btn");
+    if (swSoundBtn) {
+      swSoundBtn.addEventListener("pointerdown", (e) => e.stopPropagation());
+      swSoundBtn.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+    }
 
     card.querySelector(".info-btn").addEventListener("click", (e) => {
       e.stopPropagation();
@@ -2044,13 +2095,18 @@
     if (modalAssetSide === "gif" && !item.animation_gif) modalAssetSide = "front";
     renderInfoModalContent();
     if (lightboxModal.classList.contains("open")) renderLightbox();
+    if (item) triggerAutoCryFor(item, "info");
   }
 
   /* =========================================================
      MODALE FICHE COMPLÈTE (SWIPE BOUCLE + FAIBLESSES + ÉDITION)
      ========================================================= */
   function openModal(id) { document.getElementById(id).classList.add("open"); }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove("open");
+    if (id === "infoModal") stopActiveCry();
+  }
 
   function copyPrompt(text, label) {
     const val = String(text || "").trim();
@@ -2116,6 +2172,7 @@
     modalEditMode = false;
     renderInfoModalContent();
     openModal("infoModal");
+    if (modalList[modalIndex]) triggerAutoCryFor(modalList[modalIndex], "info");
   }
 
   function renderInfoModalContent() {
@@ -2155,14 +2212,15 @@
         <span class="zoom-hint">🔍 Agrandir</span>
       </div>
 
-      <div class="asset-tabs">
-        <button class="asset-tab-btn ${modalAssetSide === "front" ? "active" : ""} ${item.image_front ? "" : "missing"}" type="button" id="tabFront">${item.image_front ? "Face ✓" : "+ Ajouter Face"}</button>
+      <div class="asset-tabs asset-tabs-4">
+        <button class="asset-tab-btn ${modalAssetSide === "front" ? "active" : ""} ${item.image_front ? "" : "missing"}" type="button" id="tabFront">${item.image_front ? "Face ✓" : "+ Face"}</button>
         <button class="asset-tab-btn ${modalAssetSide === "back" ? "active" : ""} ${item.image_back ? "" : "missing"}" type="button" id="tabBack" ${backBusy ? "disabled" : ""}>
-          ${backBusy ? "Dos ⏳" : (item.image_back ? "Dos ✓" : "+ Ajouter Dos")}
+          ${backBusy ? "Dos ⏳" : (item.image_back ? "Dos ✓" : "+ Dos")}
         </button>
         <button class="asset-tab-btn ${modalAssetSide === "gif" ? "active" : ""} ${item.animation_gif ? "" : "missing"}" type="button" id="tabGif" ${gifBusy ? "disabled" : ""}>
-          ${gifBusy ? "GIF ⏳" : (item.animation_gif ? "GIF ✓" : "+ Ajouter GIF")}
+          ${gifBusy ? "GIF ⏳" : (item.animation_gif ? "GIF ✓" : "+ GIF")}
         </button>
+        <button class="asset-tab-btn tab-sound-btn" type="button" id="tabCry" title="Écouter le cri du Pokémon">🔊 Son</button>
       </div>
 
       <div class="modal-vote-bar vote-bar-3">
@@ -2400,6 +2458,14 @@
       modalAssetSide = "gif";
       renderInfoModalContent();
     };
+
+    const tabCryBtn = document.getElementById("tabCry");
+    if (tabCryBtn) {
+      tabCryBtn.onclick = (e) => {
+        e.stopPropagation();
+        playPokemonCry(item, { force: true, triggerBtn: tabCryBtn });
+      };
+    }
 
     const modalViewSwipeBtn = document.getElementById("modalViewSwipeBtn");
     if (modalViewSwipeBtn) {
@@ -3059,7 +3125,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.1.2
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.0
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3899,7 +3965,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.2`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.0`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4130,14 +4196,148 @@
     return total;
   }
 
+  const animBytesCache = new Map(); // Garde les 3 derniers fichiers WebP/GIF en RAM
+
+  async function waitForVideoDurationMs(videoEl, fallbackMs = 3600) {
+    if (!videoEl || videoEl.tagName !== "VIDEO") return fallbackMs;
+    if (Number.isFinite(videoEl.duration) && videoEl.duration > 0) {
+      return Math.max(1500, Math.min(30000, Math.round(videoEl.duration * 1000)));
+    }
+    return new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        videoEl.removeEventListener("loadedmetadata", finish);
+        clearTimeout(t);
+        const ms = Number.isFinite(videoEl.duration) && videoEl.duration > 0
+          ? Math.max(1500, Math.min(30000, Math.round(videoEl.duration * 1000)))
+          : fallbackMs;
+        resolve(ms);
+      };
+      videoEl.addEventListener("loadedmetadata", finish, { once: true });
+      const t = setTimeout(finish, 3500);
+    });
+  }
+
+  async function seekVideoToHalfAndPlay(videoEl, estMs, playWithSound, loopAfter = false) {
+    const durMs = await waitForVideoDurationMs(videoEl, estMs);
+    const halfSec = Math.max(0.2, (durMs / 1000) / 2);
+    await new Promise((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        videoEl.removeEventListener("seeked", finish);
+        clearTimeout(t);
+        resolve();
+      };
+      videoEl.addEventListener("seeked", finish, { once: true });
+      const t = setTimeout(finish, 450);
+      try {
+        videoEl.currentTime = halfSec;
+      } catch {
+        finish();
+      }
+    });
+    videoEl.loop = loopAfter;
+    safePlayVideo(videoEl, playWithSound);
+    return Math.max(800, durMs - Math.round(halfSec * 1000));
+  }
+
+  function sniffAnimMime(bytes, url) {
+    if (bytes && bytes.length >= 12) {
+      if (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[8] === 0x57 && bytes[9] === 0x45) return "image/webp";
+      if (bytes[0] === 0x47 && bytes[1] === 0x49 && bytes[2] === 0x46) return "image/gif";
+    }
+    return String(url || "").toLowerCase().includes(".gif") ? "image/gif" : "image/webp";
+  }
+
+  async function fetchAnimBytes(url) {
+    const key = String(url || "").split("?")[0];
+    if (animBytesCache.has(key)) return animBytesCache.get(key);
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const buf = await res.arrayBuffer();
+    if (animBytesCache.size >= 3) {
+      const oldest = animBytesCache.keys().next().value;
+      animBytesCache.delete(oldest);
+    }
+    animBytesCache.set(key, buf);
+    return buf;
+  }
+
+  // Joue la 2e moitié (50% -> 100%) d'un WebP/GIF via ImageDecoder.
+  // Retombe sur l'image zoomée pendant estMs / 2 si non supporté (ex. ancien Safari).
+  async function playAnimatedSecondHalf(url, imgEl, canvasEl, estMs, isStillValid) {
+    const halfFallbackMs = Math.max(1500, Math.round(estMs / 2));
+    if (!("ImageDecoder" in window) || !canvasEl) {
+      await new Promise(r => setTimeout(r, halfFallbackMs));
+      return;
+    }
+    let decoder = null;
+    try {
+      const buf = await fetchAnimBytes(url);
+      if (!buf || !isStillValid()) return;
+      const mime = sniffAnimMime(new Uint8Array(buf), url);
+      decoder = new ImageDecoder({ data: buf.slice(0), type: mime });
+      await decoder.tracks.ready;
+      await decoder.completed;
+      const track = decoder.tracks.selectedTrack;
+      if (!track || !track.animated || track.frameCount < 2) {
+        await new Promise(r => setTimeout(r, halfFallbackMs));
+        return;
+      }
+
+      const startIdx = Math.floor(track.frameCount / 2);
+      const ctx = canvasEl.getContext("2d");
+      canvasEl.hidden = false;
+      canvasEl.classList.add("is-active");
+      if (imgEl) imgEl.style.opacity = "0";
+
+      for (let i = startIdx; i < track.frameCount; i++) {
+        if (!isStillValid()) break;
+        const { image } = await decoder.decode({ frameIndex: i });
+        if (!isStillValid()) {
+          image.close();
+          break;
+        }
+        if (canvasEl.width !== image.displayWidth || canvasEl.height !== image.displayHeight) {
+          canvasEl.width = image.displayWidth;
+          canvasEl.height = image.displayHeight;
+        }
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        ctx.drawImage(image, 0, 0);
+        const delayMs = Math.max(16, Math.round((image.duration || 40000) / 1000));
+        image.close();
+        await new Promise(r => setTimeout(r, delayMs));
+      }
+    } catch {
+      if (isStillValid()) {
+        await new Promise(r => setTimeout(r, halfFallbackMs));
+      }
+    } finally {
+      if (decoder) {
+        try { decoder.close(); } catch { /* ignore */ }
+      }
+      if (canvasEl) {
+        canvasEl.classList.remove("is-active");
+        canvasEl.hidden = true;
+      }
+      if (imgEl) imgEl.style.opacity = "";
+    }
+  }
+
   async function getAnimationDurationMs(url, mediaEl = null) {
     if (!url) return 3600;
     const key = String(url).split("?")[0];
     if (tcgAnimDurationCache.has(key)) return tcgAnimDurationCache.get(key);
 
-    if (mediaEl && mediaEl.tagName === "VIDEO" && Number.isFinite(mediaEl.duration) && mediaEl.duration > 0) {
-      const ms = Math.max(1500, Math.min(30000, Math.round(mediaEl.duration * 1000)));
-      tcgAnimDurationCache.set(key, ms);
+    if (mediaEl && mediaEl.tagName === "VIDEO") {
+      const ms = await waitForVideoDurationMs(mediaEl, 3600);
+      if (Number.isFinite(mediaEl.duration) && mediaEl.duration > 0) {
+        tcgAnimDurationCache.set(key, ms);
+      }
       return ms;
     }
 
@@ -4168,16 +4368,31 @@
       cancelAnimationFrame(tcgIdleRaf);
       tcgIdleRaf = null;
     }
+    const win = document.getElementById("tcgArtWindow");
+    if (win) {
+      const v = win.querySelector("video.tcg-sprite-gif");
+      if (v) {
+        v.onended = null;
+        v.pause();
+      }
+      const cv = win.querySelector(".tcg-sprite-canvas");
+      if (cv) {
+        cv.classList.remove("is-active");
+        cv.hidden = true;
+      }
+    }
   }
 
   function setTcgLivingPhase(phase) {
     const mode = phase === true ? "anim" : (phase === false ? "face" : (phase || "face"));
     const win = document.getElementById("tcgArtWindow");
     const chipTxt = document.getElementById("tcgLivingChipText");
-    const isAnim = mode === "anim";
+    const isAnimWide = mode === "anim";
+    const isAnimZoom = mode === "anim_zoom";
+    const isAnimAny = isAnimWide || isAnimZoom;
     const isBack = mode === "back";
 
-    if (tcgCard3d) tcgCard3d.classList.toggle("is-card-living", isAnim);
+    if (tcgCard3d) tcgCard3d.classList.toggle("is-card-living", isAnimAny);
     if (!win) return;
 
     const curTcgItem = tcgList[tcgIndex];
@@ -4185,26 +4400,38 @@
       win.dataset.animFront = curTcgItem.anim_front || "zoom";
       win.dataset.animBack = curTcgItem.anim_back || "walk";
     }
-    win.classList.toggle("is-living", isAnim);
+    win.classList.toggle("is-living", isAnimAny);
+    win.classList.toggle("is-zoomed", isAnimZoom);
     win.classList.toggle("is-back", isBack);
     win.classList.toggle("is-face-zoom", mode === "face" && tcgLivingEnabled && !tcgManualFlipPaused);
     win.dataset.phase = mode;
 
     if (chipTxt) {
-      chipTxt.textContent = isAnim ? "ANIMÉ" : (isBack ? "DOS" : "PORTRAIT");
+      chipTxt.textContent = isAnimWide
+        ? "ANIMÉ • LARGE"
+        : (isAnimZoom ? "ANIMÉ • ZOOM" : (isBack ? "DOS" : "PORTRAIT"));
+    }
+
+    const canvasEl = win.querySelector(".tcg-sprite-canvas");
+    if (canvasEl && !isAnimZoom) {
+      canvasEl.classList.remove("is-active");
+      canvasEl.hidden = true;
     }
 
     const animEl = win.querySelector(".tcg-sprite-gif");
     if (animEl) {
+      animEl.style.opacity = "";
       if (animEl.tagName === "VIDEO") {
-        if (isAnim) {
+        if (isAnimWide) {
+          animEl.onended = null;
+          animEl.loop = false;
           try { animEl.currentTime = 0; } catch { /* ignore */ }
-          animEl.play().catch(() => {});
-        } else {
+          safePlayVideo(animEl, videoSoundEnabled);
+        } else if (!isAnimZoom) {
+          animEl.onended = null;
           animEl.pause();
         }
-      } else if (isAnim) {
-        // Redémarrer le WebP/GIF depuis l'image 0 pour que l'animation complète soit synchronisée
+      } else if (isAnimWide) {
         const origSrc = animEl.dataset.animSrc || animEl.getAttribute("src");
         if (origSrc) {
           animEl.dataset.animSrc = origSrc;
@@ -4248,6 +4475,45 @@
       tcgLivingTimer = setTimeout(runFace, BACK_MS);
     };
 
+    const runAnimZoom = async () => {
+      if (!isStillValid()) return;
+      if (!hasGif) {
+        runBack();
+        return;
+      }
+      setTcgLivingPhase("anim_zoom");
+      const win = document.getElementById("tcgArtWindow");
+      const animEl = win ? win.querySelector(".tcg-sprite-gif") : null;
+      const canvasEl = win ? win.querySelector(".tcg-sprite-canvas") : null;
+
+      if (animEl && animEl.tagName === "VIDEO") {
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          animEl.onended = null;
+          if (tcgLivingTimer) {
+            clearTimeout(tcgLivingTimer);
+            tcgLivingTimer = null;
+          }
+          tcgLivingTimer = setTimeout(runBack, 550);
+        };
+        animEl.onended = done;
+        const estMs = await getAnimationDurationMs(item.animation_gif, animEl);
+        if (!isStillValid() || finished) return;
+        const remMs = await seekVideoToHalfAndPlay(animEl, estMs, videoSoundEnabled, false);
+        if (!isStillValid() || finished) return;
+        tcgLivingTimer = setTimeout(done, remMs + 700);
+        return;
+      }
+
+      const durMs = await getAnimationDurationMs(item.animation_gif, animEl);
+      if (!isStillValid()) return;
+      await playAnimatedSecondHalf(item.animation_gif, animEl, canvasEl, durMs, isStillValid);
+      if (!isStillValid()) return;
+      tcgLivingTimer = setTimeout(runBack, 550);
+    };
+
     const runAnim = async () => {
       if (!isStillValid()) return;
       if (!hasGif) {
@@ -4268,19 +4534,19 @@
             clearTimeout(tcgLivingTimer);
             tcgLivingTimer = null;
           }
-          tcgLivingTimer = setTimeout(runBack, 700);
+          tcgLivingTimer = setTimeout(runAnimZoom, 120);
         };
         animEl.onended = done;
         const estMs = await getAnimationDurationMs(item.animation_gif, animEl);
         if (!isStillValid() || finished) return;
-        // Filet de sécurité (+600ms) si onended ne se déclenche pas
-        tcgLivingTimer = setTimeout(done, estMs + 600);
+        // Filet de sécurité (+700ms) si onended ne se déclenche pas
+        tcgLivingTimer = setTimeout(done, estMs + 700);
         return;
       }
 
       const durMs = await getAnimationDurationMs(item.animation_gif, animEl);
       if (!isStillValid()) return;
-      tcgLivingTimer = setTimeout(runBack, durMs + 700);
+      tcgLivingTimer = setTimeout(runAnimZoom, durMs + 120);
     };
 
     const runFace = () => {
@@ -4294,6 +4560,9 @@
 
     if (immediate === "back") {
       runBack();
+    } else if (immediate === "anim_zoom") {
+      if (hasGif) runAnimZoom();
+      else runBack();
     } else if (immediate === true || immediate === "anim") {
       if (hasGif) runAnim();
       else runBack();
@@ -4471,8 +4740,9 @@
             ${hasLiving ? `<span class="tcg-living-chip"><span class="tcg-living-dot"></span><span id="tcgLivingChipText">PORTRAIT</span></span>` : ""}
             <img class="tcg-sprite-front" src="${item.image_front || item.image || ""}" alt="${item.name}" draggable="false" />
             ${hasBack ? `<img class="tcg-sprite-back" src="${item.image_back}" alt="${item.name} (dos)" draggable="false" />` : ""}
-            ${hasGif && isVideoAsset(item.animation_gif) ? `<button class="tcg-sound-btn ${videoSoundEnabled ? "is-on" : ""}" id="tcgSoundBtn" type="button" title="Activer / couper le son">${videoSoundEnabled ? "🔊" : "🔇"}</button>` : ""}
+            <button class="tcg-sound-btn ${videoSoundEnabled ? "is-on" : ""}" id="tcgSoundBtn" type="button" aria-pressed="${videoSoundEnabled ? "true" : "false"}" title="Activer / couper le son">${videoSoundEnabled ? "🔊" : "🔇"}</button>
             ${hasGif ? (isVideoAsset(item.animation_gif) ? `<video class="tcg-sprite-gif" src="${item.animation_gif}" ${videoSoundEnabled ? "" : "muted"} playsinline preload="auto"></video>` : `<img class="tcg-sprite-gif" src="${item.animation_gif}" data-anim-src="${item.animation_gif}" alt="${item.name} animé" draggable="false" />`) : ""}
+            ${hasGif ? `<canvas class="tcg-sprite-canvas" hidden></canvas>` : ""}
           </div>
         </div>
 
@@ -4514,7 +4784,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.1.2</span>
+            <span>© Pokinder V3.2.0</span>
           </div>
         </div>
       </div>
@@ -4530,9 +4800,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.1.2" alt="Pokinder" draggable="false" />
+          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.0" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.1.2</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.0</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -4542,6 +4812,7 @@
     const artWin = document.getElementById("tcgArtWindow");
     if (artWin && hasLiving) {
       artWin.onclick = (e) => {
+        if (e.target && e.target.closest && e.target.closest(".tcg-sound-btn")) return;
         e.stopPropagation();
         const curPhase = artWin.dataset.phase || "face";
         if (!tcgLivingEnabled) {
@@ -4552,6 +4823,8 @@
         if (curPhase === "face") {
           scheduleTcgLivingCycle(item, hasGif ? "anim" : "back");
         } else if (curPhase === "anim") {
+          scheduleTcgLivingCycle(item, "anim_zoom");
+        } else if (curPhase === "anim_zoom") {
           scheduleTcgLivingCycle(item, hasBack ? "back" : false);
         } else {
           scheduleTcgLivingCycle(item, false);
@@ -4561,6 +4834,7 @@
 
     renderTcgFanUnder(1);
     scheduleTcgLivingCycle(item, false);
+    triggerAutoCryFor(item, "tcg");
   }
 
   function syncHoloModeFromCurrentCard() {
@@ -4587,6 +4861,7 @@
 
   function closeTcgCardModal() {
     stopTcgTimers();
+    stopActiveCry();
     tcgModal.classList.remove("open");
   }
 
@@ -4787,7 +5062,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.1.2)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.0)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -5077,7 +5352,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.1.2", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.2.0", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5350,7 +5625,7 @@
   });
 
 
-  // === V3.1.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.2.0 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5393,7 +5668,10 @@
     if (!item) return [];
     const plan = [];
     if (item.image_front || item.image) plan.push({ key: "face", src: item.image_front || item.image });
-    if (item.animation_gif) plan.push({ key: "anim", src: item.animation_gif });
+    if (item.animation_gif) {
+      plan.push({ key: "anim", src: item.animation_gif });
+      plan.push({ key: "anim_zoom", src: item.animation_gif });
+    }
     if (item.image_back) plan.push({ key: "back", src: item.image_back });
     return plan;
   }
@@ -5450,39 +5728,38 @@
     if (deckStage) {
       deckStage.querySelectorAll(".card").forEach(c => {
         c.classList.remove("is-swipe-face-zoom", "is-swipe-back-walk");
+        const v = c.querySelector(".front-video");
+        if (v) v.onended = null;
+        const cv = c.querySelector(".creature-anim-canvas");
+        if (cv) {
+          cv.classList.remove("is-active");
+          cv.hidden = true;
+        }
+        const fImg = c.querySelector(".front-img");
+        if (fImg) fImg.style.opacity = "";
       });
     }
   }
 
-  function applySwipeAssetPhase(cardEl, item, key, durationMs = 0) {
+  function applySwipeAssetPhase(cardEl, item, key, durationMs = 0, isCycleManaged = false) {
     if (!cardEl || !item) return;
     cardEl.dataset.animFront = item.anim_front || "zoom";
     cardEl.dataset.animBack = item.anim_back || "walk";
     cardEl.classList.remove("is-swipe-face-zoom", "is-swipe-back-walk");
     const flipLabel = cardEl.querySelector(".flip-label");
 
-    if (key === "anim" && item.animation_gif) {
+    if ((key === "anim" || key === "anim_zoom") && item.animation_gif) {
+      const framing = key === "anim_zoom" ? "zoom" : "wide";
       if (cardEl.dataset.side === "back") {
         cardEl.dataset.side = "front";
         if (flipLabel) flipLabel.textContent = "DOS";
       }
-      if (cardEl.dataset.gifMode !== "on") {
-        toggleGifMode(cardEl, item, false);
-      } else {
-        const vid = cardEl.querySelector(".front-video");
-        const fImg = cardEl.querySelector(".front-img");
-        if (vid && !vid.hidden) {
-          try { vid.currentTime = 0; } catch { /* ignore */ }
-          vid.muted = !videoSoundEnabled;
-          vid.play().catch(() => {});
-        } else if (fImg && !fImg.hidden) {
-          const orig = item.animation_gif;
-          fImg.removeAttribute("src");
-          void fImg.offsetWidth;
-          fImg.setAttribute("src", orig);
-        }
+      toggleGifMode(cardEl, item, false, framing, isCycleManaged || cardEl.dataset.gifMode === "on");
+      const vid = cardEl.querySelector(".front-video");
+      if (framing === "zoom" && !isCycleManaged && isVideoAsset(item.animation_gif) && vid && !vid.hidden) {
+        seekVideoToHalfAndPlay(vid, 3600, videoSoundEnabled, true).catch(() => {});
       }
-      updateStoryBarsForItem(cardEl, item, "anim", durationMs);
+      updateStoryBarsForItem(cardEl, item, key, durationMs);
     } else if (key === "back" && item.image_back) {
       if (cardEl.dataset.gifMode === "on") toggleGifMode(cardEl, item, true);
       cardEl.dataset.side = "back";
@@ -5519,6 +5796,11 @@
       deck[0] && deck[0].id === item.id;
 
     let idx = 0;
+    const nextStep = () => {
+      idx = (idx + 1) % plan.length;
+      step();
+    };
+
     const step = async () => {
       if (!isValid()) return;
       if (cardEl.classList.contains("is-dragging")) {
@@ -5526,22 +5808,85 @@
         return;
       }
       const entry = plan[idx % plan.length];
-      let dur = 4000;
+
       if (entry.key === "face") {
-        dur = 4000;
-      } else if (entry.key === "back") {
-        dur = 3000;
-      } else if (entry.key === "anim") {
-        const vidEl = cardEl.querySelector(".front-video");
-        const baseMs = await getAnimationDurationMs(entry.src, isVideoAsset(entry.src) ? vidEl : null);
-        dur = baseMs + 700;
+        const dur = 4000;
+        applySwipeAssetPhase(cardEl, item, "face", dur, true);
+        swipeCycleTimer = setTimeout(nextStep, dur);
+        return;
       }
-      if (!isValid()) return;
-      applySwipeAssetPhase(cardEl, item, entry.key, dur);
-      swipeCycleTimer = setTimeout(() => {
-        idx = (idx + 1) % plan.length;
-        step();
-      }, dur);
+
+      if (entry.key === "back") {
+        const dur = 3000;
+        applySwipeAssetPhase(cardEl, item, "back", dur, true);
+        swipeCycleTimer = setTimeout(nextStep, dur);
+        return;
+      }
+
+      if (entry.key === "anim") {
+        const vidEl = cardEl.querySelector(".front-video");
+        applySwipeAssetPhase(cardEl, item, "anim", 0, true);
+        if (isVideoAsset(entry.src) && vidEl) {
+          let finished = false;
+          const done = () => {
+            if (finished) return;
+            finished = true;
+            vidEl.onended = null;
+            if (swipeCycleTimer) {
+              clearTimeout(swipeCycleTimer);
+              swipeCycleTimer = null;
+            }
+            swipeCycleTimer = setTimeout(nextStep, 120);
+          };
+          vidEl.onended = done;
+          const baseMs = await getAnimationDurationMs(entry.src, vidEl);
+          if (!isValid() || finished) return;
+          updateStoryBarsForItem(cardEl, item, "anim", baseMs + 120);
+          swipeCycleTimer = setTimeout(done, baseMs + 700);
+          return;
+        }
+        const baseMs = await getAnimationDurationMs(entry.src, null);
+        if (!isValid()) return;
+        const dur = baseMs + 120;
+        updateStoryBarsForItem(cardEl, item, "anim", dur);
+        swipeCycleTimer = setTimeout(nextStep, dur);
+        return;
+      }
+
+      if (entry.key === "anim_zoom") {
+        const vidEl = cardEl.querySelector(".front-video");
+        const imgEl = cardEl.querySelector(".front-img");
+        const canvasEl = cardEl.querySelector(".creature-anim-canvas");
+        applySwipeAssetPhase(cardEl, item, "anim_zoom", 0, true);
+        if (isVideoAsset(entry.src) && vidEl) {
+          let finished = false;
+          const done = () => {
+            if (finished) return;
+            finished = true;
+            vidEl.onended = null;
+            if (swipeCycleTimer) {
+              clearTimeout(swipeCycleTimer);
+              swipeCycleTimer = null;
+            }
+            swipeCycleTimer = setTimeout(nextStep, 550);
+          };
+          vidEl.onended = done;
+          const estMs = await getAnimationDurationMs(entry.src, vidEl);
+          if (!isValid() || finished) return;
+          const remMs = await seekVideoToHalfAndPlay(vidEl, estMs, videoSoundEnabled, false);
+          if (!isValid() || finished) return;
+          updateStoryBarsForItem(cardEl, item, "anim_zoom", remMs + 550);
+          swipeCycleTimer = setTimeout(done, remMs + 700);
+          return;
+        }
+        const baseMs = await getAnimationDurationMs(entry.src, null);
+        if (!isValid()) return;
+        const halfDur = Math.round(baseMs / 2) + 550;
+        updateStoryBarsForItem(cardEl, item, "anim_zoom", halfDur);
+        await playAnimatedSecondHalf(entry.src, imgEl, canvasEl, baseMs, isValid);
+        if (!isValid()) return;
+        swipeCycleTimer = setTimeout(nextStep, 550);
+      }
     };
 
     step();
@@ -5549,7 +5894,7 @@
 
 
   /* =========================================================
-     V3.1.2 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.2.0 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -5638,7 +5983,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.1.2 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.2.0 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6207,7 +6552,7 @@
 
 
   /* =========================================================
-     V3.1.2 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     V3.2.0 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
      ========================================================= */
   function openAssetActionModal(item, kind) {
     if (!item) return;
@@ -6328,9 +6673,373 @@
     warnEl.hidden = false;
   }
 
-  let videoSoundEnabled = false;
+
+
+  /* =========================================================
+     V3.2.0 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
+              & CONTRÔLE SON / MUTE GLOBAL UNIFIÉ
+     ========================================================= */
+  const CRY_OGG_BASE = "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/";
+  const CRY_MP3_BASE = "https://play.pokemonshowdown.com/audio/cries/";
+  const CRY_SLUG_STORAGE_KEY = "pokinder_en_slugs_v1";
+
+  const normPokeKey = (s) =>
+    String(s || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9♀♂]+/g, "")
+      .trim();
+
+  const POKEMON_DEX_IDS_NORM = {};
+  Object.keys(POKEMON_DEX_IDS).forEach(name => {
+    POKEMON_DEX_IDS_NORM[normPokeKey(name)] = POKEMON_DEX_IDS[name];
+  });
+
+  let cryAudioCtx = null;
+  let cryPlayToken = 0;
+  let activeCryNodes = [];
+  let activeCryAudios = [];
+  let activeCryTimer = null;
+  let activeCryBtn = null;
+  let lastAutoCryKey = "";
+  let pendingAutoCryItem = null;
+  let audioUnlockedByGesture = false;
+  const cryBufferCache = new Map();
+  let enSlugCache = {};
+  try {
+    enSlugCache = JSON.parse(localStorage.getItem(CRY_SLUG_STORAGE_KEY) || "{}") || {};
+  } catch { enSlugCache = {}; }
+
+  function safePlayVideo(videoEl, wantSound) {
+    if (!videoEl) return;
+    videoEl.muted = !wantSound;
+    const p = videoEl.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        if (wantSound) {
+          videoEl.muted = true;
+          videoEl.play().catch(() => {});
+        }
+      });
+    }
+  }
+
+  function getCryAudioContext() {
+    if (cryAudioCtx) return cryAudioCtx;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    try {
+      cryAudioCtx = new Ctx();
+    } catch {
+      cryAudioCtx = null;
+    }
+    return cryAudioCtx;
+  }
+
+  function stopActiveCry() {
+    cryPlayToken += 1;
+    if (activeCryTimer) {
+      clearTimeout(activeCryTimer);
+      activeCryTimer = null;
+    }
+    activeCryNodes.forEach(node => {
+      try { node.stop(); } catch { /* ignore */ }
+      try { node.disconnect(); } catch { /* ignore */ }
+    });
+    activeCryNodes = [];
+    activeCryAudios.forEach(a => {
+      try { a.pause(); a.src = ""; } catch { /* ignore */ }
+    });
+    activeCryAudios = [];
+    if (activeCryBtn) {
+      activeCryBtn.classList.remove("is-playing-cry");
+      activeCryBtn = null;
+    }
+  }
+
+  function hashStringSeed(str) {
+    let h = 2166136261;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0) / 4294967295;
+  }
+
+  function lookupDexIdByName(rawName) {
+    if (!rawName) return 0;
+    const direct = POKEMON_DEX_IDS[rawName];
+    if (direct) return direct;
+    const cleaned = normPokeKey(
+      String(rawName)
+        .replace(/^m[eé]ga[-\s]+/i, "")
+        .replace(/\s*d[\x27\u2019]alola$/i, "")
+        .replace(/\s*\(?alola\)?$/i, "")
+    );
+    return POKEMON_DEX_IDS_NORM[cleaned] || 0;
+  }
+
+  function resolveCryProfile(item) {
+    if (!item) return { ids: [], isMega: false, isAlola: false, customUrl: "", seed: 0.5 };
+    const parents = Array.isArray(item.parents) ? item.parents : [];
+    const normParents = parents.map(p => normPokeKey(p));
+    const normName = normPokeKey(item.name);
+
+    const isAlola = normParents.some(p => p.includes("alola")) || normName.includes("alola");
+    const isMega = normParents.some(p => p === "mega") || normName.startsWith("mega");
+
+    const ids = [];
+    parents.forEach(p => {
+      const np = normPokeKey(p);
+      if (!np || np === "alola" || np === "mega") return;
+      const id = lookupDexIdByName(p);
+      if (id && !ids.includes(id)) ids.push(id);
+    });
+
+    if (!ids.length && item.name) {
+      const fromName = lookupDexIdByName(item.name);
+      if (fromName) ids.push(fromName);
+    }
+
+    return {
+      ids: ids.slice(0, 2),
+      isMega,
+      isAlola,
+      customUrl: item.cry_url || item.sound_url || "",
+      seed: hashStringSeed(item.id || item.name || "pokinder")
+    };
+  }
+
+  async function resolveEnglishCrySlug(dexId) {
+    const key = String(dexId);
+    if (enSlugCache[key]) return enSlugCache[key];
+    try {
+      const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${dexId}`);
+      if (!res.ok) return "";
+      const data = await res.json();
+      const slug = String(data && data.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (slug) {
+        enSlugCache[key] = slug;
+        try { localStorage.setItem(CRY_SLUG_STORAGE_KEY, JSON.stringify(enSlugCache)); } catch { /* ignore */ }
+      }
+      return slug;
+    } catch {
+      return "";
+    }
+  }
+
+  async function fetchAndDecodeCryUrl(ctx, url) {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const arrBuf = await res.arrayBuffer();
+    return await new Promise((resolve, reject) => {
+      const p = ctx.decodeAudioData(arrBuf.slice(0), resolve, reject);
+      if (p && typeof p.then === "function") p.then(resolve, reject);
+    });
+  }
+
+  async function loadCryBuffer(ctx, dexId, customUrl = "") {
+    const cacheKey = customUrl ? `url:${customUrl}` : `id:${dexId}`;
+    if (cryBufferCache.has(cacheKey)) return cryBufferCache.get(cacheKey);
+
+    let decoded = null;
+    if (customUrl) {
+      try { decoded = await fetchAndDecodeCryUrl(ctx, customUrl); } catch { decoded = null; }
+    } else if (dexId) {
+      try {
+        decoded = await fetchAndDecodeCryUrl(ctx, `${CRY_OGG_BASE}${dexId}.ogg`);
+      } catch {
+        decoded = null;
+      }
+      if (!decoded) {
+        const slug = await resolveEnglishCrySlug(dexId);
+        if (slug) {
+          try {
+            decoded = await fetchAndDecodeCryUrl(ctx, `${CRY_MP3_BASE}${slug}.mp3`);
+          } catch {
+            decoded = null;
+          }
+        }
+      }
+    }
+
+    if (decoded) {
+      if (cryBufferCache.size >= 60) {
+        const oldest = cryBufferCache.keys().next().value;
+        cryBufferCache.delete(oldest);
+      }
+      cryBufferCache.set(cacheKey, decoded);
+    }
+    return decoded;
+  }
+
+  async function playHtmlAudioFallback(profile, token, finishUi) {
+    const urls = [];
+    if (profile.customUrl) {
+      urls.push(profile.customUrl);
+    } else {
+      for (const id of profile.ids) {
+        const slug = await resolveEnglishCrySlug(id);
+        if (token !== cryPlayToken) return;
+        urls.push(slug ? `${CRY_MP3_BASE}${slug}.mp3` : `${CRY_OGG_BASE}${id}.ogg`);
+      }
+    }
+    if (!urls.length || token !== cryPlayToken) {
+      finishUi();
+      return;
+    }
+    const playAt = (idx) => {
+      if (token !== cryPlayToken || idx >= urls.length) {
+        finishUi();
+        return;
+      }
+      const a = new Audio(urls[idx]);
+      a.volume = 0.8;
+      if (profile.isMega) a.playbackRate = 0.9;
+      else if (profile.isAlola) a.playbackRate = 1.08;
+      activeCryAudios.push(a);
+      a.onended = () => playAt(idx + 1);
+      a.onerror = () => playAt(idx + 1);
+      a.play().catch(() => finishUi());
+    };
+    playAt(0);
+  }
+
+  async function playPokemonCry(item, { force = false, triggerBtn = null } = {}) {
+    if (!item) return;
+    if (!force && !videoSoundEnabled) return;
+
+    const profile = resolveCryProfile(item);
+    if (!profile.customUrl && !profile.ids.length) {
+      if (force) showToast("🔇 Aucun cri disponible pour ce Pokémon");
+      return;
+    }
+
+    stopActiveCry();
+    const token = cryPlayToken;
+
+    const finishUi = () => {
+      if (token === cryPlayToken && activeCryBtn) {
+        activeCryBtn.classList.remove("is-playing-cry");
+        activeCryBtn = null;
+      }
+    };
+
+    if (triggerBtn) {
+      activeCryBtn = triggerBtn;
+      triggerBtn.classList.add("is-playing-cry");
+    }
+
+    const ctx = getCryAudioContext();
+    if (!ctx) {
+      await playHtmlAudioFallback(profile, token, finishUi);
+      return;
+    }
+
+    if (ctx.state === "suspended") {
+      try {
+        await ctx.resume();
+      } catch { /* ignore */ }
+    }
+
+    if (ctx.state !== "running") {
+      if (!force) {
+        pendingAutoCryItem = item;
+        finishUi();
+        return;
+      }
+      await playHtmlAudioFallback(profile, token, finishUi);
+      return;
+    }
+
+    pendingAutoCryItem = null;
+
+    let buffers = [];
+    if (profile.customUrl) {
+      const b = await loadCryBuffer(ctx, 0, profile.customUrl);
+      if (b) buffers = [b];
+    } else {
+      const loaded = await Promise.all(profile.ids.map(id => loadCryBuffer(ctx, id)));
+      buffers = loaded.filter(Boolean);
+    }
+
+    if (token !== cryPlayToken) return;
+    if (!buffers.length) {
+      await playHtmlAudioFallback(profile, token, finishUi);
+      return;
+    }
+
+    const now = ctx.currentTime + 0.02;
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.82, now);
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.setValueAtTime(-12, now);
+    comp.ratio.setValueAtTime(4, now);
+    master.connect(comp);
+    comp.connect(ctx.destination);
+
+    let totalEnd = now;
+
+    const scheduleBuffer = (buf, startAt, rate, gainVal, fadeInSec = 0.01) => {
+      const src = ctx.createBufferSource();
+      const g = ctx.createGain();
+      src.buffer = buf;
+      src.playbackRate.setValueAtTime(rate, startAt);
+      const dur = buf.duration / rate;
+      g.gain.setValueAtTime(0.0001, startAt);
+      g.gain.linearRampToValueAtTime(gainVal, startAt + Math.min(fadeInSec, dur * 0.25));
+      g.gain.setValueAtTime(gainVal, Math.max(startAt + fadeInSec, startAt + dur - 0.06));
+      g.gain.linearRampToValueAtTime(0.0001, startAt + dur);
+      src.connect(g);
+      g.connect(master);
+      src.start(startAt);
+      activeCryNodes.push(src);
+      if (startAt + dur > totalEnd) totalEnd = startAt + dur;
+      return dur;
+    };
+
+    if (buffers.length >= 2) {
+      const pitchShiftA = 0.96 + (profile.seed * 0.09);
+      const pitchShiftB = 0.95 + (((profile.seed * 7.31) % 1) * 0.1);
+      const durA = scheduleBuffer(buffers[0], now, pitchShiftA, 0.78, 0.015);
+      const offsetB = Math.max(0.2, Math.min(0.52, durA * 0.42));
+      scheduleBuffer(buffers[1], now + offsetB, pitchShiftB, 0.78, 0.06);
+    } else if (profile.isMega) {
+      scheduleBuffer(buffers[0], now, 0.88, 0.82, 0.015);
+      scheduleBuffer(buffers[0], now + 0.045, 0.94, 0.28, 0.04);
+    } else if (profile.isAlola) {
+      scheduleBuffer(buffers[0], now, 1.09, 0.82, 0.015);
+    } else {
+      scheduleBuffer(buffers[0], now, 1.0, 0.82, 0.015);
+    }
+
+    const totalMs = Math.max(300, Math.round((totalEnd - ctx.currentTime) * 1000) + 80);
+    activeCryTimer = setTimeout(finishUi, totalMs);
+  }
+
+  function triggerAutoCryFor(item, scope = "swipe") {
+    if (!item || !item.id) return;
+    const onb = document.getElementById("onboardingModal");
+    if (onb && onb.classList.contains("open")) return;
+    const key = `${scope}:${item.id}`;
+    if (key === lastAutoCryKey) return;
+    lastAutoCryKey = key;
+    if (!videoSoundEnabled) return;
+    playPokemonCry(item, { force: false });
+  }
 
   function syncAllVideoSoundState() {
+    try {
+      localStorage.setItem("pokinder_sound_enabled", videoSoundEnabled ? "on" : "off");
+    } catch { /* ignore */ }
+
+    if (!videoSoundEnabled) {
+      stopActiveCry();
+      pendingAutoCryItem = null;
+    }
+
     document.querySelectorAll("video.tcg-sprite-gif, video.front-video").forEach(v => {
       v.muted = !videoSoundEnabled;
       if (videoSoundEnabled && !v.paused) {
@@ -6339,18 +7048,58 @@
     });
     document.querySelectorAll(".tcg-sound-btn, .swipe-sound-btn").forEach(btn => {
       btn.classList.toggle("is-on", videoSoundEnabled);
+      btn.setAttribute("aria-pressed", videoSoundEnabled ? "true" : "false");
       btn.textContent = videoSoundEnabled ? "🔊" : "🔇";
     });
+
+    const swBtn = document.getElementById("soundToggleBtn");
+    const swTxt = document.getElementById("soundToggleTxt");
+    if (swBtn) {
+      swBtn.classList.toggle("is-on", videoSoundEnabled);
+      swBtn.setAttribute("aria-checked", videoSoundEnabled ? "true" : "false");
+    }
+    if (swTxt) swTxt.textContent = videoSoundEnabled ? "ON" : "OFF";
   }
+
+  function toggleGlobalSound() {
+    videoSoundEnabled = !videoSoundEnabled;
+    syncAllVideoSoundState();
+    showToast(videoSoundEnabled ? "🔊 Son & cris activés" : "🔇 Son coupé (muet)");
+  }
+
+  // Déverrouillage audio automatique dès le tout premier geste utilisateur
+  function unlockAudioOnFirstGesture(e) {
+    if (audioUnlockedByGesture) return;
+    const isMuteClick = e && e.target && e.target.closest && e.target.closest(".tcg-sound-btn, .swipe-sound-btn, #soundToggleBtn");
+    const ctx = getCryAudioContext();
+    if (ctx && ctx.state === "suspended") {
+      ctx.resume().then(() => {
+        audioUnlockedByGesture = true;
+        if (!isMuteClick && videoSoundEnabled && pendingAutoCryItem) {
+          const toPlay = pendingAutoCryItem;
+          pendingAutoCryItem = null;
+          playPokemonCry(toPlay, { force: false });
+        }
+      }).catch(() => {});
+    } else {
+      audioUnlockedByGesture = true;
+    }
+  }
+  document.addEventListener("pointerdown", unlockAudioOnFirstGesture, { passive: true });
+  document.addEventListener("keydown", unlockAudioOnFirstGesture, { passive: true });
 
   document.addEventListener("click", (e) => {
     const btn = e.target && e.target.closest ? e.target.closest(".tcg-sound-btn, .swipe-sound-btn") : null;
     if (!btn) return;
     e.stopPropagation();
-    videoSoundEnabled = !videoSoundEnabled;
-    syncAllVideoSoundState();
-    showToast(videoSoundEnabled ? "🔊 Son vidéo activé" : "🔇 Son vidéo coupé");
+    toggleGlobalSound();
   });
+
+  const soundToggleBtnEl = document.getElementById("soundToggleBtn");
+  if (soundToggleBtnEl) {
+    syncAllVideoSoundState();
+    soundToggleBtnEl.onclick = () => toggleGlobalSound();
+  }
 
   function wireV310Controls() {
     // Dé Casino central
