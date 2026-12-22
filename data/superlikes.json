@@ -1,5 +1,142 @@
 [
   {
+    "id": "monakogneur-74821-99",
+    "name": "Monakogneur",
+    "parents": [
+      "Monaflèmit",
+      "Mackogneur"
+    ],
+    "types": [
+      "Normal",
+      "Combat"
+    ],
+    "category": "Pokémon Titan Lutteur",
+    "signature_move": "Frappe Quadruple",
+    "fx_color": "#F59E0B",
+    "lore": "D'ordinaire indolent, il déchaîne la puissance colossale de ses quatre bras dès que la gemme ambrée de sa ceinture s'illumine. Un seul enchaînement de ses poings cerclés de bronze suffit à pulvériser une montagne entière.",
+    "stats": {
+      "PV": 120,
+      "ATK": 145,
+      "DEF": 90,
+      "ATK S": 80,
+      "DEF S": 75,
+      "VIT": 75
+    },
+    "moves": [
+      {
+        "name": "Frappe Quadruple",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Close Combat",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Dynamopoing",
+        "type": "Combat",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 50,
+        "pp": 5
+      },
+      {
+        "name": "Plaquage",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 85,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Giga Impact",
+        "type": "Normal",
+        "category": "Physique",
+        "power": 150,
+        "accuracy": 90,
+        "pp": 5
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Lame de Roc",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Sabotage",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Poing Glace",
+        "type": "Glace",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Gonflette",
+        "type": "Combat",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      },
+      {
+        "name": "Paresse",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/monakogneur-74821-99_front.png",
+    "image_back": "./data/assets/monakogneur-74821-99_back.png",
+    "animation_gif": "./data/assets/monakogneur-74821-99_attack.mp4",
+    "prompts": {
+      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original massive, hulking four-armed bipedal sloth-gorilla champion wrestler creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a towering, broad-shouldered powerhouse ape-sloth build with a heavy barrel chest, thick sturdy legs ending in three blunt pale-ivory claws, and smooth cool slate-blue and dusty steel-blue matte-satin vinyl muscular skin paired with a thick, sculpted warm sandy-cream shaggy fur mantle draping across its upper shoulders, collar, and waist tuft. Head and face: a heavy-browed, confident ape-sloth wrestler head with a fierce smirk, broad flat nose, glossy 3D glass-sphere eyes with glowing crimson-amber irises, shaggy cream cheek tufts, and three smooth sculpted pale-beige bony crest ridges sweeping back across the crown of its head. Organic fusion and signature traits: four massive muscular slate-blue arms—two giant primary gorilla arms and two powerful secondary arms emerging seamlessly from its upper back—all four forearms accented with shaggy sandy-cream fur tufts and heavy charcoal-and-brushed-gold studded champion wrist cuffs; and buckled tightly around its broad waist is a sculpted charcoal-black and brushed-gold championship power belt featuring a faceted glowing golden-amber core emblem at the center. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl four-armed bipedal sloth-gorilla champion wrestler figurine in lost profile (body and head MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its broad muscular cool slate-blue back draped with the thick sculpted warm sandy-cream shaggy fur shoulder mantle, the back of its heavy-browed ape-sloth head and three pale-beige bony head crest ridges angled strictly to the right, its four massive muscular slate-blue arms fitted with shaggy sandy-cream forearm fur tufts and charcoal-and-brushed-gold studded wrist cuffs, the rear of its sculpted charcoal-black and brushed-gold championship power belt around its waist, and its thick sturdy legs ending in pale-ivory claws. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted slate-blue four-armed ape-sloth champion wrestler figurine flexing all four massive arms as the faceted golden-amber gem on its charcoal-and-gold championship belt flares brightly; it surges forward unleashing a rapid quadruple barrage of blazing golden-amber kinetic punches and shockwave rings before settling smoothly back into its towering idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted slate-blue and sandy-cream four-armed sloth-gorilla champion wrestler figurine planting its clawed feet and roaring as the faceted golden-amber core gem on its charcoal-and-gold championship belt and its studded bronze wrist cuffs ignite with blazing kinetic energy; it drives forward in dynamic Nintendo 3D motion unleashing a thunderous quadruple-arm barrage of glowing golden-amber impact shockwaves and swirling air bursts with reactive warm lighting across its matte-satin vinyl muscles, then settles smoothly back into its poised idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-21T20:55:17Z",
+    "created_by": "Bastien",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-22T16:58:13Z",
+    "approved_at": "2026-12-22T16:58:13Z"
+  },
+  {
     "id": "tortanistar-74912-99",
     "name": "Tortanistar",
     "parents": [
