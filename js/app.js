@@ -101,7 +101,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.2.2";
+  const APP_VERSION = window.POKINDER_VERSION || "3.2.3";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let videoSoundEnabled = localStorage.getItem("pokinder_sound_enabled") !== "off";
@@ -1042,7 +1042,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.2.2 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.2.3 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -2846,8 +2846,22 @@
 
   if (pickParentABtn) pickParentABtn.onclick = () => openPokemonPicker("A");
   if (pickParentBBtn) pickParentBBtn.onclick = () => { specialFormMode = null; openPokemonPicker("B"); };
-  if (diceParentABtn) diceParentABtn.onclick = (e) => { e.stopPropagation(); rollRandomParent("A"); };
-  if (diceParentBBtn) diceParentBBtn.onclick = (e) => { e.stopPropagation(); specialFormMode = null; rollRandomParent("B"); };
+  if (diceParentABtn) {
+    diceParentABtn.onclick = (e) => {
+      e.stopPropagation();
+      if (typeof runCasinoRoll === "function") runCasinoRoll("singleA");
+      else rollRandomParent("A");
+    };
+  }
+  if (diceParentBBtn) {
+    diceParentBBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (typeof isCasinoRolling === "function" && isCasinoRolling()) return;
+      specialFormMode = null;
+      if (typeof runCasinoRoll === "function") runCasinoRoll("singleB");
+      else rollRandomParent("B");
+    };
+  }
   const megaFormBtn = document.getElementById("megaFormBtn");
   if (megaFormBtn) {
     megaFormBtn.onclick = (e) => {
@@ -2891,8 +2905,14 @@
   if (pokemonPickerSearch) pokemonPickerSearch.addEventListener("input", (e) => renderPokemonPickerGrid(e.target.value));
   if (pokemonPickerRandomBtn) {
     pokemonPickerRandomBtn.onclick = () => {
-      rollRandomParent(activePickerSlot);
+      const slot = activePickerSlot;
       closeModal("pokemonPickerModal");
+      if (slot === "B") specialFormMode = null;
+      if (typeof runCasinoRoll === "function") {
+        runCasinoRoll(slot === "A" ? "singleA" : "singleB");
+      } else {
+        rollRandomParent(slot);
+      }
     };
   }
   syncVisualFusionParents();
@@ -3126,7 +3146,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.2
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.3
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3880,16 +3900,17 @@
   document.querySelectorAll(".modal-backdrop").forEach(m => {
     m.addEventListener("click", (e) => { if (e.target === m && m.dataset.lockBackdrop !== "true") m.classList.remove("open"); });
     const sheet = m.querySelector(".sheet");
-    if (sheet) {
+    if (sheet && m.dataset.lockBackdrop !== "true") {
       let sy = 0, dy = 0, draggingSheet = false;
       sheet.addEventListener("touchstart", (e) => {
+        if (m.dataset.lockBackdrop === "true") return;
         if (sheet.scrollTop > 2) return;
         sy = e.touches[0].clientY;
         dy = 0;
         draggingSheet = true;
       }, { passive: true });
       sheet.addEventListener("touchmove", (e) => {
-        if (!draggingSheet) return;
+        if (!draggingSheet || m.dataset.lockBackdrop === "true") return;
         dy = e.touches[0].clientY - sy;
         if (dy > 0 && sheet.scrollTop <= 2) {
           sheet.style.transform = `translateY(${Math.min(dy, 180)}px)`;
@@ -3966,7 +3987,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.2`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.3`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4853,7 +4874,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.2.2</span>
+            <span>© Pokinder V3.2.3</span>
           </div>
         </div>
       </div>
@@ -4869,9 +4890,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.2" alt="Pokinder" draggable="false" />
+          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.3" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.2</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.3</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -5131,7 +5152,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.2)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.3)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -5421,7 +5442,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.2.2", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.2.3", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5694,7 +5715,7 @@
   });
 
 
-  // === V3.2.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.2.3 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5973,7 +5994,7 @@
 
 
   /* =========================================================
-     V3.2.2 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.2.3 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -6062,7 +6083,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.2.2 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.2.3 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6631,7 +6652,7 @@
 
 
   /* =========================================================
-     V3.2.2 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     V3.2.3 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
      ========================================================= */
   function openAssetActionModal(item, kind) {
     if (!item) return;
@@ -6755,7 +6776,7 @@
 
 
   /* =========================================================
-     V3.2.2 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
+     V3.2.3 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
               & CONTRÔLE SON / MUTE GLOBAL UNIFIÉ
      ========================================================= */
   const CRY_OGG_BASE = "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/";
@@ -7180,65 +7201,118 @@
     soundToggleBtnEl.onclick = () => toggleGlobalSound();
   }
 
-  function wireV310Controls() {
-    // Dé Casino central
+  let casinoRollingState = false;
+  function isCasinoRolling() { return casinoRollingState; }
+
+  function runCasinoRoll(mode = "both") {
+    if (casinoRollingState || POPULAR_PARENTS.length < 2) return;
+    const rollA = mode === "both" || mode === "singleA";
+    const rollB = (mode === "both" && !specialFormMode) || mode === "singleB";
+    if (!rollA && !rollB) return;
+
+    casinoRollingState = true;
     const casinoBtn = document.getElementById("casinoRollBtn");
-    if (casinoBtn) {
-      let casinoRolling = false;
-      casinoBtn.onclick = (e) => {
-        e.stopPropagation();
-        if (casinoRolling || POPULAR_PARENTS.length < 2) return;
-        casinoRolling = true;
-        casinoBtn.classList.add("is-rolling");
+    const diceA = document.getElementById("diceParentABtn");
+    const diceB = document.getElementById("diceParentBBtn");
+    const activeDice = mode === "singleA" ? diceA : (mode === "singleB" ? diceB : casinoBtn);
+    if (activeDice) activeDice.classList.add("is-rolling");
 
-        const cardA = document.getElementById("pickParentABtn");
-        const cardB = document.getElementById("pickParentBBtn");
-        if (cardA) cardA.classList.add("is-casino-slot");
-        if (cardB && !specialFormMode) cardB.classList.add("is-casino-slot");
+    const cardA = document.getElementById("pickParentABtn");
+    const cardB = document.getElementById("pickParentBBtn");
+    if (rollA && cardA) cardA.classList.add("is-casino-slot");
+    if (rollB && cardB) cardB.classList.add("is-casino-slot");
 
-        // Choisir une cible inédite (évite les doublons existants)
-        let finalA = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
-        let finalB = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
-        for (let attempt = 0; attempt < 25; attempt++) {
-          const candA = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
-          let candB = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
-          while (candB === candA) candB = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
-          if (!findExistingFusionInCatalog(candA, candB, specialFormMode)) {
-            finalA = candA;
-            finalB = candB;
-            break;
+    const pickRandom = (exclude = "") => {
+      let c = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+      let guard = 0;
+      while (c === exclude && guard++ < 10) {
+        c = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
+      }
+      return c;
+    };
+
+    let finalA = selA.value;
+    let finalB = selB.value;
+
+    if (rollA && rollB) {
+      finalA = pickRandom();
+      finalB = pickRandom(finalA);
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const candA = pickRandom();
+        const candB = pickRandom(candA);
+        if (!findExistingFusionInCatalog(candA, candB, specialFormMode)) {
+          finalA = candA;
+          finalB = candB;
+          break;
+        }
+      }
+    } else if (rollA) {
+      finalA = pickRandom(specialFormMode ? selA.value : selB.value);
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const candA = pickRandom(specialFormMode ? selA.value : selB.value);
+        if (candA !== selA.value && !findExistingFusionInCatalog(candA, selB.value, specialFormMode)) {
+          finalA = candA;
+          break;
+        }
+      }
+    } else if (rollB) {
+      finalB = pickRandom(selA.value);
+      for (let attempt = 0; attempt < 25; attempt++) {
+        const candB = pickRandom(selA.value);
+        if (candB !== selB.value && !findExistingFusionInCatalog(selA.value, candB, null)) {
+          finalB = candB;
+          break;
+        }
+      }
+    }
+
+    const delays = mode === "both"
+      ? [55, 60, 65, 75, 85, 100, 115, 135, 160, 195]
+      : [50, 55, 65, 75, 90, 110, 135, 170];
+    let step = 0;
+    const tick = () => {
+      if (step < delays.length) {
+        if (rollA) {
+          if (mode === "both" && step >= delays.length - 3) {
+            selA.value = finalA;
+            if (cardA) cardA.classList.remove("is-casino-slot");
+          } else {
+            selA.value = pickRandom();
           }
         }
+        if (rollB) {
+          selB.value = pickRandom(selA.value);
+        }
+        syncVisualFusionParents();
+        setTimeout(tick, delays[step++]);
+      } else {
+        if (rollA) selA.value = finalA;
+        if (rollB) selB.value = finalB;
+        syncVisualFusionParents();
+        hideFusionPromptPreview();
+        if (cardA) cardA.classList.remove("is-casino-slot");
+        if (cardB) cardB.classList.remove("is-casino-slot");
+        if (activeDice) activeDice.classList.remove("is-rolling");
+        casinoRollingState = false;
+        if (mode === "both") {
+          showToast(specialFormMode ? `🎰 ${finalA} (${specialFormMode.toUpperCase()}) tiré !` : `🎰 ${finalA} × ${finalB} !`);
+        } else if (mode === "singleA") {
+          showToast(specialFormMode ? `🎰 ${finalA} (${specialFormMode.toUpperCase()}) tiré !` : `🎰 Parent 1 : ${finalA} !`);
+        } else {
+          showToast(`🎰 Parent 2 : ${finalB} !`);
+        }
+      }
+    };
+    tick();
+  }
 
-        const delays = [55, 60, 65, 75, 85, 100, 115, 135, 160, 195];
-        let step = 0;
-        const tick = () => {
-          if (step < delays.length) {
-            if (step < delays.length - 3) {
-              selA.value = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
-            } else {
-              selA.value = finalA;
-              if (cardA) cardA.classList.remove("is-casino-slot");
-            }
-            if (!specialFormMode) {
-              selB.value = POPULAR_PARENTS[Math.floor(Math.random() * POPULAR_PARENTS.length)];
-            }
-            syncVisualFusionParents();
-            const d = delays[step++];
-            setTimeout(tick, d);
-          } else {
-            selA.value = finalA;
-            if (!specialFormMode) selB.value = finalB;
-            syncVisualFusionParents();
-            hideFusionPromptPreview();
-            if (cardA) cardA.classList.remove("is-casino-slot");
-            if (cardB) cardB.classList.remove("is-casino-slot");
-            casinoBtn.classList.remove("is-rolling");
-            casinoRolling = false;
-            showToast(specialFormMode ? `🎰 ${finalA} (${specialFormMode.toUpperCase()}) tiré !` : `🎰 ${finalA} × ${finalB} !`);
-          }
-        };
-        tick();
+  function wireV310Controls() {
+    // Dé Casino central (et les dés individuels appellent aussi runCasinoRoll)
+    const casinoBtn = document.getElementById("casinoRollBtn");
+    if (casinoBtn) {
+      casinoBtn.onclick = (e) => {
+        e.stopPropagation();
+        runCasinoRoll("both");
       };
     }
 
