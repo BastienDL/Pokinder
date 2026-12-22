@@ -271,7 +271,7 @@
   },
   {
     "id": "herbibaffe-14470-99",
-    "name": "Herbibaffe",
+    "name": "Carazarre",
     "parents": [
       "Herbizarre",
       "Carabaffe"
@@ -285,11 +285,11 @@
     "fx_color": "#2DD4BF",
     "lore": "Le nénuphar translucide qui éclot au centre de sa carapace s'abreuve de l'écume retenue par sa queue bouclée. Ses oreilles ailées lui servent de gouvernail lorsqu'il fend les étangs à la recherche d'eaux pures.",
     "stats": {
-      "PV": 60,
       "ATK": 62,
-      "DEF": 74,
       "ATK S": 75,
+      "DEF": 74,
       "DEF S": 80,
+      "PV": 60,
       "VIT": 54
     },
     "moves": [
