@@ -1,5 +1,141 @@
 [
   {
+    "id": "ronflex-d-alola-21125-99",
+    "name": "Ronflex d'Alola",
+    "parents": [
+      "Ronflex",
+      "Alola"
+    ],
+    "types": [
+      "Feu",
+      "Roche"
+    ],
+    "category": "Pokémon Géant Magma",
+    "signature_move": "Chute Caldera",
+    "fx_color": "#F97316",
+    "lore": "Installé au cœur des caldeiras volcaniques, ce colosse somnole en engloutissant des tonnes de basalte en fusion qui ont cuirassé ses épaules et ses avant-bras. Malgré la lave incandescente qui pulse sous sa croûte de pierre ponce, son visage reste imperturbablement serein.",
+    "stats": {
+      "PV": 145,
+      "ATK": 115,
+      "DEF": 105,
+      "ATK S": 75,
+      "DEF S": 75,
+      "VIT": 25
+    },
+    "moves": [
+      {
+        "name": "Chute Caldera",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Lame de Roc",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Boutefeu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 120,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Éboulement",
+        "type": "Roche",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 90,
+        "pp": 10
+      },
+      {
+        "name": "Séisme",
+        "type": "Sol",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Tacle Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Poing Feu",
+        "type": "Feu",
+        "category": "Physique",
+        "power": 75,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Tacle Lourd",
+        "type": "Acier",
+        "category": "Physique",
+        "power": 100,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Ébullilave",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Mâchouille",
+        "type": "Ténèbres",
+        "category": "Physique",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Malédiction",
+        "type": "Spectre",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 10
+      },
+      {
+        "name": "Repos",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 5
+      }
+    ],
+    "image_front": "./data/assets/ronflex-d-alola-21125-99_front.png",
+    "image_back": "./data/assets/ronflex-d-alola-21125-99_back.png",
+    "animation_gif": "./data/assets/ronflex-d-alola-21125-99_attack.mp4",
+    "prompts": {
+      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original colossal rotund bipedal volcanic obsidian sleeping-bear creature sculpted in smooth rounded tactile PVC volumes. Preserved iconic face: a large round dark charcoal-obsidian bear head with two short pointed cat-like ears, a classic widow's-peak heart-shaped warm sandy-cream face mask, iconic peaceful closed horizontal slit sleeping eyes curved gently shut, and a calm wide mouth with two small sharp white lower fangs poking upward from the lower jaw. Radical volcanic obsidian regional body mutation and signature traits: an enormous, heavy rotund bipedal bear body in smooth matte dark charcoal-obsidian vinyl; rugged sculpted dark volcanic basalt and obsidian rock plates encase its massive shoulders and upper back with glowing incandescent amber-orange magma veins pulsing through the rock fissures and twin small sculpted crater-vent ridges perched on its shoulders; its giant rounded belly is sculpted in smooth warm sandy-cream volcanic pumice texture rimmed along the sides by a jagged cooled-lava crust with soft molten-orange glow; its thick muscular arms feature rugged basalt-and-obsidian rock bracer crusts ending in five sturdy glossy black obsidian claws; and its giant stout feet have broad warm cream toes and three glossy black obsidian claws. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl colossal volcanic obsidian sleeping-bear figurine in lost profile (body and head MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its broad massive dark charcoal-obsidian back armored with rugged dark volcanic basalt and obsidian rock plates cracked with glowing incandescent amber-orange magma veins, the twin small sculpted volcanic crater-vent ridges rising from its shoulders, the back of its round dark charcoal-obsidian bear head and two short pointed ears angled strictly to the right, its heavy basalt-and-obsidian magma-veined forearm bracers ending in glossy black obsidian claws, and its giant stout charcoal-obsidian legs with warm cream clawed feet and glossy black obsidian claws. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted charcoal-obsidian and sandy-cream volcanic sleeping-bear figurine keeping its serene closed-eye smile as the glowing amber-orange magma veins across its basalt shoulder craters, forearm rock bracers, and belly lava rim flare brightly; it heaves forward slamming both heavy obsidian-clawed fists down to unleash an erupting shockwave of molten lava sparks, glowing ember waves, and jagged basalt shards before settling smoothly back into its heavy idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted charcoal-obsidian and warm sandy-cream volcanic sleeping-bear figurine planting its heavy obsidian-clawed feet while keeping its iconic serene closed-eye grin as the glowing incandescent amber-orange magma veins across its basalt shoulder craters, volcanic forearm bracers, and lava-rimmed pumice belly ignite with blazing geothermal energy; it surges forward in dynamic Nintendo 3D motion delivering a seismic double-arm caldera slam that erupts in surging molten orange lava shockwaves and glowing volcanic embers with reactive fiery lighting across its matte-satin vinyl rock armor, then settles smoothly back into its towering idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-21T21:12:53Z",
+    "created_by": "Bastien",
+    "status": "approved",
+    "approved_at": "2026-12-22T16:59:38Z",
+    "at": "2026-12-22T16:59:38Z"
+  },
+  {
     "id": "toudoudou-d-alola-85143-99",
     "name": "Toudoudou d'Alola",
     "parents": [
@@ -5568,141 +5704,6 @@
       "gif": "Single unbroken continuous 3-second battle-attack animation, fixed camera, solid pure pitch-black background (#000000). Animate the exact compact coral-orange and plum-purple horned salamander creature from the reference image executing its signature attack: it lowers its head, ignites its pearl-white nasal horn and tail flame in bright fiery magenta-violet energy, lunges forward with a snappy 3D Nintendo game dash and upward horn slash releasing a burst of glowing embers and toxic sparks with reactive lighting on its body, then hops smoothly back into its idle battle stance. No scene cuts, no dialogue, no text."
     },
     "created_at": "2026-12-18T08:27:53Z",
-    "status": "pending",
-    "at": "2026-12-22T15:18:46Z"
-  },
-  {
-    "id": "ronflex-d-alola-21125-99",
-    "name": "Ronflex d'Alola",
-    "parents": [
-      "Ronflex",
-      "Alola"
-    ],
-    "types": [
-      "Feu",
-      "Roche"
-    ],
-    "category": "Pokémon Géant Magma",
-    "signature_move": "Chute Caldera",
-    "fx_color": "#F97316",
-    "lore": "Installé au cœur des caldeiras volcaniques, ce colosse somnole en engloutissant des tonnes de basalte en fusion qui ont cuirassé ses épaules et ses avant-bras. Malgré la lave incandescente qui pulse sous sa croûte de pierre ponce, son visage reste imperturbablement serein.",
-    "stats": {
-      "PV": 145,
-      "ATK": 115,
-      "DEF": 105,
-      "ATK S": 75,
-      "DEF S": 75,
-      "VIT": 25
-    },
-    "moves": [
-      {
-        "name": "Chute Caldera",
-        "type": "Feu",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 95,
-        "pp": 10
-      },
-      {
-        "name": "Lame de Roc",
-        "type": "Roche",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Boutefeu",
-        "type": "Feu",
-        "category": "Physique",
-        "power": 120,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Éboulement",
-        "type": "Roche",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 90,
-        "pp": 10
-      },
-      {
-        "name": "Séisme",
-        "type": "Sol",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Tacle Feu",
-        "type": "Feu",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Poing Feu",
-        "type": "Feu",
-        "category": "Physique",
-        "power": 75,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Tacle Lourd",
-        "type": "Acier",
-        "category": "Physique",
-        "power": 100,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Ébullilave",
-        "type": "Feu",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Mâchouille",
-        "type": "Ténèbres",
-        "category": "Physique",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Malédiction",
-        "type": "Spectre",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 10
-      },
-      {
-        "name": "Repos",
-        "type": "Psy",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 5
-      }
-    ],
-    "image_front": "./data/assets/ronflex-d-alola-21125-99_front.png",
-    "image_back": "./data/assets/ronflex-d-alola-21125-99_back.png",
-    "animation_gif": "./data/assets/ronflex-d-alola-21125-99_attack.mp4",
-    "prompts": {
-      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original colossal rotund bipedal volcanic obsidian sleeping-bear creature sculpted in smooth rounded tactile PVC volumes. Preserved iconic face: a large round dark charcoal-obsidian bear head with two short pointed cat-like ears, a classic widow's-peak heart-shaped warm sandy-cream face mask, iconic peaceful closed horizontal slit sleeping eyes curved gently shut, and a calm wide mouth with two small sharp white lower fangs poking upward from the lower jaw. Radical volcanic obsidian regional body mutation and signature traits: an enormous, heavy rotund bipedal bear body in smooth matte dark charcoal-obsidian vinyl; rugged sculpted dark volcanic basalt and obsidian rock plates encase its massive shoulders and upper back with glowing incandescent amber-orange magma veins pulsing through the rock fissures and twin small sculpted crater-vent ridges perched on its shoulders; its giant rounded belly is sculpted in smooth warm sandy-cream volcanic pumice texture rimmed along the sides by a jagged cooled-lava crust with soft molten-orange glow; its thick muscular arms feature rugged basalt-and-obsidian rock bracer crusts ending in five sturdy glossy black obsidian claws; and its giant stout feet have broad warm cream toes and three glossy black obsidian claws. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
-      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl colossal volcanic obsidian sleeping-bear figurine in lost profile (body and head MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its broad massive dark charcoal-obsidian back armored with rugged dark volcanic basalt and obsidian rock plates cracked with glowing incandescent amber-orange magma veins, the twin small sculpted volcanic crater-vent ridges rising from its shoulders, the back of its round dark charcoal-obsidian bear head and two short pointed ears angled strictly to the right, its heavy basalt-and-obsidian magma-veined forearm bracers ending in glossy black obsidian claws, and its giant stout charcoal-obsidian legs with warm cream clawed feet and glossy black obsidian claws. Identical Nintendo 3D materials, colors, and proportions.",
-      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted charcoal-obsidian and sandy-cream volcanic sleeping-bear figurine keeping its serene closed-eye smile as the glowing amber-orange magma veins across its basalt shoulder craters, forearm rock bracers, and belly lava rim flare brightly; it heaves forward slamming both heavy obsidian-clawed fists down to unleash an erupting shockwave of molten lava sparks, glowing ember waves, and jagged basalt shards before settling smoothly back into its heavy idle stance. No text, no UI.",
-      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted charcoal-obsidian and warm sandy-cream volcanic sleeping-bear figurine planting its heavy obsidian-clawed feet while keeping its iconic serene closed-eye grin as the glowing incandescent amber-orange magma veins across its basalt shoulder craters, volcanic forearm bracers, and lava-rimmed pumice belly ignite with blazing geothermal energy; it surges forward in dynamic Nintendo 3D motion delivering a seismic double-arm caldera slam that erupts in surging molten orange lava shockwaves and glowing volcanic embers with reactive fiery lighting across its matte-satin vinyl rock armor, then settles smoothly back into its towering idle battle stance. No scene cuts, no text, no UI."
-    },
-    "created_at": "2026-12-21T21:12:53Z",
-    "created_by": "Bastien",
     "status": "pending",
     "at": "2026-12-22T15:18:46Z"
   },
