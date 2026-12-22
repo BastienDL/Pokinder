@@ -6593,3 +6593,88 @@ video.tcg-sprite-gif {
 #modalPreviewStage.is-preview-back-teleport #modalPreviewImg { animation: pkBackTeleport 2.2s ease-in forwards; }
 #modalPreviewStage.is-preview-back-dive #modalPreviewImg { animation: pkBackDive 2.2s ease-in-out forwards; }
 #modalPreviewStage.is-preview-back-sprint #modalPreviewImg { animation: pkBackSprint 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+
+/* =========================================================
+   PATCH V3.1.2 : LOGO DÉTOURÉ, VIDÉO PLEINE LARGEUR & SON
+   ========================================================= */
+
+/* Logo détouré en haut à gauche (sans fond rose rond) */
+.brand-icon {
+  background: transparent !important;
+  box-shadow: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  overflow: visible !important;
+}
+.brand-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  filter: drop-shadow(0 3px 10px rgba(255, 92, 64, 0.55));
+}
+
+/* Dos de carte TCG : logo Pokinder détouré flottant (sans cercle ni fond) */
+.tcg-back-emblem {
+  width: 174px !important;
+  height: 174px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+.tcg-back-emblem-img {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 0 24px rgba(255, 110, 64, 0.55)) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+
+/* Vidéo / GIF en carte TCG : pleine largeur (object-fit: cover) */
+.tcg-art-window .tcg-sprite-gif {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+/* Bouton Son discret 🔇 / 🔊 (TCG & Swipe) */
+.tcg-sound-btn,
+.swipe-sound-btn {
+  position: absolute;
+  z-index: 25;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.tcg-sound-btn {
+  top: 8px;
+  right: 8px;
+}
+.swipe-sound-btn {
+  bottom: 14px;
+  right: 14px;
+}
+.tcg-sound-btn.is-on,
+.swipe-sound-btn.is-on {
+  border-color: rgba(56, 189, 248, 0.75);
+  background: rgba(14, 165, 233, 0.28);
+}
+.tcg-sound-btn:active,
+.swipe-sound-btn:active {
+  transform: scale(0.9);
+}
