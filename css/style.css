@@ -7068,3 +7068,69 @@ video.tcg-sprite-gif {
   transform-origin: 50% 46% !important;
   animation: pkSwipeSquareZoomIn var(--zoom-dur, 5500ms) ease-out forwards !important;
 }
+
+
+/* =========================================================
+   PATCH V3.2.3 : ZOOM SUPPLÉMENTAIRE PLAN SERRÉ,
+                  POPIN LISTE BLOQUÉE & DÉS CASINO INDIVIDUELS
+   ========================================================= */
+
+/* --- 1. Plan serré : petit zoom supplémentaire (push-in continu sur les 2/3) --- */
+@keyframes pkTcgWideZoomIn {
+  0% {
+    transform: translate3d(calc(var(--px, 0px) * 0.45), calc(var(--py, 0px) * 0.45), 0) scale(1.32);
+  }
+  100% {
+    transform: translate3d(calc(var(--px, 0px) * 0.45), calc(var(--py, 0px) * 0.45), 0) scale(1.48);
+  }
+}
+
+@keyframes pkTcgSquareZoomIn {
+  0% {
+    transform: translate3d(calc(var(--px, 0px) * 0.35), calc(var(--py, 0px) * 0.35), 0) scale(1.44);
+  }
+  100% {
+    transform: translate3d(calc(var(--px, 0px) * 0.35), calc(var(--py, 0px) * 0.35), 0) scale(1.60);
+  }
+}
+
+@keyframes pkSwipeWideZoomIn {
+  0%   { transform: scale(1.56); }
+  100% { transform: scale(1.78); }
+}
+
+@keyframes pkSwipeSquareZoomIn {
+  0%   { transform: scale(1.44); }
+  100% { transform: scale(1.60); }
+}
+
+/* Carré zoomé (1.44 -> 1.60) : fondu latéral discret pour garder un maximum de surface */
+.tcg-art-window.is-living.is-zoomed[data-anim-aspect="square"] .tcg-sprite-gif,
+.tcg-art-window.is-living.is-zoomed[data-anim-aspect="square"] .tcg-sprite-canvas {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%) !important;
+}
+
+/* --- 2. Popin liste des parents bloquée : scroll fluide isolé, pas de poignée Trompeuse --- */
+.picker-sheet {
+  overflow: hidden !important;
+  overscroll-behavior: contain;
+}
+.picker-sheet .sheet-handle {
+  visibility: hidden;
+  height: 4px;
+  margin-bottom: 6px;
+}
+.pokemon-picker-grid {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* --- 3. Dés individuels Parent 1 / Parent 2 : animation Casino --- */
+.fusion-dice-btn.is-rolling {
+  animation: casinoDiceSpin 0.45s linear infinite;
+  border-color: rgba(250, 204, 21, 0.78) !important;
+  background: rgba(250, 204, 21, 0.28) !important;
+  color: #fef08a !important;
+  pointer-events: none;
+}
