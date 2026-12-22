@@ -6993,3 +6993,78 @@ video.tcg-sprite-gif {
   filter: contrast(1.07) saturate(1.08) !important;
   transform: scale(1.22) !important;
 }
+
+
+/* =========================================================
+   PATCH V3.2.2 : PLAN SERRÉ ACCENTUÉ (2 DERNIERS TIERS)
+                  AVEC PUSH-IN DYNAMIQUE (TCG & SWIPE)
+   ========================================================= */
+
+@keyframes pkTcgWideZoomIn {
+  0% {
+    transform: translate3d(calc(var(--px, 0px) * 0.45), calc(var(--py, 0px) * 0.45), 0) scale(1.20);
+  }
+  100% {
+    transform: translate3d(calc(var(--px, 0px) * 0.45), calc(var(--py, 0px) * 0.45), 0) scale(1.35);
+  }
+}
+
+@keyframes pkTcgSquareZoomIn {
+  0% {
+    transform: translate3d(calc(var(--px, 0px) * 0.35), calc(var(--py, 0px) * 0.35), 0) scale(1.32);
+  }
+  100% {
+    transform: translate3d(calc(var(--px, 0px) * 0.35), calc(var(--py, 0px) * 0.35), 0) scale(1.46);
+  }
+}
+
+@keyframes pkSwipeWideZoomIn {
+  0%   { transform: scale(1.42); }
+  100% { transform: scale(1.62); }
+}
+
+@keyframes pkSwipeSquareZoomIn {
+  0%   { transform: scale(1.32); }
+  100% { transform: scale(1.46); }
+}
+
+/* TCG Phase 2 : 16:9 wide -> cover + push-in 1.20 -> 1.35 (~1.41x -> 1.59x effectif vs large) */
+.tcg-art-window.is-living.is-zoomed .tcg-sprite-gif,
+.tcg-art-window.is-living.is-zoomed .tcg-sprite-canvas {
+  object-fit: cover !important;
+  object-position: center 46% !important;
+  transform-origin: 50% 46% !important;
+  animation: pkTcgWideZoomIn var(--zoom-dur, 4500ms) ease-out forwards !important;
+  filter: contrast(1.09) saturate(1.1);
+}
+
+/* TCG Phase 2 : anciens WebP carrés 1:1 -> contain + push-in 1.32 -> 1.46 */
+.tcg-art-window.is-living.is-zoomed[data-anim-aspect="square"] .tcg-sprite-gif,
+.tcg-art-window.is-living.is-zoomed[data-anim-aspect="square"] .tcg-sprite-canvas {
+  object-fit: contain !important;
+  object-position: center 46% !important;
+  transform-origin: 50% 46% !important;
+  animation: pkTcgSquareZoomIn var(--zoom-dur, 5500ms) ease-out forwards !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%) !important;
+  filter: contrast(1.09) saturate(1.1);
+}
+
+/* SWIPE Phase 2 : 16:9 wide -> push-in 1.42 -> 1.62 */
+.card[data-gif-mode="on"][data-anim-framing="zoom"] .creature-video,
+.card[data-gif-mode="on"][data-anim-framing="zoom"] .creature-img.is-real-gif,
+.card[data-gif-mode="on"][data-anim-framing="zoom"] .creature-anim-canvas {
+  object-fit: contain !important;
+  object-position: center 48% !important;
+  transform-origin: 50% 48% !important;
+  animation: pkSwipeWideZoomIn var(--zoom-dur, 4500ms) ease-out forwards !important;
+  filter: contrast(1.09) saturate(1.1) !important;
+}
+
+/* SWIPE Phase 2 : anciens WebP carrés 1:1 -> push-in 1.32 -> 1.46 */
+.card[data-gif-mode="on"][data-anim-framing="zoom"][data-anim-aspect="square"] .creature-video,
+.card[data-gif-mode="on"][data-anim-framing="zoom"][data-anim-aspect="square"] .creature-img.is-real-gif,
+.card[data-gif-mode="on"][data-anim-framing="zoom"][data-anim-aspect="square"] .creature-anim-canvas {
+  transform-origin: 50% 46% !important;
+  animation: pkSwipeSquareZoomIn var(--zoom-dur, 5500ms) ease-out forwards !important;
+}

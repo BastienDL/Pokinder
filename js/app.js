@@ -101,7 +101,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.2.1";
+  const APP_VERSION = window.POKINDER_VERSION || "3.2.2";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let videoSoundEnabled = localStorage.getItem("pokinder_sound_enabled") !== "off";
@@ -1042,7 +1042,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.2.1 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.2.2 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -1750,6 +1750,7 @@
         frontImg.setAttribute("src", item.animation_gif);
       }
       frontImg.classList.add("is-real-gif");
+      detectElementAspect(cardEl, frontImg);
     }
     cardEl.dataset.gifMode = "on";
     if (btn) btn.classList.add("is-playing");
@@ -3125,7 +3126,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.1
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.2
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -3965,7 +3966,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.1`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.2`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4220,9 +4221,13 @@
     });
   }
 
-  async function seekVideoToHalfAndPlay(videoEl, estMs, playWithSound, loopAfter = false) {
+  // Plan serré : joue les 2 derniers tiers (départ à 1/3 de la vidéo/GIF)
+  const ANIM_ZOOM_START_FRAC = 1 / 3;
+
+  async function seekVideoToStartAndPlay(videoEl, startFrac, estMs, playWithSound, loopAfter = false) {
     const durMs = await waitForVideoDurationMs(videoEl, estMs);
-    const halfSec = Math.max(0.2, (durMs / 1000) / 2);
+    const clampedFrac = Math.max(0, Math.min(0.85, Number(startFrac) || 0));
+    const startSec = Math.max(0.15, (durMs / 1000) * clampedFrac);
     await new Promise((resolve) => {
       let done = false;
       const finish = () => {
@@ -4233,16 +4238,20 @@
         resolve();
       };
       videoEl.addEventListener("seeked", finish, { once: true });
-      const t = setTimeout(finish, 450);
+      const t = setTimeout(finish, 550);
       try {
-        videoEl.currentTime = halfSec;
+        videoEl.currentTime = startSec;
       } catch {
         finish();
       }
     });
     videoEl.loop = loopAfter;
     safePlayVideo(videoEl, playWithSound);
-    return Math.max(800, durMs - Math.round(halfSec * 1000));
+    return Math.max(800, durMs - Math.round(startSec * 1000));
+  }
+
+  async function seekVideoToHalfAndPlay(videoEl, estMs, playWithSound, loopAfter = false) {
+    return seekVideoToStartAndPlay(videoEl, ANIM_ZOOM_START_FRAC, estMs, playWithSound, loopAfter);
   }
 
   function sniffAnimMime(bytes, url) {
@@ -4375,7 +4384,7 @@
   }
 
   async function playAnimatedSecondHalf(url, imgEl, canvasEl, estMs, isStillValid, containerEl = null) {
-    return playAnimatedSegment(url, imgEl, canvasEl, 0.5, 1.0, estMs, isStillValid, { keepLastFrame: true, containerEl });
+    return playAnimatedSegment(url, imgEl, canvasEl, ANIM_ZOOM_START_FRAC, 1.0, estMs, isStillValid, { keepLastFrame: true, containerEl });
   }
 
   async function getAnimationDurationMs(url, mediaEl = null) {
@@ -4451,6 +4460,7 @@
       win.dataset.animBack = curTcgItem.anim_back || "walk";
     }
     win.classList.toggle("is-living", isAnimAny);
+    if (!isAnimZoom) win.style.removeProperty("--zoom-dur");
     win.classList.toggle("is-zoomed", isAnimZoom);
     win.classList.toggle("is-back", isBack);
     win.classList.toggle("is-face-zoom", mode === "face" && tcgLivingEnabled && !tcgManualFlipPaused);
@@ -4554,15 +4564,18 @@
         animEl.onended = done;
         const estMs = await getAnimationDurationMs(item.animation_gif, animEl);
         if (!isStillValid() || finished) return;
-        const remMs = await seekVideoToHalfAndPlay(animEl, estMs, videoSoundEnabled, false);
+        if (win) win.style.setProperty("--zoom-dur", `${Math.max(1200, Math.round(estMs * (1 - ANIM_ZOOM_START_FRAC)))}ms`);
+        const remMs = await seekVideoToStartAndPlay(animEl, ANIM_ZOOM_START_FRAC, estMs, videoSoundEnabled, false);
         if (!isStillValid() || finished) return;
+        if (win) win.style.setProperty("--zoom-dur", `${Math.max(1200, remMs)}ms`);
         tcgLivingTimer = setTimeout(done, remMs + 900);
         return;
       }
 
       const durMs = await getAnimationDurationMs(item.animation_gif, animEl);
       if (!isStillValid()) return;
-      await playAnimatedSegment(item.animation_gif, animEl, canvasEl, 0.5, 1.0, durMs, isStillValid, { keepLastFrame: true, containerEl: win });
+      if (win) win.style.setProperty("--zoom-dur", `${Math.max(1200, Math.round(durMs * (1 - ANIM_ZOOM_START_FRAC)))}ms`);
+      await playAnimatedSegment(item.animation_gif, animEl, canvasEl, ANIM_ZOOM_START_FRAC, 1.0, durMs, isStillValid, { keepLastFrame: true, containerEl: win });
       if (!isStillValid()) return;
       tcgLivingTimer = setTimeout(runBack, 120);
     };
@@ -4840,7 +4853,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.2.1</span>
+            <span>© Pokinder V3.2.2</span>
           </div>
         </div>
       </div>
@@ -4856,9 +4869,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.1" alt="Pokinder" draggable="false" />
+          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.2" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.1</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.2</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -5118,7 +5131,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.1)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.2)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -5408,7 +5421,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.2.1", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.2.2", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5681,7 +5694,7 @@
   });
 
 
-  // === V3.2.1 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.2.2 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -5801,6 +5814,7 @@
     if (!cardEl || !item) return;
     cardEl.dataset.animFront = item.anim_front || "zoom";
     cardEl.dataset.animBack = item.anim_back || "walk";
+    if (key !== "anim_zoom") cardEl.style.removeProperty("--zoom-dur");
     cardEl.classList.remove("is-swipe-face-zoom", "is-swipe-back-walk");
     const flipLabel = cardEl.querySelector(".flip-label");
 
@@ -5813,7 +5827,8 @@
       toggleGifMode(cardEl, item, false, framing, isCycleManaged || cardEl.dataset.gifMode === "on");
       const vid = cardEl.querySelector(".front-video");
       if (framing === "zoom" && !isCycleManaged && isVideoAsset(item.animation_gif) && vid && !vid.hidden) {
-        seekVideoToHalfAndPlay(vid, 3600, videoSoundEnabled, true).catch(() => {});
+        cardEl.style.setProperty("--zoom-dur", "4000ms");
+        seekVideoToStartAndPlay(vid, ANIM_ZOOM_START_FRAC, 3600, videoSoundEnabled, true).catch(() => {});
       }
       updateStoryBarsForItem(cardEl, item, key, durationMs);
     } else if (key === "back" && item.image_back) {
@@ -5934,17 +5949,20 @@
           vidEl.onended = done;
           const estMs = await getAnimationDurationMs(entry.src, vidEl);
           if (!isValid() || finished) return;
-          const remMs = await seekVideoToHalfAndPlay(vidEl, estMs, videoSoundEnabled, false);
+          cardEl.style.setProperty("--zoom-dur", `${Math.max(1200, Math.round(estMs * (1 - ANIM_ZOOM_START_FRAC)))}ms`);
+          const remMs = await seekVideoToStartAndPlay(vidEl, ANIM_ZOOM_START_FRAC, estMs, videoSoundEnabled, false);
           if (!isValid() || finished) return;
+          cardEl.style.setProperty("--zoom-dur", `${Math.max(1200, remMs)}ms`);
           updateStoryBarsForItem(cardEl, item, "anim_zoom", remMs + 120);
           swipeCycleTimer = setTimeout(done, remMs + 900);
           return;
         }
         const baseMs = await getAnimationDurationMs(entry.src, null);
         if (!isValid()) return;
-        const halfDur = Math.round(baseMs / 2) + 120;
-        updateStoryBarsForItem(cardEl, item, "anim_zoom", halfDur);
-        await playAnimatedSegment(entry.src, imgEl, canvasEl, 0.5, 1.0, baseMs, isValid, { keepLastFrame: true, containerEl: cardEl });
+        const twoThirdsMs = Math.round(baseMs * (1 - ANIM_ZOOM_START_FRAC));
+        cardEl.style.setProperty("--zoom-dur", `${Math.max(1200, twoThirdsMs)}ms`);
+        updateStoryBarsForItem(cardEl, item, "anim_zoom", twoThirdsMs + 120);
+        await playAnimatedSegment(entry.src, imgEl, canvasEl, ANIM_ZOOM_START_FRAC, 1.0, baseMs, isValid, { keepLastFrame: true, containerEl: cardEl });
         if (!isValid()) return;
         swipeCycleTimer = setTimeout(nextStep, 120);
       }
@@ -5955,7 +5973,7 @@
 
 
   /* =========================================================
-     V3.2.1 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.2.2 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -6044,7 +6062,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.2.1 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.2.2 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6613,7 +6631,7 @@
 
 
   /* =========================================================
-     V3.2.1 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     V3.2.2 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
      ========================================================= */
   function openAssetActionModal(item, kind) {
     if (!item) return;
@@ -6737,7 +6755,7 @@
 
 
   /* =========================================================
-     V3.2.1 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
+     V3.2.2 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
               & CONTRÔLE SON / MUTE GLOBAL UNIFIÉ
      ========================================================= */
   const CRY_OGG_BASE = "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/";
