@@ -1,0 +1,133 @@
+{
+  "id": "herbibaffe-14470-99",
+  "name": "Herbibaffe",
+  "parents": [
+    "Herbizarre",
+    "Carabaffe"
+  ],
+  "types": [
+    "Plante",
+    "Eau"
+  ],
+  "category": "Pokémon Lotus Écume",
+  "signature_move": "Lotus Écume",
+  "fx_color": "#2DD4BF",
+  "lore": "Le nénuphar translucide qui éclot au centre de sa carapace s'abreuve de l'écume retenue par sa queue bouclée. Ses oreilles ailées lui servent de gouvernail lorsqu'il fend les étangs à la recherche d'eaux pures.",
+  "stats": {
+    "PV": 60,
+    "ATK": 62,
+    "DEF": 74,
+    "ATK S": 75,
+    "DEF S": 80,
+    "VIT": 54
+  },
+  "moves": [
+    {
+      "name": "Lotus Écume",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 85,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Éco-Sphère",
+      "type": "Plante",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Vibraqua",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 60,
+      "accuracy": 100,
+      "pp": 20
+    },
+    {
+      "name": "Giga-Sangsue",
+      "type": "Plante",
+      "category": "Spécial",
+      "power": 75,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Surf",
+      "type": "Eau",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 15
+    },
+    {
+      "name": "Tranch'Herbe",
+      "type": "Plante",
+      "category": "Physique",
+      "power": 55,
+      "accuracy": 95,
+      "pp": 25
+    },
+    {
+      "name": "Hydro-Queue",
+      "type": "Eau",
+      "category": "Physique",
+      "power": 90,
+      "accuracy": 90,
+      "pp": 10
+    },
+    {
+      "name": "Laser Glace",
+      "type": "Glace",
+      "category": "Spécial",
+      "power": 90,
+      "accuracy": 100,
+      "pp": 10
+    },
+    {
+      "name": "Tour Rapide",
+      "type": "Normal",
+      "category": "Physique",
+      "power": 50,
+      "accuracy": 100,
+      "pp": 40
+    },
+    {
+      "name": "Vampigraine",
+      "type": "Plante",
+      "category": "Statut",
+      "power": null,
+      "accuracy": 90,
+      "pp": 10
+    },
+    {
+      "name": "Mur de Fer",
+      "type": "Acier",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 15
+    },
+    {
+      "name": "Synthèse",
+      "type": "Plante",
+      "category": "Statut",
+      "power": null,
+      "accuracy": null,
+      "pp": 5
+    }
+  ],
+  "image_front": "./data/assets/herbibaffe-14470-99_front.png",
+  "image_back": "./data/assets/herbibaffe-14470-99_back.png",
+  "animation_gif": "./data/assets/herbibaffe-14470-99_attack.webp",
+  "prompts": {
+    "front": "Photorealistic 3D CGI studio render of a physical sculpted matte-satin PVC vinyl collectible figurine (Blender Cycles path-traced render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), smooth tactile 3D volumes, soft ambient occlusion, strictly lineless with zero 2D black outlines, zero cel-shading, isolated full-body in a sturdy three-quarter front battle stance on a 100% pure flat solid white background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original compact quadrupedal aquatic-lotus tortoise-toad creature with stylized mid-stage Nintendo 3D proportions. Low, broad quadrupedal amphibian-dinosaur silhouette sculpted in smooth matte-satin periwinkle-indigo blue skin dappled with subtle darker cobalt patches and a pale cream segmented belly plate. Its stout, determined face features glossy 3D glass crimson-amber eyes, a wide confident mouth with two tiny pointed upper white fangs, and swept-back feathery sculpted white-and-sky-blue wave-shaped wing-ears. Organically fused onto its back is a rounded warm chestnut-brown armored turtle shell edged with a crisp cream rim; blooming cleanly from the center of the shell is a large sculpted translucent coral-pink water-lotus bud with glowing seafoam tips cradled by four broad curled glossy jade-teal aquatic leaves. Four sturdy periwinkle legs end in neat cream-white claws, and a lush curled foamy white-and-pale-blue wave-plume tail sweeps up gracefully behind the shell. Crisp studio rim lighting.",
+    "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl quadrupedal periwinkle-blue aquatic-lotus tortoise-toad figurine in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its rounded warm chestnut-brown armored turtle shell edged with a crisp cream rim, the large translucent coral-pink water-lotus bud with seafoam tips cradled by broad curled jade-teal leaves blooming from the shell's center, its lush curled foamy white-and-pale-blue wave-plume tail, the back of its feathery white-and-sky-blue wing-ears, and its sturdy spotted periwinkle hind legs with cream-white claws. Identical Nintendo 3D materials, colors, and proportions.",
+    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted periwinkle-blue aquatic-lotus tortoise-toad figurine bracing its four sturdy clawed legs as its foamy white-and-blue wave tail swells and the translucent coral-pink lotus bud on its brown shell flares with glowing seafoam light; it surges forward, launching a spiraling burst of luminous teal water-foam rings and shimmering coral-pink lotus petals before settling smoothly back into its sturdy idle battle stance. No text, no UI.",
+    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted periwinkle-blue aquatic-lotus tortoise-toad figurine planting its four clawed feet firmly as its curled foamy white-and-sky-blue wave tail ripples with energy and the translucent coral-pink water-lotus bud atop its chestnut shell opens slightly with glowing seafoam tips; it lunges forward in dynamic Nintendo 3D motion, unleashing a swirling hydro-botanical torrent of sparkling aqua water rings, seafoam mist, and glowing coral petals with reactive teal lighting across its matte-satin shell and skin, then settles smoothly back into its confident idle battle stance. No scene cuts, no text, no UI."
+  },
+  "created_at": "2026-12-22T14:47:06Z",
+  "created_by": "Bastien"
+}
