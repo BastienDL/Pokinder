@@ -1,5 +1,143 @@
 [
   {
+    "id": "tortanistar-74912-99",
+    "name": "Tortanistar",
+    "parents": [
+      "Tortank",
+      "Amonistar"
+    ],
+    "types": [
+      "Eau",
+      "Roche"
+    ],
+    "category": "Pokémon Fossile Canon",
+    "signature_move": "Hydro-Spirale",
+    "fx_color": "#06B6D4",
+    "lore": "Sa massive carapace d'ammonite abrite deux canons fossiles capables de projeter des torrents pressurisés à travers les roches abyssales. Ses tentacules enroulés autour de ses avant-bras immobilisent ses proies tandis que son bec crochu brise les coquilles les plus dures.",
+    "stats": {
+      "PV": 75,
+      "ATK": 70,
+      "DEF": 115,
+      "ATK S": 100,
+      "DEF S": 90,
+      "VIT": 65
+    },
+    "moves": [
+      {
+        "name": "Hydro-Spirale",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Rayon Gemme",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Surf",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Pouvoir Antique",
+        "type": "Roche",
+        "category": "Spécial",
+        "power": 60,
+        "accuracy": 100,
+        "pp": 5
+      },
+      {
+        "name": "Ébullition",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Luminocanon",
+        "type": "Acier",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Telluriforce",
+        "type": "Sol",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Exuviation",
+        "type": "Normal",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 15
+      },
+      {
+        "name": "Mur de Fer",
+        "type": "Acier",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 15
+      },
+      {
+        "name": "Piège de Roc",
+        "type": "Roche",
+        "category": "Statut",
+        "power": null,
+        "accuracy": null,
+        "pp": 20
+      }
+    ],
+    "image_front": "./data/assets/tortanistar-74912-99_front.png",
+    "image_back": "./data/assets/tortanistar-74912-99_back.png",
+    "animation_gif": "./data/assets/tortanistar-74912-99_attack.mp4",
+    "prompts": {
+      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original sturdy bipedal ancient marine turtle-ammonite fortress creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a heavy, stocky bipedal sea-turtle build in rich matte cerulean-blue vinyl skin with stout muscular legs ending in three clean ivory claws, thick arms with sturdy clawed hands, a segmented warm sandstone-beige armored plastron across the broad belly, and a short thick blue tail. Head and face: a noble determined reptilian turtle head with a sculpted sharp ivory-cream hooked marine beak jaw, compact pointed blue cheek-fins, and large fierce expressive glossy 3D glass-sphere eyes with bright golden-amber irises set under confident brows. Organic fusion and signature traits: encasing its entire back is a massive, richly coiled fossilized sandstone-and-ochre spiral ammonite conch shell studded with smooth conical ivory spikes along its outer ridge; emerging symmetrically from the upper left and right shoulders of the spiral shell are twin sculpted spiral-ribbed fossil-horn hydro-cannons tipped with glowing translucent sea-aqua crystal nozzle rings; and compact smooth cerulean cephalopod tentacles curl cleanly around its forearms like living marine bracers. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl bipedal ancient marine turtle-ammonite fortress figurine in lost profile (body and head/beak MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its massive coiled fossilized sandstone-and-ochre spiral ammonite conch shell studded with smooth conical ivory spikes along the outer ridge, the rear of the twin sculpted spiral-ribbed fossil-horn hydro-cannons with glowing translucent sea-aqua crystal nozzle rings emerging from the upper shell shoulders, the back of its cerulean-blue turtle head and cheek-fins angled strictly to the right, its sturdy blue arms wrapped in compact curled cerulean cephalopod tentacles, its stout clawed legs, and its short thick cerulean tail. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted cerulean-blue turtle-ammonite figurine bracing its stout clawed feet as the translucent sea-aqua crystal nozzle rings on its twin spiral fossil-horn shoulder cannons flare brightly; it leans forward unleashing twin spiraling pressurized jets of luminous aqua water and glittering sandstone-rock shards before settling smoothly back into its sturdy idle battle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted cerulean-blue and sandstone-ochre turtle-ammonite figurine planting its clawed feet and tensing its tentacle-wrapped forearms as the glowing translucent sea-aqua crystal nozzle rings on its twin spiral fossil-horn shoulder cannons ignite with radiant aquatic light; it lunges slightly forward in dynamic Nintendo 3D motion unleashing twin roaring helical blasts of glowing turquoise water and swirling ancient stone fragments with reactive lighting across its coiled spiked ammonite shell and matte-satin vinyl body, then returns smoothly to its poised idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-21T11:34:37Z",
+    "created_by": "Bastien",
+    "status": "approved",
+    "super_liked": true,
+    "super_liked_at": "2026-12-22T16:57:51Z",
+    "approved_at": "2026-12-22T16:57:51Z",
+    "at": "2026-12-22T16:57:51Z"
+  },
+  {
     "id": "xerneas-d-alola-94836-99",
     "name": "Xerneas d'Alola",
     "parents": [
@@ -4213,141 +4351,6 @@
       "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted tropical-volcanic winged dragon spreading its turquoise-membraned wings and igniting its coral-teal tail plume with reactive lighting, unleashing a sweeping spiral of glowing lagoon fire and floral sparks, then settling smoothly back into its idle battle stance. No scene cuts, no text, no UI."
     },
     "created_at": "2026-12-20T10:41:03Z",
-    "status": "pending",
-    "at": "2026-12-22T15:18:46Z"
-  },
-  {
-    "id": "tortanistar-74912-99",
-    "name": "Tortanistar",
-    "parents": [
-      "Tortank",
-      "Amonistar"
-    ],
-    "types": [
-      "Eau",
-      "Roche"
-    ],
-    "category": "Pokémon Fossile Canon",
-    "signature_move": "Hydro-Spirale",
-    "fx_color": "#06B6D4",
-    "lore": "Sa massive carapace d'ammonite abrite deux canons fossiles capables de projeter des torrents pressurisés à travers les roches abyssales. Ses tentacules enroulés autour de ses avant-bras immobilisent ses proies tandis que son bec crochu brise les coquilles les plus dures.",
-    "stats": {
-      "PV": 75,
-      "ATK": 70,
-      "DEF": 115,
-      "ATK S": 100,
-      "DEF S": 90,
-      "VIT": 65
-    },
-    "moves": [
-      {
-        "name": "Hydro-Spirale",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 95,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Rayon Gemme",
-        "type": "Roche",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 20
-      },
-      {
-        "name": "Hydrocanon",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 110,
-        "accuracy": 80,
-        "pp": 5
-      },
-      {
-        "name": "Surf",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Laser Glace",
-        "type": "Glace",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Pouvoir Antique",
-        "type": "Roche",
-        "category": "Spécial",
-        "power": 60,
-        "accuracy": 100,
-        "pp": 5
-      },
-      {
-        "name": "Ébullition",
-        "type": "Eau",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 15
-      },
-      {
-        "name": "Luminocanon",
-        "type": "Acier",
-        "category": "Spécial",
-        "power": 80,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Telluriforce",
-        "type": "Sol",
-        "category": "Spécial",
-        "power": 90,
-        "accuracy": 100,
-        "pp": 10
-      },
-      {
-        "name": "Exuviation",
-        "type": "Normal",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 15
-      },
-      {
-        "name": "Mur de Fer",
-        "type": "Acier",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 15
-      },
-      {
-        "name": "Piège de Roc",
-        "type": "Roche",
-        "category": "Statut",
-        "power": null,
-        "accuracy": null,
-        "pp": 20
-      }
-    ],
-    "image_front": "./data/assets/tortanistar-74912-99_front.png",
-    "image_back": "./data/assets/tortanistar-74912-99_back.png",
-    "animation_gif": "./data/assets/tortanistar-74912-99_attack.mp4",
-    "prompts": {
-      "front": "Photorealistic studio product photograph of a physical 3D-printed and hand-painted matte-satin vinyl collectible figurine (Blender Cycles path-traced 3D render, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D character sculpt), soft global illumination, smooth lineless 3D clay/PVC surfaces, absolutely NO black ink outlines, NO 2D drawing, NO cel-shading, NO comic linework. Isolated full-body three-quarter front battle stance on a 100% pure flat solid white studio background (#FFFFFF) with zero ground shadow and zero floor. Subject: an original sturdy bipedal ancient marine turtle-ammonite fortress creature sculpted in smooth rounded tactile PVC volumes. Silhouette and body: a heavy, stocky bipedal sea-turtle build in rich matte cerulean-blue vinyl skin with stout muscular legs ending in three clean ivory claws, thick arms with sturdy clawed hands, a segmented warm sandstone-beige armored plastron across the broad belly, and a short thick blue tail. Head and face: a noble determined reptilian turtle head with a sculpted sharp ivory-cream hooked marine beak jaw, compact pointed blue cheek-fins, and large fierce expressive glossy 3D glass-sphere eyes with bright golden-amber irises set under confident brows. Organic fusion and signature traits: encasing its entire back is a massive, richly coiled fossilized sandstone-and-ochre spiral ammonite conch shell studded with smooth conical ivory spikes along its outer ridge; emerging symmetrically from the upper left and right shoulders of the spiral shell are twin sculpted spiral-ribbed fossil-horn hydro-cannons tipped with glowing translucent sea-aqua crystal nozzle rings; and compact smooth cerulean cephalopod tentacles curl cleanly around its forearms like living marine bracers. Crisp studio rim lighting, tangible 3D depth and physical toy volume.",
-      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl bipedal ancient marine turtle-ammonite fortress figurine in lost profile (body and head/beak MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its massive coiled fossilized sandstone-and-ochre spiral ammonite conch shell studded with smooth conical ivory spikes along the outer ridge, the rear of the twin sculpted spiral-ribbed fossil-horn hydro-cannons with glowing translucent sea-aqua crystal nozzle rings emerging from the upper shell shoulders, the back of its cerulean-blue turtle head and cheek-fins angled strictly to the right, its sturdy blue arms wrapped in compact curled cerulean cephalopod tentacles, its stout clawed legs, and its short thick cerulean tail. Identical Nintendo 3D materials, colors, and proportions.",
-      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted cerulean-blue turtle-ammonite figurine bracing its stout clawed feet as the translucent sea-aqua crystal nozzle rings on its twin spiral fossil-horn shoulder cannons flare brightly; it leans forward unleashing twin spiraling pressurized jets of luminous aqua water and glittering sandstone-rock shards before settling smoothly back into its sturdy idle battle stance. No text, no UI.",
-      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted cerulean-blue and sandstone-ochre turtle-ammonite figurine planting its clawed feet and tensing its tentacle-wrapped forearms as the glowing translucent sea-aqua crystal nozzle rings on its twin spiral fossil-horn shoulder cannons ignite with radiant aquatic light; it lunges slightly forward in dynamic Nintendo 3D motion unleashing twin roaring helical blasts of glowing turquoise water and swirling ancient stone fragments with reactive lighting across its coiled spiked ammonite shell and matte-satin vinyl body, then returns smoothly to its poised idle battle stance. No scene cuts, no text, no UI."
-    },
-    "created_at": "2026-12-21T11:34:37Z",
-    "created_by": "Bastien",
     "status": "pending",
     "at": "2026-12-22T15:18:46Z"
   },
