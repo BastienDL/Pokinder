@@ -1,5 +1,140 @@
 [
   {
+    "id": "magnotard-23373-99",
+    "name": "Magnotard",
+    "parents": [
+      "Ptitard",
+      "Maganon"
+    ],
+    "types": [
+      "Eau",
+      "Feu"
+    ],
+    "category": "Pokémon Têtard Magma",
+    "signature_move": "Spirale Éruptive",
+    "fx_color": "#FF5A1F",
+    "lore": "La spirale incandescente gravée sur son ventre tourbillonne à mesure que l'eau qu'il absorbe atteint l'ébullition dans son organisme. Les deux cheminées volcaniques de sa tête crachent des panaches de flammes dès qu'il fonce en faisant onduler sa queue hydrothermale.",
+    "stats": {
+      "PV": 58,
+      "ATK": 70,
+      "DEF": 55,
+      "ATK S": 85,
+      "DEF S": 67,
+      "VIT": 85
+    },
+    "moves": [
+      {
+        "name": "Spirale Éruptive",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 95,
+        "accuracy": 95,
+        "pp": 10
+      },
+      {
+        "name": "Ébullition",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 80,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Lance-Flammes",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Hydrocanon",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 80,
+        "pp": 5
+      },
+      {
+        "name": "Déflagration",
+        "type": "Feu",
+        "category": "Spécial",
+        "power": 110,
+        "accuracy": 85,
+        "pp": 5
+      },
+      {
+        "name": "Telluriforce",
+        "type": "Sol",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Tonnerre",
+        "type": "Électrik",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 15
+      },
+      {
+        "name": "Laser Glace",
+        "type": "Glace",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Psyko",
+        "type": "Psy",
+        "category": "Spécial",
+        "power": 90,
+        "accuracy": 100,
+        "pp": 10
+      },
+      {
+        "name": "Bulles d'O",
+        "type": "Eau",
+        "category": "Spécial",
+        "power": 65,
+        "accuracy": 100,
+        "pp": 20
+      },
+      {
+        "name": "Hypnose",
+        "type": "Psy",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 60,
+        "pp": 20
+      },
+      {
+        "name": "Feu Follet",
+        "type": "Feu",
+        "category": "Statut",
+        "power": null,
+        "accuracy": 85,
+        "pp": 15
+      }
+    ],
+    "image_front": "./data/assets/magnotard-23373-99_front.png",
+    "image_back": "./data/assets/magnotard-23373-99_back.png",
+    "animation_gif": null,
+    "prompts": {
+      "front": "3D CGI studio render of a physical sculpted matte-satin PVC vinyl collectible figurine (Blender Cycles, Super Smash Bros. Ultimate, Nintendo Amiibo, Pixar 3D), three-quarter front battle stance, isolated full-body on a 100% pure flat solid white background (#FFFFFF), zero 2D outlines, zero cel-shading, zero ground shadow, zero floor. An original compact, adorable yet fiery armless round spherical volcanic tadpole creature with stylized Nintendo proportions and smooth rounded tactile 3D volumes. Built with a plump spherical upright tadpole silhouette standing on two sturdy small crimson feet fitted with dark-charcoal volcanic ankle cuffs, it has zero arms. Its smooth matte-satin volcanic crimson-red body is decorated with a sculpted golden-yellow flame crest on its forehead, wavy golden-yellow flame stripes along its cheeks, and a dark-charcoal basalt rim band around its lower base. Centered on its belly is a circular warm cream-ivory patch inlaid with a recessed glowing molten-orange and dark-charcoal geothermal magma spiral. Large glossy 3D glass-sphere golden-amber eyes frame a cute plump golden-yellow rounded spout beak-mouth. Twin compact dark-charcoal crater vents sprout from the top-sides of its head emitting sculpted translucent orange-gold flame tufts, while a curving dark-charcoal-ringed tadpole tail with a glowing crimson core and wide glossy translucent amber hydrothermal fin sweeps gracefully beside it. Crisp studio rim lighting.",
+      "back": "Edit from the front reference to render the true three-quarter BACK battle view of this exact sculpted matte-satin vinyl spherical armless volcanic crimson-red tadpole figurine in lost profile (body and head/beak MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at the camera), isolated full-body on a 100% pure flat white background (#FFFFFF), zero ground shadow, zero 2D outlines. Prominently showcase its smooth rounded crimson-red back accented with wavy golden-yellow flame markings, the twin compact dark-charcoal head crater vents emitting sculpted translucent fiery orange-gold flame tufts, the dark-charcoal basalt band wrapping around its lower base, its two sturdy small crimson feet with dark-charcoal ankle cuffs, and its long undulating tadpole tail featuring the dark-charcoal armored base ring, glowing crimson core, and wide glossy translucent warm-amber hydrothermal fin. Identical Nintendo 3D materials, colors, and proportions.",
+      "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D sculpted armless spherical crimson volcanic tadpole figurine bouncing energetically on its small dark-cuffed feet as the recessed molten-orange geothermal spiral on its cream belly, its twin dark-charcoal head crater flames, and its translucent amber tadpole tail flare blazing bright; it leans forward, opens its golden-yellow spout beak, and unleashes a spiraling vortex of boiling magma fire, glowing embers, and swirling steam bubbles before hopping smoothly back into its lively idle stance. No text, no UI.",
+      "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D sculpted armless spherical crimson volcanic tadpole figurine bracing its sturdy dark-cuffed feet as the recessed molten-orange magma spiral on its cream belly and the sculpted flame tufts atop its twin dark-charcoal head craters ignite with intense golden brilliance; it whips its translucent amber hydrothermal tail and pitches forward in dynamic Nintendo 3D motion, opening its golden-yellow spout beak to launch a blazing spiraling jet of boiling magma flames, glowing sparks, and shimmering hydrothermal steam with warm reactive orange lighting across its matte-satin crimson vinyl body, then hops smoothly back into its energetic idle battle stance. No scene cuts, no text, no UI."
+    },
+    "created_at": "2026-12-22T23:37:38Z",
+    "created_by": "Bastien",
+    "status": "pending",
+    "at": "2026-12-23T19:20:32Z"
+  },
+  {
     "id": "dracaucorne-23263-99",
     "name": "Dracaucorne",
     "parents": [
