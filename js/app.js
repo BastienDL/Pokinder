@@ -101,7 +101,7 @@
   const settingsInstallPwaBtn = document.getElementById("settingsInstallPwaBtn");
   const pwaStatusText = document.getElementById("pwaStatusText");
 
-  const APP_VERSION = window.POKINDER_VERSION || "3.2.4";
+  const APP_VERSION = window.POKINDER_VERSION || "3.2.5";
   let swReloadTriggered = false;
   let swipeCycleEnabled = localStorage.getItem("pokinder_swipe_cycle") !== "off";
   let videoSoundEnabled = localStorage.getItem("pokinder_sound_enabled") !== "off";
@@ -1042,7 +1042,7 @@
       }
     } catch { /* ignore */ }
 
-    // V3.2.4 : Alimenter le catalogue commun puis appliquer le profil actif isolé
+    // V3.2.5 : Alimenter le catalogue commun puis appliquer le profil actif isolé
     sharedCatalogMap = new Map();
     [...deck, ...approved, ...superlikes, ...remoteHistory].forEach(x => {
       if (x && x.id && !sharedCatalogMap.has(x.id)) {
@@ -2959,7 +2959,7 @@
         ? `- Méga-Forme ${i + 1} : Méga-${p[0]} (parents JSON : ["${p[0]}", "Méga"])`
         : p[1] === "__ALOLA__"
           ? `- Forme d'Alola ${i + 1} : ${p[0]} d'Alola (parents JSON : ["${p[0]}", "Alola"])`
-          : `- Fusion ${i + 1} : PARENT 1 [HÔTE DOMINANT — VISAGE & CORPS DE BASE] = ${p[0]}  ×  PARENT 2 [ATTRIBUTS GREFFÉS] = ${p[1]}`
+          : `- Fusion ${i + 1} : PARENT 1 [55-60 % — GÉOMÉTRIE DU VISAGE & OSSATURE] = ${p[0]}  ×  PARENT 2 [40-45 % — COULEURS, MATIÈRE & MUTATIONS] = ${p[1]}`
     )).join("\n");
     const todayIso = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 
@@ -2967,7 +2967,7 @@
       ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE MÉGA-FORME (Méga-Évolution ultime) originale et spectaculaire de ${pairs[0][0]} (nommée "Méga-${pairs[0][0]}", parents JSON ["${pairs[0][0]}", "Méga"], morphologie transcendée, armure/crêtes/aura d'énergie débordante, BST rehaussé). RÈGLE VISAGE OBLIGATOIRE : préserve fidèlement le visage, la forme des yeux et le regard iconique de ${pairs[0][0]} afin qu'on le reconnaisse au premier coup d'œil :`
       : isSingleAlola
         ? `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois UNE FORME D'ALOLA (mutation régionale radicale et surprenante, dans l'esprit de Noadkoko d'Alola au cou géant, Gravalanch d'Alola magnétique à barbe ou Ossatueur d'Alola Spectre) de ${pairs[0][0]} (nommée "${pairs[0][0]} d'Alola", parents JSON ["${pairs[0][0]}", "Alola"]). RÈGLES STRICTES : changement complet de type(s) et forte mutation anatomique/silhouette adaptée à un biome inattendu (glacier, volcan d'obsidienne, abysses, désert aride, orage magnétique, brume spectrale, marais toxique ou cristal). INTERDICTION FORMELLE des clichés tropicaux répétitifs (PAS de collier de fleurs, PAS d'hibiscus, PAS de couronne florale, PAS de thème plage/Tahiti). RÈGLE VISAGE OBLIGATOIRE : préserve fidèlement le VISAGE, la forme des yeux, le regard et l'expression iconique de ${pairs[0][0]} afin qu'on reconnaisse immédiatement le Pokémon d'origine dès le premier coup d'œil, tout en transformant son corps, ses couleurs et ses éléments pour son nouveau biome :`
-        : `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions originales` : "UNE nouvelle fusion originale"} selon la RÈGLE "ROIGADA" (Parent 1 hôte dominant à 70-75 % + traits marquants du Parent 2 greffés à 25-30 %) :`;
+        : `Tu es le lead designer 3D de Pokinder / Pokefight. Conçois ${isSeries ? `une série de ${pairs.length} nouvelles fusions organiques et audacieuses` : "UNE nouvelle fusion organique et audacieuse"} à l'équilibre idéal **55–60 % Parent 1 / 40–45 % Parent 2** (visage reconnaissable du Parent 1 + véritable mutation de couleurs, de matière et d'anatomie du Parent 2, ZÉRO effet cosplay) :`;
 
     const designRules = (isSingleMega || isSingleAlola)
       ? [
@@ -2979,15 +2979,18 @@
           "5. Dans prompts.front, prompts.back, prompts.gif et prompts.video : description 100 % physique/anatomique ultra-précise du visage (sans noms officiels de Pokémon) pour que le visage reste totalement fidèle."
         ]
       : [
-          "RÈGLES DE DESIGN STRICTES (MODÈLE « ROIGADA » = RAMOLOSS RECONNAISSABLE + ATTRIBUTS DE KOKIYAS) :",
-          "1. HIÉRARCHIE ABSOLUE — PARENT 1 DOMINANT (70-75 %) / PARENT 2 GREFFÉ (25-30 %) :",
-          "   - Ne JAMAIS inverser les rôles, même si le Parent 2 est plus célèbre ou imposant (ex. Florizarre × Dracaufeu DOIT rester un Florizarre quadrupède bleu-vert à tête de Florizarre avec des ailes et une flamme de Dracaufeu, JAMAIS un Dracaufeu orange avec une fleur sur le dos !).",
-          "   - VISAGE DU PARENT 1 VERROUILLÉ ET 100 % IDENTIFIABLE : conserve fidèlement la forme exacte de la tête, des yeux (forme, couleur, placement), du museau/bec/bouche (ou l'absence de bouche si le Parent 1 n'en a pas), des oreilles/joues et la couleur faciale de base du Parent 1. INTERDICTION de remplacer sa tête par celle du Parent 2, de la recouvrir d'un casque/armure anguleuse qui cache ses traits, ou de la transformer en monstre générique (gargouille de pierre, hibou réaliste, crapaud/dragon fantasy générique).",
-          "   - CORPS MODIFIÉ DU PARENT 1 : garde la posture, la carrure et la silhouette de base du Parent 1, légèrement adaptées pour intégrer organiquement 2 à 3 caractéristiques emblématiques et immédiatement reconnaissables du Parent 2 (ex. carapace/canons, ailes/flamme, plaques rocheuses/corne, laine/orbe, bulbe, queue, motif) — exactement comme Roigada reste un Ramoloss pleinement identifiable portant la couronne et la collerette de Kokiyas.",
-          "2. NOM VALISE PRIORITAIRE SUR PARENT 1 : le nom français (champ \"name\") DOIT commencer par la racine/syllabe reconnaissable du PARENT 1 en premier + terminaison issue du Parent 2 (ex. Florizarre × Dracaufeu -> Florifeu / Floridrac ; Florizarre × Tortank -> Floritank ; Dracaufeu × Rhinocorne -> Dracocorne ; Félinferno × Doduo -> Féliduo).",
-          "3. Style visuel OBLIGATOIRE : figurine 3D sculptée en vinyle/argile matte-satin (rendu Blender Cycles / Super Smash Bros. Ultimate / Nintendo Amiibo / Pixar 3D), proportions lisibles et fidèles au design Nintendo, surfaces lisses et nettes, yeux 3D brillants en verre, zéro contour noir 2D, zéro cel-shading, zéro illustration 2D plate, zéro ombre au sol, fond blanc pur (#FFFFFF).",
-          "4. Stats calibrées naturellement sur la moyenne BST des 2 parents, et EXACTEMENT 12 attaques cohérentes en français (la 1re étant l'attaque signature).",
-          "5. RÈGLE POUR prompts.front : commence IMPÉRATIVEMENT par 2 phrases décrivant avec une précision chirurgicale l'anatomie faciale exacte du Parent 1 (géométrie de la tête, forme/couleur/position des yeux, museau/bouche, couleurs faciales, expression) + sa silhouette de base, puis décris uniquement les 2-3 attributs greffés du Parent 2. N'écris pas de noms officiels de Pokémon dans prompts.front/back/gif/video."
+          "RÈGLES DE DESIGN STRICTES (ÉQUILIBRE 55–60 % PARENT 1 / 40–45 % PARENT 2 — FUSION ORGANIQUE ANTI-COSPLAY) :",
+          "1. PARENT 1 (55–60 %) — GÉOMÉTRIE DU VISAGE VERROUILLÉE + OSSATURE DE BASE :",
+          "   - GÉOMÉTRIE FACIALE 100 % IDENTIFIABLE (FORME, PAS FORCÉMENT COULEUR) : conserve fidèlement la géométrie exacte du crâne, la forme et le placement des yeux, le museau/bec/trompe/bouche (ou l'absence de bouche si le Parent 1 n'en a pas), les oreilles et l'expression iconique du Parent 1. On doit reconnaître le Parent 1 au premier regard MÊME une fois recoloré et transformé. Ne JAMAIS inverser les rôles (ne jamais remplacer sa tête par celle du Parent 2, ni dériver vers un monstre fantasy générique, gargouille de pierre ou animal réaliste).",
+          "   - OSSATURE ADAPTÉE : garde la posture et la silhouette de base du Parent 1 comme squelette de départ, mais sculpte et modifie réellement ses proportions, membres, cou et queue pour qu'ils fusionnent avec la biologie du Parent 2.",
+          "2. PARENT 2 (40–45 %) — PALETTE DE COULEURS, MATIÈRE VIVANTE & MUTATIONS PROFONDES :",
+          "   - RECOLORATION & MATIÈRE DU PARENT 2 OBLIGATOIRES : ne garde PAS la peau/fourrure intacte du Parent 1 dans ses couleurs d'origine ! Fais absorber au corps (et même au visage) du Parent 1 la palette chromatique principale (ou un vrai métissage de couleurs) ET la matière biologique du Parent 2 (peau visqueuse qui fond, coquille craquelée, écorce/feuillage, carapace, écailles, roche, laine, cristaux, métal, flammes, brume…).",
+          "   - MUTATIONS ANATOMIQUES RÉELLES : intègre 2 à 3 traits emblématiques du Parent 2 qui POUSSENT organiquement de l'anatomie du Parent 1 (membres transformés, queue végétale/enflammée/visqueuse, carapace soudée au torse, ailes, cornes, motifs corporels) pour que le Parent 2 soit tout aussi immédiatement reconnaissable que le Parent 1.",
+          "   - INTERDICTION FORMELLE DU « COSPLAY » : INTERDIT de laisser un Parent 1 intact dans ses couleurs d'origine en lui posant simplement un accessoire du Parent 2 (PAS de panier/sac à dos posé, PAS de collier de fleurs posé sur un corps non modifié, PAS de pantalon/chapeau enfilé). La créature doit sembler née biologiquement de ses deux parents (esprit des meilleures fusions organiques).",
+          "3. NOM VALISE PRIORITAIRE SUR PARENT 1 : le nom français (champ \"name\") DOIT commencer par la racine/syllabe reconnaissable du PARENT 1 en premier + terminaison issue du Parent 2 (ex. Florizarre × Dracaufeu -> Floridrac ; Ronflex × Méganium -> Ronflium ; Soporifik × Tadmorv -> Sopormorv ; Héricendre × Noeunoeuf -> Hérinoeuf).",
+          "4. Style visuel OBLIGATOIRE : figurine 3D sculptée en vinyle/argile matte-satin (rendu Blender Cycles / Super Smash Bros. Ultimate / Nintendo Amiibo / Pixar 3D), proportions lisibles et fidèles au design Nintendo, volumes profonds et organiques, yeux 3D brillants en verre, zéro contour noir 2D, zéro cel-shading, zéro illustration 2D plate, zéro ombre au sol, fond blanc pur (#FFFFFF).",
+          "5. Stats calibrées naturellement sur la moyenne BST des 2 parents, et EXACTEMENT 12 attaques cohérentes en français (la 1re étant l'attaque signature).",
+          "6. RÈGLE POUR prompts.front : commence IMPÉRATIVEMENT par 2 phrases décrivant avec précision la géométrie faciale exacte du Parent 1 (forme de la tête, yeux, museau/trompe/bouche, expression) habillée de la nouvelle palette chromatique et matière issue du Parent 2, puis décris le corps hybride profondément muté (matière, couleurs, membres, queue et traits organiques du Parent 2). N'écris pas de noms officiels de Pokémon dans prompts.front/back/gif/video."
         ];
 
     return [
@@ -3012,7 +3015,7 @@
       '  "image_back": null,',
       '  "animation_gif": null,',
       '  "prompts": {',
-      '    "front": "Prompt anglais détaillé (140-200 mots) : 1) Exact facial anatomy, head geometry, eye shape/color, snout/mouth and primary face color of Parent 1 (strictly recognizable Nintendo monster design, NEVER generic western dragon/gargoyle/realistic animal); 2) Modified Parent 1 base body carrying 2-3 iconic grafted traits from Parent 2 (Slowking principle); 3) 3D CGI studio render of a physical sculpted matte-satin vinyl figurine (Blender Cycles / Smash Bros. Ultimate), three-quarter front view, isolated on pure flat white background (#FFFFFF), zero outlines, zero ground shadow.",',
+      '    "front": "Prompt anglais détaillé (150-210 mots) : 1) Exact facial geometry, head silhouette, eye shape/placement, snout/mouth and iconic expression of Parent 1, recolored and textured using Parent 2\'s chromatic palette & biological material (strictly recognizable Nintendo monster design, NEVER generic western dragon/gargoyle/realistic animal); 2) Deeply mutated organic hybrid body (55-60% Parent 1 skeleton / 40-45% Parent 2 colors, material, limbs, tail & anatomy — NEVER cosplay or a costume/accessory pasted onto an unaltered Parent 1); 3) 3D CGI studio render of a physical sculpted matte-satin vinyl figurine (Blender Cycles / Smash Bros. Ultimate), three-quarter front view, isolated on pure flat white background (#FFFFFF), zero outlines, zero ground shadow.",',
       '    "back": "Prompt anglais d\'édition (80-120 mots) : true three-quarter BACK battle view in lost profile (body and head/snout MUST face toward the RIGHT side of the frame, STRICTLY NEVER facing left, NOT looking back at camera), identical sculpted 3D figurine materials & colors, isolated on pure white (#FFFFFF), zero ground shadow.",',
       '    "gif": "Generate a seamless looping animated GIF (format GIF uniquement, 1:1, fixed camera, solid pure black #000000 background) of this exact 3D creature executing its signature attack with glowing energy effects, then returning smoothly to idle stance. No text, no UI.",',
       '    "video": "Single unbroken continuous 3-second battle video, fixed camera, solid pure pitch-black background (#000000), animate this exact 3D creature executing its signature attack with dynamic Nintendo 3D motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no text, no UI."',
@@ -3022,10 +3025,10 @@
       "",
       "Types FR autorisés uniquement : Plante, Normal, Ténèbres, Dragon, Eau, Électrik, Spectre, Acier, Feu, Fée, Sol, Glace, Combat, Vol, Insecte, Roche, Poison, Psy.",
       isSeries
-        ? "Commence par me donner les fiches JSON complètes des créatures, puis propose-moi de générer leurs images 3D de FACE une par une (en vérifiant que le visage et le corps de base du Parent 1 restent immédiatement reconnaissables)."
+        ? "Commence par me donner les fiches JSON complètes des créatures, puis propose-moi de générer leurs images 3D de FACE une par une (en vérifiant que la géométrie faciale du Parent 1 ET les couleurs/matières/mutations du Parent 2 soient tous deux immédiatement reconnaissables, sans effet cosplay)."
         : (isSingleMega || isSingleAlola)
           ? "Donne-moi la fiche JSON complète, puis génère directement son image 3D de FACE (visage du Pokémon d'origine pleinement reconnaissable, figurine 3D sculptée sur fond blanc pur #FFFFFF, sans ombre au sol)."
-          : `Donne-moi la fiche JSON complète, puis génère directement son image 3D de FACE en gardant IMPÉRATIVEMENT le visage et le corps de base reconnaissables de ${pairs[0][0]} (Parent 1) modifiés avec 2 à 3 traits emblématiques de ${pairs[0][1]} (Parent 2) — figurine 3D sculptée sur fond blanc pur #FFFFFF, sans ombre au sol.`
+          : `Donne-moi la fiche JSON complète, puis génère directement son image 3D de FACE en fusionnant organiquement à 55–60 % / 40–45 % : garde la géométrie faciale et l'ossature reconnaissables de ${pairs[0][0]} (Parent 1) tout en transformant franchement ses couleurs, sa matière corporelle et son anatomie avec l'ADN de ${pairs[0][1]} (Parent 2) — ZÉRO cosplay, figurine 3D sculptée sur fond blanc pur #FFFFFF, sans ombre au sol.`
     ].join("\n");
   }
 
@@ -3104,7 +3107,7 @@
       "",
       "▶ ÉTAPE 1 (À FAIRE MAINTENANT) : JSON + IMAGE DE FACE",
       "- Génère la fiche JSON complète au format Pokinder/Pokefight + l'image de FACE (figurine 3D studio sur fond blanc pur #FFFFFF).",
-      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-…, parents JSON [Parent1, \"Méga\"] et BST rehaussé)." : isSingleAlola ? "- Mode FORME D'ALOLA : mutation régionale radicale (changement complet de type(s), transformation anatomique forte adaptée à un biome surprenant : glacier, volcan, abysses, magnétisme, spectre, désert ou cristal — INTERDICTION de colliers de fleurs, hibiscus ou clichés Tahiti ; RÈGLE VISAGE OBLIGATOIRE : garde fidèlement le visage, la forme des yeux et le regard reconnaissable du Pokémon d'origine tout en réinventant son corps ; nom … d'Alola, parents JSON [Parent1, \"Alola\"])." : "- RÈGLE ROIGADA OBLIGATOIRE : le Parent 1 est l'HÔTE DOMINANT (70-75 % — visage et tête 100 % identifiables du Parent 1, corps modifié du Parent 1, nom commençant par la racine du Parent 1). Le Parent 2 apporte UNIQUEMENT 2 à 3 attributs marquants greffés organiquement (25-30 %) sans jamais écraser le visage ni le corps de base du Parent 1.",
+      isSingleMega ? "- Mode MÉGA-FORME : transcende le Pokémon d'origine (armure, crêtes, énergie élémentaire débordante, nom Méga-…, parents JSON [Parent1, \"Méga\"] et BST rehaussé)." : isSingleAlola ? "- Mode FORME D'ALOLA : mutation régionale radicale (changement complet de type(s), transformation anatomique forte adaptée à un biome surprenant : glacier, volcan, abysses, magnétisme, spectre, désert ou cristal — INTERDICTION de colliers de fleurs, hibiscus ou clichés Tahiti ; RÈGLE VISAGE OBLIGATOIRE : garde fidèlement le visage, la forme des yeux et le regard reconnaissable du Pokémon d'origine tout en réinventant son corps ; nom … d'Alola, parents JSON [Parent1, \"Alola\"])." : "- ÉQUILIBRE FUSION ORGANIQUE 55–60 % / 40–45 % (ANTI-COSPLAY) : garde la géométrie faciale reconnaissable et l'ossature de base du Parent 1 (et sa racine en début de nom), mais transfère franchement la palette de couleurs, la matière vivante et des mutations anatomiques réelles du Parent 2 dans tout le corps — INTERDIT de laisser un Parent 1 intact dans ses couleurs d'origine avec juste un accessoire posé dessus.",
       "- À la fin de l'Étape 1, STOPPE-TOI et demande-moi : « Dis-moi Go pour passer à l'Étape 2 (vue de Dos). »",
       "",
       "▶ ÉTAPE 2 (UNIQUEMENT QUAND JE DIRAI « Go ») : IMAGE DE DOS",
@@ -3167,7 +3170,7 @@
   }
 
   /* =========================================================
-     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.4
+     IMPORT DIRECT D'UN NOUVEAU POKÉMON (JSON + IMAGE) — V3.2.5
      ========================================================= */
   const importJsonText = document.getElementById("importJsonText");
   const importJsonFile = document.getElementById("importJsonFile");
@@ -4008,7 +4011,7 @@
     }
     const collectorSub = document.getElementById("tcgBackSub");
     if (collectorSub) {
-      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.4`;
+      collectorSub.textContent = `Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.5`;
     }
     if (tcgModal && tcgModal.classList.contains("open")) {
       renderTcgFanUnder(tcgFanPreviewDelta);
@@ -4895,7 +4898,7 @@
           <div class="tcg-collector-bar">
             <span>Illus. Pokinder 3D</span>
             <span>PKD ${cardNum}/${totalNum} ${stageInfo.rarity}</span>
-            <span>© Pokinder V3.2.4</span>
+            <span>© Pokinder V3.2.5</span>
           </div>
         </div>
       </div>
@@ -4911,9 +4914,9 @@
         ${item.image_back ? `<img class="tcg-back-watermark" src="${item.image_back}" alt="" draggable="false" />` : ""}
         <div class="tcg-back-logo">POKINDER</div>
         <div class="tcg-back-emblem">
-          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.4" alt="Pokinder" draggable="false" />
+          <img class="tcg-back-emblem-img" src="./logo-pokinder.png?v=3.2.5" alt="Pokinder" draggable="false" />
         </div>
-        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.4</div>
+        <div class="tcg-back-sub" id="tcgBackSub">Édition ${TCG_HOLO_LABELS[tcgHoloMode] || "Holo"} • V3.2.5</div>
       </div>
       <div class="tcg-holo-filigree"></div>
       <div class="tcg-holo-foil"></div>
@@ -5173,7 +5176,7 @@
   }
 
   /* =========================================================
-     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.4)
+     EXPORT NATIF CARTE POKÉMON (TÉLÉCHARGER & PARTAGER — V3.2.5)
      Tente l'export animé (WebM/MP4) si mode Vivant actif, sinon PNG HD
      ========================================================= */
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -5463,7 +5466,7 @@
     ctx.textAlign = "center";
     ctx.fillText(`PKD ${cardNum}/${totalNum} ${stageInfo.rarity}`, W / 2, H - pad - 12);
     ctx.textAlign = "right";
-    ctx.fillText("© Pokinder V3.2.4", artX + artW - 4, H - pad - 12);
+    ctx.fillText("© Pokinder V3.2.5", artX + artW - 4, H - pad - 12);
 
     // 8. Reflet Holo balayant (sauf mode Light)
     if (tcgHoloMode !== "light") {
@@ -5736,7 +5739,7 @@
   });
 
 
-  // === V3.2.4 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
+  // === V3.2.5 : Switch Cycle vivant sur Swipe + Barres story adaptatives ===
   function syncSwipeCycleToggleUi() {
     const btn = document.getElementById("swipeCycleToggleBtn");
     const txt = document.getElementById("swipeCycleToggleTxt");
@@ -6015,7 +6018,7 @@
 
 
   /* =========================================================
-     V3.2.4 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
+     V3.2.5 : MOTEUR MULTI-PROFILS, ONBOARDING & PROFIL.JSON
      (Catalogue commun en lecture + profil isolé par utilisateur
       + clés API 100 % locales jamais exportées)
      ========================================================= */
@@ -6104,7 +6107,7 @@
   }
 
   function sanitizeProfileForExport(prof) {
-    // SÉCURITÉ V3.2.4 : zéro apiKey, zéro token, uniquement le schéma profil.json
+    // SÉCURITÉ V3.2.5 : zéro apiKey, zéro token, uniquement le schéma profil.json
     const lists = prof.lists || {};
     return {
       schema_version: 1,
@@ -6673,7 +6676,7 @@
 
 
   /* =========================================================
-     V3.2.4 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
+     V3.2.5 : MENU "+ AJOUTER", DÉ CASINO, ANTI-DOUBLON & GEN
      ========================================================= */
   function openAssetActionModal(item, kind) {
     if (!item) return;
@@ -6797,7 +6800,7 @@
 
 
   /* =========================================================
-     V3.2.4 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
+     V3.2.5 : MOTEUR CRIS POKÉMON (POKÉAPI + FALLBACK MP3)
               & CONTRÔLE SON / MUTE GLOBAL UNIFIÉ
      ========================================================= */
   const CRY_OGG_BASE = "https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/";
