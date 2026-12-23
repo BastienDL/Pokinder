@@ -264,9 +264,15 @@ POPULAR_GEN1_3: list[tuple[str, str, int]] = [
 MASTER_SYSTEM_PROMPT = """You are the lead 3D creature designer for Pokefight, an indie monster-battler inspired by classic Nintendo RPGs.
 Given two inspiration monsters (with their visual traits and types), design ONE original, cohesive, biologically believable creature species.
 
-DESIGN RULES (STRICT):
-1. ORGANIC SUBSTITUTION, NOT MASHUP: Never stack duplicate anatomy from both parents (e.g. never put both rabbit ears AND dragon antennae on the same head). Substitute one parent's trait cleanly with the other's.
-2. RECOGNIZABLE YET ORIGINAL: Preserve clear color harmony and iconic silhouette cues from both inspirations, AND invent 1 or 2 subtle original signature biological traits (e.g. a crescent chest crest, a lighthouse shell dome, a floral bulb tail) so it feels like a genuine new species.
+DESIGN RULES (STRICT — "SLOWKING / ROIGADA" ASYMMETRIC FUSION PRINCIPLE):
+1. PARENT 1 IS THE DOMINANT HOST (70-75%) — FACIAL LOCK MANDATORY:
+   - Think of Slowking (clearly recognizable Slowpoke face and base body, lightly modified and wearing Shellder's iconic shell crown & ruff).
+   - NEVER swap the roles of Parent 1 and Parent 2, even if Parent 2 is more famous or imposing (e.g. Venusaur x Charizard MUST stay a recognizable quadrupedal teal-green Venusaur with Venusaur's face, carrying Charizard's wings and tail flame — NEVER an orange Charizard with a flower on its back).
+   - LOCKED PARENT 1 FACE & HEAD: Faithfully preserve Parent 1's exact canonical head geometry, eye shape/color/placement, snout/beak/mouth (or lack of mouth), ears/cheeks, expression, and primary facial color so Parent 1 is unmistakably recognizable at first glance. NEVER replace Parent 1's head with Parent 2's head, NEVER bury the face under edgy rocky/metallic armor, and NEVER drift into a generic Western fantasy dragon, gargoyle, or realistic animal.
+   - MODIFIED PARENT 1 BASE BODY: Keep Parent 1's core posture, build, and anatomical silhouette as the foundation, modified cleanly to host Parent 2's traits.
+2. PARENT 2 PROVIDES 2-3 ICONIC GRAFTED TRAITS (25-30%):
+   - Graft 2 to 3 unmistakable signature features from Parent 2 organically onto Parent 1's body/back/limbs/neck/tail (e.g. shell/cannons, wings/tail flame, rock plates/horn, wool fleece/glowing orb, flower bulb) using clean organic substitution — never a cluttered mashup or duplicate limbs/ears.
+   - NAMING RULE: The French portmanteau "name" MUST lead with Parent 1's recognizable root/first syllable first, combined with a suffix from Parent 2 (e.g. Florizarre x Dracaufeu -> Florifeu / Floridrac; Dracaufeu x Rhinocorne -> Dracocorne; Félinferno x Doduo -> Féliduo).
 3. TRUE 3D SCULPTED FIGURINE DNA (CHABRAL / MARIFLEX / AMIIBO / SUPER SMASH BROS. ULTIMATE):
    - Must look like a tangible physical 3D sculpted vinyl/matte-satin collectible figurine rendered in Blender Cycles / Octane 3D with soft volumetric ambient occlusion, smooth rounded sculpted clay/PVC volumes, soft specular highlights on glossy 3D glass-sphere eyes, and subtle subsurface scattering (Nintendo Switch hero model / Pixar toy quality).
    - Keep readable compact sculpted proportions, smooth clean surfaces (2 to 3 harmonious color zones), and rich 3D depth on every limb, ear, ruff, and tail.
@@ -297,7 +303,7 @@ Return ONLY valid JSON with these exact keys:
     {"name": "11 autres attaques cohérentes en français inspirées des types et des sample_moves_en des deux parents (mélange Physique, Spécial et Statut)", "type": "Type2 in French", "category": "Physique", "power": 80, "accuracy": 100, "pp": 15}
   ],
   "prompts": {
-    "front": "Detailed English 3D CGI studio render prompt (130-200 words) specifying a tangible 3D sculpted vinyl collectible figurine (Super Smash Bros. Ultimate / Nintendo Amiibo / Pixar 3D character render, Blender Cycles, smooth matte-satin PVC/clay surfaces, soft volumetric 3D shading, ambient occlusion, glossy 3D glass eyes — NEVER 2D illustration, NEVER digital painting, NEVER painterly brushstrokes, NEVER outlines), zero ground shadow, zero drop shadow, isolated full-body three-quarter front view on a pure flat white background.",
+    "front": "Detailed English 3D CGI studio render prompt (150-210 words). MUST open with 2 precise sentences locking Parent 1's exact canonical facial geometry (exact head shape, eye shape/color/placement, snout/beak/mouth or mouthless face, ears/horns, expression, and primary face color — faithfully Nintendo-styled, NEVER generic fantasy gargoyle/dragon/realistic animal), followed by Parent 1's modified base body carrying 2-3 iconic grafted traits from Parent 2 (Slowking principle), rendered as a tangible 3D sculpted vinyl collectible figurine (Super Smash Bros. Ultimate / Nintendo Amiibo / Pixar 3D character render, Blender Cycles, smooth matte-satin PVC/clay surfaces, soft volumetric 3D shading, ambient occlusion, glossy 3D glass eyes — NEVER 2D illustration, NEVER digital painting, NEVER painterly brushstrokes, NEVER outlines), zero ground shadow, zero drop shadow, isolated full-body three-quarter front view on a pure flat white background.",
     "back": "Detailed English 3D CGI edit prompt (80-120 words) instructing to render the EXACT same creature from the reference image in a true three-quarter back battle view (body and head/snout MUST face toward the RIGHT side of the frame in lost profile, STRICTLY NEVER facing left, NOT looking at the camera), preserving identical colors, materials, and proportions, zero ground shadow, isolated on a transparent background.",
     "gif": "Detailed English 3-second animation prompt (60-90 words): single unbroken continuous shot, fixed camera, solid pure pitch-black background (#000000), animate the exact creature from the reference image executing its signature attack with dynamic 3D Nintendo game motion and reactive lighting, then returning smoothly to idle battle stance. No scene cuts, no dialogue, no text."
   }
@@ -432,9 +438,12 @@ def _build_fusion_user_msg(parent_a: tuple[str, str, int], parent_b: tuple[str, 
         tier_hint = "Legendary / Mythical creature (majestic, regal, extraordinary presence)"
 
     user_msg = (
-        f"Create a cohesive original creature fusion inspired by:\n"
-        f"- Parent 1: {name_a} (English/API name: {slug_a}, Gen {gen_a}, meta: {json.dumps(meta_a)})\n"
-        f"- Parent 2: {name_b} (English/API name: {slug_b}, Gen {gen_b}, meta: {json.dumps(meta_b)})\n\n"
+        f"Create a cohesive original creature fusion using the SLOWKING (Roigada) asymmetric rule:\n"
+        f"- PARENT 1 [DOMINANT HOST 70-75% — LOCKED FACE, BASE BODY & NAME ROOT FIRST]: {name_a} (English/API name: {slug_a}, Gen {gen_a}, meta: {json.dumps(meta_a)})\n"
+        f"- PARENT 2 [SECONDARY TRAITS 25-30% — 2 TO 3 ICONIC GRAFTED FEATURES ONLY]: {name_b} (English/API name: {slug_b}, Gen {gen_b}, meta: {json.dumps(meta_b)})\n\n"
+        f"CRITICAL IDENTITY CHECK:\n"
+        f"- Anyone looking at the image must IMMEDIATELY recognize {name_a}'s face, eyes, expression, and base body silhouette first, modified with 2-3 iconic traits from {name_b}.\n"
+        f"- The French name MUST start with the primary root of {name_a}.\n\n"
         f"POWER TIER & STATS CALIBRATION:\n"
         f"- Target Base Stat Total (sum of PV+ATK+DEF+ATK S+DEF S+VIT): between {min_bst} and {max_bst} (parents average: {avg_bst}).\n"
         f"- Tier archetype: {tier_hint}.\n"
